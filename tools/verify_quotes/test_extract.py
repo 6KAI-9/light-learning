@@ -4,7 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from tools.verify_quotes.extract import UnreadableDocument, extract_text, quote_on_page
+from tools.verify_quotes.extract import (
+    UnreadableDocument,
+    extract_text,
+    is_pdf,
+    quote_on_page,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 HTML = "text/html; charset=utf-8"
@@ -129,6 +134,40 @@ def test_a_quote_across_pdf_lines_matches(content_type: str) -> None:
     text = extract_text(body, content_type)
     assert quote_on_page("Fake zebra applicants must own three striped zebras.", text)
     assert not quote_on_page("Fake zebra applicants must own four striped zebras.", text)
+
+
+@pytest.mark.parametrize(
+    ("quote", "page"),
+    [
+        ("local zebra schools and more", "in local zebra school s and more"),
+        ("Zebra-aided schools only", "Zebra - aided schools only"),
+        ("Fake zebra rule", "Fa ke  zeb ra ru le"),
+    ],
+)
+def test_ignoring_spacing_tolerates_stray_pdf_spaces(quote: str, page: str) -> None:
+    assert quote_on_page(quote, page, ignore_spacing=True)
+    assert not quote_on_page(quote, page)
+
+
+@pytest.mark.parametrize(
+    "changed",
+    ["Local zebra schools", "local zebra schoolz", "local, zebra schools", "local zebra school."],
+)
+def test_ignoring_spacing_changes_nothing_but_spacing(changed: str) -> None:
+    assert not quote_on_page(changed, "in local zebra schools here", ignore_spacing=True)
+
+
+def test_ignoring_spacing_still_respects_word_boundaries() -> None:
+    assert not quote_on_page("zebra owners", "Nonzebra owners", ignore_spacing=True)
+    assert not quote_on_page("zebra owner", "zebra ownership", ignore_spacing=True)
+    assert quote_on_page("zebra owners", "Non zebra owners here", ignore_spacing=True)
+    assert quote_on_page("zebra owners", "Non-zebra owners, here", ignore_spacing=True)
+
+
+def test_pdf_documents_are_recognised() -> None:
+    assert is_pdf(b"%PDF-1.4 fake", "application/octet-stream")
+    assert is_pdf(b"fake", "application/pdf; charset=ISO-8859-1")
+    assert not is_pdf(b"<html>fake</html>", "text/html")
 
 
 def test_a_pdf_with_no_text_layer_is_reported() -> None:

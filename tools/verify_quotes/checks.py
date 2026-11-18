@@ -5,7 +5,12 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from tools.verify_quotes.extract import UnreadableDocument, extract_text, quote_on_page
+from tools.verify_quotes.extract import (
+    UnreadableDocument,
+    extract_text,
+    is_pdf,
+    quote_on_page,
+)
 from tools.verify_quotes.fetch import FetchError, Page
 from tools.verify_quotes.hosts import is_official_url
 
@@ -21,6 +26,7 @@ class Source:
     content_hash: str = ""
     text: str = ""
     error: str = ""
+    ignore_spacing: bool = False
 
 
 class SourceReader:
@@ -45,7 +51,12 @@ class SourceReader:
             text = extract_text(page.body, page.content_type)
         except UnreadableDocument as error:
             return Source(page.final_url, digest, error=f"could not read the source: {error}")
-        return Source(page.final_url, digest, text)
+        return Source(
+            page.final_url,
+            digest,
+            text,
+            ignore_spacing=is_pdf(page.body, page.content_type),
+        )
 
 
 def _cell(row: Row, column: str) -> str:
@@ -73,7 +84,7 @@ def _verdict(url: str, quote: str, url_column: str, quote_column: str, source: S
         return source.error
     if not is_official_url(source.final_url):
         return f"final URL {source.final_url} is not on the official-host allowlist"
-    if not quote_on_page(quote, source.text):
+    if not quote_on_page(quote, source.text, ignore_spacing=source.ignore_spacing):
         return f"{quote_column} not found word for word on the page at {url_column}"
     return ""
 

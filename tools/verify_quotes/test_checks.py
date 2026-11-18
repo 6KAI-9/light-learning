@@ -11,6 +11,7 @@ import pytest
 from tools.verify_quotes.__main__ import main
 from tools.verify_quotes.checks import verify_rows
 from tools.verify_quotes.fetch import FetchError, Page
+from tools.verify_quotes.test_extract import fake_pdf
 
 FIXTURES = Path(__file__).parent / "fixtures"
 TODAY = date(2030, 1, 2)
@@ -82,6 +83,16 @@ def test_a_redirect_to_an_unofficial_host_fails_even_if_the_quote_is_there() -> 
     assert result["result"] == "fail"
     assert result["final_url"] == "https://example.com/moved"
     assert "allowlist" in result["reason"]
+
+
+def test_stray_spaces_are_forgiven_in_a_pdf_source_only() -> None:
+    row = evidence(source_quote="Fake zebra schools must apply now.")
+    pdf = fake_pdf(["Fake zebra school s must", "apply now."])
+    [from_pdf] = check(row, FakeFetcher({URL: page(URL, pdf, "application/pdf")}))
+    assert from_pdf["result"] == "pass"
+    html = b"<p>Fake zebra school s must apply now.</p>"
+    [from_html] = check(row, FakeFetcher({URL: page(URL, html)}))
+    assert from_html["result"] == "fail"
 
 
 def test_a_fetch_failure_fails_the_row_with_its_reason() -> None:

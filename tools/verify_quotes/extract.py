@@ -81,10 +81,18 @@ def _pdf_text(body: bytes) -> str:
         raise UnreadableDocument(f"the PDF could not be read: {error}") from error
 
 
+def _media_type(content_type: str) -> str:
+    return content_type.split(";")[0].strip().lower()
+
+
+def is_pdf(body: bytes, content_type: str) -> bool:
+    return body.lstrip().startswith(b"%PDF-") or _media_type(content_type) == "application/pdf"
+
+
 def extract_text(body: bytes, content_type: str) -> str:
     """Return the document's readable text, or raise UnreadableDocument saying why."""
-    media_type = content_type.split(";")[0].strip().lower()
-    if body.lstrip().startswith(b"%PDF-") or media_type == "application/pdf":
+    media_type = _media_type(content_type)
+    if is_pdf(body, content_type):
         text = _pdf_text(body)
     elif media_type in ("text/html", "application/xhtml+xml"):
         text = _html_text(body, content_type)
@@ -103,8 +111,45 @@ def _is_word_character(character: str) -> bool:
     return unicodedata.category(character)[0] in "LMN"
 
 
-def quote_on_page(quote: str, page_text: str) -> bool:
-    """True if the quote is on the page word for word, starting and ending on word boundaries."""
+def _clean_edge(outside: str, inside: str) -> bool:
+    """A match edge is clean unless it would cut through a word."""
+    return not outside or not _is_word_character(outside) or not _is_word_character(inside)
+
+
+def _match_ignoring_spacing(quote: str, page_text: str) -> bool:
+    wanted = "".join(quote.split())
+    if not wanted:
+        return False
+    characters: list[str] = []
+    spaced: list[bool] = []  # whether whitespace came before each kept character
+    pending = False
+    for character in page_text:
+        if character.isspace():
+            pending = True
+        else:
+            characters.append(character)
+            spaced.append(pending)
+            pending = False
+    page = "".join(characters)
+    start = page.find(wanted)
+    while start != -1:
+        end = start + len(wanted)
+        before = "" if start == 0 or spaced[start] else page[start - 1]
+        after = "" if end == len(page) or spaced[end] else page[end]
+        if _clean_edge(before, wanted[0]) and _clean_edge(after, wanted[-1]):
+            return True
+        start = page.find(wanted, start + 1)
+    return False
+
+
+def quote_on_page(quote: str, page_text: str, *, ignore_spacing: bool = False) -> bool:
+    """True if the quote is on the page word for word, starting and ending on word boundaries.
+
+    Only whitespace is ever normalised. With ignore_spacing, used for PDFs because they do not
+    record spaces reliably, whitespace is left out of the comparison altogether.
+    """
+    if ignore_spacing:
+        return _match_ignoring_spacing(quote, page_text)
     wanted = normalise(quote)
     page = normalise(page_text)
     if not wanted:
@@ -112,17 +157,9 @@ def quote_on_page(quote: str, page_text: str) -> bool:
     start = page.find(wanted)
     while start != -1:
         end = start + len(wanted)
-        starts_clean = (
-            start == 0
-            or not _is_word_character(page[start - 1])
-            or not _is_word_character(wanted[0])
-        )
-        ends_clean = (
-            end == len(page)
-            or not _is_word_character(page[end])
-            or not _is_word_character(wanted[-1])
-        )
-        if starts_clean and ends_clean:
+        before = page[start - 1] if start else ""
+        after = page[end] if end < len(page) else ""
+        if _clean_edge(before, wanted[0]) and _clean_edge(after, wanted[-1]):
             return True
         start = page.find(wanted, start + 1)
     return False
