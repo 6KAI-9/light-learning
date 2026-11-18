@@ -160,7 +160,8 @@ sw.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(serveDocument(request));
   } else if (url.pathname.startsWith('/packs/')) {
-    event.respondWith(serveFromCache(PACK_CACHE, url.pathname, request));
+    // The pack downloader asks with "no-store" because it needs the network's copy.
+    if (request.cache !== 'no-store') event.respondWith(serveFromCache(PACK_CACHE, url.pathname, request));
   } else if (shellUrls.has(url.pathname)) {
     event.respondWith(serveFromCache(SHELL_CACHE, url.pathname, request));
   }
