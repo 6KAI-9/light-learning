@@ -2,7 +2,7 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and Kaustav merges `integration` into `main` at the slots (ADR-0017).
 
-**Now:** Wed 18 Nov 2026, ~16:34 IST · **Plan:** ROADMAP v5.1, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last code commit:** `272fb4a` on `integration`; `main` is at `3594343` · **Branch:** `integration`
+**Now:** Wed 18 Nov 2026, ~16:50 IST · **Plan:** ROADMAP v5.1, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
 
 ---
 
@@ -44,7 +44,7 @@
 | `docs/CANVAS.md` | Every workbook field is present word for word; email and mobile are absent | Passed |
 | `docs/BRIEF.md` evaluation sheet | All 5 rows match the workbook word for word | Passed |
 | `docs/TEST_PLAN.md` | All 38 rows match ROADMAP §14.2 | Passed |
-| Chromium | Still can't start (`libnspr4.so` missing) | **Open (B-004)** |
+| Chromium | Launches and loads the production build on a phone-sized screen, no page errors | **Fixed (B-004)** |
 
 **Checks run (Wed 18 Nov, ~16:00 IST)**
 
@@ -55,21 +55,20 @@
 | `make ci` | PASS, exit 0. SKIP lines: build-pack, completeness, openapi-check (entry points not built yet) |
 | `scripts/commit-green.sh` on the real repo | First real run passed: committed and pushed `272fb4a` to `integration` |
 | `make size` | PASS: 68.0 kB gzip of 200 kB |
-| `make e2e` | PASS with 0 tests. **This proves nothing about the browser** (B-004) |
+| `make e2e` | PASS with 0 tests. Chromium itself is confirmed separately; no e2e spec exists yet |
 | `make test-api` | PASS with 0 tests |
 | `make pack`, `make completeness`, `make openapi-check` | SKIP: entry points not built yet |
 | `make rows-report` | MUST 0/27 green, SHOULD 0/11 green |
 | `make gate-p1` | FAIL, as it should with nothing built |
 | Document checks | 163 weekday and date pairs correct; template totals 10:00; §0 to RC1 is 51 hours; hard stops in dependency order; all tables well formed; no phone number or email address in the docs |
-| GitHub CI | `3594343` failed on both branches, on exactly the two tests B-005 and B-007 fix. Check the latest `integration` run before each merge to `main` |
+| GitHub CI | `integration` green at `fdc1d2f`, which Kaustav merged to `main`. Check the latest `integration` run before each merge |
 
 **Next actions, in order (Kaustav)**
 1. **By 17:00:** contact the mentor, because Citi's mentorship window closes today (ROADMAP §18). Send Citi the one follow-up in §18. Check the usage plan (PRD Q12).
-2. Run `sudo npx --no-install playwright install-deps chromium` (B-004).
-3. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
-4. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
+2. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
+3. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
 
-**Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-004 (Chromium libraries), B-006 (who presents on Mon 23).
+**Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-006 (who presents on Mon 23).
 
 ### Commits and merges (ADR-0017)
 

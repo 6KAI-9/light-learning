@@ -28,16 +28,6 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Human must:** decide whether to commit the workbook as is, commit a copy with J2 and K2 cleared, or keep it out of git. The commit commands in `STATE.md` leave it out until Kaustav decides.
 - **Reply:**
 
-### B-004 · 2026-11-16 · lead · open: Chromium can't start on this machine, so local e2e can't run
-
-- **What's blocked:** every local Playwright run: `make e2e`, the `Verify: playwright …` lines in the task hook, and the P0 offline-reload e2e. CI isn't affected, because the workflow installs the browser with `--with-deps`.
-- **Failing command:** a smoke spec run through `npx --no-install playwright test` against the production build. The build and `vite preview` came up; the browser didn't.
-- **Full error:** `chrome-headless-shell: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory`. `ldd` lists four missing system libraries: `libnspr4.so libnss3.so libnssutil3.so libasound.so.2`.
-- **Re-checked Wed 18 Nov, 13:45 IST:** still failing with the same `libnspr4.so` error. `make ci` stays green only because no e2e test exists yet.
-- **Fixes tried:** none. It needs root, which an agent shouldn't have.
-- **Human must:** in `~/light-learning`, run `sudo npx --no-install playwright install-deps chromium` (in Claude Code: `! sudo npx --no-install playwright install-deps chromium`). It needs your sudo password. Then `make e2e` should start the browser. **Needed before P0 (Wed 18, 19:00).**
-- **Reply:**
-
 ### B-006 · 2026-11-18 · lead · open: who presents on Mon 23 Nov
 
 - **What's blocked:** the backup presenter plan (ROADMAP §19.4). Kaustav's exam runs 10:00–13:00 inside Citi's 11:00–14:00 window, and Citi hasn't confirmed a slot after 13:30.
@@ -63,3 +53,14 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
   `"Bash(./scripts/commit-green.sh *)"`
 - **Reply:**
 - **Resolved Wed 18 Nov:** the lead added both rules on Kaustav's instruction; the settings test passes. `make ci` exits 0.
+
+### B-004 · 2026-11-16 · lead · resolved: Chromium can't start on this machine, so local e2e can't run
+
+- **What's blocked:** every local Playwright run: `make e2e`, the `Verify: playwright …` lines in the task hook, and the P0 offline-reload e2e. CI isn't affected, because the workflow installs the browser with `--with-deps`.
+- **Failing command:** a smoke spec run through `npx --no-install playwright test` against the production build. The build and `vite preview` came up; the browser didn't.
+- **Full error:** `chrome-headless-shell: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory`. `ldd` lists four missing system libraries: `libnspr4.so libnss3.so libnssutil3.so libasound.so.2`.
+- **Re-checked Wed 18 Nov, 13:45 IST:** still failing with the same `libnspr4.so` error. `make ci` stays green only because no e2e test exists yet.
+- **Fixes tried:** none. It needs root, which an agent shouldn't have.
+- **Human must:** in `~/light-learning`, run `sudo npx --no-install playwright install-deps chromium` (in Claude Code: `! sudo npx --no-install playwright install-deps chromium`). It needs your sudo password. Then `make e2e` should start the browser. **Needed before P0 (Wed 18, 19:00).**
+- **Reply:**
+- **Resolved Wed 18 Nov, 16:45 IST:** Kaustav installed the libraries. Chromium 156 launches and loads the production build on a phone-sized screen with no page errors. No e2e spec exists yet, so `make e2e` still runs 0 tests.
