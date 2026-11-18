@@ -1,0 +1,88 @@
+// The student's private state, kept inside the encrypted vault (PRO-2, CONTRACTS §1.9).
+// Every change goes through one of these pure functions, then is sealed and saved.
+import type { Answer, ProfileInput, ProgressFacts } from '../../core';
+
+export interface ProfileState {
+  schema_version: 1;
+  input: ProfileInput;
+  facts: ProgressFacts;
+}
+
+const WHY_WE_ASK_ACK = 'f_why_we_ask_ack';
+
+export function createProfileState(district: string): ProfileState {
+  return {
+    schema_version: 1,
+    input: {
+      answers: { f_district: { state: 'answered', value: district } },
+      interest_cards: [],
+      interest_step_done: false,
+    },
+    facts: {
+      interview_started: false,
+      pathway_opened: false,
+      checklist_ticked: false,
+      applied_opportunity_ids: [],
+      family_summary_played: false,
+      last_active_at: null,
+    },
+  };
+}
+
+function withAnswer(state: ProfileState, fieldId: string, answer: Answer): ProfileInput {
+  return { ...state.input, answers: { ...state.input.answers, [fieldId]: answer } };
+}
+
+export function recordAnswer(state: ProfileState, fieldId: string, answer: Answer, now: string): ProfileState {
+  return {
+    ...state,
+    input: withAnswer(state, fieldId, answer),
+    facts: { ...state.facts, interview_started: true, last_active_at: now },
+  };
+}
+
+export function finishInterestStep(state: ProfileState, cards: string[], now: string): ProfileState {
+  return {
+    ...state,
+    input: { ...state.input, interest_cards: cards, interest_step_done: true },
+    facts: { ...state.facts, interview_started: true, last_active_at: now },
+  };
+}
+
+export function acknowledgeWhyWeAsk(state: ProfileState, now: string): ProfileState {
+  return recordAnswer(state, WHY_WE_ASK_ACK, { state: 'answered', value: true }, now);
+}
+
+export function setDocumentHeld(state: ProfileState, documentId: string, held: boolean, now: string): ProfileState {
+  return {
+    ...state,
+    input: withAnswer(state, documentId, { state: 'answered', value: held }),
+    facts: { ...state.facts, checklist_ticked: state.facts.checklist_ticked || held, last_active_at: now },
+  };
+}
+
+export function documentHeld(state: ProfileState, documentId: string): boolean {
+  const answer = state.input.answers[documentId];
+  return answer?.state === 'answered' && answer.value === true;
+}
+
+export function setApplied(state: ProfileState, opportunityId: string, applied: boolean, now: string): ProfileState {
+  const others = state.facts.applied_opportunity_ids.filter((id) => id !== opportunityId);
+  return {
+    ...state,
+    facts: {
+      ...state.facts,
+      applied_opportunity_ids: applied ? [...others, opportunityId] : others,
+      last_active_at: now,
+    },
+  };
+}
+
+export const hasApplied = (state: ProfileState, opportunityId: string): boolean =>
+  state.facts.applied_opportunity_ids.includes(opportunityId);
+
+export const appliedCount = (state: ProfileState): number => state.facts.applied_opportunity_ids.length;
+
+export function markPathwayOpened(state: ProfileState, now: string): ProfileState {
+  return { ...state, facts: { ...state.facts, pathway_opened: true, last_active_at: now } };
+}

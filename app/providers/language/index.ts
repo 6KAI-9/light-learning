@@ -8,14 +8,14 @@ export interface LanguageItem {
   slots: { name: string; kind: string }[];
   speech: {
     spoken_text: string;
-    no_number_text: string;
-    audio: string;
+    no_number_text: string | null;
+    audio: string | null;
     routes: ('device' | 'prerendered')[];
   };
   review: {
     status: 'reviewed' | 'machine_translated';
-    reviewer_initials: string;
-    reviewed_on: string;
+    reviewer_initials: string | null;
+    reviewed_on: string | null;
     source_hash: string;
   };
   placeholder: boolean;
@@ -88,7 +88,7 @@ export function createLanguageBundle(input: LanguageBundleInput): LanguageBundle
     text(key, values) {
       const found = find(key);
       if (!found) return `[${key}]`;
-      return fill(found.item.text, values) ?? found.item.speech.no_number_text;
+      return fill(found.item.text, values) ?? found.item.speech.no_number_text ?? '';
     },
     spoken(key, values) {
       const found = find(key);
