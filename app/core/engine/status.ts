@@ -115,14 +115,16 @@ export function assessOpportunity(
     }
   }
 
+  const status = statusFromCounts(counts);
   return {
-    status: statusFromCounts(counts),
+    status,
     conditions: opportunity.conditions.map((condition) => ({
       condition_id: condition.condition_id,
       group_id: condition.group_id,
       outcome: outcomes.get(condition) as Outcome,
     })),
-    gaps,
+    // ADR-0023: a student who can't qualify is never told to go and fix something.
+    gaps: status === 'near' ? gaps : [],
     unknown_question_ids: questions
       .filter((question) => unknownFields.has(question.field_id))
       .map((question) => question.question_id)

@@ -36,9 +36,23 @@ describe('[row 4] status for the fixture persona, hand-worked from CONTRACTS §7
 
   test('exactly 2 fixable failures is near; a third makes it not eligible', () => {
     expect(assess(byLetter('c')).gaps).toHaveLength(2);
-    const e = assess(byLetter('e'));
-    expect(e.status).toBe('not_eligible');
-    expect(e.gaps).toHaveLength(3);
+    expect(assess(byLetter('e')).status).toBe('not_eligible');
+  });
+
+  test('gaps are listed only for near: three fixable failures list none (ADR-0023)', () => {
+    expect(assess(byLetter('e')).gaps).toEqual([]);
+  });
+
+  test('a fixable failure beside a cannot-change failure lists no gap (ADR-0023)', () => {
+    const o = opportunity(
+      'x',
+      [
+        condition('x1', 'f_gender', 'choice', 'eq', 'boy', 'cannot_change'),
+        condition('x2', 'f_form', 'flag', 'is_true', null, 'action'),
+      ],
+      [timing('x', 'rolling')],
+    );
+    expect(assess(o).gaps).toEqual([]);
   });
 
   test('a cannot-change failure beats a fixable one', () => {
