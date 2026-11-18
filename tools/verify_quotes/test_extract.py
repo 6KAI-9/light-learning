@@ -1,0 +1,108 @@
+"""Text extraction and the word-for-word match, on obviously fake documents."""
+
+from pathlib import Path
+
+import pytest
+
+from tools.verify_quotes.extract import UnreadableDocument, extract_text, quote_on_page
+
+FIXTURES = Path(__file__).parent / "fixtures"
+HTML = "text/html; charset=utf-8"
+
+
+@pytest.fixture
+def page() -> str:
+    return extract_text((FIXTURES / "fake_notice.html").read_bytes(), HTML)
+
+
+def test_quote_split_by_inline_tags_and_line_breaks_matches(page: str) -> None:
+    assert quote_on_page("Applicants must own at least three striped zebras.", page)
+
+
+def test_character_references_are_decoded(page: str) -> None:
+    assert quote_on_page("The award is ₹12,345 per imaginary year & nothing more.", page)
+
+
+def test_hindi_quote_matches(page: str) -> None:
+    assert quote_on_page("फर्जी ज़ेबरा छात्रवृत्ति केवल परीक्षण के लिए है।", page)
+
+
+def test_whitespace_in_the_quote_is_normalised(page: str) -> None:
+    assert quote_on_page("  Applicants must\town at\n least three  striped zebras. ", page)
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [
+        "applicants must own at least three striped zebras.",  # case
+        "Applicants must own at least three striped zebras!",  # punctuation changed
+        "Applicants must own at least four striped zebras.",  # a word changed
+        "Applicants must own at least three striped-zebras.",  # hyphen for a space
+    ],
+)
+def test_anything_beyond_whitespace_is_a_mismatch(page: str, changed: str) -> None:
+    assert not quote_on_page(changed, page)
+
+
+@pytest.mark.parametrize(
+    "hidden",
+    [
+        "Zebra script sentence must never match",
+        "Zebra style sheet sentence must never match",
+        "Zebra comment sentence must never match",
+        "Zebra noscript sentence must never match",
+        "FAKE NOTICE title text only",
+    ],
+)
+def test_text_a_reader_cannot_see_does_not_count(page: str, hidden: str) -> None:
+    assert not quote_on_page(hidden, page)
+
+
+def test_block_elements_do_not_join_their_words(page: str) -> None:
+    assert quote_on_page("First fake item Second fake item", page)
+    assert not quote_on_page("itemSecond fake", page)
+    assert quote_on_page("Zebra owners must apply online.", page)
+
+
+def test_a_match_must_not_start_or_end_inside_a_word() -> None:
+    text = "Nonzebra owners qualify fully here"
+    assert not quote_on_page("zebra owners qualify", text)
+    assert not quote_on_page("owners qualify full", text)
+    assert quote_on_page("owners qualify fully", text)
+
+
+def test_a_later_occurrence_on_word_boundaries_still_matches() -> None:
+    assert quote_on_page("zebra owners qualify", "Nonzebra owners qualify, zebra owners qualify.")
+
+
+def test_a_hindi_match_must_not_end_inside_a_word() -> None:
+    assert not quote_on_page("ज़ेबरा छात्र", "ज़ेबरा छात्रवृत्ति")
+
+
+def test_plain_text_is_read_as_is() -> None:
+    assert extract_text(b"Fake plain zebra line", "text/plain") == "Fake plain zebra line"
+
+
+def test_declared_charset_is_used() -> None:
+    body = "Fake café zebra".encode("latin-1")
+    assert "café" in extract_text(body, "text/plain; charset=latin-1")
+
+
+def test_unknown_declared_charset_falls_back_to_utf8() -> None:
+    assert extract_text(b"Fake zebra", "text/plain; charset=not-a-charset") == "Fake zebra"
+
+
+def test_unsupported_document_type_is_reported() -> None:
+    with pytest.raises(UnreadableDocument, match="image/png"):
+        extract_text(b"\x89PNG", "image/png")
+
+
+@pytest.mark.parametrize("content_type", ["application/pdf", "application/octet-stream"])
+def test_a_pdf_that_cannot_be_read_is_reported_as_a_pdf(content_type: str) -> None:
+    with pytest.raises(UnreadableDocument, match="PDF"):
+        extract_text(b"%PDF-1.7 fake zebra bytes", content_type)
+
+
+def test_a_page_with_no_readable_text_is_reported() -> None:
+    with pytest.raises(UnreadableDocument, match="no readable text"):
+        extract_text(b"<html><script>var a;</script></html>", HTML)
