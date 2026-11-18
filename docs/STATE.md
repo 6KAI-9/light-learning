@@ -2,20 +2,20 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and Kaustav merges `integration` into `main` at the slots (ADR-0017).
 
-**Now:** Wed 18 Nov 2026, ~16:30 IST · **Plan:** ROADMAP v5.1, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last green commit:** none yet (repo has no commits) · **Branch plan:** first commit on `main`, then `integration`
+**Now:** Wed 18 Nov 2026, ~16:34 IST · **Plan:** ROADMAP v5.1, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last code commit:** `272fb4a` on `integration`; `main` is at `3594343` · **Branch:** `integration`
 
 ---
 
 ## Lead (Kaustav's session)
 
-**Phase:** §0 Bootstrap. The lead's files are written and checked, including the Round 2 re-base. Nothing is committed. No teammates are spawned. `docs/CONTRACTS.md` isn't started.
+**Phase:** §0 Bootstrap. The lead's files are written and checked, including the Round 2 re-base. Kaustav's bootstrap commit `3594343` is on `main` and `integration`. No teammates are spawned. `docs/CONTRACTS.md` isn't started.
 
 **§0 tasks**
 - [x] Operating files (§0.2): `LICENSE` (MIT), `CLAUDE.md`, `docs/STATE.md`, `docs/DECISIONS.md`, `docs/BLOCKERS.md`, `docs/TEST_PLAN.md`, `docs/BRIEF.md`, `docs/CANVAS.md`
 - [x] ADR-0001–0017 and the dependency log in `docs/DECISIONS.md`
 - [x] Scaffold (§7), `Makefile`, `scripts/`, `.github/workflows/ci.yml`, `.claude/settings.json`, hooks, spawn prompts in `docs/team/`
 - [x] `Date()` lint rule and script permission rules added (B-005, B-007)
-- [ ] Kaustav runs the bootstrap commits below
+- [x] Bootstrap commit made by Kaustav (`3594343`)
 - [ ] `docs/CONTRACTS.md`: contracts-drafter (Fable), **Wed 17:00**, not started
 - [ ] §0.1 branch protection: skipped by Kaustav (B-002)
 
@@ -53,7 +53,7 @@
 | `make lint`, `make typecheck` | PASS |
 | `make test-unit` | PASS: 189 of 189. Python: no tests yet |
 | `make ci` | PASS, exit 0. SKIP lines: build-pack, completeness, openapi-check (entry points not built yet) |
-| `scripts/commit-green.sh` on the real repo | Refuses correctly: the checkout is on `main`, and `integration` doesn't exist until the bootstrap commits |
+| `scripts/commit-green.sh` on the real repo | First real run passed: committed and pushed `272fb4a` to `integration` |
 | `make size` | PASS: 68.0 kB gzip of 200 kB |
 | `make e2e` | PASS with 0 tests. **This proves nothing about the browser** (B-004) |
 | `make test-api` | PASS with 0 tests |
@@ -61,48 +61,19 @@
 | `make rows-report` | MUST 0/27 green, SHOULD 0/11 green |
 | `make gate-p1` | FAIL, as it should with nothing built |
 | Document checks | 163 weekday and date pairs correct; template totals 10:00; §0 to RC1 is 51 hours; hard stops in dependency order; all tables well formed; no phone number or email address in the docs |
-| `.github/workflows/ci.yml` | Not yet run on GitHub (nothing pushed) |
+| GitHub CI | `3594343` failed on both branches, on exactly the two tests B-005 and B-007 fix. Check the latest `integration` run before each merge to `main` |
 
 **Next actions, in order (Kaustav)**
 1. **By 17:00:** contact the mentor, because Citi's mentorship window closes today (ROADMAP §18). Send Citi the one follow-up in §18. Check the usage plan (PRD Q12).
 2. Run `sudo npx --no-install playwright install-deps chromium` (B-004).
-3. Run the bootstrap commits below. They leave the shared checkout on `integration`, where agents can commit.
-4. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
-5. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
+3. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
+4. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
 
 **Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-004 (Chromium libraries), B-006 (who presents on Mon 23).
 
-### Bootstrap commits — Kaustav runs these once, in his own terminal
+### Commits and merges (ADR-0017)
 
-The script can't make the first commits: it refuses `main` and needs `integration` to exist. After these, agents commit through `scripts/commit-green.sh`. At each slot, once CI is green, Kaustav runs `git fetch origin && git push origin origin/integration:main`, which leaves the shared checkout on `integration`.
-
-`make ci` passes on the current files. From `~/light-learning`. Explicit paths only, in dependency order. **`docs/source/` is left out on purpose (B-003).** Generated files (`metrics/perf.json`, `metrics/tests.json`) are left out too. Because nothing has been committed yet, the Round 2 changes go in with these §0 commits.
-
-```bash
-# 1 · on main: licence from the first commit (§0.1) + operating docs
-git add LICENSE .gitignore CLAUDE.md docs/PRD.md docs/ROADMAP.md docs/BRIEF.md docs/CANVAS.md docs/DECISIONS.md docs/STATE.md docs/BLOCKERS.md docs/TEST_PLAN.md docs/reviews/.gitkeep
-git commit -m "docs: operating files, Citi Round 2 brief, ROADMAP v5.1, PRD 2.3 and ADR-0001–0017 (§0)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-git push -u origin main
-
-# 2 · integration branch from here on (§1.6)
-git switch -c integration
-git add .nvmrc .python-version package.json package-lock.json pyproject.toml uv.lock tsconfig.json vite.config.ts vitest.config.ts playwright.config.ts eslint.config.js app/ server/ tools/ data/sheets/.gitkeep data/packs/.gitkeep metrics/.gitkeep tests/api/ tests/data/ tests/e2e/ tests/acceptance/ tests/fixtures/
-git commit -m "chore: scaffold app, server, tools and test layout with pinned toolchain (§0, ADR-0013)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-
-# 3 · agent-team settings and hooks (before the tooling tests that exercise them)
-git add .claude/settings.json .claude/hooks/
-git commit -m "chore: agent permissions, commit and push guards, Sun 22 Nov deploy freeze (ADR-0014, ADR-0016, ADR-0017)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-
-# 4 · Makefile stages, gates, CI
-git add Makefile scripts/ tests/tooling/ .github/workflows/ci.yml
-git commit -m "ci: make ci stages, phase gates, commit-green script and CI workflow (§0, ADR-0013, ADR-0017)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-
-# 5 · spawn prompts
-git add docs/team/
-git commit -m "docs: spawn prompts for the six teammates, re-dated for Round 2 (§0, ADR-0014)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-
-git push -u origin integration
-```
+Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin integration`. At 13:00, 18:00 and 22:00, once CI on `integration` is green, Kaustav runs `git fetch origin && git push origin origin/integration:main`. That leaves the shared checkout on `integration`.
 
 ---
 
