@@ -34,6 +34,8 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run build && npm run preview',
+    // Only e2e serves the fixture packs at /packs/; production builds never set this.
+    env: { LL_PACK_DIR: 'tests/fixtures/packs' },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 180_000,
