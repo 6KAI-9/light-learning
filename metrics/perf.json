@@ -1,0 +1,18 @@
+{
+  "app_size": {
+    "gzip_bytes": 67953,
+    "budget_bytes": 200000,
+    "within_budget": true,
+    "files": [
+      {
+        "file": "dist/assets/index-A7B3xV00.js",
+        "gzip_bytes": 67718
+      },
+      {
+        "file": "dist/index.html",
+        "gzip_bytes": 235
+      }
+    ],
+    "source": "scripts/size-budget.mjs"
+  }
+}

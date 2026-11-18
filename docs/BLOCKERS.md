@@ -1,0 +1,65 @@
+# BLOCKERS — escalations for humans
+
+Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadline is missed, or when something only a human can decide or provide is holding work back. **Humans read this at every checkpoint (Wed 22:00, Thu 20:00, Fri 17:00, Sat 20:00, Sun 17:00) and reply inline** under "Reply". Only the lead edits the entries. Teammates report blockers in their `STATE.md` section and message the lead.
+
+**Entry format:** ID · date · raised by · status (open / resolved) · what's blocked · for code: the failing command, the full error, the 3 fixes tried and a minimal repro · what a human must decide or provide · Reply.
+
+---
+
+## Open
+
+### B-001 · 2026-11-16 · lead · open, narrowed 18 Nov: Citi's launch deck still isn't in the repo
+
+- **What changed on 18 Nov:** `docs/BRIEF.md` §1–§6 are now Citi's own words, from the Round 2 email and the workbook, and the provisional banner is gone.
+- **What's still blocked:** `docs/BRIEF.md` §8 (problem, users, must-include features) is still our reading, taken from ROADMAP §3.1 and PRD §10.1, so it can't catch a place where they misread Citi.
+- **Human must:** add the launch deck to `docs/source/`. Then the lead replaces §8 from it and records any conflict with the PRD or ROADMAP in `DECISIONS.md`.
+- **Reply:** Kaustav, 16 Nov: keep it provisional; I'll add the deck to `docs/source/` later, then redo BRIEF.md.
+
+### B-002 · 2026-11-16 · lead · open: `main` isn't protected
+
+- **What's blocked:** ROADMAP §0.1, "Protect `main`: nothing merges unless CI is green". The GitHub repo is private and empty, and protecting a branch of a private repo needs a paid plan.
+- **Human must:** **enable branch protection via the GitHub Student Pack (Pro) if available**: require the `ci` status check on `main`. Until then, CI still runs on every push (`.github/workflows/ci.yml`), and Kaustav merges to `main` only when it's green.
+- **Reply:** Kaustav, 16 Nov: skip for now.
+
+### B-003 · 2026-11-16 · lead · open: `docs/source/` contains personal contact details
+
+- **What's blocked:** nothing yet, but the repo goes public at submission (ADR-0001). `docs/source/VIT-AP-University_Amaravati_VibeClauders.xlsx` holds the team lead's email (cell J2) and mobile number (cell K2). `docs/CANVAS.md` leaves both out.
+- **Added 18 Nov:** the screenshots in `docs/source/citi-r2/` show the team lead's and the mentor's phone numbers and a Citi staff email address. They are now gitignored, and `docs/BRIEF.md` leaves those details out.
+- **Human must:** decide whether to commit the workbook as is, commit a copy with J2 and K2 cleared, or keep it out of git. The commit commands in `STATE.md` leave it out until Kaustav decides.
+- **Reply:**
+
+### B-004 · 2026-11-16 · lead · open: Chromium can't start on this machine, so local e2e can't run
+
+- **What's blocked:** every local Playwright run: `make e2e`, the `Verify: playwright …` lines in the task hook, and the P0 offline-reload e2e. CI isn't affected, because the workflow installs the browser with `--with-deps`.
+- **Failing command:** a smoke spec run through `npx --no-install playwright test` against the production build. The build and `vite preview` came up; the browser didn't.
+- **Full error:** `chrome-headless-shell: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory`. `ldd` lists four missing system libraries: `libnspr4.so libnss3.so libnssutil3.so libasound.so.2`.
+- **Re-checked Wed 18 Nov, 13:45 IST:** still failing with the same `libnspr4.so` error. `make ci` stays green only because no e2e test exists yet.
+- **Fixes tried:** none. It needs root, which an agent shouldn't have.
+- **Human must:** in `~/light-learning`, run `sudo npx --no-install playwright install-deps chromium` (in Claude Code: `! sudo npx --no-install playwright install-deps chromium`). It needs your sudo password. Then `make e2e` should start the browser. **Needed before P0 (Wed 18, 19:00).**
+- **Reply:**
+
+### B-005 · 2026-11-18 · lead · open: one line for `eslint.config.js`, which only Kaustav can add
+
+- **What's blocked:** `tests/tooling/boundary.test.ts` ("Date() called as a function is rejected") fails, so `make test-unit` and `make ci` are red. `Date()` reads the system clock, and `app/core/` must never do that (TIM-1, DEM-1). The ECC config-protection hook stops agents editing lint config, and Kaustav chose to make this edit himself.
+- **Human must:** in `eslint.config.js`, in the `app/core` `no-restricted-syntax` list, add this line directly after the `Date.now` selector:
+  `{ selector: "CallExpression[callee.name='Date']", message: SYSTEM_CLOCK },`
+  Then run `npx vitest run tests/tooling/boundary.test.ts` and `make ci`. **Do this before the bootstrap commits in `STATE.md`.**
+- **Reply:**
+
+### B-006 · 2026-11-18 · lead · open: who presents on Mon 23 Nov
+
+- **What's blocked:** the backup presenter plan (ROADMAP §19.4). Kaustav's exam runs 10:00–13:00 inside Citi's 11:00–14:00 window, and Citi hasn't confirmed a slot after 13:30.
+- **Human must:** (1) confirm Isha Ukey as backup presenter and Rishi Vivek Choudhary as second backup by **Wed 18, 22:00**, after checking neither has an exam or class on Mon 23 between 10:00 and 14:00; (2) ask Citi whether a team member other than the lead may present, and to copy the backup on slot messages (PRD Q13).
+- **Reply:**
+
+### B-007 · 2026-11-18 · lead · open: two permission lines for `scripts/commit-green.sh`
+
+- **What's blocked:** `tests/tooling/hooks.test.ts` ("settings.json pre-approves the script") fails, so `make test-unit` and `make ci` are red. Without these rules each agent commit can stop at a permission prompt. Claude Code's auto-mode classifier denied the lead's edit to `.claude/settings.json`, and the lead didn't work around it.
+- **Human must:** add these two lines to `permissions.allow` in `.claude/settings.json`, then run `npx vitest run tests/tooling/hooks.test.ts`:
+  `"Bash(scripts/commit-green.sh *)",`
+  `"Bash(./scripts/commit-green.sh *)"`
+- **Reply:**
+
+## Resolved
+
+(none yet)

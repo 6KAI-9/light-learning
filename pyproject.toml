@@ -1,0 +1,40 @@
+[project]
+name = "light-learning"
+version = "0.0.0"
+description = "Light Learning PoC: server (FastAPI) and data tooling (pandas)."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+server = [
+    "fastapi==0.162.0",
+    "uvicorn==0.54.0",
+]
+tools = [
+    "pandas==3.1.0",
+]
+dev = [
+    "httpx==0.28.1",
+    "pytest==9.2.0",
+    "ruff==0.17.3",
+]
+
+[tool.uv]
+package = false
+# Resolve only releases published before this date (supply-chain caution, ADR-0013). Bump deliberately, with a DECISIONS.md line.
+exclude-newer = "2026-11-01T00:00:00Z"
+default-groups = ["server", "tools", "dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/api", "tests/data", "tools", "server"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["node_modules", "dist", "data/packs", "metrics"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

@@ -1,0 +1,107 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(make ci)",
+      "Bash(make lint)",
+      "Bash(make typecheck)",
+      "Bash(make test-unit)",
+      "Bash(make test-api)",
+      "Bash(make pack)",
+      "Bash(make completeness)",
+      "Bash(make size)",
+      "Bash(make e2e)",
+      "Bash(make e2e ARGS=*)",
+      "Bash(make openapi-check)",
+      "Bash(make rows-report)",
+      "Bash(make release-check)",
+      "Bash(make build)",
+      "Bash(make preview)",
+      "Bash(make gate-p*)",
+      "Bash(npm run build)",
+      "Bash(npm run preview)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm test)",
+      "Bash(npm run test *)",
+      "Bash(npx --no-install vitest *)",
+      "Bash(npx vitest *)",
+      "Bash(npx --no-install playwright test *)",
+      "Bash(npx playwright test *)",
+      "Bash(npx --no-install tsc *)",
+      "Bash(npx tsc *)",
+      "Bash(npx --no-install eslint *)",
+      "Bash(npx eslint *)",
+      "Bash(uv run --locked pytest *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run --locked ruff *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run --locked python -m tools.*)",
+      "Bash(uv run --locked python -m server.*)",
+      "Bash(uv run --locked uvicorn *)"
+    ],
+    "deny": [
+      "Bash(git commit)",
+      "Bash(git commit *)",
+      "Bash(git * commit)",
+      "Bash(git * commit *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git * push)",
+      "Bash(git * push *)",
+      "Bash(git add .)",
+      "Bash(git add . *)",
+      "Bash(git add * .)",
+      "Bash(git add -A*)",
+      "Bash(git add --all*)",
+      "Bash(git add -u*)",
+      "Bash(git add --update*)",
+      "Bash(git reset --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash*)",
+      "Bash(git rm *)",
+      "Bash(rm *.test.*)",
+      "Bash(rm *.spec.*)",
+      "Bash(rm *test_*.py*)",
+      "Bash(rm * tests/*)",
+      "Bash(rm tests/*)",
+      "Bash(rm -r* tests*)",
+      "Bash(claude --dangerously-skip-permissions*)",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./**/.env)",
+      "Read(./**/.env.local)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*(github|vercel).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-completed.mjs\"",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+# Dependencies and environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build and test output
+dist/
+coverage/
+playwright-report/
+test-results/
+.pytest_cache/
+.ruff_cache/
+metrics/.raw/
+.e2e.lock
+
+# Secrets: API keys live only on the server, never in the repo (ROADMAP §1.1)
+.env
+.env.*
+!.env.example
+
+# Citi's Round 2 email screenshots hold personal phone numbers and a staff email (BLOCKERS B-003).
+# docs/BRIEF.md carries their text without those details; this repo goes public.
+docs/source/citi-r2/
+
+# Personal Claude Code approvals (shared rules live in .claude/settings.json)
+.claude/settings.local.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+docs/source/*.xlsx

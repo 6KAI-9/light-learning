@@ -1,0 +1,404 @@
+{
+  "generated_by": "scripts/rows.mjs (make ci)",
+  "rows": {
+    "1": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "2": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "3": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "4": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "5": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "6": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "7": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "8": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "9": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "10": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "11": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "12": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "13": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "14": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "15": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "16": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "17": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "18": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "19": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "20": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "21": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "22": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "23": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "24": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "25": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "26": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "27": {
+      "tier": "MUST",
+      "demo_path": true,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "28": {
+      "tier": "MUST",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "29": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "30": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "31": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "32": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "33": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "34": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "35": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "36": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "37": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    },
+    "38": {
+      "tier": "SHOULD",
+      "demo_path": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "status": "none",
+      "adr": null
+    }
+  },
+  "by_tier": {
+    "MUST": {
+      "total": 27,
+      "green": 0,
+      "red": 0,
+      "none": 27,
+      "descoped": 0,
+      "cut": 0
+    },
+    "SHOULD": {
+      "total": 11,
+      "green": 0,
+      "red": 0,
+      "none": 11,
+      "descoped": 0,
+      "cut": 0
+    }
+  },
+  "tests_seen": 189
+}
