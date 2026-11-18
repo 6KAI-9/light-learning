@@ -31,8 +31,18 @@ from tools.build_pack.schema import (
 from tools.build_pack.sheets import Row, Sheets
 
 MONTHS = (
-    "January", "February", "March", "April", "May", "June", "July", "August", "September",
-    "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 )
 SLOT = re.compile(r"\{[a-z_]+\}")
 LANGUAGE_CODE = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]+)*")
@@ -46,8 +56,16 @@ def check_conditions(sheets: Sheets, fields: Fields, report: Report) -> None:
     group_owner: dict[str, str] = {}
     for row in rows:
         require(
-            report, row, "condition_id", "opportunity_id", "group_id", "field_id",
-            "condition_type", "operator", "fix_type", "quote_language",
+            report,
+            row,
+            "condition_id",
+            "opportunity_id",
+            "group_id",
+            "field_id",
+            "condition_type",
+            "operator",
+            "fix_type",
+            "quote_language",
         )
         check_evidence(report, row)
         check_id(report, row, "condition_id", "cond_")
@@ -91,15 +109,18 @@ def _check_field(row: Row, fields: Fields, listed: set, report: Report) -> None:
     actual = fields.types.get(field_id)
     if actual is None:
         report.fail(
-            row, "field_id", f'"{field_id}" is not a question\'s field, a reserved field '
+            row,
+            "field_id",
+            f'"{field_id}" is not a question\'s field, a reserved field '
             "or a listed document. Check the spelling.",
         )
         return
     expected = FIELD_TYPE_FOR_CONDITION[condition_type]
     if actual != expected or (condition_type == "age" and field_id != BIRTH_MONTH_FIELD):
         report.fail(
-            row, "field_id", f"a {condition_type} condition can't use {field_id}, "
-            f"which holds {actual} answers.",
+            row,
+            "field_id",
+            f"a {condition_type} condition can't use {field_id}, which holds {actual} answers.",
         )
     if condition_type == "document" and (row["opportunity_id"], field_id) not in listed:
         report.fail(
@@ -152,7 +173,9 @@ def _check_fix_step(row: Row, report: Report) -> None:
         require(report, row, "fix_step_en")
     if re.search(r"\d", SLOT.sub("", row["fix_step_en"])):
         report.fail(
-            row, "fix_step_en", "numbers can only appear as slots such as {months}, "
+            row,
+            "fix_step_en",
+            "numbers can only appear as slots such as {months}, "
             "so that the sentence can be spoken whole.",
         )
 
@@ -187,6 +210,8 @@ def _check_as_of_date(row: Row, report: Report) -> None:
     quote = " ".join(row["source_quote"].split()).casefold()
     if not any(form.casefold() in quote for form in _date_forms(parsed)):
         report.fail(
-            row, "as_of_date", "this date must appear in the quoted sentence. "
+            row,
+            "as_of_date",
+            "this date must appear in the quoted sentence. "
             "Check the date, or quote the sentence that states it.",
         )

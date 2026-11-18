@@ -26,7 +26,9 @@ def check_no_fixture_content(sheets: Sheets, district: str, report: Report) -> N
                 )
                 if marked:
                     report.fail(
-                        row, column, "this is test content from the fixture sheet. "
+                        row,
+                        column,
+                        "this is test content from the fixture sheet. "
                         "Test content can't go in a real pack.",
                     )
 

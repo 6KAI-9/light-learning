@@ -91,9 +91,7 @@ def check_unique(report: Report, rows: Iterable[Row], column: str) -> None:
             report.fail(row, column, f'"{row[column]}" is used on more than one row.')
 
 
-def check_known(
-    report: Report, row: Row, column: str, known: Collection[str], where: str
-) -> None:
+def check_known(report: Report, row: Row, column: str, known: Collection[str], where: str) -> None:
     value = row[column]
     if value and value not in known:
         report.fail(row, column, f'"{value}" does not exist in {where}. Check the spelling.')

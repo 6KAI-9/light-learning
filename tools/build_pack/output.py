@@ -52,7 +52,9 @@ def _language_entry(folder: Path, manifest: dict) -> dict:
         raise BuildFailed(
             [
                 Problem(
-                    "language pack", "name_item", manifest["pack_id"],
+                    "language pack",
+                    "name_item",
+                    manifest["pack_id"],
                     "this language pack has no sentence that speaks its name.",
                 )
             ]

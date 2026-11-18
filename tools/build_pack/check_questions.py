@@ -64,7 +64,9 @@ def _check_picture(row: Row, pictures: Path, report: Report) -> None:
         return
     if not PICTURE_ID.fullmatch(picture) or not (pictures / f"{picture}.svg").is_file():
         report.fail(
-            row, "picture_id", f'there is no picture "{picture}.svg" in {pictures}. '
+            row,
+            "picture_id",
+            f'there is no picture "{picture}.svg" in {pictures}. '
             "Ask the app team to add it, or correct the name.",
         )
 
@@ -76,8 +78,16 @@ def check_questions(sheets: Sheets, fields: Fields, pictures: Path, report: Repo
     interest_count = sum(1 for row in rows if row["tier"] == "2")
     for row in rows:
         require(
-            report, row, "question_id", "field_id", "value_type", "tier", "sensitive_class",
-            "prompt_en", "priority", "picture_id",
+            report,
+            row,
+            "question_id",
+            "field_id",
+            "value_type",
+            "tier",
+            "sensitive_class",
+            "prompt_en",
+            "priority",
+            "picture_id",
         )
         check_id(report, row, "question_id", "q_")
         check_allowed(report, row, "value_type", VALUE_TYPES)

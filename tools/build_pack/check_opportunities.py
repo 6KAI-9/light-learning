@@ -42,8 +42,17 @@ def check_opportunities(sheets: Sheets, district: str, report: Report) -> None:
     check_unique(report, rows, "opportunity_id")
     for row in rows:
         require(
-            report, row, "opportunity_id", "name_en", "type", "provider", "geographic_scope",
-            "needs_relocation", "stages", "benefit_text", "official_url",
+            report,
+            row,
+            "opportunity_id",
+            "name_en",
+            "type",
+            "provider",
+            "geographic_scope",
+            "needs_relocation",
+            "stages",
+            "benefit_text",
+            "official_url",
         )
         check_evidence(report, row)
         check_id(report, row, "opportunity_id", "opp_")
@@ -83,7 +92,13 @@ def check_documents(sheets: Sheets, report: Report) -> None:
     first_seen: dict[str, Row] = {}
     for row in sheets["documents"]:
         require(
-            report, row, "document_id", "opportunity_id", "name_en", "where_to_get_en", "required",
+            report,
+            row,
+            "document_id",
+            "opportunity_id",
+            "name_en",
+            "where_to_get_en",
+            "required",
             "reveals_sensitive",
         )
         check_evidence(report, row)
@@ -99,7 +114,9 @@ def check_documents(sheets: Sheets, report: Report) -> None:
         for column in ("name_en", "where_to_get_en"):
             if row[column] != first[column]:
                 report.fail(
-                    row, column, f"this document says something else on row {first.number}. "
+                    row,
+                    column,
+                    f"this document says something else on row {first.number}. "
                     "A document keeps the same wording everywhere.",
                 )
 
@@ -155,7 +172,9 @@ def _check_timing_dates(row: Row, report: Report) -> None:
         for column, value in (("opens_on", opens), ("closes_on", closes)):
             if value and value >= DEMO_DATE:
                 report.fail(
-                    row, column, f"a last-cycle date must be before {DEMO_DATE.isoformat()}. "
+                    row,
+                    column,
+                    f"a last-cycle date must be before {DEMO_DATE.isoformat()}. "
                     "Never enter this year's date as last cycle's.",
                 )
     if opens and closes and opens > closes:
@@ -185,7 +204,14 @@ def check_links(sheets: Sheets, fixture: bool, report: Report) -> None:
     check_unique(report, rows, "link_id")
     for row in rows:
         require(
-            report, row, "link_id", "opportunity_id", "step_id", "title_en", "url", "provider",
+            report,
+            row,
+            "link_id",
+            "opportunity_id",
+            "step_id",
+            "title_en",
+            "url",
+            "provider",
         )
         check_evidence(report, row)
         check_id(report, row, "link_id", "link_")
@@ -199,6 +225,8 @@ def check_links(sheets: Sheets, fixture: bool, report: Report) -> None:
         )
         if row["url"] and not official:
             report.fail(
-                row, "url", "learning links must point to an official source (DIKSHA, SWAYAM, "
+                row,
+                "url",
+                "learning links must point to an official source (DIKSHA, SWAYAM, "
                 "Skill India Digital Hub and the other approved sites).",
             )

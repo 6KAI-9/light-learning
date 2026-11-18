@@ -18,11 +18,13 @@ from tools.build_pack.check_personas import (
     persona_records,
 )
 from tools.build_pack.check_questions import check_questions, collect_fields, question_records
+from tools.build_pack.language import build_language_pack
 from tools.build_pack.output import content_hash, file_entries, to_json, write_index, write_pack
 from tools.build_pack.report import Report
 from tools.build_pack.safety import check_no_fixture_content, placeholder_items
 from tools.build_pack.schema import DEMO_CLOCK, STAGES
 from tools.build_pack.sheets import Sheets, read_sheets
+from tools.draft_translations.sources import from_data_pack
 
 MIN_OPPORTUNITIES = 10
 MOSTLY_FLAGGED_SHARE = 0.8
@@ -36,6 +38,8 @@ class Settings:
     district: str
     version: int = 1
     fixture: bool = False
+    languages: tuple[str, ...] = ()
+    drafts_dir: Path | None = None
 
     @property
     def pack_id(self) -> str:
@@ -51,6 +55,7 @@ class BuildResult:
     sensitive_count: int = 0
     stage_coverage: dict[str, int] = field(default_factory=dict)
     uncovered_stages: list[str] = field(default_factory=list)
+    language_packs: list[str] = field(default_factory=list)
     excluded: list[dict] = field(default_factory=list)
     dropped_links: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -94,9 +99,7 @@ def _warnings(count: int, flagged: int, uncovered: list[str], personas: int) -> 
     return warnings
 
 
-def _write(
-    sheets: Sheets, settings: Settings, selection: Selection, fields
-) -> BuildResult:
+def _write(sheets: Sheets, settings: Settings, selection: Selection, fields) -> BuildResult:
     included = selection.included_ids
     spoken = {
         row["key"]: row["spoken_without_numbers_en"]
@@ -160,4 +163,12 @@ def build_pack(settings: Settings) -> BuildResult:
         return BuildResult(built=False)
     report.stop_if_failed()
     fields, selection = _validate(sheets, settings, report)
-    return _write(sheets, settings, selection, fields)
+    result = _write(sheets, settings, selection, fields)
+    if settings.languages and sheets["strings"]:
+        data_strings = from_data_pack(settings.out_dir / result.pack_id)
+        for code in settings.languages:
+            manifest = build_language_pack(
+                code, sheets, data_strings, result.pack_id, settings, settings.drafts_dir
+            )
+            result.language_packs.append(manifest["pack_id"])
+    return result

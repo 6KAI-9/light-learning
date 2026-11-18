@@ -18,8 +18,16 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--pictures", type=Path, default=ROOT / "app" / "public" / "pictures")
     parser.add_argument("--district", default="guntur")
     parser.add_argument("--version", type=int, default=1)
+    parser.add_argument("--languages", default="en,hi", help="language codes to build, or none")
+    parser.add_argument(
+        "--drafts", type=Path, default=ROOT / "tools" / "draft_translations" / "drafts"
+    )
     parser.add_argument("--fixture", action="store_true", help="mark the pack as test content")
     return parser.parse_args(argv)
+
+
+def _codes(text: str) -> tuple[str, ...]:
+    return tuple(code for code in text.split(",") if code and code != "none")
 
 
 def _print_result(result: BuildResult) -> None:
@@ -40,6 +48,8 @@ def _print_result(result: BuildResult) -> None:
         print(f"Left out, {len(result.dropped_links)} learning links:")
         for item in result.dropped_links:
             print(f"  {item['link_id']}: {item['reason']}")
+    for pack_id in result.language_packs:
+        print(f"Built language pack {pack_id}.")
     for warning in result.warnings:
         print(f"Warning: {warning}")
     print("Next: `make pack` runs every test persona through the engine.")
@@ -57,6 +67,8 @@ def main(argv: list[str] | None = None) -> int:
         district=args.district,
         version=args.version,
         fixture=args.fixture,
+        languages=_codes(args.languages),
+        drafts_dir=args.drafts,
     )
     try:
         result = build_pack(settings)

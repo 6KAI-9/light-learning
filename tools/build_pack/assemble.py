@@ -76,7 +76,9 @@ def select_opportunities(sheets: Sheets, report: Report) -> Selection:
         for tab, missing in NEEDED.items():
             if not selection.children[tab][opportunity_id]:
                 report.fail_at(
-                    tab, "opportunity_id", opportunity_id,
+                    tab,
+                    "opportunity_id",
+                    opportunity_id,
                     f"this verified opportunity has {missing}. Add it, or remove the opportunity.",
                 )
         for column in ("where_type", "where_text_en"):

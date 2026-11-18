@@ -29,6 +29,10 @@ def from_data_pack(folder: Path) -> dict[str, str]:
         for condition in opportunity["conditions"]:
             if condition["step_key"] and condition["fix_step_en"]:
                 found[condition["step_key"]] = condition["fix_step_en"]
+                if condition.get("spoken_without_numbers_en") and "{" in condition["fix_step_en"]:
+                    found[condition["step_key"] + ".no_number"] = condition[
+                        "spoken_without_numbers_en"
+                    ]
         for document in opportunity["documents"]:
             found[document["name_key"]] = document["name_en"]
             found[document["where_key"]] = document["where_to_get_en"]
@@ -42,4 +46,9 @@ def from_strings_tab(path: Path) -> dict[str, str]:
     if not path.is_file():
         return {}
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        return {row["key"]: row["text_en"] for row in csv.DictReader(handle) if row["text_en"]}
+        rows = [row for row in csv.DictReader(handle) if row["text_en"]]
+    found = {row["key"]: row["text_en"] for row in rows}
+    for row in rows:
+        if row["spoken_without_numbers_en"] and "{" in row["text_en"]:
+            found[row["key"] + ".no_number"] = row["spoken_without_numbers_en"]
+    return found

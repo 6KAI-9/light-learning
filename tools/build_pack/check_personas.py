@@ -86,8 +86,13 @@ def _check_expected(sheets: Sheets, personas: set[str], report: Report) -> None:
     seen: set[tuple[str, str]] = set()
     for row in sheets["persona_expected"]:
         require(
-            report, row, "persona_id", "opportunity_id", "expected_status",
-            "expected_timing_state", "worked_by_initials",
+            report,
+            row,
+            "persona_id",
+            "opportunity_id",
+            "expected_status",
+            "expected_timing_state",
+            "worked_by_initials",
         )
         check_known(report, row, "persona_id", personas, PERSONAS)
         check_known(report, row, "opportunity_id", known, OPPORTUNITIES)
@@ -100,7 +105,8 @@ def _check_expected(sheets: Sheets, personas: set[str], report: Report) -> None:
         for condition_id in split_list(row["expected_gap_condition_ids"]):
             if owner.get(condition_id) != row["opportunity_id"]:
                 report.fail(
-                    row, "expected_gap_condition_ids",
+                    row,
+                    "expected_gap_condition_ids",
                     f'"{condition_id}" is not a condition of this opportunity.',
                 )
 
@@ -114,7 +120,9 @@ def check_expected_coverage(sheets: Sheets, included: list[str], report: Report)
         for opportunity_id in included:
             if opportunity_id not in worked[persona["persona_id"]]:
                 report.fail_at(
-                    "persona_expected", "opportunity_id", persona["persona_id"],
+                    "persona_expected",
+                    "opportunity_id",
+                    persona["persona_id"],
                     f"this persona has no hand-worked row for {opportunity_id}.",
                 )
 
