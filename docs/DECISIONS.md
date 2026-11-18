@@ -154,6 +154,12 @@ Status: Accepted, pending (a person times unlock on the test phone in P2) · Dat
 
 The profile vault uses **PBKDF2-HMAC-SHA-256 through Web Crypto, 250,000 iterations and a 16-byte random salt per profile**, then **AES-256-GCM** with a non-extractable key, a fresh 12-byte IV per seal, and the profile ID and record kind as additional authenticated data. Web Crypto offers no memory-hard password function, and Argon2 or scrypt would add a dependency and WASM to a 200 KB app. OWASP's PBKDF2-SHA-256 figure is 600,000 iterations; we start lower because a ₹7,000 phone must still unlock quickly, and the count is stored per block so it can rise if the phone check shows headroom. **A 4-digit PIN has 10,000 values, so anyone who copies the storage can brute-force it at any iteration count.** This stops a sibling, not a forensic attacker, and must never be described as stronger. The same change fixes one JSON form for pack values, closing a contract gap, so the engine doesn't accept raw CSV forms, and adds `consentGrantor` so the phone enforces who may grant consent. Rejected: **Argon2 or scrypt through WASM** (size and delivery cost on the critical path) and **tolerating both CSV and JSON forms in the engine** (two ways to read a rule invite silent errors).
 
+## ADR-0021 — API tests use an embedded PostgreSQL; `/health` works before a pack exists
+
+Status: Accepted · Date: 2026-11-18 · Source: server's request; ADR-0012; CONTRACTS §6.3
+
+API tests must exercise real PostgreSQL (the unit under test is never mocked), but this machine has no PostgreSQL, working Docker or root access for agents. `pixeltable-pgserver`, a dev-only package from the Pixeltable project, starts a real PostgreSQL 16 for `tests/api/`, including in `scripts/commit-green.sh` checkouts, and `TEST_DATABASE_URL` can override it. It never ships in the server. `/health` returns `pack_id` and `pack_hash` as `null` until a data pack is deployed, so P0 can deploy without inventing values. Rejected: **a CI-only PostgreSQL service** (teammates couldn't run database tests locally) and **SQLite in tests** (it wouldn't prove PostgreSQL behaviour).
+
 ---
 
 ## Dependency log
@@ -171,6 +177,12 @@ One line per dependency: why it's here, and the ADR it serves. Exact versions li
 | `eslint`, `@eslint/js`, `typescript-eslint` | dev | Lint stage; enforces the screens/core/providers boundary rule of ROADMAP §7 | 0013 |
 | `fastapi` | server | The backend framework; publishes OpenAPI docs (SYN-4) | 0012 |
 | `uvicorn` | server | ASGI server to run FastAPI locally and on Render | 0012, 0007 |
+| `psycopg[binary,pool]` | server | PostgreSQL driver and connection pool for sync, classes and the Ask switch | 0012 |
+| `pyjwt` | server | Signed teacher access tokens | 0010 |
+| `argon2-cffi` | server | Hashes teacher, demo and admin passwords | 0010 |
+| `python-multipart` | server | FastAPI needs it to parse the form-encoded token request | 0010 |
+| `httpx` (runtime) | server | Calls the hosted LLM for Ask; it is also a dev dependency | 0012 |
+| `pixeltable-pgserver` | dev | Embedded PostgreSQL so API tests hit a real database without root or Docker | 0021 |
 | `pandas` | tools | Data-sheet → pack build (`tools/build_pack`); pandas is on Citi's evaluation matrix | 0012 |
 | `pypdf` | tools | Reads official notices published as PDFs, so `tools/verify_quotes` can prove quotes word for word; pure Python | 0019 |
 | `pytest` | dev | API and tooling test runner (§14.1) | 0013 |

@@ -8,7 +8,12 @@ dependencies = []
 
 [dependency-groups]
 server = [
+    "argon2-cffi==25.1.0",
     "fastapi==0.162.0",
+    "httpx==0.28.1",
+    "psycopg[binary,pool]==3.3.6",
+    "pyjwt==2.15.1",
+    "python-multipart==0.0.33",
     "uvicorn==0.54.0",
 ]
 tools = [
@@ -17,6 +22,7 @@ tools = [
 ]
 dev = [
     "httpx==0.28.1",
+    "pixeltable-pgserver==0.7.1",
     "pytest==9.2.0",
     "ruff==0.17.3",
 ]

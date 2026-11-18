@@ -699,7 +699,7 @@ Every error except the token endpoint's has one shape: `error` containing `code`
 
 ### 6.3 Health
 
-Returns 200 with `status` (`ok`), `version`, `pack_id`, `pack_hash`. It does not call the LLM. It must answer within 1 second when warm (ROADMAP §19.7).
+Returns 200 with `status` (`ok`), `version`, `pack_id`, `pack_hash`. `pack_id` and `pack_hash` are `null` until a data pack is deployed (ADR-0021). It does not call the LLM. It must answer within 1 second when warm (ROADMAP §19.7).
 
 ### 6.4 Sync (SYN-1, SYN-2, TCH-0)
 
