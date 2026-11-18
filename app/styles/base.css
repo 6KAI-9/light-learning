@@ -117,3 +117,13 @@ p {
   background: var(--ll-bad-bg);
   color: var(--ll-bad);
 }
+
+/* Present for tools and tests, with no visible mark on the screen. */
+.ll-offscreen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

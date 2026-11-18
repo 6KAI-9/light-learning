@@ -19,7 +19,7 @@ function BootScreen({ failed }: { failed: boolean }) {
   const router = useRouter();
   return (
     <main className="ll-page" data-testid="app-shell" aria-busy={!failed}>
-      <span hidden data-testid="shell-status" data-state={status.state} />
+      <span className="ll-offscreen" data-testid="shell-status" data-state={status.state} />
       <h1>Light Learning</h1>
       {failed ? (
         <>

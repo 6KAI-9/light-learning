@@ -137,7 +137,7 @@ function ReadyOffline() {
   const status = useSyncExternalStore(shell.subscribe, shell.getStatus);
   return (
     <>
-      <span hidden data-testid="shell-status" data-state={status.state} />
+      <span className="ll-offscreen" data-testid="shell-status" data-state={status.state} />
       {status.state === 'ready' && packsComplete && (
         <span className="ll-ready" data-testid="ready-offline">
           <span aria-hidden="true">✓ </span>

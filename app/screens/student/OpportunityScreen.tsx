@@ -21,22 +21,23 @@ function SpokenRow({ itemKey, values, testId }: { itemKey: string; values?: Reco
   );
 }
 
-function GapRow({ gap }: { gap: Gap }) {
+function GapRow({ gap, prefix = '' }: { gap: Gap; prefix?: string }) {
   const { t, bundle } = useApp();
   const values = formatParams(gap.params, bundle?.speechLang ?? 'en-IN');
   return (
-    <li className="ll-gap" data-testid={`gap-${gap.condition_id}`} data-fix-type={gap.fix_type}>
+    <li className="ll-gap" data-testid={`${prefix}gap-${gap.condition_id}`} data-fix-type={gap.fix_type}>
       <span className="ll-gap__type">
         <span aria-hidden="true">{FIX_ICON[gap.fix_type]} </span>
         {t(`ui.fix_${gap.fix_type}`)}
       </span>
-      <SpokenRow itemKey={gap.step_key} values={values} testId={`step-${gap.condition_id}`} />
+      <SpokenRow itemKey={gap.step_key} values={values} testId={`${prefix}step-${gap.condition_id}`} />
     </li>
   );
 }
 
 function PrepareRow({ item }: { item: PrepareItem }) {
-  if (item.kind === 'gap') return <GapRow gap={item} />;
+  // The same gap also appears under "What is missing", so its test IDs differ here.
+  if (item.kind === 'gap') return <GapRow gap={item} prefix="prepare-" />;
   if (item.kind === 'document') {
     return (
       <li data-testid={`prepare-doc-${item.document_id}`}>
