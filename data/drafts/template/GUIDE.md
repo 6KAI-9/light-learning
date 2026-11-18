@@ -76,7 +76,7 @@ One Google Sheet, one tab per CSV in this folder. Import each CSV as a tab with 
 
 **`learning_links`.** The URL must be an official source.
 
-**`questions` and `question_options`.** One question per field. A `sensitive_class` other than `none` needs tier 3, and tier 3 needs a sensitive class. The interest question is the one tier 2 row. Don't enter "I don't know" or "Prefer not to say": the build adds them.
+**`questions` and `question_options`.** One question per field. `picture_id` must name an SVG in `app/public/pictures/`, and the build fails on an unknown ID. A `sensitive_class` other than `none` needs tier 3, and tier 3 needs a sensitive class. The interest question is the one tier 2 row. Don't enter "I don't know" or "Prefer not to say": the build adds them.
 
 **`personas`, `persona_answers`, `persona_expected`.** Personas are fictional. Work out every expected result by hand from the source text, on the demo clock (Mon 23 Nov 2026, 11:00 IST), and never copy it from the program. Every persona needs one `persona_expected` row per opportunity.
 
