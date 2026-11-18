@@ -1,0 +1,475 @@
+/* Student screens. The look comes from Mangalagiri handloom cotton, woven in Guntur district:
+   plain cloth, one strong dye, and a narrow woven border that is the only decoration. */
+.ll-student {
+  min-height: 100dvh;
+  background: var(--ll-paper);
+}
+
+.ll-weave {
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, var(--ll-turmeric) 0 6px, var(--ll-primary) 6px 12px, var(--ll-chilli) 12px 15px, var(--ll-primary) 15px 21px);
+  border-bottom: 3px solid var(--ll-primary);
+}
+
+.ll-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px 12px;
+}
+
+.ll-bar__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--ll-tap);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ll-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-bar__end {
+  margin-left: auto;
+}
+
+.ll-ready {
+  color: var(--ll-good);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ll-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+}
+
+.ll-ask {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ll-prompt {
+  flex: 1;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ll-title {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.ll-count {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ll-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ll-who h1 {
+  font-size: 26px;
+}
+
+.ll-picture {
+  flex: none;
+  display: block;
+  border-radius: 10px;
+}
+
+/* The one bold element: a large dyed speaker that is always in the same place. */
+.ll-speaker {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--ll-tap);
+  height: var(--ll-tap);
+  border: 2px solid var(--ll-primary);
+  border-radius: 50%;
+  background: var(--ll-surface);
+  color: var(--ll-primary);
+  cursor: pointer;
+}
+
+.ll-speaker--large {
+  width: 64px;
+  height: 64px;
+  border-color: var(--ll-ink);
+  background: var(--ll-turmeric);
+  color: var(--ll-ink);
+}
+
+.ll-speaker.is-speaking {
+  outline: 4px solid var(--ll-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ll-speaker.is-speaking {
+    animation: ll-pulse 1.1s ease-in-out infinite;
+  }
+}
+
+@keyframes ll-pulse {
+  50% {
+    outline-offset: 6px;
+  }
+}
+
+.ll-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ll-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ll-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 120px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--ll-primary);
+  border-radius: 6px 18px 6px 6px;
+  background: var(--ll-surface);
+  color: var(--ll-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-tile--row {
+  min-height: 64px;
+  justify-content: center;
+}
+
+.ll-tile--compact {
+  min-height: 56px;
+  justify-content: center;
+  padding: 8px;
+}
+
+.ll-tile.is-selected {
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+}
+
+.ll-tile__label {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ll-tile__tick {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ll-language {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ll-standing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ll-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 2px solid var(--ll-primary);
+  border-radius: 6px;
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ll-action--quiet {
+  background: transparent;
+  color: var(--ll-primary);
+}
+
+.ll-action.is-done {
+  border-color: var(--ll-good);
+  background: var(--ll-good);
+}
+
+.ll-action:disabled,
+.ll-tile:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ll-input {
+  min-height: 56px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--ll-primary);
+  border-radius: 6px;
+  background: var(--ll-surface);
+  color: var(--ll-ink);
+  font: inherit;
+  font-size: 22px;
+}
+
+.ll-pin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ll-pin__dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.ll-pin__dots span {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ll-primary);
+  border-radius: 50%;
+}
+
+.ll-pin__dots .is-filled {
+  background: var(--ll-primary);
+}
+
+.ll-pin__keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ll-pin__keys button {
+  min-height: 60px;
+  border: 2px solid var(--ll-primary);
+  border-radius: 6px;
+  background: var(--ll-surface);
+  color: var(--ll-ink);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ll-alert {
+  padding: 10px 12px;
+  border-left: 6px solid var(--ll-chilli);
+  background: var(--ll-bad-bg);
+  color: var(--ll-bad);
+  font-weight: 600;
+}
+
+.ll-note {
+  color: var(--ll-ink-soft);
+  font-size: 16px;
+}
+
+.ll-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ll-tap);
+  color: var(--ll-focus);
+  font-weight: 600;
+}
+
+.ll-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ll-chip--good {
+  background: var(--ll-good-bg);
+  color: var(--ll-good);
+}
+
+.ll-chip--near {
+  background: var(--ll-warn-bg);
+  color: var(--ll-warn);
+}
+
+.ll-chip--info {
+  background: var(--ll-info-bg);
+  color: var(--ll-primary);
+}
+
+.ll-chip--bad {
+  background: var(--ll-bad-bg);
+  color: var(--ll-bad);
+}
+
+.ll-match {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-left: 8px solid var(--ll-primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--ll-surface);
+  color: var(--ll-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-match__name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ll-match__when {
+  color: var(--ll-ink-soft);
+  font-size: 16px;
+}
+
+.ll-match__prepare {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ll-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 3px solid var(--ll-primary);
+}
+
+.ll-section h2 {
+  font-size: 21px;
+}
+
+.ll-section--prepare {
+  padding: 14px 12px;
+  border-top: 0;
+  border-left: 8px solid var(--ll-turmeric);
+  background: var(--ll-surface);
+}
+
+.ll-plain,
+.ll-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.ll-plain {
+  list-style: none;
+}
+
+.ll-steps {
+  padding-left: 24px;
+}
+
+.ll-spoken {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ll-gap__type {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ll-doc {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ll-doc__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-tick {
+  flex: none;
+  width: var(--ll-tap);
+  height: var(--ll-tap);
+  border: 2px solid var(--ll-primary);
+  border-radius: 6px;
+  background: var(--ll-surface);
+  color: var(--ll-on-primary);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ll-tick.is-on {
+  background: var(--ll-primary);
+}
+
+.ll-why {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ll-line);
+}
+
+.ll-why blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--ll-turmeric);
+}

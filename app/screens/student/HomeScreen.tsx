@@ -1,0 +1,59 @@
+// The student's home: who is signed in, applications sent (PTH-6), and the next thing to do.
+import { useMemo } from 'react';
+import { nextInterviewStep } from '../../core';
+import { useRouter } from '../router';
+import { useApp } from '../state/AppContext';
+import { appliedCount } from '../state/profile-state';
+import { Frame, Picture, SpeakerButton, useSpeakOnShow } from './common';
+
+export function HomeScreen() {
+  const { session, pack, now, t, lock } = useApp();
+  const router = useRouter();
+  const input = session?.state.input;
+  const finished = useMemo(
+    () => (input && pack ? nextInterviewStep(input, pack, now()).type === 'done' : false),
+    [input, pack],
+  );
+  const count = session ? appliedCount(session.state) : 0;
+  useSpeakOnShow('ui.applied_count', { count });
+
+  if (!session) return null;
+  return (
+    <Frame>
+      <div className="ll-who">
+        <Picture id={session.profile.picture} size={64} />
+        <h1 data-testid="profile-name">{session.profile.first_name}</h1>
+      </div>
+      <div className="ll-ask">
+        <p className="ll-count" data-testid="applied-count" data-count={count}>
+          {t('ui.applied_count', { count })}
+        </p>
+        <SpeakerButton itemKey="ui.applied_count" values={{ count }} testId="replay-prompt" />
+      </div>
+      {!finished && (
+        <button type="button" className="ll-action" data-testid="start-interview" onClick={() => router.go('/interview')}>
+          {t('ui.start_interview')}
+        </button>
+      )}
+      <button
+        type="button"
+        className={`ll-action${finished ? '' : ' ll-action--quiet'}`}
+        data-testid="open-matches"
+        onClick={() => router.go('/matches')}
+      >
+        {t('ui.matches')}
+      </button>
+      <button
+        type="button"
+        className="ll-action ll-action--quiet"
+        data-testid="switch-student"
+        onClick={() => {
+          lock();
+          router.replace('/');
+        }}
+      >
+        {t('ui.switch_student')}
+      </button>
+    </Frame>
+  );
+}

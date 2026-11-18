@@ -2,20 +2,31 @@
 // App root: the only place concrete providers are chosen (ROADMAP §7).
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { systemClock } from './providers/clock';
 import { createBrowserOfflineShell } from './providers/offline/impl/browser';
+import { createBrowserPackStore } from './providers/packs/impl/cache-store';
+import { createDexieStorage } from './providers/storage/impl/dexie';
+import { createBrowserVoice } from './providers/voice/impl/browser';
 import { App } from './screens/App';
+import type { Services } from './screens/state/AppContext';
 import './styles/base.css';
 
-const shell = createBrowserOfflineShell();
+const services: Services = {
+  shell: createBrowserOfflineShell(),
+  packs: createBrowserPackStore(),
+  storage: createDexieStorage(),
+  voice: createBrowserVoice(),
+  clock: systemClock,
+};
 
 // The service worker only exists in the production build (ROADMAP §14.1).
-if (import.meta.env.PROD) shell.start();
+if (import.meta.env.PROD) services.shell.start();
 
 const container = document.getElementById('root');
 if (container) {
   createRoot(container).render(
     <StrictMode>
-      <App shell={shell} />
+      <App services={services} />
     </StrictMode>,
   );
 }

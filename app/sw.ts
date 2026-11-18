@@ -33,7 +33,7 @@ const shellUrls = new Set(manifest.files.map((file) => file.url));
 const OFFLINE_PAGE = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Light Learning</title>
-<body style="font:18px/1.5 system-ui,sans-serif;padding:24px;background:#fffaf0;color:#1f2937">
+<body style="font:18px/1.5 system-ui,sans-serif;padding:24px;background:#f6f7fb;color:#141a3a">
 <h1>Light Learning</h1><p>Connect to the internet once to finish setting up this app.</p>
 <p><a href="/" style="color:#1d4ed8">Try again</a></p></body></html>`;
 

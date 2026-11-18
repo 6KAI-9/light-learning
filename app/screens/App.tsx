@@ -1,50 +1,88 @@
-import { lazy, Suspense, useEffect, useState, type MouseEvent } from 'react';
-import type { OfflineShell } from '../providers/offline';
-import { ShellStatusBadge } from './ShellStatusBadge';
+import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
+import { RouterProvider, useRouter } from './router';
+import { AppProvider, useApp, type Services } from './state/AppContext';
+import { HomeScreen } from './student/HomeScreen';
+import { InterviewScreen } from './student/InterviewScreen';
+import { MatchesScreen } from './student/MatchesScreen';
+import { OpportunityScreen, WhyScreen } from './student/OpportunityScreen';
+import { CreateProfileScreen, ProfilesScreen } from './student/ProfileScreens';
+import { LanguageScreen, RegionScreen } from './student/SetupScreens';
+import './student/student.css';
 
 const DeviceCheck = lazy(() => import('./device-check/DeviceCheck'));
 
-function usePath(): [string, (path: string) => void] {
-  const [path, setPath] = useState(() => window.location.pathname);
-  useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
-  const go = (next: string) => {
-    window.history.pushState(null, '', next);
-    setPath(next);
-    window.scrollTo(0, 0);
-  };
-  return [path, go];
+// No language pack is available yet on these two screens, so their words live here.
+function BootScreen({ failed }: { failed: boolean }) {
+  const { retryBoot, services } = useApp();
+  const { shell } = services;
+  const status = useSyncExternalStore(shell.subscribe, shell.getStatus);
+  const router = useRouter();
+  return (
+    <main className="ll-page" data-testid="app-shell" aria-busy={!failed}>
+      <span hidden data-testid="shell-status" data-state={status.state} />
+      <h1>Light Learning</h1>
+      {failed ? (
+        <>
+          <p role="alert" data-testid="boot-failed">
+            The app could not load its content. Connect to the internet once, then try again.
+          </p>
+          <button type="button" className="ll-button" onClick={retryBoot}>
+            Try again
+          </button>
+          <button type="button" className="ll-button ll-button--quiet" onClick={() => router.go('/device-check')}>
+            Check this device
+          </button>
+        </>
+      ) : (
+        <p role="status">Loading…</p>
+      )}
+    </main>
+  );
 }
 
-export function App({ shell }: { shell: OfflineShell }) {
-  const [path, go] = usePath();
-  const follow = (event: MouseEvent<HTMLAnchorElement>, to: string) => {
-    event.preventDefault();
-    go(to);
-  };
+function StudentRoutes() {
+  const { boot, settings, session } = useApp();
+  const { path, replace } = useRouter();
+  const needsHome = session !== null && (path === '/' || path === '/profiles' || path === '/profiles/new');
 
+  useEffect(() => {
+    if (needsHome) replace('/home');
+  }, [needsHome, replace]);
+
+  if (boot !== 'ready') return <BootScreen failed={boot === 'failed'} />;
+  if (!settings.language || path === '/language') return <LanguageScreen />;
+  if (!settings.district) return <RegionScreen />;
+  if (!session) return path === '/profiles/new' ? <CreateProfileScreen /> : <ProfilesScreen />;
+
+  const opportunity = /^\/opportunity\/([a-z0-9_]+)(\/why)?$/.exec(path);
+  if (opportunity?.[1]) {
+    return opportunity[2] ? <WhyScreen opportunityId={opportunity[1]} /> : <OpportunityScreen opportunityId={opportunity[1]} />;
+  }
+  if (path === '/interview') return <InterviewScreen />;
+  if (path === '/matches') return <MatchesScreen />;
+  return <HomeScreen />;
+}
+
+function Routes({ services }: { services: Services }) {
+  const { path } = useRouter();
   if (path === '/device-check') {
     return (
       <Suspense fallback={<main className="ll-page">Loading…</main>}>
-        <DeviceCheck shell={shell} />
+        <DeviceCheck shell={services.shell} />
       </Suspense>
     );
   }
-
   return (
-    <main className="ll-page" data-testid="app-shell">
-      <h1>Light Learning</h1>
-      <ShellStatusBadge shell={shell} />
-      <a
-        className="ll-button ll-button--quiet"
-        href="/device-check"
-        onClick={(event) => follow(event, '/device-check')}
-      >
-        Check this device
-      </a>
-    </main>
+    <AppProvider services={services}>
+      <StudentRoutes />
+    </AppProvider>
+  );
+}
+
+export function App({ services }: { services: Services }) {
+  return (
+    <RouterProvider>
+      <Routes services={services} />
+    </RouterProvider>
   );
 }
