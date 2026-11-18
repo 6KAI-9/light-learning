@@ -89,6 +89,15 @@ def _verdict(url: str, quote: str, url_column: str, quote_column: str, source: S
     return ""
 
 
+def _match_mode(quote: str, source: Source, reason: str) -> str:
+    """ "exact" if only whitespace was normalised, "spacing_insensitive" if a PDF needed more."""
+    if reason:
+        return ""
+    if source.ignore_spacing and not quote_on_page(quote, source.text):
+        return "spacing_insensitive"
+    return "exact"
+
+
 def _check_pair(
     row: Row, url_column: str, quote_column: str, reader: SourceReader
 ) -> tuple[str, Source]:
@@ -131,6 +140,7 @@ def verify_rows(
                     "final_url": source.final_url,
                     "date_checked": today.isoformat(),
                     "content_hash": source.content_hash,
+                    "match": _match_mode(_cell(row, quote_column), source, reason),
                     "result": "fail" if reason else "pass",
                     "reason": reason,
                 }

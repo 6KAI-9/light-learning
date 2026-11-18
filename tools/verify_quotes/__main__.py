@@ -29,6 +29,7 @@ def _file_failure(file: str, today: date, reason: str) -> dict:
         "final_url": "",
         "date_checked": today.isoformat(),
         "content_hash": "",
+        "match": "",
         "result": "fail",
         "reason": reason,
     }

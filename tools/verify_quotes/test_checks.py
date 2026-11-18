@@ -57,6 +57,7 @@ def test_a_true_quote_passes_and_is_fully_recorded() -> None:
         "final_url": URL,
         "date_checked": "2030-01-02",
         "content_hash": hashlib.sha256(BODY).hexdigest(),
+        "match": "exact",
         "result": "pass",
         "reason": "",
     }
@@ -93,6 +94,22 @@ def test_stray_spaces_are_forgiven_in_a_pdf_source_only() -> None:
     html = b"<p>Fake zebra school s must apply now.</p>"
     [from_html] = check(row, FakeFetcher({URL: page(URL, html)}))
     assert from_html["result"] == "fail"
+
+
+def test_pdf_match_that_needed_spacing_forgiveness_is_marked_for_an_eye_check() -> None:
+    """ADR-0025: Rishi and Isha check these by eye."""
+    row = evidence(source_quote="Fake zebra schools must apply now.")
+    pdf = fake_pdf(["Fake zebra school s must", "apply now."])
+    [loose] = check(row, FakeFetcher({URL: page(URL, pdf, "application/pdf")}))
+    assert loose["match"] == "spacing_insensitive"
+    clean = fake_pdf(["Fake zebra schools must", "apply now."])
+    [exact] = check(row, FakeFetcher({URL: page(URL, clean, "application/pdf")}))
+    assert exact["match"] == "exact"
+
+
+def test_a_failed_row_has_no_match_mode() -> None:
+    [result] = check(evidence(source_quote="Nothing like this is on the page at all."))
+    assert result["match"] == ""
 
 
 def test_a_fetch_failure_fails_the_row_with_its_reason() -> None:
