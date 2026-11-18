@@ -166,6 +166,7 @@ One line per dependency: why it's here, and the ADR it serves. Exact versions li
 | `fastapi` | server | The backend framework; publishes OpenAPI docs (SYN-4) | 0012 |
 | `uvicorn` | server | ASGI server to run FastAPI locally and on Render | 0012, 0007 |
 | `pandas` | tools | Data-sheet → pack build (`tools/build_pack`); pandas is on Citi's evaluation matrix | 0012 |
+| `pypdf` | tools | Reads official notices published as PDFs, so `tools/verify_quotes` can prove quotes word for word; pure Python | 0019 |
 | `pytest` | dev | API and tooling test runner (§14.1) | 0013 |
 | `httpx` | dev | Required by FastAPI's `TestClient` for API tests | 0013 |
 | `ruff` | dev | Python lint stage | 0013 |
