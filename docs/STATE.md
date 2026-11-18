@@ -14,7 +14,8 @@
 - [x] Operating files (§0.2): `LICENSE` (MIT), `CLAUDE.md`, `docs/STATE.md`, `docs/DECISIONS.md`, `docs/BLOCKERS.md`, `docs/TEST_PLAN.md`, `docs/BRIEF.md`, `docs/CANVAS.md`
 - [x] ADR-0001–0017 and the dependency log in `docs/DECISIONS.md`
 - [x] Scaffold (§7), `Makefile`, `scripts/`, `.github/workflows/ci.yml`, `.claude/settings.json`, hooks, spawn prompts in `docs/team/`
-- [ ] Kaustav adds one line to `eslint.config.js` (B-005) and two to `.claude/settings.json` (B-007), then runs the bootstrap commits below
+- [x] `Date()` lint rule and script permission rules added (B-005, B-007)
+- [ ] Kaustav runs the bootstrap commits below
 - [ ] `docs/CONTRACTS.md`: contracts-drafter (Fable), **Wed 17:00**, not started
 - [ ] §0.1 branch protection: skipped by Kaustav (B-002)
 
@@ -29,7 +30,7 @@
 - [x] `scripts/commit-green.sh` and `scripts/ownership.mjs`, with tests in `tests/tooling/commit-green.test.ts`
 - [x] `guard-bash.mjs`: raw commit and push, force-push and pushes to `main` blocked; only a single plain call of the script is allowed
 - [x] ADR-0017, `CLAUDE.md`, ROADMAP §1.6 and every spawn prompt updated
-- [ ] Permission rules for the script (B-007)
+- [x] Permission rules for the script (B-007)
 
 **Audit of the work so far (Wed 18 Nov)**
 
@@ -37,7 +38,7 @@
 |---|---|---|
 | Guard hook | `git` could run by path, backslash or quotes; deploys could run through a path-prefixed CLI, a deploy-hook URL or the Vercel MCP tools; GitHub MCP write tools weren't covered | **Fixed**, tests written first |
 | Deploy freeze | Hook and tests still used Thu 19 Nov | **Fixed:** Sun 22 Nov, 18:00 IST |
-| Lint | `Date()` reads the clock in `app/core/` and wasn't caught | **Open (B-005):** test written, Kaustav adds the line |
+| Lint | `Date()` reads the clock in `app/core/` and wasn't caught | **Fixed:** rule added, test passes |
 | Privacy | Citi screenshots hold phone numbers and a staff email, and would have been committable | **Fixed:** `docs/source/citi-r2/` gitignored; none of those details appear in the docs |
 | ROADMAP wording | "The lead commits" contradicted ADR-0011; several tool paths and skill names didn't exist | **Fixed** |
 | `docs/CANVAS.md` | Every workbook field is present word for word; email and mobile are absent | Passed |
@@ -50,10 +51,9 @@
 | Check | Result |
 |---|---|
 | `make lint`, `make typecheck` | PASS |
-| `make test-unit` | **FAIL, 187 of 189.** The two failures need B-005 (`Date()` lint rule) and B-007 (script permission rules). All script and guard behaviour tests pass. Python: no tests yet |
-| `make ci` | **FAIL at the unit stage, for those two tests.** It stops there, so the stages below were run one by one |
+| `make test-unit` | PASS: 189 of 189. Python: no tests yet |
+| `make ci` | PASS, exit 0. SKIP lines: build-pack, completeness, openapi-check (entry points not built yet) |
 | `scripts/commit-green.sh` on the real repo | Refuses correctly: the checkout is on `main`, and `integration` doesn't exist until the bootstrap commits |
-| The proposed `eslint.config.js` line, applied in memory to the real config | PASS: catches `Date()`; leaves `new Date('…')`, `Date.parse` and `Date.UTC` alone. Not yet in the file |
 | `make size` | PASS: 68.0 kB gzip of 200 kB |
 | `make e2e` | PASS with 0 tests. **This proves nothing about the browser** (B-004) |
 | `make test-api` | PASS with 0 tests |
@@ -65,19 +65,18 @@
 
 **Next actions, in order (Kaustav)**
 1. **By 17:00:** contact the mentor, because Citi's mentorship window closes today (ROADMAP §18). Send Citi the one follow-up in §18. Check the usage plan (PRD Q12).
-2. Add the `eslint.config.js` line (B-005) and the two `.claude/settings.json` lines (B-007), then run `make ci`.
-3. Run `sudo npx --no-install playwright install-deps chromium` (B-004).
-4. Run the bootstrap commits below. They leave the shared checkout on `integration`, where agents can commit.
-5. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
-6. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
+2. Run `sudo npx --no-install playwright install-deps chromium` (B-004).
+3. Run the bootstrap commits below. They leave the shared checkout on `integration`, where agents can commit.
+4. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
+5. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
 
-**Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-004 (Chromium libraries), B-005 (one lint line), B-006 (who presents on Mon 23), B-007 (two permission lines).
+**Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-004 (Chromium libraries), B-006 (who presents on Mon 23).
 
 ### Bootstrap commits — Kaustav runs these once, in his own terminal
 
 The script can't make the first commits: it refuses `main` and needs `integration` to exist. After these, agents commit through `scripts/commit-green.sh`. At each slot, once CI is green, Kaustav runs `git fetch origin && git push origin origin/integration:main`, which leaves the shared checkout on `integration`.
 
-**Run only after B-005 and B-007, once `make ci` passes.** From `~/light-learning`. Explicit paths only, in dependency order. **`docs/source/` is left out on purpose (B-003).** Generated files (`metrics/perf.json`, `metrics/tests.json`) are left out too. Because nothing has been committed yet, the Round 2 changes go in with these §0 commits.
+`make ci` passes on the current files. From `~/light-learning`. Explicit paths only, in dependency order. **`docs/source/` is left out on purpose (B-003).** Generated files (`metrics/perf.json`, `metrics/tests.json`) are left out too. Because nothing has been committed yet, the Round 2 changes go in with these §0 commits.
 
 ```bash
 # 1 · on main: licence from the first commit (§0.1) + operating docs

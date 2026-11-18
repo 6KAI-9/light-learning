@@ -82,6 +82,7 @@ export default tseslint.config(
         'error',
         { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: SYSTEM_CLOCK },
         { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: SYSTEM_CLOCK },
+        { selector: "CallExpression[callee.name='Date']", message: SYSTEM_CLOCK },
         {
           selector: "MemberExpression[object.name='Math'][property.name='random']",
           message:

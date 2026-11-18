@@ -41,7 +41,9 @@
       "Bash(uv run ruff *)",
       "Bash(uv run --locked python -m tools.*)",
       "Bash(uv run --locked python -m server.*)",
-      "Bash(uv run --locked uvicorn *)"
+      "Bash(uv run --locked uvicorn *)",
+      "Bash(scripts/commit-green.sh *)",
+      "Bash(./scripts/commit-green.sh *)"
     ],
     "deny": [
       "Bash(git commit)",

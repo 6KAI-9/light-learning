@@ -126,6 +126,8 @@ Status: Accepted, pending (Kaustav adds the one-line lint rule, BLOCKERS B-005) 
 
 Probing the guard hook showed real gaps, each now covered by a test written first: `git` reached by path, backslash or quotes; deploys through a path-prefixed CLI or a deploy-hook URL; and MCP tools, which never passed through the Bash-only hook. The hook now runs for the GitHub and Vercel MCP tools too, blocks repo-writing GitHub tools at all times, blocks live-changing Vercel tools from the freeze, and no longer stops harmless reads such as `cat vercel.json` after it. `docs/source/citi-r2/` is gitignored because the screenshots show personal phone numbers and a staff email address. A new lint rule bans `Date()` in `app/core/`; the ECC config-protection hook stops agents editing lint config, so Kaustav applies that line himself and its test stays red until then. ROADMAP wording that said the lead commits now matches ADR-0011, tool paths match the Python modules CLAUDE.md names, and ROADMAP §22 lists skills that are installed instead of ones that aren't. No dependency was added. Rejected: **disabling config protection for this repo** (Kaustav chose to make the edit himself).
 
+*Pending item closed on 18 Nov: the `Date()` lint rule is in `eslint.config.js` (B-005).*
+
 ## ADR-0017 — Agents commit green tasks through `scripts/commit-green.sh`; Kaustav merges to `main`
 
 Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov; ROADMAP §1.6; CLAUDE.md · **Supersedes the git rule in ADR-0011** ("Kaustav commits and pushes himself") and the matching hook behaviour in ADR-0013

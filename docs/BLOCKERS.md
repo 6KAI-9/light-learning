@@ -38,28 +38,28 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Human must:** in `~/light-learning`, run `sudo npx --no-install playwright install-deps chromium` (in Claude Code: `! sudo npx --no-install playwright install-deps chromium`). It needs your sudo password. Then `make e2e` should start the browser. **Needed before P0 (Wed 18, 19:00).**
 - **Reply:**
 
-### B-005 · 2026-11-18 · lead · open: one line for `eslint.config.js`, which only Kaustav can add
-
-- **What's blocked:** `tests/tooling/boundary.test.ts` ("Date() called as a function is rejected") fails, so `make test-unit` and `make ci` are red. `Date()` reads the system clock, and `app/core/` must never do that (TIM-1, DEM-1). The ECC config-protection hook stops agents editing lint config, and Kaustav chose to make this edit himself.
-- **Human must:** in `eslint.config.js`, in the `app/core` `no-restricted-syntax` list, add this line directly after the `Date.now` selector:
-  `{ selector: "CallExpression[callee.name='Date']", message: SYSTEM_CLOCK },`
-  Then run `npx vitest run tests/tooling/boundary.test.ts` and `make ci`. **Do this before the bootstrap commits in `STATE.md`.**
-- **Reply:**
-
 ### B-006 · 2026-11-18 · lead · open: who presents on Mon 23 Nov
 
 - **What's blocked:** the backup presenter plan (ROADMAP §19.4). Kaustav's exam runs 10:00–13:00 inside Citi's 11:00–14:00 window, and Citi hasn't confirmed a slot after 13:30.
 - **Human must:** (1) confirm Isha Ukey as backup presenter and Rishi Vivek Choudhary as second backup by **Wed 18, 22:00**, after checking neither has an exam or class on Mon 23 between 10:00 and 14:00; (2) ask Citi whether a team member other than the lead may present, and to copy the backup on slot messages (PRD Q13).
 - **Reply:**
 
-### B-007 · 2026-11-18 · lead · open: two permission lines for `scripts/commit-green.sh`
+## Resolved
+
+### B-005 · 2026-11-18 · lead · resolved: one line for `eslint.config.js`, which only Kaustav can add
+
+- **What's blocked:** `tests/tooling/boundary.test.ts` ("Date() called as a function is rejected") fails, so `make test-unit` and `make ci` are red. `Date()` reads the system clock, and `app/core/` must never do that (TIM-1, DEM-1). The ECC config-protection hook stops agents editing lint config, and Kaustav chose to make this edit himself.
+- **Human must:** in `eslint.config.js`, in the `app/core` `no-restricted-syntax` list, add this line directly after the `Date.now` selector:
+  `{ selector: "CallExpression[callee.name='Date']", message: SYSTEM_CLOCK },`
+  Then run `npx vitest run tests/tooling/boundary.test.ts` and `make ci`. **Do this before the bootstrap commits in `STATE.md`.**
+- **Reply:**
+- **Resolved Wed 18 Nov:** the lead added the line on Kaustav's instruction; the `Date()` test passes. `make ci` exits 0.
+
+### B-007 · 2026-11-18 · lead · resolved: two permission lines for `scripts/commit-green.sh`
 
 - **What's blocked:** `tests/tooling/hooks.test.ts` ("settings.json pre-approves the script") fails, so `make test-unit` and `make ci` are red. Without these rules each agent commit can stop at a permission prompt. Claude Code's auto-mode classifier denied the lead's edit to `.claude/settings.json`, and the lead didn't work around it.
 - **Human must:** add these two lines to `permissions.allow` in `.claude/settings.json`, then run `npx vitest run tests/tooling/hooks.test.ts`:
   `"Bash(scripts/commit-green.sh *)",`
   `"Bash(./scripts/commit-green.sh *)"`
 - **Reply:**
-
-## Resolved
-
-(none yet)
+- **Resolved Wed 18 Nov:** the lead added both rules on Kaustav's instruction; the settings test passes. `make ci` exits 0.
