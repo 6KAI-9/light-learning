@@ -1,0 +1,136 @@
+{
+  "pictures": [
+    {
+      "picture_id": "avatar_bird",
+      "shows": "A bird"
+    },
+    {
+      "picture_id": "avatar_kite",
+      "shows": "A kite"
+    },
+    {
+      "picture_id": "avatar_lotus",
+      "shows": "A lotus"
+    },
+    {
+      "picture_id": "avatar_star",
+      "shows": "A star"
+    },
+    {
+      "picture_id": "avatar_sun",
+      "shows": "A sun"
+    },
+    {
+      "picture_id": "avatar_tree",
+      "shows": "A tree"
+    },
+    {
+      "picture_id": "pic_bank",
+      "shows": "A bank building"
+    },
+    {
+      "picture_id": "pic_book",
+      "shows": "An open book, for school classes"
+    },
+    {
+      "picture_id": "pic_boy",
+      "shows": "A simple figure in a shirt, for male"
+    },
+    {
+      "picture_id": "pic_bus",
+      "shows": "A bus, for moving to another place"
+    },
+    {
+      "picture_id": "pic_calendar",
+      "shows": "A calendar, for dates and birth month"
+    },
+    {
+      "picture_id": "pic_computer",
+      "shows": "A computer"
+    },
+    {
+      "picture_id": "pic_degree",
+      "shows": "A graduation cap, for a degree"
+    },
+    {
+      "picture_id": "pic_document",
+      "shows": "A paper document"
+    },
+    {
+      "picture_id": "pic_exam",
+      "shows": "A paper and pen, for an exam"
+    },
+    {
+      "picture_id": "pic_farming",
+      "shows": "A plant growing from the soil, for farming"
+    },
+    {
+      "picture_id": "pic_gear",
+      "shows": "A gear, for polytechnic and machines"
+    },
+    {
+      "picture_id": "pic_girl",
+      "shows": "A simple figure in a dress, for female"
+    },
+    {
+      "picture_id": "pic_home",
+      "shows": "A house, for not studying now or staying at home"
+    },
+    {
+      "picture_id": "pic_marks",
+      "shows": "A marked paper with a star, for marks"
+    },
+    {
+      "picture_id": "pic_money",
+      "shows": "A rupee coin, for income or money"
+    },
+    {
+      "picture_id": "pic_no",
+      "shows": "A cross, for no"
+    },
+    {
+      "picture_id": "pic_nursing",
+      "shows": "A medical cross, for nursing"
+    },
+    {
+      "picture_id": "pic_people",
+      "shows": "A group of people, for community"
+    },
+    {
+      "picture_id": "pic_person",
+      "shows": "A plain figure, for another gender or any person"
+    },
+    {
+      "picture_id": "pic_question",
+      "shows": "A question mark, for any general question"
+    },
+    {
+      "picture_id": "pic_school",
+      "shows": "A school building"
+    },
+    {
+      "picture_id": "pic_shop",
+      "shows": "A shop with an awning"
+    },
+    {
+      "picture_id": "pic_support",
+      "shows": "A helping hand, for disability support"
+    },
+    {
+      "picture_id": "pic_teaching",
+      "shows": "A blackboard, for teaching"
+    },
+    {
+      "picture_id": "pic_tools",
+      "shows": "A spanner and hammer, for ITI trades"
+    },
+    {
+      "picture_id": "pic_wiring",
+      "shows": "A plug and wire, for electrical work"
+    },
+    {
+      "picture_id": "pic_yes",
+      "shows": "A tick, for yes"
+    }
+  ]
+}
