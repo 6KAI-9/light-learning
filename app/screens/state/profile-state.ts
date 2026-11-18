@@ -1,5 +1,6 @@
 // The student's private state, kept inside the encrypted vault (PRO-2, CONTRACTS §1.9).
 // Every change goes through one of these pure functions, then is sealed and saved.
+import type { ConsentRecord } from './consent';
 import type { Answer, ProfileInput, ProgressFacts, SyncEvent } from '../../core';
 
 export interface ProfileState {
@@ -8,6 +9,8 @@ export interface ProfileState {
   facts: ProgressFacts;
   /** Sync events waiting to be sent (CONTRACTS §5.4). Absent in states saved before the outbox existed. */
   outbox?: SyncEvent[];
+  /** The latest consent choice and who made it. `granted_by` never leaves the phone (CONTRACTS §5.4). */
+  consent?: ConsentRecord;
   /** The last `seq` given to an event of this profile. */
   last_seq?: number;
 }
@@ -89,4 +92,8 @@ export const appliedCount = (state: ProfileState): number => state.facts.applied
 
 export function markPathwayOpened(state: ProfileState, now: string): ProfileState {
   return { ...state, facts: { ...state.facts, pathway_opened: true, last_active_at: now } };
+}
+
+export function markFamilySummaryPlayed(state: ProfileState, now: string): ProfileState {
+  return { ...state, facts: { ...state.facts, family_summary_played: true, last_active_at: now } };
 }
