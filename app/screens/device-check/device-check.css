@@ -1,0 +1,58 @@
+.ll-check__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ll-line);
+  border-radius: 12px;
+  background: var(--ll-surface);
+}
+
+.ll-check__section h2 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.ll-check__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ll-line);
+}
+
+.ll-check__row h3 {
+  font-size: 18px;
+}
+
+.ll-check__question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ll-check__question .ll-button {
+  min-width: 72px;
+}
+
+.ll-check__detail {
+  color: var(--ll-ink-soft);
+  font-size: 16px;
+}
+
+.ll-check__facts {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.ll-check__report {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--ll-line);
+  border-radius: 8px;
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+  font: 14px/1.4 ui-monospace, monospace;
+}

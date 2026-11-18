@@ -1,0 +1,116 @@
+/* Shared foundations. Every text and background pair below meets WCAG 2.1 AA, and tap
+   targets are at least 48 px (PRD §7). */
+:root {
+  --ll-paper: #fffaf0;
+  --ll-surface: #ffffff;
+  --ll-ink: #1f2937;
+  --ll-ink-soft: #4b5563;
+  --ll-line: #d6d3c8;
+  --ll-primary: #14532d;
+  --ll-on-primary: #ffffff;
+  --ll-good: #166534;
+  --ll-good-bg: #dcfce7;
+  --ll-warn: #854d0e;
+  --ll-warn-bg: #fef3c7;
+  --ll-bad: #991b1b;
+  --ll-bad-bg: #fee2e2;
+  --ll-focus: #1d4ed8;
+  --ll-tap: 48px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+  font-family: system-ui, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ll-focus);
+  outline-offset: 2px;
+}
+
+.ll-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.ll-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ll-tap);
+  padding: 10px 16px;
+  border: 2px solid var(--ll-primary);
+  border-radius: 12px;
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ll-button--quiet {
+  background: var(--ll-surface);
+  color: var(--ll-primary);
+}
+
+.ll-button:disabled {
+  border-color: var(--ll-line);
+  background: var(--ll-surface);
+  color: var(--ll-ink-soft);
+  cursor: not-allowed;
+}
+
+.ll-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ll-status--good {
+  background: var(--ll-good-bg);
+  color: var(--ll-good);
+}
+
+.ll-status--warn {
+  background: var(--ll-warn-bg);
+  color: var(--ll-warn);
+}
+
+.ll-status--bad {
+  background: var(--ll-bad-bg);
+  color: var(--ll-bad);
+}
