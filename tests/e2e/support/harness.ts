@@ -28,7 +28,8 @@ export async function networkOff(context: BrowserContext, page: Page): Promise<v
 
 /** Waits until the worker controls the page and every shell file is cached. */
 export async function waitForOfflineShell(page: Page): Promise<void> {
-  await page.getByTestId('shell-status').and(page.locator('[data-state="ready"]')).waitFor({ timeout: 30_000 });
+  // The status element may be hidden on student screens, so wait for its state, not its visibility.
+  await page.locator('[data-testid="shell-status"][data-state="ready"]').first().waitFor({ state: 'attached', timeout: 30_000 });
 }
 
 async function isListening(url: string): Promise<boolean> {

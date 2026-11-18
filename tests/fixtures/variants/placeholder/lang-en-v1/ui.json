@@ -934,6 +934,221 @@
       "placeholder": false
     },
     {
+      "key": "ui.switch_student",
+      "category": "ui",
+      "text": "Change student.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Change student.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a01c2598329523ffcf1a455335f61ec370406169c16f8e4eedb0517656fcdac8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.what_is_missing",
+      "category": "ui",
+      "text": "What is missing",
+      "slots": [],
+      "speech": {
+        "spoken_text": "What is missing",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a191bc26fd44ae5e82b275762d02f2afaf4c2859c3ba2b91c4441b816973591d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_document",
+      "category": "ui",
+      "text": "Get a document",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Get a document",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cebb2118c9bcd3044785c31a5d517fdcfd88c5d61b9f7609a6bdc24fed856e3a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_action",
+      "category": "ui",
+      "text": "Do this step",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Do this step",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3f36d3454d9de59645d98d038a85cced52b33d7a075e11b42ef8632b1d6213d0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_wait",
+      "category": "ui",
+      "text": "Wait",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Wait",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "26b83994dca8b4b483edc45464ba07a5bde05cb7e6c5c61bb2e66da9d1e15fc7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_exam",
+      "category": "ui",
+      "text": "Take an exam",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Take an exam",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b6a4a87cb44db6590fe04306deafdcca956a771d972ab408fb7ba5e37c2c68b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.outcome_pass",
+      "category": "ui",
+      "text": "You meet this",
+      "slots": [],
+      "speech": {
+        "spoken_text": "You meet this",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "da9ecc04e7c79ea3932be2bae5c1511fc17f6188af03d24fd48d90b1895daf6a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.outcome_fail",
+      "category": "ui",
+      "text": "You do not meet this yet",
+      "slots": [],
+      "speech": {
+        "spoken_text": "You do not meet this yet",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d17b3dff769c4cf1eba0cb15b050f96deb8c091f4b895ba4b6670300ed38cec0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.outcome_unknown",
+      "category": "ui",
+      "text": "We do not know yet",
+      "slots": [],
+      "speech": {
+        "spoken_text": "We do not know yet",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "21b4f792392e29499c8f531d45c8dd12045b5bc377391270dfec5113fe3a075c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.date_checked",
+      "category": "ui",
+      "text": "Checked on {date}.",
+      "slots": [
+        {
+          "name": "date",
+          "kind": "date"
+        }
+      ],
+      "speech": {
+        "spoken_text": "Checked on {date}.",
+        "no_number_text": "The date this was checked is on the screen.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f90a00d2f155ccf756ecb31d037f00bfd2edef8e8dcdfede45aaf66fc160cbe2"
+      },
+      "placeholder": false
+    },
+    {
       "key": "common.dont_know",
       "category": "ui",
       "text": "I do not know",

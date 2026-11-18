@@ -47,6 +47,17 @@ const UI_TEXT = {
   'ui.error_title': 'Something went wrong.',
   'ui.try_again': 'Try again',
   'ui.text_only_sample': 'This sentence has no voice.',
+  // The rest match app/screens/i18n/strings-needed.csv.
+  'ui.switch_student': 'Change student.',
+  'ui.what_is_missing': 'What is missing',
+  'ui.fix_document': 'Get a document',
+  'ui.fix_action': 'Do this step',
+  'ui.fix_wait': 'Wait',
+  'ui.fix_exam': 'Take an exam',
+  'ui.outcome_pass': 'You meet this',
+  'ui.outcome_fail': 'You do not meet this yet',
+  'ui.outcome_unknown': 'We do not know yet',
+  'ui.date_checked': 'Checked on {date}.',
 };
 
 const COMMON_TEXT = {
@@ -89,6 +100,7 @@ const SLOT_KINDS = { months: 'months', count: 'number', date: 'date', month: 'mo
 const NO_NUMBER_TEXT = {
   'ui.applied_count': 'Your applications are counted here.',
   'ui.matches_so_far': 'Your matches so far are on the screen.',
+  'ui.date_checked': 'The date this was checked is on the screen.',
   'timing.closing_soon': 'This closes soon. The date is on the screen.',
   'timing.opens_later': 'This opens later. The date is on the screen.',
   'timing.last_cycle': 'The screen shows when this opened last cycle.',
