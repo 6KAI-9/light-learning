@@ -3,6 +3,9 @@
 import re
 import unicodedata
 from html.parser import HTMLParser
+from io import BytesIO
+
+from pypdf import PdfReader
 
 HIDDEN_TAGS = {"script", "style", "noscript", "template", "title"}
 BLOCK_TAGS = {
@@ -70,12 +73,20 @@ def _html_text(body: bytes, content_type: str) -> str:
     return "".join(parser.parts)
 
 
+def _pdf_text(body: bytes) -> str:
+    try:
+        reader = PdfReader(BytesIO(body))
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    except Exception as error:  # pypdf raises many types on damaged or encrypted files
+        raise UnreadableDocument(f"the PDF could not be read: {error}") from error
+
+
 def extract_text(body: bytes, content_type: str) -> str:
     """Return the document's readable text, or raise UnreadableDocument saying why."""
     media_type = content_type.split(";")[0].strip().lower()
     if body.lstrip().startswith(b"%PDF-") or media_type == "application/pdf":
-        raise UnreadableDocument("PDF source: no PDF parser is installed, so it cannot be read")
-    if media_type in ("text/html", "application/xhtml+xml"):
+        text = _pdf_text(body)
+    elif media_type in ("text/html", "application/xhtml+xml"):
         text = _html_text(body, content_type)
     elif media_type == "text/plain":
         text = _decode(body, content_type)
