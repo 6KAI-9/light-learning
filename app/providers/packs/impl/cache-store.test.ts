@@ -162,3 +162,17 @@ describe('loadIndex', () => {
     await expect(storeFor(server, fakeCache()).loadIndex()).rejects.toThrow();
   });
 });
+
+describe('ensurePack with include (background audio, APP-1)', () => {
+  test('stores only the files it accepts, then the rest in a later call', async () => {
+    const files = { 'ui.json': '{"items":[]}', 'audio/a.wav': 'sound' };
+    const server = fakeServer(files);
+    const cache = fakeCache();
+    const store = storeFor(server, cache);
+    const words = await store.ensurePack('fixture_district_one-v1', 'hash-1', undefined, { include: (f) => !f.path.startsWith('audio/') });
+    expect(words).toMatchObject({ state: 'ready', totalFiles: 1, downloadedFiles: 1 });
+    expect(downloads(server)).toEqual(['/packs/fixture_district_one-v1/ui.json']);
+    const rest = await store.ensurePack('fixture_district_one-v1', 'hash-1');
+    expect(rest).toMatchObject({ state: 'ready', totalFiles: 2, downloadedFiles: 1 });
+  });
+});

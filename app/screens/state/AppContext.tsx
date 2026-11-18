@@ -16,7 +16,7 @@ import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
 import type { VoiceOut } from '../../providers/voice';
-import { loadBundle, loadDataPack, type LoadedPack } from './content';
+import { loadBundle, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
 import { createProfileState, type ProfileState } from './profile-state';
 
 export interface Services {
@@ -80,6 +80,8 @@ export function AppProvider({ services, children }: { services: Services; childr
   const vault = useRef<VaultSession | null>(null);
   const current = useRef<Session | null>(null);
   const saving = useRef<Promise<unknown>>(Promise.resolve());
+
+  useEffect(() => stopBackgroundFetches, []);
 
   const track = useCallback((packId: string, complete: boolean) => {
     setPackStates((states) => ({ ...states, [packId]: complete }));

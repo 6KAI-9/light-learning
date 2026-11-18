@@ -2,7 +2,14 @@
 // from the district's data pack (LNG-1). Packs are stored on the phone first.
 import type { DataPack, PackDocument, PackOpportunity, PackQuestion, PackStep, SourceRef } from '../../core';
 import { createLanguageBundle, type LanguageBundle, type LanguageItem } from '../../providers/language';
-import type { DataPackEntry, LanguagePackEntry, PackIndex, PackStore } from '../../providers/packs';
+import {
+  isAudioFile,
+  type DataPackEntry,
+  type LanguagePackEntry,
+  type PackIndex,
+  type PackStore,
+} from '../../providers/packs';
+import { fetchInBackground, waitForConnectionOrPause } from './background-fetch';
 
 export const FALLBACK_LANGUAGE = 'en';
 
@@ -40,10 +47,29 @@ export type ConditionSource = SourceRef;
 /** Told whether each pack is completely on the phone, for "Ready offline" (§4.5). */
 export type PackTracker = (packId: string, complete: boolean) => void;
 
+const background = new AbortController();
+const started = new Set<string>();
+
+/** Stops every background fetch. Called when the app shuts down. */
+export function stopBackgroundFetches(): void {
+  background.abort();
+}
+
+/**
+ * The words and data are stored before the screen opens. The audio arrives afterwards, in the
+ * background, and "Ready offline" waits for it (APP-1, CONTRACTS §4.5).
+ */
 async function requirePack(store: PackStore, packId: string, hash: string, track: PackTracker): Promise<void> {
-  // A failed audio file does not stop the flow: the files read afterwards decide that.
-  const result = await store.ensurePack(packId, hash);
-  track(packId, result.state === 'ready');
+  await store.ensurePack(packId, hash, undefined, { include: (file) => !isAudioFile(file) });
+  const key = `${packId}@${hash}`;
+  if (started.has(key)) return;
+  track(packId, false);
+  started.add(key);
+  void fetchInBackground({
+    ensure: () => store.ensurePack(packId, hash),
+    report: (complete) => track(packId, complete),
+    waitToRetry: () => waitForConnectionOrPause(background.signal),
+  });
 }
 
 async function languageItems(store: PackStore, entry: LanguagePackEntry, district: string | null, track: PackTracker) {

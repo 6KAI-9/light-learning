@@ -1,6 +1,6 @@
 // Pack storage on the phone, in the browser's Cache Storage. Files arrive one by one, are
 // checked against their manifest hash, and are never fetched twice (APP-1, §4.5).
-import type { PackFile, PackIndex, PackManifest, PackProgress, PackStore } from '../index';
+import type { EnsureOptions, PackFile, PackIndex, PackManifest, PackProgress, PackStore } from '../index';
 
 export const PACK_CACHE_NAME = 'll-packs-v1';
 
@@ -87,7 +87,7 @@ export function createCachePackStore(options: PackStoreOptions): PackStore {
       }
     },
 
-    async ensurePack(packId, contentHash, onProgress) {
+    async ensurePack(packId, contentHash, onProgress, ensureOptions?: EnsureOptions) {
       const cache = await openCache();
       const progress: PackProgress = { packId, state: 'downloading', doneFiles: 0, totalFiles: 0, downloadedFiles: 0 };
       const report = () => onProgress?.({ ...progress });
@@ -100,11 +100,12 @@ export function createCachePackStore(options: PackStoreOptions): PackStore {
         report();
         return { ...progress };
       }
-      progress.totalFiles = manifest.files.length;
+      const wanted = ensureOptions?.include ? manifest.files.filter(ensureOptions.include) : manifest.files;
+      progress.totalFiles = wanted.length;
       report();
 
       let failed = false;
-      const queue = [...manifest.files];
+      const queue = [...wanted];
       const worker = async () => {
         for (let file = queue.shift(); file; file = queue.shift()) {
           const url = packUrl(packId, file.path);

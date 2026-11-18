@@ -52,6 +52,14 @@ export interface PackProgress {
   downloadedFiles: number;
 }
 
+export interface EnsureOptions {
+  /** Store only the files this accepts. The default is every file. */
+  include?: (file: PackFile) => boolean;
+}
+
+/** Audio clips are the large part of a pack. Everything else is needed before a screen can show words. */
+export const isAudioFile = (file: PackFile): boolean => /\.(wav|mp3|ogg|opus|m4a|aac)$/i.test(file.path);
+
 export interface PackStore {
   /** The newest index when online, otherwise the last one seen on this phone. */
   loadIndex(): Promise<PackIndex>;
@@ -60,6 +68,7 @@ export interface PackStore {
     packId: string,
     contentHash: string,
     onProgress?: (progress: PackProgress) => void,
+    options?: EnsureOptions,
   ): Promise<PackProgress>;
   /** Reads a stored JSON file. Rejects if that file is not on the phone. */
   readJson<T>(packId: string, path: string): Promise<T>;
