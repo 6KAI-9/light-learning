@@ -62,6 +62,8 @@ The static app goes on **Vercel or Netlify**. The FastAPI backend goes on **Rend
 
 *Dates superseded by ADR-0014: the provider is picked at P0 on Wed 18 Nov, the freeze is Sun 22 Nov 18:00, and keep-alive runs through Mon 23 Nov, extended to Mon 30 Nov if we advance. The decision stands.*
 
+*Providers chosen 18 Nov: see ADR-0026.*
+
 ## ADR-0008 — Voice in: online only, through a swappable speech-recognition provider interface
 
 Status: Accepted, pending (PoC provider set by the P0 device check) · Date: 2026-11-16 · Source: ROADMAP §6 (Voice in), §10; PRD VIN-1 · **Changes the canvas**
@@ -182,11 +184,25 @@ Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov;
 
 Usage is the constraint. The lead runs on Opus 5.5 at medium effort and compacts after every phase. app, server, core-tools and reviewer run on Sonnet 5.5 at high effort, and research at medium. Haiku is only for mechanical subagent jobs such as link checks and formatting. **At most three teammates run at once:** app, server and core-tools first, then reviewer and research as one goes idle. core-engine stays shut down and is respawned on Opus only for `app/core/` fixes. The lead reviews `app/core/` and privacy changes itself, replacing the separate Fable RC1 review, so that review is less independent than planned. **On Fable:** Fable was requested when core-engine and the contracts-drafter were spawned, but Kaustav reports it was unavailable and that core-engine ran on Opus. The lead couldn't see the agent panel. The contracts-drafter's session reported Fable 5.2 but couldn't confirm it, so neither piece of work should be described as Fable-built. Rejected: **keeping five Opus or Fable teammates running** (it exhausted a usage window in about 21 minutes).
 
+*Slot note, 18 Nov: Kaustav put research in server's slot for tonight, so app, research and core-tools run first and server waits. Reason: the Thu 10:00 and 16:00 data deadlines.*
+
 ## ADR-0025 — PDF quote checks may ignore spacing, and must say so
 
 Status: Accepted · Date: 2026-11-18 · Source: research's handover; `tools/verify_quotes`; PRD ENG-5, DAT-1
 
 Official PDFs exported from Word often extract with broken spacing, such as "school s", so an exact match would reject genuine quotes. For PDF sources only, `tools/verify_quotes` may compare text with all whitespace ignored; words, case and punctuation must still match, and HTML stays strict. Because this is weaker than a word-for-word match, each such result must be marked in `data/drafts/verification.json` so Rishi and Isha check that quote against the PDF by eye. The quote shown to students stays the official wording. Rejected: **fuzzy matching** (it could pass altered words) and **rejecting these PDFs** (most scholarship rules would have no usable source).
+
+## ADR-0026 — Hosting: Vercel, and Render's free plan with keep-alive
+
+Status: Accepted · Date: 2026-11-18 · Source: Kaustav's decision of 18 Nov; ADR-0007; BLOCKERS B-008
+
+The app goes on Vercel. The API stays on Render's free plan, as Kaustav decided. A scheduled GitHub workflow pings `/health` every 10 minutes through Mon 23 Nov, so the service shouldn't sleep before a judge's first request. **Limits:** GitHub runs scheduled workflows only from the default branch, so pings start after the first merge to `main`, and GitHub can delay scheduled runs. If we advance, the end date moves to Mon 30 Nov. Rejected: **an always-on Render plan** (it costs money, and the core student flow needs no server).
+
+## ADR-0027 — Translated "where to go" key and the `release.json` shape
+
+Status: Accepted · Date: 2026-11-18 · Source: app's and core-tools' contract gaps; CONTRACTS §3.1, §4.4; LNG-1
+
+"Where to go" is text a student must understand, but CONTRACTS had no language key for it, so it showed in English everywhere. `opp.<id>.where` now carries it, with `where_text_en` as the English source. `release.json` now has a stated shape, matching the fixture that `tools/release_check` already reads. Rejected: **leaving the sentence in English** (it breaks LNG-1 for students who chose another language).
 
 ---
 

@@ -468,7 +468,7 @@ Machine drafts are written by `tools/draft_translations` to `tools/draft_transla
 | `has_placeholders`, `placeholder_items` | VOI-4, DEM-1 |
 | `fixture` | True only for fixture packs |
 
-`data/packs/release.json` records the frozen release: the data pack's ID and hash, and each shipped language pack's ID and hash. Demo mode and `tools/release_check` compare against it (DEM-1, row 21).
+`data/packs/release.json` records the frozen release: the data pack's ID and hash, and each shipped language pack's ID and hash. Demo mode and `tools/release_check` compare against it (DEM-1, row 21). It is an object with `schema_version` (`1`), `data_pack` (`pack_id`, `content_hash`), `language_packs` (an array of `pack_id`, `content_hash`) and `fixture`, which is `true` only for test packs (ADR-0027).
 
 ### 3.2 Opportunity record
 
@@ -567,6 +567,7 @@ At run time the chain tries device speech, then the clip, then text and pictures
 | `district.<district>.name` | District name in the region picker, in `ui.json` |
 | `common.dont_know`, `common.prefer_not_to_say` | The two standing answers |
 | `opp.<id>.name`, `opp.<id>.explanation` | Opportunity name and explanation |
+| `opp.<id>.where` | The "where to go" sentence, drafted from the opportunity's `where_text_en` (ADR-0027) |
 | `cond.<id>.step` | Gap step |
 | `cond.<id>.unofficial_translation` | Optional. Always shown beside the quote and marked "unofficial translation", never in place of it (ENG-5) |
 | `doc.<id>.name`, `doc.<id>.where` | Document |

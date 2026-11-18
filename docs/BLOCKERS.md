@@ -40,7 +40,7 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Human must:** in Render, choose **New > Blueprint**, select `6KAI-9/light-learning` on branch `integration`, and apply it. Set `ALLOWED_ORIGINS` to the app's deployed origin once it exists. Send the lead the service URL.
 - **Progress, Wed 23:30:** the API is live at `https://light-learning-api-3p53.onrender.com` and `/health` returns 200 after a 24-second cold start. `ALLOWED_ORIGINS` still needs the app's deployed origin.
 - **Decision for Kaustav:** `render.yaml` uses the free plan, which sleeps and can take up to a minute to wake. ADR-0007 allows that only with keep-alive pings through Mon 23 Nov; an always-on plan avoids this but costs money.
-- **Reply:**
+- **Reply:** Kaustav, Wed 18 Nov: keep the free plan, with keep-alive pings through Monday (ADR-0026).
 
 ### B-009 · 2026-11-18 · lead · open: the usage limit can't carry the planned team to RC1
 
