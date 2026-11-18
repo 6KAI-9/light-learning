@@ -76,9 +76,24 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 
 ### Status log (every 3 hours, 5 lines)
 
+**Wed 18 Nov, 18:15 IST**
+1. Phase: §0 finishing; contracts draft is complete and in final revision. Next hard stop: §0 at Wed 19:00, then P0 at Wed 21:00.
+2. Green since the start: `make ci`, `merge-green.sh`, and CI on `integration` at `f9064fe`; `main` is at `fdc1d2f`; e2e confirmed in Chromium.
+3. Risk: a 5-hour usage limit stopped work from about 17:10 to 18:10, so P0 and P1 start with less margin. Running the full team may hit the limit again (PRD Q12).
+4. Humans: Kaustav commits `docs/ROADMAP.md` v5.2, confirms the backup presenter by 22:00 (B-006), and provides hosting access for P0's deployed URLs.
+5. Next: commit the contracts, then spawn core-engine, app, server, reviewer and research; core-tools follows at 21:00.
+
 ---
 
-## contracts-drafter — not spawned (Wed 17:00)
+## contracts-drafter — draft ready for the lead's review (Wed 18 Nov)
+
+- **Phase:** §0 Bootstrap.
+- [x] Spawn check: working directory is this checkout; raw `git commit --dry-run` is blocked by the guard hook.
+- [x] `docs/CONTRACTS.md` drafted: all seven sections, plus open questions for the lead.
+- [ ] Lead review and revisions.
+- [ ] Commit through `scripts/commit-green.sh` after the lead approves.
+- **Next action:** wait for the lead's review comments.
+- **Open blockers:** none. Twenty open questions are in `docs/CONTRACTS.md` §8; the first four affect the demo path or a gate.
 
 ## core-engine — not spawned (Wed 19:00)
 
