@@ -166,6 +166,8 @@ Status: Accepted · Date: 2026-11-18 · Source: app's contract gaps; CONTRACTS �
 
 Four shapes that app, reviewer and core-tools must share are now fixed. `data/packs/index.json` lists every data and language pack and carries each language's spoken name, so the first-run picker can speak a pack it hasn't downloaded. Pack files use named top-level arrays. A district's display name is the language key `district.<district>.name`, so a new district needs no code. `picture_id` points to an app-owned SVG; the pack build fails on an unknown ID, and the app still has a safe fallback. Rejected: **hard-coding district names** (breaks LNG-1) and **silently accepting unknown pictures at build time** (the error would reach a student's screen).
 
+*Clarified on 18 Nov: fixture builds keep the ADR-0022 picture check, using `tests/fixtures/pictures/`.*
+
 ---
 
 ## Dependency log

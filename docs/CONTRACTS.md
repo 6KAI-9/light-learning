@@ -390,7 +390,7 @@ Columns: `link_id`, `opportunity_id`, `step_id`, `title_en`, `url`, `provider`, 
 | `range_min`, `range_max` | For `number_range`. At least one |
 | `interest_tags` | For the interest question only. Official trade or branch names |
 
-**Pictures (ADR-0022).** `picture_id` names an SVG at `app/public/pictures/<picture_id>.svg`, owned by app and cached with the shell. Pictures are simple drawings, never photos of real children. `tools/build_pack` fails on an ID with no such file. If a picture is still missing at run time, the app shows a neutral picture and keeps the written and spoken label.
+**Pictures (ADR-0022).** `picture_id` names an SVG at `app/public/pictures/<picture_id>.svg`, owned by app and cached with the shell. Pictures are simple drawings, never photos of real children. `tools/build_pack` fails on an ID with no such file. The picture folder is a build setting that defaults to `app/public/pictures/`; fixture builds point it at `tests/fixtures/pictures/`, so the check stays on for them too. If a picture is still missing at run time, the app shows a neutral picture and keeps the written and spoken label.
 
 The interest question is the one row with tier 2. "I don't know" and "Prefer not to say" are added by the build, never entered as options.
 
