@@ -390,6 +390,8 @@ Columns: `link_id`, `opportunity_id`, `step_id`, `title_en`, `url`, `provider`, 
 | `range_min`, `range_max` | For `number_range`. At least one |
 | `interest_tags` | For the interest question only. Official trade or branch names |
 
+**Pictures (ADR-0022).** `picture_id` names an SVG at `app/public/pictures/<picture_id>.svg`, owned by app and cached with the shell. Pictures are simple drawings, never photos of real children. `tools/build_pack` fails on an ID with no such file. If a picture is still missing at run time, the app shows a neutral picture and keeps the written and spoken label.
+
 The interest question is the one row with tier 2. "I don't know" and "Prefer not to say" are added by the build, never entered as options.
 
 #### 2.2.8 `personas`, `persona_answers`, `persona_expected` (DAT-5, ROADMAP §8.5)
@@ -438,6 +440,18 @@ Machine drafts are written by `tools/draft_translations` to `tools/draft_transla
 | `opportunities.json` | Verified opportunities only (§3.2) |
 | `questions.json` | Questions with options, tiers, classes, dependencies |
 | `personas.json` | Personas with answers and hand-worked expected results, for the persona runner and preflight |
+
+**Top-level JSON (ADR-0022).** `opportunities.json` is an object with `opportunities`, `questions.json` with `questions`, and `personas.json` with `personas`. Each holds an array.
+
+**`data/packs/index.json` (ADR-0022).**
+
+| Field | Contents |
+|---|---|
+| `schema_version` | `1` |
+| `data_packs` | Each with `pack_id`, `district`, `version`, `content_hash`, `fixture` |
+| `language_packs` | Each with `pack_id`, `language`, `version`, `native_name`, `speech_lang`, `name_spoken`, `bundled`, `review_status`, `data_packs`, `content_hash`, `fixture` |
+
+`name_spoken` is the full `spoken_text` of the pack's `name_item`, so the picker can speak a language's name before that pack is downloaded (LNG-3).
 
 ### 3.1 Manifest
 
@@ -503,6 +517,8 @@ Ordinary documents do not set it, and a `has_document` condition on an ordinary 
 | `district-<district>.json` | Explanations, gap steps, documents, pathway steps, for that district's pack |
 | `audio/<key-hash>.<ext>` | Pre-rendered clips, if any. One file per item, never a bundle (PRD §7) |
 
+`ui.json` and `district-<district>.json` are objects with `items`, an array of §4.2 items (ADR-0022).
+
 ### 4.1 Manifest
 
 | Field | Meaning |
@@ -548,6 +564,7 @@ At run time the chain tries device speech, then the clip, then text and pictures
 | Key | Item |
 |---|---|
 | `ui.<name>`, `prompt.<question_id>`, `option.<option_id>` | Interface, question and option text |
+| `district.<district>.name` | District name in the region picker, in `ui.json` |
 | `common.dont_know`, `common.prefer_not_to_say` | The two standing answers |
 | `opp.<id>.name`, `opp.<id>.explanation` | Opportunity name and explanation |
 | `cond.<id>.step` | Gap step |

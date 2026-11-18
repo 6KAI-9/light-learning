@@ -160,6 +160,12 @@ Status: Accepted · Date: 2026-11-18 · Source: server's request; ADR-0012; CONT
 
 API tests must exercise real PostgreSQL (the unit under test is never mocked), but this machine has no PostgreSQL, working Docker or root access for agents. `pixeltable-pgserver`, a dev-only package from the Pixeltable project, starts a real PostgreSQL 16 for `tests/api/`, including in `scripts/commit-green.sh` checkouts, and `TEST_DATABASE_URL` can override it. It never ships in the server. `/health` returns `pack_id` and `pack_hash` as `null` until a data pack is deployed, so P0 can deploy without inventing values. Rejected: **a CI-only PostgreSQL service** (teammates couldn't run database tests locally) and **SQLite in tests** (it wouldn't prove PostgreSQL behaviour).
 
+## ADR-0022 — Pack index, file shapes, district names and pictures
+
+Status: Accepted · Date: 2026-11-18 · Source: app's contract gaps; CONTRACTS §2.2.7, §3, §4; PRD INT-1, LNG-1, LNG-3
+
+Four shapes that app, reviewer and core-tools must share are now fixed. `data/packs/index.json` lists every data and language pack and carries each language's spoken name, so the first-run picker can speak a pack it hasn't downloaded. Pack files use named top-level arrays. A district's display name is the language key `district.<district>.name`, so a new district needs no code. `picture_id` points to an app-owned SVG; the pack build fails on an unknown ID, and the app still has a safe fallback. Rejected: **hard-coding district names** (breaks LNG-1) and **silently accepting unknown pictures at build time** (the error would reach a student's screen).
+
 ---
 
 ## Dependency log
