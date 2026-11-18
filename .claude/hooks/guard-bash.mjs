@@ -18,7 +18,7 @@ const GIT_WHY =
   'Raw git commit and git push are blocked (ADR-0017). After a green task run: scripts/commit-green.sh ' +
   '--role <role> -m "<type>: <summary>" --verify "<runner> <tests>" -- <explicit paths>';
 const FORCE_WHY = 'Force-push is forbidden for every agent (ROADMAP §1.1, ADR-0017).';
-const MAIN_WHY = 'No agent pushes to main. Kaustav merges integration into main at the slots (ADR-0017).';
+const MAIN_WHY = 'Only scripts/merge-green.sh pushes to main, and only the lead runs it (ADR-0018).';
 
 function readInput() {
   try {
@@ -43,9 +43,15 @@ const DEPLOY_TOOL =
 if (GIT_WRITE_TOOL.test(tool)) block(GIT_WHY);
 if (DEPLOY_TOOL.test(tool) && now >= FREEZE) block(FREEZE_WHY);
 
-// True only for one plain call of the script: no chaining, redirection, substitution or
-// environment prefix, so nothing else can ride along. Its quoted message may mention git.
-function isCommitGreenCall(text) {
+// Merging to main is the lead's job (ADR-0018). Hook input for a subagent or teammate names it.
+const isTeammate = Boolean(input?.agent_id || input?.agent_type || input?.teammate_name);
+if (tool === 'Bash' && isTeammate && /(?:^|[\s;&|()`$'"{/\\])merge-green\.sh\b/.test(command)) {
+  block('Only the lead runs scripts/merge-green.sh (ADR-0018). Message the lead that your task is green.');
+}
+
+// True only for one plain call of a green script: no chaining, redirection, substitution or
+// environment prefix, so nothing else can ride along. A quoted message may mention git.
+function isGreenScriptCall(text) {
   const trimmed = text.trim();
   let quote = '';
   let first = '';
@@ -67,9 +73,11 @@ function isCommitGreenCall(text) {
   }
   if (quote) return false;
   const root = process.env.CLAUDE_PROJECT_DIR;
-  return ['scripts/commit-green.sh', './scripts/commit-green.sh', ...(root ? [`${root}/scripts/commit-green.sh`] : [])].includes(first);
+  return ['commit-green.sh', 'merge-green.sh'].some((name) =>
+    [`scripts/${name}`, `./scripts/${name}`, ...(root ? [`${root}/scripts/${name}`] : [])].includes(first),
+  );
 }
-if (tool === 'Bash' && isCommitGreenCall(command)) process.exit(0);
+if (tool === 'Bash' && isGreenScriptCall(command)) process.exit(0);
 
 // Start of a (sub)command or of a path to it, incl. sh -c '…', $(…), /usr/bin/git and \git.
 const START = String.raw`(?:^|[\s;&|()\x60$'"{/\\])`;

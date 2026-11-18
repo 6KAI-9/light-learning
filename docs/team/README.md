@@ -10,6 +10,7 @@ Teammates load `CLAUDE.md`, skills and MCP servers, but **not the lead's convers
 | [server](server.md) | **Opus 5.5** | Wed 19:00 | — | `server/`, `tests/api/` |
 | [reviewer](reviewer.md) | **Opus 5.5** | Wed 19:00 | — | `tests/e2e/`, `tests/acceptance/`, `tests/fixtures/`, `docs/reviews/` |
 | [core-tools](core-tools.md) | **Opus 5.5** | Wed 21:00 | first in the usage-limit order (§1.6) | `tools/`, `tests/data/pack/`, `data/packs/`; `app/core/` fixes after core-engine shuts down |
+| [research](research.md) | **Opus 5.5** | Wed 19:00 | after the 10 opportunities are drafted | `tools/verify_quotes/`, `data/drafts/` |
 
 **How the lead spawns one:** "Spawn a teammate named `<role>` on model `<model>`. Its spawn prompt is everything under `## Prompt` in `docs/team/<role>.md`, verbatim." Use the model names **exactly as Kaustav's `/model` list shows them**. "Opus 5.5" matches it. **Confirm "Fable 5.2" against `/model` before the 17:00 spawn**, and fix both Fable files if the list shows another name.
 

@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const ROLES = ['lead', 'contracts-drafter', 'core-engine', 'core-tools', 'app', 'server', 'reviewer'];
+export const ROLES = ['lead', 'contracts-drafter', 'core-engine', 'core-tools', 'app', 'server', 'reviewer', 'research'];
 
 export function parseOwnership(markdown) {
   const section = markdown.split(/^## Ownership/m)[1]?.split(/^\*\*Entry points|^## /m)[0] ?? '';

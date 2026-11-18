@@ -276,6 +276,8 @@ describe('ownership comes from the CLAUDE.md table', () => {
     ['tests/e2e/offline.spec.ts', 'reviewer'],
     ['tests/acceptance/row4.test.ts', 'reviewer'],
     ['docs/reviews/t1.md', 'reviewer'],
+    ['tools/verify_quotes/__main__.py', 'research'],
+    ['data/drafts/opportunities.csv', 'research'],
     ['docs/CONTRACTS.md', 'contracts-drafter'],
     ['docs/CONTRACTS.md', 'lead'],
     ['docs/STATE.md', 'lead'],
@@ -299,6 +301,8 @@ describe('ownership comes from the CLAUDE.md table', () => {
     ['docs/STATE.md', 'app'],
     ['tests/tooling/hooks.test.ts', 'reviewer'],
     ['app/nested/vite.config.ts', 'lead'],
+    ['tools/verify_quotes/__main__.py', 'core-tools'],
+    ['data/sheets/opportunities.csv', 'research'],
   ])('%s does not belong to %s', (file, role) => {
     expect(rolesFor(file, rows)).not.toContain(role);
   });

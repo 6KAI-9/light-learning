@@ -134,6 +134,20 @@ Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov;
 
 Kaustav running every commit is a bottleneck in a 51-hour build. Agents now commit after every green task through one script, which refuses `main` and any branch but `integration`; takes only explicit paths the caller owns in the committed `CLAUDE.md` table; verifies `HEAD` plus exactly those paths in a throwaway checkout, running the task's tests, lint and typecheck; commits only if all pass; and pushes `origin integration` without forcing. The clean checkout means a teammate's half-written file can neither fail a commit nor enter it, and a lock stops two commits overlapping. Raw `git commit`, `git push`, force-push and any push to `main` stay blocked in `guard-bash.mjs`, which lets through only a single plain call of the script. **Kaustav merges `integration` into `main` at 13:00, 18:00 and 22:00 once CI is green**, and still makes the §0 bootstrap commits and commits the files with no agent owner. **Known limit:** `--role` is declared by the caller, and the guard can't stop an agent that edits the script or runs git from another program. The controls are the spawn prompts, the Task-Role trailer, the reviewer, CI and Kaustav's merge gate. Rejected: **keeping human-run commits** (too slow), **letting agents use raw git** (no ownership or test check), and **running checks in the shared checkout** (other teammates' unfinished files would cause false failures).
 
+*Merge rule superseded by ADR-0018: the lead merges to `main` through `scripts/merge-green.sh`. The commit rule stands.*
+
+## ADR-0018 — The lead merges to `main` through `scripts/merge-green.sh`
+
+Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov; ROADMAP §1.6 · **Supersedes the merge rule in ADR-0017**
+
+Merging by hand at every slot would stall an autonomous run, so one script now pushes `origin/integration` to `main`. It acts only if (a) the latest `ci` run on `integration` completed successfully on exactly the commit being merged and (b) a phase gate passed on a commit `main` doesn't contain yet. `--gate pN` runs `make gate-pN` in a clean checkout of that commit and records the pass in `.git/gate-passes.log`, so teammates' unfinished files can't change the result, and a gate run in the shared checkout doesn't count. **p9 doesn't count, because it passes when there are no Citi tests.** The push is fast-forward only. `guard-bash.mjs` keeps raw pushes to `main` blocked and refuses the script for any call that identifies itself as a subagent or teammate. **Known limits:** the ledger is a local file, and the hook can only recognise a teammate if Claude Code names one in its input; GitHub branch protection is still off (B-002). A gate proves the machine rows only: phone checks and the `pN-green` tag still follow ROADMAP §1.3. Rejected: **merging on CI alone** (CI passes with nothing built) and **trusting gates run in the shared checkout**.
+
+## ADR-0019 — A research teammate drafts the data; people still verify it
+
+Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov; ROADMAP §1.1, §8; PRD DAT-1
+
+The data-sheet template and opportunity research move from Kaustav and the data team's first pass to a new Opus teammate, `research`, which owns `tools/verify_quotes/` and `data/drafts/`. The tool fetches each official source and proves the quoted sentence is on it word for word. **This doesn't replace double-entry verification.** DAT-1 requires two checkers' initials, and §1.1 says agent output never counts as a human check, so `research` always leaves initials blank, and Rishi and Isha check each row before it enters `data/sheets/`. Without their initials `tools/build_pack` drops the row. Rejected: **letting the teammate write `data/sheets/` or supply initials** (it would break DAT-1 and could put a wrong rule in front of a student).
+
 ---
 
 ## Dependency log

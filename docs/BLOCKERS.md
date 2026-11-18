@@ -63,4 +63,4 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Fixes tried:** none. It needs root, which an agent shouldn't have.
 - **Human must:** in `~/light-learning`, run `sudo npx --no-install playwright install-deps chromium` (in Claude Code: `! sudo npx --no-install playwright install-deps chromium`). It needs your sudo password. Then `make e2e` should start the browser. **Needed before P0 (Wed 18, 19:00).**
 - **Reply:**
-- **Resolved Wed 18 Nov, 16:45 IST:** Kaustav installed the libraries. Chromium 156 launches and loads the production build on a phone-sized screen with no page errors. No e2e spec exists yet, so `make e2e` still runs 0 tests.
+- **Resolved Wed 18 Nov, 16:45 IST:** Kaustav installed the libraries. Chromium 156 launches and loads the production build on a phone-sized screen with no page errors. A throwaway spec then passed through the project's real Playwright config (production build, `vite preview`, phone project), so e2e runs. The repo itself has no e2e spec yet.

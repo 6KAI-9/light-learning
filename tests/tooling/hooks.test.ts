@@ -101,6 +101,31 @@ describe('guard-bash: agents commit only through scripts/commit-green.sh (ADR-00
   });
 });
 
+describe('guard-bash: only scripts/merge-green.sh reaches main, and only for the lead (ADR-0018)', () => {
+  const asTool = (command: string, extra: Record<string, string> = {}) =>
+    hook(GUARD, { tool_name: 'Bash', tool_input: { command }, ...extra }, { CLAUDE_PROJECT_DIR: process.cwd() }).code;
+
+  test.each(['scripts/merge-green.sh', 'scripts/merge-green.sh --gate p1', './scripts/merge-green.sh --gate p10', `${process.cwd()}/scripts/merge-green.sh`])('the lead may run: %s', (cmd) => {
+    expect(asTool(cmd)).toBe(0);
+  });
+
+  test.each(['scripts/merge-green.sh --gate p1; git push origin main', 'scripts/merge-green.sh && git push origin integration:main', 'git push origin origin/integration:main', 'git push origin integration:refs/heads/main'])(
+    'still blocks: %s',
+    (cmd) => {
+      expect(asTool(cmd)).toBe(2);
+    },
+  );
+
+  test.each<Record<string, string>>([{ agent_id: 'a1' }, { agent_type: 'general-purpose' }, { teammate_name: 'app' }])('a teammate may not run it: %o', (extra) => {
+    expect(asTool('scripts/merge-green.sh --gate p1', extra)).toBe(2);
+    expect(asTool('bash scripts/merge-green.sh', extra)).toBe(2);
+  });
+
+  test('a teammate may still run commit-green', () => {
+    expect(asTool('scripts/commit-green.sh --role app -m "feat: x" --verify "docs a.md" -- a.md', { agent_id: 'a1' })).toBe(0);
+  });
+});
+
 describe('guard-bash: never delete tests', () => {
   test.each(['rm app/core/engine/status.test.ts', 'rm -rf tests/e2e', 'rm tests/api/test_sync.py', 'git rm tests/e2e/a.spec.ts', 'find tests -name "*.ts" -delete'])(
     'blocks: %s',

@@ -1,8 +1,8 @@
 # STATE — the ledger and the handover between work blocks
 
-**Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and Kaustav merges `integration` into `main` at the slots (ADR-0017).
+**Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and the lead merges to `main` through `scripts/merge-green.sh` (ADR-0017, ADR-0018).
 
-**Now:** Wed 18 Nov 2026, ~16:50 IST · **Plan:** ROADMAP v5.1, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
+**Now:** Wed 18 Nov 2026, ~17:00 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
 
 ---
 
@@ -63,16 +63,18 @@
 | Document checks | 163 weekday and date pairs correct; template totals 10:00; §0 to RC1 is 51 hours; hard stops in dependency order; all tables well formed; no phone number or email address in the docs |
 | GitHub CI | `integration` green at `fdc1d2f`, which Kaustav merged to `main`. Check the latest `integration` run before each merge |
 
-**Next actions, in order (Kaustav)**
-1. **By 17:00:** contact the mentor, because Citi's mentorship window closes today (ROADMAP §18). Send Citi the one follow-up in §18. Check the usage plan (PRD Q12).
-2. **17:00:** confirm "Fable 5.2" in `/model` and spawn the contracts-drafter from `docs/team/contracts-drafter.md`.
-3. **By 19:00:** ship the data-sheet template. **By 22:00:** confirm the backup presenter (B-006) and name the Hindi reviewer.
+**Next actions**
+- **Lead:** spawn the contracts-drafter, review and approve `docs/CONTRACTS.md`, then spawn core-engine, app, server, reviewer and research, and core-tools at the P0 stop. Run §15 to each hard stop and merge at the slots.
+- **Kaustav:** commit `docs/ROADMAP.md` (v5.2, which no agent may commit); mentor and Citi contact; phone checks; confirm the backup presenter by 22:00 (B-006).
+- **Rishi and Isha:** verify drafted rows in `data/drafts/` and add initials as they enter `data/sheets/`.
 
 **Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-006 (who presents on Mon 23).
 
-### Commits and merges (ADR-0017)
+### Commits and merges (ADR-0017, ADR-0018)
 
-Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin integration`. At 13:00, 18:00 and 22:00, once CI on `integration` is green, Kaustav runs `git fetch origin && git push origin origin/integration:main`. That leaves the shared checkout on `integration`.
+Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin integration`. At 13:00, 18:00 and 22:00 the lead runs `scripts/merge-green.sh --gate pN`.
+
+### Status log (every 3 hours, 5 lines)
 
 ---
 
@@ -87,6 +89,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 ## server — not spawned (Wed 19:00)
 
 ## reviewer — not spawned (Wed 19:00)
+
+## research — not spawned (Wed 19:00)
 
 ---
 
@@ -121,7 +125,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 | Mentor contacted (the window closes today) | Kaustav | Wed 17:00 | not recorded |
 | Citi follow-up: PRD Q1, Q13, Q14, Q15 | Kaustav | Wed 17:00 | late-slot request sent; the rest not recorded |
 | Usage plan checked (PRD Q12) | Kaustav | Wed 17:00 | not started |
-| Data-sheet template | Kaustav (columns from CONTRACTS.md) | Wed 19:00 | not started |
+| Data-sheet template | research teammate (columns from CONTRACTS.md) | Wed 19:00 | not started |
 | Vedhesh's role (PRD Q11) | Kaustav | Wed 21:00 | not started |
 | Backup presenter confirmed (B-006) | Kaustav | Wed 22:00 | proposed: Isha Ukey, then Rishi Vivek Choudhary |
 | Hindi reviewer named; Telugu facilitator found (PRD Q2) | Kaustav; Sowmiya | Wed 22:00 | not started |
