@@ -85,21 +85,31 @@ for f in "${files[@]}"; do
   if [ "${seen[$f]}" = deleted ]; then rm -f "$tree/$f"; else copy "$f" || refuse "couldn't copy $f."; fi
 done
 
-# Tests the reviewer hasn't committed yet: the named ones and their support files are
-# used for checking only. They never enter this commit.
+# Tests the reviewer hasn't committed yet: a test named by --verify, plus support files from
+# its own folder and tests/fixtures, are used for checking only. They never enter this commit,
+# and uncommitted files in any other test folder stay out of the checkout.
 named=()
 for line in "${verify[@]}"; do
   read -ra words <<<"$line"
   for arg in "${words[@]:1}"; do arg="${arg%%::*}"; named+=("${arg%%:[0-9]*}"); done
 done
 is_named() { local n; for n in "${named[@]}"; do [[ "$1" == "$n" || "$1" == "${n%/}/"* ]] && return 0; done; return 1; }
-while IFS= read -r -d '' f; do
-  [[ -z "${commit_set[$f]:-}" && -f "$f" ]] || continue
-  case "$(basename "$f")" in
-    *.test.* | *.spec.* | test_*.py) is_named "$f" || continue ;;
-  esac
+test_folder() { local a b _; IFS=/ read -r a b _ <<<"$1"; echo "$a/$b"; }
+is_test() { case "$(basename "$1")" in *.test.* | *.spec.* | test_*.py) return 0 ;; *) return 1 ;; esac; }
+pending=()
+mapfile -d '' pending < <(git ls-files --modified --others --exclude-standard -z -- tests)
+declare -A support=()
+for f in "${pending[@]}"; do
+  [[ -z "${commit_set[$f]:-}" && -f "$f" ]] && is_test "$f" && is_named "$f" || continue
   copy "$f"
-done < <(git ls-files --modified --others --exclude-standard -z -- tests)
+  support["$(test_folder "$f")"]=1
+  support[tests/fixtures]=1
+done
+for f in "${pending[@]}"; do
+  [[ -z "${commit_set[$f]:-}" && -f "$f" ]] || continue
+  is_test "$f" && continue
+  [ -n "${support[$(test_folder "$f")]:-}" ] && copy "$f"
+done
 
 [ -e node_modules ] && ln -s "$ROOT/node_modules" "$tree/node_modules"
 touch .e2e.lock && ln -sf "$ROOT/.e2e.lock" "$tree/.e2e.lock"

@@ -240,6 +240,27 @@ describe('commits only when everything passes', () => {
     expect(p.git('status', '--porcelain').stdout).toContain('?? tests/');
   }, SLOW);
 
+  test("a teammate's unfinished test support file can't fail an unrelated commit", () => {
+    const p = project();
+    p.write('tests/api/conftest.ts', "export const broken: number = 'not yet';\n");
+    p.write('app/core/ready.ts', 'export const ready = 1;\n');
+    const r = p.green('core-engine', 'app/core/ready.ts');
+    expect(r.out).toContain('pushed');
+    expect(r.code).toBe(0);
+    expect(p.git('status', '--porcelain').stdout).toContain('?? tests/');
+  }, SLOW);
+
+  test('a named uncommitted test still gets support files from its own folder', () => {
+    const p = project();
+    p.write('tests/acceptance/helper.ts', 'export const expected = 1;\n');
+    p.write('tests/acceptance/ready.test.ts', "import { expect, test } from 'vitest';\nimport { expected } from './helper';\nimport { ready } from '../../app/core/ready';\ntest('ready', () => expect(ready).toBe(expected));\n");
+    p.write('app/core/ready.ts', 'export const ready = 1;\n');
+    const r = p.run('--role', 'core-engine', '-m', 'feat: ready', '--verify', 'vitest tests/acceptance/ready.test.ts', '--', 'app/core/ready.ts');
+    expect(r.out).toContain('pushed');
+    expect(r.code).toBe(0);
+    expect(p.git('show', '--name-only', '--format=', 'HEAD').stdout).toBe('app/core/ready.ts');
+  }, SLOW);
+
   test('a rejected push reports failure and never forces', () => {
     const p = project();
     const clone = `${p.work}-other`;
