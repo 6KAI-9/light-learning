@@ -182,6 +182,12 @@ Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov;
 
 Usage is the constraint. The lead runs on Opus 5.5 at medium effort and compacts after every phase. app, server, core-tools and reviewer run on Sonnet 5.5 at high effort, and research at medium. Haiku is only for mechanical subagent jobs such as link checks and formatting. **At most three teammates run at once:** app, server and core-tools first, then reviewer and research as one goes idle. core-engine stays shut down and is respawned on Opus only for `app/core/` fixes. The lead reviews `app/core/` and privacy changes itself, replacing the separate Fable RC1 review, so that review is less independent than planned. **On Fable:** Fable was requested when core-engine and the contracts-drafter were spawned, but Kaustav reports it was unavailable and that core-engine ran on Opus. The lead couldn't see the agent panel. The contracts-drafter's session reported Fable 5.2 but couldn't confirm it, so neither piece of work should be described as Fable-built. Rejected: **keeping five Opus or Fable teammates running** (it exhausted a usage window in about 21 minutes).
 
+## ADR-0025 — PDF quote checks may ignore spacing, and must say so
+
+Status: Accepted · Date: 2026-11-18 · Source: research's handover; `tools/verify_quotes`; PRD ENG-5, DAT-1
+
+Official PDFs exported from Word often extract with broken spacing, such as "school s", so an exact match would reject genuine quotes. For PDF sources only, `tools/verify_quotes` may compare text with all whitespace ignored; words, case and punctuation must still match, and HTML stays strict. Because this is weaker than a word-for-word match, each such result must be marked in `data/drafts/verification.json` so Rishi and Isha check that quote against the PDF by eye. The quote shown to students stays the official wording. Rejected: **fuzzy matching** (it could pass altered words) and **rejecting these PDFs** (most scholarship rules would have no usable source).
+
 ---
 
 ## Dependency log

@@ -123,7 +123,16 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Next action:** rerun `tests/data/personas/` when the data team's personas land in a built pack (6 by Thu 10:00, 10 by Thu 22:00). The runner picks up `data/packs/` by itself. Any mismatch goes back to the data team and the lead; expected values are never copied from the engine.
 - **Human check still needed:** time vault unlock on the test phone (ADR-0020, P2).
 
-## core-tools — not spawned (Wed 21:00)
+## core-tools — stopped for respawn on Sonnet (ADR-0024), Wed 18 Nov
+
+- **Phase:** P1. Task 1 (`tools/build_pack`) is committed but not finished.
+- [x] `tools/build_pack`, commit `9479cc6`. Verified by `pytest tests/data/pack/test_build_pack_variants.py tests/data/pack/test_build_pack_rules.py`, which cover all 22 reviewer sheet variants. With no CSVs in `data/sheets/` it prints that no pack was built and exits 0.
+- [ ] `tests/data/pack/test_build_pack_output.py` is **uncommitted and has 1 failing case**: `test_row_8_a_valid_sheet_builds_the_specified_pack[opportunities.json]`. Every other test in that file passed. It holds the row 11 and row 15 pytest tests, so those are not committed yet.
+- **Cause of the failure:** the fixture pack's first condition of `opp_fixture_d` has `spoken_without_numbers_en` "You can apply when you turn old enough.", but `tests/fixtures/sheets/base/` has no cell holding it. The `conditions` tab has no such column; CONTRACTS §2.2.9 puts it in the `strings` tab, and the base sheet has no `strings.csv`. The build writes `null`.
+- **Not run:** `make pack`, `make gate-p1`, and the persona runner on a pack built by this tool.
+- **Open for the lead:** (1) where `spoken_without_numbers_en` comes from, see the next action. (2) `tests/fixtures/pictures/` doesn't exist, so the tests generate pictures in a temp folder. (3) `app/public/pictures/` doesn't exist, so a real build fails on every `picture_id` until app ships the SVGs.
+- **Build rules the contract doesn't state, for review:** a district-scoped row for another district fails the build; a `learning_links` row needs `step_id`; a `has_document` condition needs its document listed for that opportunity; a choice value must be one of the question's option values; a persona with `prefer_not_to_say` on a non-sensitive field fails.
+- **Next action:** get the lead's answer on `spoken_without_numbers_en`. The likely fix: `tools/build_pack` reads an optional `strings.csv` and fills the field from the `cond.<id>.step` row, and the reviewer adds that row to the base fixture sheet. Then run `uv run --locked pytest tests/data/pack`, commit `tests/data/pack/test_build_pack_output.py` with `--verify "pytest tests/data/pack/test_build_pack_output.py"`, run `make pack` and `make gate-p1`. Do not drop the field from the comparison to get it green. After that: `tools/completeness_report`, `tools/release_check`, `tools/draft_translations`.
 
 ## app — P0 in progress (Wed 18 Nov, ~18:35 IST)
 
@@ -161,17 +170,37 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Next action:** write the P2 end-to-end specs against the student screens.
 - **Open blockers:** none of mine. Raised with the lead: ADR-0022's `picture_id` check would fail `tests/fixtures/sheets/base`, whose picture IDs are fake.
 
-## research — drafting opportunities (Wed 18 Nov)
+## research — shut down Wed 18 Nov for the model change (ADR-0024); respawn from this section
 
 - **Phase:** P1 data, feeding DAT-4 (10 verified opportunities) and PRD Q6, Q7.
-- [x] Data-sheet template and guide in `data/drafts/template/`: `30fb66d`.
-- [x] `tools/verify_quotes` (HTML and plain text; host allowlist; report in `data/drafts/verification.json`): `016d731`.
-- [ ] 6 draft opportunities by Thu 10:00.
-- [ ] 10 draft opportunities and the demo-date timing list by Thu 16:00.
-- **Last green task:** "feat: add verify_quotes source quote checker" (`Verify: pytest tools/verify_quotes` passed).
-- **Next action:** read official sources and draft the first batch in `data/drafts/`, initials blank.
-- **Open blockers:** PDF sources can't be verified until the lead adds `pypdf` (requested Wed evening). The tool fails them with a clear reason.
-- **Known limit of the tool:** it proves the words are on the page. It can't tell whether a quote is a whole sentence or whether it supports the rule, so Rishi and Isha still check both.
+- [x] Data-sheet template and guide in `data/drafts/template/`: `30fb66d`, `picture_id` rule added in `63c6eef`.
+- [x] `tools/verify_quotes` (HTML, plain text, PDF; host allowlist; report in `data/drafts/verification.json`): `016d731`, `d9f662b`, `e1f12b4`.
+- [ ] 6 draft opportunities by Thu 10:00. **No draft rows exist yet.**
+- [ ] 10 draft opportunities and the demo-date timing list by Thu 16:00. **Not started.**
+- **Last green task:** "docs: add picture_id rule to the data-sheet guide" (`Verify: pytest tools/verify_quotes/test_template.py`, `docs data/drafts/template/GUIDE.md`).
+- **Open decision for the lead (blocks drafting from PDFs):** `e1f12b4` compares PDF quotes with all whitespace ignored, because Word-exported PDFs extract as "school s" and "Government - aided". Only whitespace is ignored, and HTML stays strict, but it landed before the lead's instruction not to loosen the match. If the lead rejects it, set `ignore_spacing` to false in `SourceReader._load` (`tools/verify_quotes/checks.py`) and update the tests that cover it. Most scholarship rules below then fail verification and need another source.
+- **Known limit of the tool:** it proves the words are on the page. It can't tell whether a quote is a whole sentence or supports the rule, so Rishi and Isha still check both.
+
+**Exact next step:** get the lead's answer on `e1f12b4`. Then add `cets.apsche.ap.gov.in`, `itiadmissions.ap.gov.in` and `polycet.ap.gov.in` to `tools/verify_quotes/hosts.py` with a test, and draft batch 1 in `data/drafts/batch1/`, one CSV per tab, initials blank, `date_checked` set to the day you re-read the source. Suggested first six: Pragati Diploma, Pragati Degree, PM-USP CSSS, NMMSS, AP EAPCET, one ITI or Saksham row. Run `uv run --locked python -m tools.verify_quotes data/drafts/batch1/*.csv`, drop any row that fails, and tell the lead which and why.
+
+**Source notes from 18 Nov. Leads only: nothing here has been drafted, verified or checked by a person. Re-read each source before quoting it.**
+
+| Topic | Official source | What was found |
+|---|---|---|
+| Application windows | `https://scholarships.gov.in/All-Scholarships` (clean HTML; quote the scheme name with its dates) | Until 30-11-2026: Pragati, Saksham and Swanath (degree and diploma, from 01-06-2026), PM-USP CSSS (from 02-06-2026), Post Matric Disabilities (from 25-07-2026), PM YASASVI Schools (from 22-10-2026). Closed: NMMSS (01-06-2026 to 15-11-2026), Pre Matric Disabilities (25-07-2026 to 31-10-2026). The same page links each scheme's guideline and FAQ |
+| One scholarship rule | `https://scholarships.gov.in/officer-announcements`; AICTE corrigendum of 18.08.2026 (OCR text, linked from the AICTE Pragati page) | A student may hold one merit-based and one or more welfare-based scholarships. **Don't use the older "no other scholarship" wording** in the Pragati FAQ or guideline clause 11(6) |
+| Pragati | `https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf` (diploma), `AICTE_2010_G.pdf` (degree), `AICTE_2011_F.pdf` (FAQ, documents list at Q22) | Guidelines are dated July 2020 and the corrigendum keeps other conditions in force. AICTE hosts its own copies, which I fetched but did not compare |
+| Saksham, Swanath | `AICTE_2012_G`, `AICTE_2013_G`, `AICTE_3038_G`, `AICTE_3039_G` in the same folder | Fetched, not read |
+| PM-USP CSSS | `https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf`, FAQ `FAQ_DOHE_CSSS.pdf` | Guideline read and clean. Its fee-waiver and reimbursement exclusion matters for AP students |
+| NMMSS | `https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf` | Clean text. `NMMSSGuidelines.pdf` is OCR with errors such as "Govemment", and its stated approval runs to 2025-26. The selection-test rule still needs a clean source. NSP's linked `public/FAQ/NMSSS_FAQ.pdf` fails in pypdf |
+| PM YASASVI Schools | `https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf` | OCR text, and only for listed Top Class Schools |
+| AP EAPCET (Class 12) | `https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf` | 2026 dates are last cycle: applications from 04-02-2026, last date with the highest late fee 10-04-2026. Eligibility section not read yet. ECET booklet (`/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf`) fetched, not read |
+| AP ITI | `https://itiadmissions.ap.gov.in/iti/` | States Phase 7 ran 13-10-2026 to 15-10-2026. `itilist.jsp` and `trade_display1.jsp` not read. Eligibility source not found yet |
+| AP POLYCET | `https://polycet.ap.gov.in/DefaultPage.aspx` | Fetched, not read. `polycetap.ap.gov.in` returned 503. `polycetap.nic.in` and `iti.ap.gov.in` did not resolve from this machine |
+| NAPS | `https://www.msde.gov.in/static/uploads/2024/04/Guidelines-for-NAPS.pdf` | Fetched, not read. `apprenticeshipindia.gov.in` returns no text without JavaScript, so no Guntur listing has been confirmed |
+| PM Internship | `https://pminternship.mca.gov.in/` | Home page is JavaScript-only. `/login/` has text but no eligibility rules |
+
+**Gaps to raise when drafting:** `conditions` rows need question fields, and `questions` needs a `picture_id` that exists in `app/public/pictures/`, so agree the new fields with the lead first. Income answer bands should break exactly at the limits in the rules, or those students get Need info.
 
 ---
 
