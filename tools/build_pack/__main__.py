@@ -1,0 +1,76 @@
+"""Command line: `uv run --locked python -m tools.build_pack`. Prints for the data team."""
+
+import argparse
+import sys
+from pathlib import Path
+
+from tools.build_pack.build import BuildResult, Settings, build_pack
+from tools.build_pack.report import BuildFailed
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_OUT = ROOT / "data" / "packs"
+
+
+def _arguments(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build a data pack from the exported sheet.")
+    parser.add_argument("--sheets", type=Path, default=ROOT / "data" / "sheets")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--pictures", type=Path, default=ROOT / "app" / "public" / "pictures")
+    parser.add_argument("--district", default="guntur")
+    parser.add_argument("--version", type=int, default=1)
+    parser.add_argument("--fixture", action="store_true", help="mark the pack as test content")
+    return parser.parse_args(argv)
+
+
+def _print_result(result: BuildResult) -> None:
+    print(f"Built {result.pack_id}: {result.opportunity_count} verified opportunities.")
+    print(f"Content hash: {result.content_hash}")
+    share = round(result.sensitive_share * 100)
+    print(
+        f"Sensitive flag: {result.sensitive_count} of {result.opportunity_count} "
+        f"opportunities ({share}%)."
+    )
+    coverage = ", ".join(f"{stage} {count}" for stage, count in result.stage_coverage.items())
+    print(f"Stage coverage: {coverage}.")
+    if result.excluded:
+        print(f"Left out, {len(result.excluded)} opportunities (fewer rather than wrong):")
+        for item in result.excluded:
+            print(f"  {item['opportunity_id']}: {item['reason']}")
+    if result.dropped_links:
+        print(f"Left out, {len(result.dropped_links)} learning links:")
+        for item in result.dropped_links:
+            print(f"  {item['link_id']}: {item['reason']}")
+    for warning in result.warnings:
+        print(f"Warning: {warning}")
+    print("Next: `make pack` runs every test persona through the engine.")
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _arguments(argv)
+    if args.fixture and args.out.resolve() == DEFAULT_OUT.resolve():
+        print("A fixture build never goes in data/packs. Choose another folder with --out.")
+        return 1
+    settings = Settings(
+        sheets_dir=args.sheets,
+        out_dir=args.out,
+        pictures_dir=args.pictures,
+        district=args.district,
+        version=args.version,
+        fixture=args.fixture,
+    )
+    try:
+        result = build_pack(settings)
+    except BuildFailed as failure:
+        print(f"The pack was not built. {len(failure.problems)} things to fix in the sheet:")
+        for problem in failure.problems:
+            print(f"  {problem}")
+        return 1
+    if not result.built:
+        print(f"No sheets found in {args.sheets}, so no pack was built. No data was invented.")
+        return 0
+    _print_result(result)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

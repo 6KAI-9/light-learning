@@ -1,0 +1,156 @@
+"""Validates the sheet and builds one data pack (DAT-1–4, TIM-2, PTH-1, CONTRACTS §2.3, §3)."""
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from tools.build_pack.assemble import Selection, opportunity_record, select_opportunities
+from tools.build_pack.check_conditions import check_conditions
+from tools.build_pack.check_opportunities import (
+    check_documents,
+    check_links,
+    check_opportunities,
+    check_steps,
+    check_timing,
+)
+from tools.build_pack.check_personas import (
+    check_expected_coverage,
+    check_personas,
+    persona_records,
+)
+from tools.build_pack.check_questions import check_questions, collect_fields, question_records
+from tools.build_pack.output import content_hash, file_entries, to_json, write_index, write_pack
+from tools.build_pack.report import Report
+from tools.build_pack.safety import check_no_fixture_content, placeholder_items
+from tools.build_pack.schema import DEMO_CLOCK, STAGES
+from tools.build_pack.sheets import Sheets, read_sheets
+
+MIN_OPPORTUNITIES = 10
+MOSTLY_FLAGGED_SHARE = 0.8
+
+
+@dataclass(frozen=True)
+class Settings:
+    sheets_dir: Path
+    out_dir: Path
+    pictures_dir: Path
+    district: str
+    version: int = 1
+    fixture: bool = False
+
+    @property
+    def pack_id(self) -> str:
+        return f"{self.district}-v{self.version}"
+
+
+@dataclass
+class BuildResult:
+    built: bool
+    pack_id: str = ""
+    content_hash: str = ""
+    opportunity_count: int = 0
+    sensitive_count: int = 0
+    stage_coverage: dict[str, int] = field(default_factory=dict)
+    uncovered_stages: list[str] = field(default_factory=list)
+    excluded: list[dict] = field(default_factory=list)
+    dropped_links: list[dict] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    @property
+    def sensitive_share(self) -> float:
+        return self.sensitive_count / self.opportunity_count if self.opportunity_count else 0.0
+
+
+def _validate(sheets: Sheets, settings: Settings, report: Report):
+    if not settings.fixture:
+        check_no_fixture_content(sheets, settings.district, report)
+    fields = collect_fields(sheets)
+    check_opportunities(sheets, settings.district, report)
+    check_documents(sheets, report)
+    check_steps(sheets, report)
+    check_timing(sheets, report)
+    check_links(sheets, settings.fixture, report)
+    check_questions(sheets, fields, settings.pictures_dir, report)
+    check_conditions(sheets, fields, report)
+    check_personas(sheets, fields, report)
+    selection = select_opportunities(sheets, report)
+    check_expected_coverage(sheets, selection.included_ids, report)
+    report.stop_if_failed()
+    return fields, selection
+
+
+def _warnings(count: int, flagged: int, uncovered: list[str], personas: int) -> list[str]:
+    warnings = []
+    if count < MIN_OPPORTUNITIES:
+        warnings.append(f"Only {count} verified opportunities: fewer than 10 (DAT-4).")
+    if uncovered:
+        warnings.append(f"No verified opportunity for: {', '.join(uncovered)} (DAT-4).")
+    if count and flagged / count >= MOSTLY_FLAGGED_SHARE:
+        warnings.append(
+            f"{flagged} of {count} opportunities are flagged sensitive. "
+            "If nearly all are flagged, check the rule (DAT-2)."
+        )
+    if personas == 0:
+        warnings.append("The personas tab is empty, so no result can be checked (DAT-5).")
+    return warnings
+
+
+def _write(
+    sheets: Sheets, settings: Settings, selection: Selection, fields
+) -> BuildResult:
+    included = selection.included_ids
+    opportunities = [opportunity_record(row, selection, fields) for row in selection.included]
+    bodies = {
+        "opportunities.json": to_json({"opportunities": opportunities}),
+        "questions.json": to_json({"questions": question_records(sheets)}),
+        "personas.json": to_json({"personas": persona_records(sheets, fields, included)}),
+    }
+    encoded = {path: text.encode("utf-8") for path, text in bodies.items()}
+    files = file_entries(encoded)
+    flagged = sum(1 for item in opportunities if item["sensitive"])
+    coverage = {
+        stage: sum(1 for item in opportunities if stage in item["stages"]) for stage in STAGES
+    }
+    placeholders = placeholder_items(selection.shipped_rows())
+    digest = content_hash(files)
+    manifest = {
+        "schema_version": 1,
+        "pack_id": settings.pack_id,
+        "district": settings.district,
+        "version": settings.version,
+        "content_hash": digest,
+        "files": files,
+        "opportunity_count": len(opportunities),
+        "sensitive_count": flagged,
+        "stage_coverage": coverage,
+        "excluded": selection.excluded,
+        "demo_clock": DEMO_CLOCK,
+        "has_placeholders": bool(placeholders),
+        "placeholder_items": placeholders,
+        "fixture": settings.fixture,
+    }
+    write_pack(settings.out_dir, settings.pack_id, encoded, manifest)
+    write_index(settings.out_dir)
+    uncovered = [stage for stage, count in coverage.items() if count == 0]
+    return BuildResult(
+        built=True,
+        pack_id=settings.pack_id,
+        content_hash=digest,
+        opportunity_count=len(opportunities),
+        sensitive_count=flagged,
+        stage_coverage=coverage,
+        uncovered_stages=uncovered,
+        excluded=selection.excluded,
+        dropped_links=selection.dropped_links,
+        warnings=_warnings(len(opportunities), flagged, uncovered, len(sheets["personas"])),
+    )
+
+
+def build_pack(settings: Settings) -> BuildResult:
+    """Raises BuildFailed with every problem found. Nothing is written unless all is well."""
+    report = Report()
+    sheets = read_sheets(settings.sheets_dir, report)
+    if sheets is None:
+        return BuildResult(built=False)
+    report.stop_if_failed()
+    fields, selection = _validate(sheets, settings, report)
+    return _write(sheets, settings, selection, fields)
