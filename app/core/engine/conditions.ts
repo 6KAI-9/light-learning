@@ -2,7 +2,7 @@
 // Anything that doesn't settle a condition is `unknown`, never `fail`.
 import { addYearsToMonth } from '../clock';
 import type { Answer, AnswerValue, CalendarDate, NumberRange, Operator, Outcome, PackCondition } from '../types';
-import { asList, asNumber } from './normalize';
+import { readLimit } from './normalize';
 
 interface Band {
   a: number;
@@ -58,25 +58,23 @@ function isRange(value: AnswerValue): value is NumberRange {
 
 function evaluateChoice(condition: PackCondition, value: AnswerValue): Outcome {
   if (typeof value !== 'string') return 'unknown';
-  const listed = asList(condition.value).includes(value);
-  const single = String(condition.value) === value;
-  switch (condition.operator) {
-    case 'eq':
-      return single ? 'pass' : 'fail';
-    case 'neq':
-      return single ? 'fail' : 'pass';
-    case 'in':
-      return listed ? 'pass' : 'fail';
-    case 'not_in':
-      return listed ? 'fail' : 'pass';
-    default:
-      return 'unknown';
+  const limit = condition.value;
+  const { operator } = condition;
+  if (operator === 'eq' || operator === 'neq') {
+    if (typeof limit !== 'string') return 'unknown';
+    return (limit === value) === (operator === 'eq') ? 'pass' : 'fail';
   }
+  if (operator === 'in' || operator === 'not_in') {
+    if (!Array.isArray(limit)) return 'unknown';
+    return limit.includes(value) === (operator === 'in') ? 'pass' : 'fail';
+  }
+  return 'unknown';
 }
 
 function evaluateMultiChoice(condition: PackCondition, value: AnswerValue): Outcome {
   if (!Array.isArray(value)) return 'unknown';
-  const wanted = asList(condition.value);
+  const wanted = condition.value;
+  if (!Array.isArray(wanted)) return 'unknown';
   const overlaps = value.some((item) => wanted.includes(item));
   if (condition.operator === 'contains_any') return overlaps ? 'pass' : 'fail';
   if (condition.operator === 'contains_none') return overlaps ? 'fail' : 'pass';
@@ -86,14 +84,14 @@ function evaluateMultiChoice(condition: PackCondition, value: AnswerValue): Outc
 function evaluateNumber(condition: PackCondition, value: AnswerValue): Outcome {
   if (!isRange(value)) return 'unknown';
   const band = { a: value.min ?? -Infinity, b: value.max ?? Infinity };
-  return compareBand(band, condition.operator, asNumber(condition.value), asNumber(condition.value_2));
+  return compareBand(band, condition.operator, readLimit(condition.value), readLimit(condition.value_2));
 }
 
 function evaluateAge(condition: PackCondition, value: AnswerValue, today: CalendarDate): Outcome {
   if (typeof value !== 'string' || !BIRTH_MONTH.test(value)) return 'unknown';
   const { min, max } = ageRange(value, condition.as_of_date || today);
   const operator = condition.operator.replace(/^age_/, '');
-  return compareBand({ a: min, b: max }, operator, asNumber(condition.value), asNumber(condition.value_2));
+  return compareBand({ a: min, b: max }, operator, readLimit(condition.value), readLimit(condition.value_2));
 }
 
 function evaluateBoolean(value: AnswerValue, passWhen: boolean): Outcome {

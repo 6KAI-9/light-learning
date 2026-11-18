@@ -33,7 +33,7 @@ export type FixType = 'document' | 'action' | 'wait' | 'exam' | 'cannot_change';
 export type Status = 'eligible' | 'near' | 'need_info' | 'not_eligible';
 export type GapFixType = Exclude<FixType, 'cannot_change'>;
 
-// §3.2 Pack records. Scalar forms from the CSV are accepted as well (see engine/normalize.ts).
+// §3.2 Pack records, in the JSON forms ruled by ADR-0020.
 export interface SourceRef {
   url: string;
   quote: string;
@@ -47,14 +47,14 @@ export interface PackCondition {
   condition_type: ConditionType;
   operator: Operator;
   value?: string | number | string[] | null;
-  value_2?: string | number | null;
+  value_2?: number | null;
   as_of_date?: CalendarDate | null;
   fix_type: FixType;
   source?: SourceRef;
 }
 export interface PackDocument {
   document_id: string;
-  required: boolean | string;
+  required: boolean;
   reveals_sensitive?: string;
   source?: SourceRef;
 }
@@ -75,8 +75,8 @@ export interface TimingRow {
 export interface PackOpportunity {
   opportunity_id: string;
   sensitive: boolean;
-  needs_relocation: boolean | string;
-  trade_tags?: string[] | string | null;
+  needs_relocation: boolean;
+  trade_tags?: string[] | null;
   conditions: PackCondition[];
   documents: PackDocument[];
   pathway_steps: PackStep[];
@@ -90,7 +90,7 @@ export interface PackOption {
   value?: string | boolean | null;
   range_min?: number | null;
   range_max?: number | null;
-  interest_tags?: string[] | string | null;
+  interest_tags?: string[] | null;
 }
 export interface PackQuestion {
   question_id: string;
@@ -101,7 +101,7 @@ export interface PackQuestion {
   priority: number;
   picture_id?: string;
   depends_on_field?: string | null;
-  depends_on_values?: string[] | string | null;
+  depends_on_values?: string[] | null;
   options: PackOption[];
 }
 export interface DataPack {

@@ -191,8 +191,8 @@ describe('[row 6] follow-up questions depend only on answered values (INT-3)', (
   test('an unknown parent keeps it closed', () => {
     expect(asked(next(p, profile({ f_p: { state: 'unknown' } })))).toBe('done');
   });
-  test('a list-valued parent opens it when any value matches, and pipe lists are read', () => {
-    const child: PackQuestion = { ...bool('f'), depends_on_field: 'f_m', depends_on_values: 'x|z' };
+  test('a list-valued parent opens it when any value matches', () => {
+    const child: PackQuestion = { ...bool('f'), depends_on_field: 'f_m', depends_on_values: ['x', 'z'] };
     const multi = pack([opportunity('a', [flag('a2', 'f_f')], rolling)], [child]);
     expect(asked(next(multi, profile({ f_m: answered(['y', 'z']) })))).toBe('q_f');
   });

@@ -17,13 +17,13 @@ function packWithCards(): DataPack {
     priority: 1,
     options: [
       { option_id: 'opt_card_wiring', value: 'wiring', interest_tags: ['FIXTURE Electrician'] },
-      { option_id: 'opt_card_farming', value: 'farming', interest_tags: 'FIXTURE Farming|FIXTURE Dairy' },
+      { option_id: 'opt_card_farming', value: 'farming', interest_tags: ['FIXTURE Farming', 'FIXTURE Dairy'] },
     ],
   };
   pack.questions = [...pack.questions, cards];
   for (const opp of pack.opportunities) {
     if (opp.opportunity_id === 'opp_fixture_n') opp.trade_tags = ['FIXTURE Electrician'];
-    if (opp.opportunity_id === 'opp_fixture_j') opp.trade_tags = 'FIXTURE Dairy|FIXTURE Other';
+    if (opp.opportunity_id === 'opp_fixture_j') opp.trade_tags = ['FIXTURE Dairy', 'FIXTURE Other'];
   }
   return pack;
 }
@@ -134,7 +134,7 @@ describe('[row 37] a student who cannot move sees nothing that needs relocation 
   test('a not-eligible opportunity needing relocation is hidden from "See all" too', () => {
     const pack = fixturePack();
     pack.opportunities = pack.opportunities.map((o) =>
-      o.opportunity_id === 'opp_fixture_j' ? { ...o, needs_relocation: 'yes' } : o,
+      o.opportunity_id === 'opp_fixture_j' ? { ...o, needs_relocation: true } : o,
     );
     const result = evaluateOpportunities(stay(), pack, DEMO_NOW);
     expect(result.see_all).toEqual(ids('ef'));
@@ -151,12 +151,20 @@ describe('[row 37] a student who cannot move sees nothing that needs relocation 
     expect(evaluateOpportunities(profile, fixturePack(), DEMO_NOW).shown).toContain('opp_fixture_m');
   });
 
-  test('the sheet value "no" does not count as needing relocation', () => {
+  test.each(['no', 'yes'])('the raw sheet value %j is refused, not guessed at (ADR-0020)', (raw) => {
     const pack = fixturePack();
     pack.opportunities = pack.opportunities.map((o) =>
-      o.opportunity_id === 'opp_fixture_m' ? { ...o, needs_relocation: 'no' } : o,
+      o.opportunity_id === 'opp_fixture_m' ? { ...o, needs_relocation: raw as unknown as boolean } : o,
     );
-    expect(evaluateOpportunities(stay(), pack, DEMO_NOW).hidden).toEqual([]);
+    expect(() => evaluateOpportunities(stay(), pack, DEMO_NOW)).toThrow(TypeError);
+  });
+
+  test('a raw pipe-separated trade list is refused (ADR-0020)', () => {
+    const pack = fixturePack();
+    pack.opportunities = pack.opportunities.map((o) =>
+      o.opportunity_id === 'opp_fixture_m' ? { ...o, trade_tags: 'a|b' as unknown as string[] } : o,
+    );
+    expect(() => evaluateOpportunities(stay(), pack, DEMO_NOW)).toThrow(TypeError);
   });
 });
 
@@ -192,9 +200,9 @@ describe('prepare now (TIM-3, §1.6.2)', () => {
         {
           documents: [
             { document_id: 'doc_fixture_gap', required: true },
-            { document_id: 'doc_fixture_needed', required: 'yes' },
+            { document_id: 'doc_fixture_needed', required: true },
             { document_id: 'doc_fixture_held', required: true },
-            { document_id: 'doc_fixture_optional', required: 'no' },
+            { document_id: 'doc_fixture_optional', required: false },
           ],
         },
       ),

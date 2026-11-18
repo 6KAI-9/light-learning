@@ -14,7 +14,7 @@ import type {
   Status,
 } from '../types';
 import { evaluateCondition, monthWhenAgeCertain } from './conditions';
-import { asNumber } from './normalize';
+import { readLimit } from './normalize';
 
 export const MAX_FIXABLE_GAPS = 2;
 
@@ -55,7 +55,7 @@ const byString = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 function waitMonths(condition: PackCondition, answer: Answer | undefined, today: CalendarDate): GapParam[] {
   const lowerBound = ['age_gte', 'age_gt', 'age_between'].includes(condition.operator);
   if (condition.fix_type !== 'wait' || !lowerBound || answer?.state !== 'answered') return [];
-  const limit = asNumber(condition.value);
+  const limit = readLimit(condition.value);
   if (limit === null || typeof answer.value !== 'string') return [];
   const months = monthsBetween(today.slice(0, 7), monthWhenAgeCertain(answer.value, limit, condition.operator));
   // No positive wait means the student is failing an upper bound, or a bound fixed to a past date.

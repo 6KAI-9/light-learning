@@ -1,6 +1,6 @@
 // The answers a field could still take, for the "can this question change a result?" test (§1.8).
 import { addMonths, addYearsToMonth } from '../clock';
-import { asBoolean, asList, asNumber } from '../engine/normalize';
+import { readBoolean, readLimit, readList } from '../engine/normalize';
 import type { Answer, AnswerValue, CalendarDate, PackCondition, PackOption, PackQuestion } from '../types';
 
 export type Possible = Answer | undefined;
@@ -10,7 +10,7 @@ export function optionValue(question: PackQuestion, option: PackOption): AnswerV
   switch (question.value_type) {
     case 'boolean':
     case 'document':
-      return asBoolean(option.value);
+      return readBoolean(option.value);
     case 'number_range':
       return { min: option.range_min ?? null, max: option.range_max ?? null };
     default:
@@ -23,7 +23,7 @@ export function dependencyMet(question: PackQuestion, answers: Answers): boolean
   if (!question.depends_on_field) return true;
   const parent = answers[question.depends_on_field];
   if (parent?.state !== 'answered') return false;
-  const wanted = asList(question.depends_on_values);
+  const wanted = readList(question.depends_on_values);
   const values = Array.isArray(parent.value) ? parent.value : [String(parent.value)];
   return values.some((value) => wanted.includes(value));
 }
@@ -38,7 +38,7 @@ function representativeMonths(conditions: PackCondition[], today: CalendarDate):
   const months = new Set<string>();
   for (const condition of conditions) {
     const asOf = (condition.as_of_date || today).slice(0, 7);
-    for (const limit of [asNumber(condition.value), asNumber(condition.value_2)]) {
+    for (const limit of [readLimit(condition.value), readLimit(condition.value_2)]) {
       if (limit === null) continue;
       for (const years of [limit, limit + 1]) {
         const deciding = addYearsToMonth(asOf, -years);

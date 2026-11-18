@@ -15,7 +15,7 @@ import type {
   Timing,
   TimingState,
 } from '../types';
-import { asBoolean, asList } from './normalize';
+import { readBoolean, readList } from './normalize';
 import { assessOpportunity, type Assessment } from './status';
 
 const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -37,7 +37,7 @@ function buildPrepareNow(
   for (const { document_id, required } of opportunity.documents) {
     const answer = profile.answers[document_id];
     const held = answer?.state === 'answered' && answer.value === true;
-    if (asBoolean(required) && !held && !inGaps.has(document_id)) {
+    if (readBoolean(required) && !held && !inGaps.has(document_id)) {
       items.push({
         kind: 'document',
         document_id,
@@ -57,7 +57,7 @@ function selectedCardTags(profile: ProfileInput, pack: DataPack): string[][] {
   const options = pack.questions.filter((q) => q.tier === 2).flatMap((q) => q.options);
   return profile.interest_cards.flatMap((id) => {
     const option = options.find((o) => o.option_id === id);
-    return option ? [asList(option.interest_tags)] : [];
+    return option ? [readList(option.interest_tags)] : [];
   });
 }
 
@@ -91,14 +91,14 @@ export function evaluateOpportunities(profile: ProfileInput, pack: DataPack, now
   const results = pack.opportunities.map((opportunity): OpportunityResult => {
     const assessment = assessOpportunity(opportunity, profile.answers, pack.questions, today);
     const timing = computeTiming(opportunity.timing_rows, today);
-    const tradeTags = asList(opportunity.trade_tags);
+    const tradeTags = readList(opportunity.trade_tags);
     return {
       opportunity_id: opportunity.opportunity_id,
       sensitive: opportunity.sensitive,
       ...assessment,
       timing,
       prepare_now: buildPrepareNow(opportunity, assessment, timing, profile),
-      visible: !(cannotMove && asBoolean(opportunity.needs_relocation)),
+      visible: !(cannotMove && readBoolean(opportunity.needs_relocation)),
       interest_fit: cards.filter((tags) => tags.some((tag) => tradeTags.includes(tag))).length,
     };
   });

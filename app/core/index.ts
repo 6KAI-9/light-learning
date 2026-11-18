@@ -19,6 +19,7 @@ export {
   type SyncRefusal,
   type SyncVerdict,
 } from './sync/payload';
+export { consentGrantor, type ConsentGrantor } from './sync/consent';
 export {
   reconcileAskAnswer,
   type AskCitation,

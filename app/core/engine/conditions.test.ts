@@ -78,7 +78,6 @@ describe('choice, multi-choice, flag and document operators', () => {
     ['neq', 'a', 'a', 'fail'],
     ['in', ['a', 'b'], 'b', 'pass'],
     ['in', ['a', 'b'], 'c', 'fail'],
-    ['in', 'a|b', 'b', 'pass'],
     ['not_in', ['a', 'b'], 'c', 'pass'],
     ['not_in', ['a', 'b'], 'a', 'fail'],
   ])('choice %s %j with %s is %s', (op, v, answer, expected) => {
@@ -141,8 +140,16 @@ describe('number ranges are compared honestly (§1.4)', () => {
     expect(evaluateCondition(cond('number', 'between', 10, 20), r(a, b), TODAY)).toBe(expected);
   });
 
-  test('limits written as CSV strings are read as numbers', () => {
-    expect(evaluateCondition(cond('number', 'between', '10', '20'), r(12, 18), TODAY)).toBe('pass');
+  test('[row 6] limits in their raw CSV form are not read: the condition stays unknown (ADR-0020)', () => {
+    const rawHigh = '20' as unknown as number;
+    expect(evaluateCondition(cond('number', 'between', '10', rawHigh), r(12, 18), TODAY)).toBe('unknown');
+    expect(evaluateCondition(cond('number', 'gte', '10'), r(12, 18), TODAY)).toBe('unknown');
+  });
+
+  test('[row 6] a choice list in its raw pipe form stays unknown (ADR-0020)', () => {
+    expect(evaluateCondition(cond('choice', 'in', 'a|b'), answered('b'), TODAY)).toBe('unknown');
+    expect(evaluateCondition(cond('choice', 'eq', ['a']), answered('a'), TODAY)).toBe('unknown');
+    expect(evaluateCondition(cond('multi_choice', 'contains_any', 'a|b'), answered(['a']), TODAY)).toBe('unknown');
   });
 
   test('a non-numeric limit gives unknown, never a pass or a fail', () => {

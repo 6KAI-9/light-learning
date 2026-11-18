@@ -18,7 +18,7 @@ const plain = (profile_id: string, first_name: string) => ({
 const SECRET = { answers: { f_caste: 'FIXTURE_SECRET_CASTE' }, results: ['FIXTURE_SECRET_RESULT'] };
 const decode = (text: string) => atob(text);
 
-describe('[row 2] a profile opens only with its own PIN (PRO-1, PRO-2)', () => {
+describe('[row 2] a profile opens only with its own PIN; this stops a sibling, not a forensic attacker (PRO-1, PRO-2)', () => {
   test('the right PIN returns the state, and a wrong PIN returns wrong_pin with no state', async () => {
     const { sealed } = await createProfileVault('1234', plain('profile-a', 'Asha'), SECRET);
     const opened = await unlockProfileVault('1234', sealed);

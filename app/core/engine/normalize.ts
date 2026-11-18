@@ -1,21 +1,19 @@
-// Pack values may arrive as JSON types or in their CSV form (CONTRACTS §0, §2). Reading them in
-// one place means "no" can never be mistaken for a truthy value.
+// Strict readers for pack values (CONTRACTS §3.2, ADR-0020). The build converts sheet values, so
+// the engine accepts only the JSON forms. A raw CSV form such as "no" is refused loudly here,
+// because reading it quietly could change who sees an opportunity.
 
-export function asList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map(String);
-  if (typeof value === 'string' && value !== '') return value.split('|');
-  return [];
+export function readList(value: unknown): string[] {
+  if (value === null || value === undefined) return [];
+  if (Array.isArray(value) && value.every((item) => typeof item === 'string')) return value as string[];
+  throw new TypeError('Pack value must be an array of strings or null (CONTRACTS §3.2).');
 }
 
-export function asBoolean(value: unknown): boolean {
-  return value === true || value === 'yes' || value === 'true';
+export function readBoolean(value: unknown): boolean {
+  if (typeof value === 'boolean') return value;
+  throw new TypeError('Pack value must be a boolean (CONTRACTS §3.2).');
 }
 
-export function asNumber(value: unknown): number | null {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
-  if (typeof value === 'string' && value.trim() !== '') {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
+/** A limit in a condition. Anything but a finite number leaves the condition unknown. */
+export function readLimit(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }

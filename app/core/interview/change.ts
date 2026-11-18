@@ -4,7 +4,7 @@
 // share no open field are analysed apart and combined as small summaries. Status depends only
 // on (any cannot-change failure, fixable failures capped at 3, any unknown group): 16 values.
 import { evaluateCondition } from '../engine/conditions';
-import { asBoolean } from '../engine/normalize';
+import { readBoolean } from '../engine/normalize';
 import { groupConditions, groupOutcome, isFixable, statusFromCounts } from '../engine/status';
 import type { CalendarDate, Outcome, PackCondition, PackOpportunity, PackQuestion, Status } from '../types';
 import { fieldDomain, type Answers, type Possible } from './domain';
@@ -37,7 +37,6 @@ export interface OpportunityModel {
   outcomes: Map<PackCondition, Outcome[]>;
   components: Component[];
   base: Summary;
-  today: CalendarDate;
 }
 
 function groupSummary(group: Group, model: OpportunityModel, chosen: Map<string, number>): Summary {
@@ -71,7 +70,7 @@ export function buildModel(
   answers: Answers,
   today: CalendarDate,
 ): OpportunityModel {
-  const needsMove = asBoolean(opportunity.needs_relocation);
+  const needsMove = readBoolean(opportunity.needs_relocation);
   const domainOf = (field: string) =>
     fieldDomain(field, questionsByField.get(field), opportunity.conditions, answers, today);
   const relocation = needsMove ? domainOf(RELOCATION_FIELD) : [];
@@ -97,7 +96,6 @@ export function buildModel(
     outcomes,
     components: [],
     base: PASSED,
-    today,
   };
   const groups: Group[] = [...groupConditions(opportunity.conditions).values()].map((members) => ({
     members,

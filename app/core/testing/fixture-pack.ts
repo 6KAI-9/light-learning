@@ -98,7 +98,7 @@ const ask = (
     option_id: `opt_${id}_${value}`,
     option_order: index,
     picture_id: `pic_${id}`,
-    value,
+    value: value_type === 'boolean' || value_type === 'document' ? value === 'true' : value,
   })),
 });
 

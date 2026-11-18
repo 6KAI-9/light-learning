@@ -12,7 +12,7 @@ const MAX_ITERATIONS = 5_000_000;
 const CHUNK_BYTES = 0x8000;
 const PIN = /^\d{4}$/;
 
-/** Proposed to the lead for an ADR; each block records the value it used. */
+/** ADR-0020. Each block records the value it used. Unlock time still needs a check on the test phone. */
 export const KDF_ITERATIONS = 250_000;
 
 export type RecordKind = 'state' | 'name_clip';
