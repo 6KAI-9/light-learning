@@ -168,6 +168,12 @@ Four shapes that app, reviewer and core-tools must share are now fixed. `data/pa
 
 *Clarified on 18 Nov: fixture builds keep the ADR-0022 picture check, using `tests/fixtures/pictures/`.*
 
+## ADR-0023 — Gaps are listed only for Near results
+
+Status: Accepted · Date: 2026-11-18 · Source: core-engine's contract question; CONTRACTS §1.5; PRD ENG-1, ENG-3
+
+A gap tells a student what step to take next. On a Not eligible result that would mislead: a student ruled out by something that can't change, or by more than two fixable failures, shouldn't be told one fix brings them closer. So `gaps` is filled only for `near`, and hand-worked personas follow the same rule. Rejected: **listing gaps on every failed opportunity** (it implies a route that doesn't exist).
+
 ---
 
 ## Dependency log

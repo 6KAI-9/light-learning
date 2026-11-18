@@ -138,7 +138,7 @@ An unknown group never adds to the gap count, and it is never the reason for `no
 
 **Fix types:** `document`, `action`, `wait`, `exam`, `cannot_change`.
 
-**Gap.** One per fixable failed group. It uses the fixable condition in the group with the lowest `condition_id` in plain string order.
+**Gap.** `gaps` is filled only when status is `near`, and is empty otherwise (ADR-0023). One per fixable failed group. It uses the fixable condition in the group with the lowest `condition_id` in plain string order.
 
 | Gap field | Meaning |
 |---|---|
