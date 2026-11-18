@@ -1,0 +1,17 @@
+# Render Blueprint for the Light Learning API (ADR-0007, CONTRACTS §6.10). Lead-owned.
+# Deploys are manual so nothing goes live by accident, and never after the Sun 22 Nov 18:00 IST freeze.
+# Secrets are entered in the Render dashboard and never committed.
+services:
+  - type: web
+    name: light-learning-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: integration
+    autoDeploy: false
+    buildCommand: pip install uv && uv sync --locked --no-default-groups --group server
+    startCommand: .venv/bin/uvicorn server.app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
