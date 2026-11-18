@@ -1,6 +1,7 @@
 // The fixture data sheet as CSV tabs (CONTRACTS §2.2), plus one overlay per §2.3 rule, so that
 // tools/build_pack can be tested against a valid sheet and against every way a sheet goes wrong.
 import { INITIALS } from './common.mjs';
+import { stringsRows } from './language.mjs';
 
 const EVIDENCE = ['source_url', 'source_quote', 'date_checked', 'checker_1_initials', 'checker_2_initials'];
 
@@ -27,6 +28,7 @@ export const COLUMNS = {
     'option_id', 'question_id', 'option_order', 'label_en', 'picture_id', 'value', 'range_min',
     'range_max', 'interest_tags',
   ],
+  strings: ['key', 'category', 'text_en', 'slots', 'spoken_without_numbers_en'],
   personas: ['persona_id', 'first_name', 'is_demo', 'description'],
   persona_answers: ['persona_id', 'field_id', 'answer_state', 'value', 'range_min', 'range_max'],
   persona_expected: [
@@ -71,6 +73,7 @@ export function buildTabs(pack) {
     for (const t of opp.timing_rows) tabs.timing.push({ ...t, opportunity_id: id, ...evidence(t.source) });
     for (const l of opp.learning_links) tabs.learning_links.push({ ...l, opportunity_id: id, ...evidence(l.source) });
   }
+  tabs.strings.push(...stringsRows());
   for (const q of pack.questions) {
     tabs.questions.push(q);
     for (const o of q.options) tabs.question_options.push({ ...o, question_id: q.question_id });

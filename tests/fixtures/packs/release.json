@@ -7,11 +7,11 @@
   "language_packs": [
     {
       "pack_id": "lang-en-v1",
-      "content_hash": "66950f4dc8eb669fbd4f7e8c245af6dc2c78e51e40a3c44918a96e985330389c"
+      "content_hash": "ad9b099e4b40f0ea22b96fbb66d52da5af635e855f945f4cbbf36a6b9ae53d7f"
     },
     {
       "pack_id": "lang-hi-v1",
-      "content_hash": "b8daacd2126f4f6e8cc71f3a871cce7fd12c978aebe6f03cc676635fdbc328a2"
+      "content_hash": "d9b823b51523728bb395dd0d37605dbf1adeba23452ed23e02690360483700a6"
     }
   ],
   "fixture": true

@@ -13,15 +13,15 @@
     "fixture_district_two-v1"
   ],
   "completeness": {
-    "total": 275,
-    "with_text": 275,
-    "with_voice_route": 274,
+    "total": 295,
+    "with_text": 295,
+    "with_voice_route": 294,
     "reviewed": 0
   },
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "b8daacd2126f4f6e8cc71f3a871cce7fd12c978aebe6f03cc676635fdbc328a2",
+  "content_hash": "d9b823b51523728bb395dd0d37605dbf1adeba23452ed23e02690360483700a6",
   "files": [
     {
       "path": "audio/2729bf3a284430f5.wav",
@@ -40,13 +40,13 @@
     },
     {
       "path": "district-fixture_district_one.json",
-      "bytes": 78859,
-      "sha256": "be42c9247fed68496bb535b3eebdb32adaea2aa6749e170cdaf226bfdc5475bf"
+      "bytes": 91171,
+      "sha256": "ab9555cbc1b193c4c6603b492b4c3e0d3dfed5d13d03d0a34fcaa869e1956999"
     },
     {
       "path": "district-fixture_district_two.json",
-      "bytes": 9099,
-      "sha256": "69e6cfe970637cca37ece088c724902ba09352250d25c4f6d074a4b041a8d774"
+      "bytes": 10475,
+      "sha256": "cc835a8fc35329b4cc729836dcf4c0472878915acbec53be3df02496ba546536"
     },
     {
       "path": "ui.json",

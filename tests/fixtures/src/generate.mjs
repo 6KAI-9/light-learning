@@ -7,6 +7,7 @@
 // packs/    the district and language packs, served at /packs/ in end-to-end tests
 // variants/ packs that are deliberately wrong (a placeholder item, row 21)
 // sheets/   the data sheet as CSV: base/ is valid, variants/ holds one overlay per §2.3 rule
+// pictures/ fake SVG drawings, one per picture_id in the question banks (ADR-0022)
 // cases/    hand-worked tables: operators, wait months, ranking, an interview walk
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -19,7 +20,7 @@ import { PERSONAS, SECOND_DISTRICT_PERSONAS, buildPersona } from './personas.mjs
 import { QUESTIONS, SECOND_DISTRICT_QUESTIONS } from './questions.mjs';
 import { COLUMNS, buildTabs, buildVariants, toCsv } from './sheets.mjs';
 
-const OUTPUTS = ['packs', 'variants', 'sheets', 'cases'];
+const OUTPUTS = ['packs', 'variants', 'sheets', 'cases', 'pictures'];
 const STAGES = ['class_9_10', 'class_11_12', 'iti_polytechnic', 'degree'];
 
 function buildDataPack(pack_id, district, specs, questions, personas) {
@@ -92,6 +93,15 @@ function indexEntry(manifest, items) {
   };
 }
 
+/** A plain labelled square. Obviously fake, so nobody mistakes it for a real drawing. */
+function fixturePicture(id) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="${id}">
+  <rect width="96" height="96" rx="12" fill="#e8eef7" stroke="#1f3a5f" stroke-width="3"/>
+  <text x="48" y="52" font-size="10" text-anchor="middle" fill="#1f3a5f">FIXTURE</text>
+</svg>
+`;
+}
+
 function generate(outDir) {
   for (const name of OUTPUTS) rmSync(path.join(outDir, name), { recursive: true, force: true });
 
@@ -150,6 +160,14 @@ function generate(outDir) {
     variants: variants.map(({ id, expect, overlay }) => ({ id, changed_tabs: Object.keys(overlay), expect })),
   });
   writeFiles(path.join(outDir, 'sheets'), sheetFiles);
+
+  const pictureIds = new Set(
+    [...one.questions, ...two.questions].flatMap((q) => [q.picture_id, ...q.options.map((o) => o.picture_id)]),
+  );
+  writeFiles(
+    path.join(outDir, 'pictures'),
+    Object.fromEntries([...pictureIds].filter(Boolean).sort().map((id) => [`${id}.svg`, fixturePicture(id)])),
+  );
 
   writeFiles(path.join(outDir, 'cases'), {
     'operators.json': json({ today: '2026-11-23', rules: OPERATOR_CASES }),

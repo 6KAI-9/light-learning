@@ -43,6 +43,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_a.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_a_marks.step",
       "category": "gap_step",
       "text": "Pass the fixture marks exam.",
@@ -253,6 +274,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_b.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_b_doc.step",
       "category": "gap_step",
       "text": "Get your mark sheet from your school office.",
@@ -421,6 +463,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_c.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_c_bank.step",
       "category": "gap_step",
       "text": "Open a bank account at your nearest branch.",
@@ -568,6 +631,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_d.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_d_age.step",
       "category": "gap_step",
       "text": "You can apply when you turn old enough, in {months} months.",
@@ -696,6 +780,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "395dca4398380d15f9e24bd5e9dab3a5c2d0452eb9c668387e4b4b55addb7140"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_e.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },
@@ -868,6 +973,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_f.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_f_hostel.step",
       "category": "gap_step",
       "text": "Ask the fixture office about a hostel place.",
@@ -990,6 +1116,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "85191817192b2423a7759ca2ed71701a88bdf519a7a3b02452cb8d0aa06fd3da"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_g.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },
@@ -1141,6 +1288,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_h.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_h_prepare.text",
       "category": "pathway_step",
       "text": "Collect your papers before the window opens.",
@@ -1242,6 +1410,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "9bdd1545716d0071a426347e880e709e67cbe45c527072deefd28a90a71306ea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_i.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },
@@ -1351,6 +1540,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_j.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_j_prepare.text",
       "category": "pathway_step",
       "text": "Collect your papers before the window opens.",
@@ -1456,6 +1666,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_k.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_k_prepare.text",
       "category": "pathway_step",
       "text": "Collect your papers before the window opens.",
@@ -1557,6 +1788,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "f2a9a73b48ce5603e9ac0ea60944dd14b0069b736642ce218065f1ba1d3145d0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_l.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },
@@ -1708,6 +1960,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_m.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_m_prepare.text",
       "category": "pathway_step",
       "text": "Collect your papers before the window opens.",
@@ -1809,6 +2082,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "d8bbb2ed0c6d22f54a67e485a8a7788d0ebe587502eaf919428ea6ed7e5aae2b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_n.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },
@@ -1960,6 +2254,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_o.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_o_bank.step",
       "category": "gap_step",
       "text": "Open a bank account at your nearest branch.",
@@ -2082,6 +2397,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "af9193bfda292a6a6560de7a30a8d0e2d04efb8016aefd909c199a0ef1f48890"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_p.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },
@@ -2212,6 +2548,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_q.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_q_skills.step",
       "category": "gap_step",
       "text": "Finish your welding course first.",
@@ -2334,6 +2691,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "b4a9771efdc650f6ec392c225b6f257b3e11f725b8fc742425d2c559439a3520"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_r.where",
+      "category": "pathway_step",
+      "text": "Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },

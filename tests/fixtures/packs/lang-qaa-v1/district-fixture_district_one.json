@@ -39,6 +39,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_a.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_a.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8909adeaf1d4d57df4f66420b6e531a9eceb77d91cac19c807f8635751c0ed87"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_a_marks.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_a_marks.step",
@@ -229,6 +248,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_b.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_b.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "02b6ad48f49573beea81d426dcdeeb6523f3b5eca49ee0955fee7d5419ec0af6"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_b_doc.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_b_doc.step",
@@ -381,6 +419,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_c.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_c.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5c3cdddce161c1901df5b5d0a85ce4b33a6a62c47b6244c6bb42e76418027cc3"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_c_bank.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_c_bank.step",
@@ -514,6 +571,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_d.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_d.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3d7b0a67b8062c7fe9b495905e82db6cb4a657bff4029ce788c04a4f5e6c5f3b"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_d_age.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_d_age.step",
@@ -624,6 +700,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "2967937c3080b24cc12c89cc9a7c28186925c936da6a861aba4399439eb59e0a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_e.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_e.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "da413fe3dbd54df27f477c5ced423bfd23e42d39116b12581105b34e5b4db0db"
       },
       "placeholder": false
     },
@@ -780,6 +875,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_f.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_f.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "621eef3420fd3f6998d5ad3b4bb0385cec5b425efd7f3a13301d4dd6b2e7092d"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_f_hostel.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_f_hostel.step",
@@ -890,6 +1004,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "39e0cfdf19c3d1b0f196ce63ec2e98336465d1eb1923b7c6b3e64bd463a24c12"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_g.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_g.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ed11fa4d9fe2f988aa56e00bd63b3b2b79a724e1e40859d0bdd351bf2aa54c7"
       },
       "placeholder": false
     },
@@ -1027,6 +1160,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_h.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_h.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1d4d935cdac780d46688a7d21d84f97f72df5c814bc5bc653e9e6069e8e1ed44"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_h_prepare.text",
       "category": "pathway_step",
       "text": "[qaa] step.step_fixture_h_prepare.text",
@@ -1118,6 +1270,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "3f6a172ea9de9c6eb7f03e78f7ee3c9932b53b7d18a70cc348878ede791bb8e9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_i.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_i.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1e986c1a0436f5b9c8b5caa682ef038dfdc75c5a512d868dd710a3a522149bb9"
       },
       "placeholder": false
     },
@@ -1217,6 +1388,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_j.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_j.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d413757336e584e1aa176d55476c90cdfc5fea85f988d9cd71da417a2d01da92"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_j_prepare.text",
       "category": "pathway_step",
       "text": "[qaa] step.step_fixture_j_prepare.text",
@@ -1312,6 +1502,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_k.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_k.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4fb6b2fc3418f8a6a2d3de989ec344e367ee8c382f55a75fc2ec2927ef525c0a"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_k_prepare.text",
       "category": "pathway_step",
       "text": "[qaa] step.step_fixture_k_prepare.text",
@@ -1403,6 +1612,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "ce961e3eadee69cea15d1ae019cfff52086656439399b99890fd2713df439d74"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_l.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_l.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b2a98a290d6e4b0a570cab27f3d89b5e440002b5af436e8aa1f6486ee2e7f4bd"
       },
       "placeholder": false
     },
@@ -1540,6 +1768,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_m.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_m.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b20274c07014a84d4aa6af232a79895c1dcc479dd6217260001e3a5432fccbb8"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_fixture_m_prepare.text",
       "category": "pathway_step",
       "text": "[qaa] step.step_fixture_m_prepare.text",
@@ -1631,6 +1878,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "72b41b941135a546b93c22c74b703524393b3abd82de3073f5694f2172b41ae7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_n.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_n.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f8b4ecd5a709bb46e8d27d9f3a5bba85a9d239a84a21186942bc5a1d061e5383"
       },
       "placeholder": false
     },
@@ -1768,6 +2034,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_o.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_o.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "71afc949b78590e41653538fa4604125e6988de9a1536fcce929b6046bff04fb"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_o_bank.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_o_bank.step",
@@ -1878,6 +2163,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "6cbfa5841ee6488fc28fe06a45a88749e04d614e1296d9fee3e608452c6f0393"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_p.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_p.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "764120af3df1559cd2cab600b4f6fb0c073539c2bc87fac77f55f4c5abc05690"
       },
       "placeholder": false
     },
@@ -1996,6 +2300,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_q.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_q.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "982e3dd17e2fba7b26ec88e99d368daa2141a3863c40a33f2deab7ac359ae289"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_q_skills.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_q_skills.step",
@@ -2106,6 +2429,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "14e7f9c92910c1cbd75c4f293cd64d4a6593eee022e2eec1a4bf186a22c8509f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_r.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_r.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "247e525792bc3f6a197a7eb98b8b1ad6ed341b4e6ccbd30f26f71615dcb3db34"
       },
       "placeholder": false
     },

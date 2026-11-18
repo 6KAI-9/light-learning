@@ -43,6 +43,27 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_two_a.where",
+      "category": "pathway_step",
+      "text": "FIXTURE हिन्दी पाठ: Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_two_a_year.step",
       "category": "gap_step",
       "text": "FIXTURE हिन्दी पाठ: Finish your current year first.",
@@ -207,6 +228,27 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "f585f7979c5641d84712c09d3e5f1b17538587559007f98eb2314f5774f2da7d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_two_b.where",
+      "category": "pathway_step",
+      "text": "FIXTURE हिन्दी पाठ: Go to the fixture office in your block.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Go to the fixture office in your block.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b000477c8eca459abfef8add74db2b91cac5cd0bf1aef2b73c2ccac191dff6ef"
       },
       "placeholder": false
     },

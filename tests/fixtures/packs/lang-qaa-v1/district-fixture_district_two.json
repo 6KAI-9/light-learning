@@ -39,6 +39,25 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_fixture_two_a.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_two_a.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6eb996c0ea55797ecc89cd7b382a0743310b5828b82d21b1cd5bfc0a14510f2e"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_fixture_two_a_year.step",
       "category": "gap_step",
       "text": "[qaa] cond.cond_fixture_two_a_year.step",
@@ -187,6 +206,25 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "44e3e2866b31d3290004aee993a074163bf7df39122324dd6b2561d77770c6ff"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_two_b.where",
+      "category": "pathway_step",
+      "text": "[qaa] opp.opp_fixture_two_b.where",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3292faf7b959c1f788d0e164bbcfe3209b539867bfc74d6b29d05bc01b2c9b4b"
       },
       "placeholder": false
     },

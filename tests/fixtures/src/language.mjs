@@ -89,6 +89,9 @@ const OTHER_TEXT = {
   'ask.prompt': 'Ask a question.',
 };
 
+// CONTRACTS §4.4 and ADR-0027: opp.<id>.where is the where-to-go sentence, a pathway step, not an explanation.
+const categoryOf = (key) => (/^opp\..+\.where$/.test(key) ? 'pathway_step' : CATEGORY_BY_PREFIX[key.split('.')[0]]);
+
 const CATEGORY_BY_PREFIX = {
   ui: 'ui', common: 'ui', district: 'ui', prompt: 'prompt', option: 'option', opp: 'explanation', cond: 'gap_step',
   doc: 'document', step: 'pathway_step', timing: 'timing', summary: 'summary_sentence',
@@ -125,6 +128,7 @@ export function englishItems(packs) {
     for (const opportunity of pack.opportunities) {
       local.set(opportunity.name_key, opportunity.name_en);
       local.set(opportunity.explanation_key, `This is the fixture explanation of ${opportunity.name_en}.`);
+      local.set(`opp.${opportunity.opportunity_id}.where`, opportunity.where_text_en);
       for (const condition of opportunity.conditions) {
         if (!condition.step_key) continue;
         local.set(condition.step_key, condition.fix_step_en);
@@ -193,7 +197,7 @@ function buildItem(key, en, noNumberEn, render, withAudio) {
   const spoken = routes.includes('device') ? render(en) : routes.length ? render(en) : '';
   return {
     key,
-    category: CATEGORY_BY_PREFIX[key.split('.')[0]],
+    category: categoryOf(key),
     text: render(en),
     slots,
     speech: {
@@ -210,7 +214,7 @@ function buildItem(key, en, noNumberEn, render, withAudio) {
 function stubItem(key) {
   return {
     key,
-    category: CATEGORY_BY_PREFIX[key.split('.')[0]],
+    category: categoryOf(key),
     text: `[qaa] ${key}`,
     slots: [],
     speech: { spoken_text: '', no_number_text: null, audio: null, routes: [] },
@@ -271,4 +275,27 @@ export function buildLanguagePack(code, packs) {
     fixture: true,
   };
   return { files, audio, manifest, all };
+}
+
+/**
+ * The `strings` tab (CONTRACTS §2.2.9): English interface, timing, summary, consent and Ask sentences,
+ * plus the one gap step whose no-number sentence the sheet supplies (row 8, §7.4).
+ */
+export function stringsRows() {
+  const text = { ...UI_TEXT, ...COMMON_TEXT, ...TIMING_TEXT, ...OTHER_TEXT };
+  const rows = Object.entries(text).map(([key, text_en]) => ({
+    key,
+    category: categoryOf(key),
+    text_en,
+    slots: slotsOf(text_en).map((slot) => `${slot.name}:${slot.kind}`),
+    spoken_without_numbers_en: NO_NUMBER_TEXT[key] ?? '',
+  }));
+  rows.push({
+    key: SLOTTED_CLIP,
+    category: 'gap_step',
+    text_en: 'You can apply when you turn old enough, in {months} months.',
+    slots: ['months:months'],
+    spoken_without_numbers_en: 'You can apply when you turn old enough.',
+  });
+  return rows;
 }
