@@ -103,7 +103,25 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Next action:** none; waiting for the lead to shut this teammate down.
 - **Open blockers:** none. `docs/CONTRACTS.md` §8.3 lists the defaults that stand until Kaustav says otherwise; item 1 (the demo's step 5 sync) affects the demo script.
 
-## core-engine — not spawned (Wed 19:00)
+## core-engine — P1, engine and privacy core pushed (Wed 18 Nov)
+
+- **Phase:** P1, hard stop Thu 19 Nov 15:00 IST.
+- [x] Injected clock, condition logic, status and gaps: `7ba8827`
+- [x] Timing states: `1acd878`
+- [x] Evaluation, ranking, relocation filter, Prepare now: `8b4e169`
+- [x] Next interview step: `5f98f69`
+- [x] Profile vault (ADR-0020): `f3fd14f`
+- [x] Sync-payload rule, progress snapshot, stuck tracking: `3eb439e`
+- [x] `reconcileAskAnswer` and `app/core/index.ts`: `ea80f8a`
+- [x] JSON-only pack forms and `consentGrantor`: `6208d71`
+- [x] Persona runner library and the reviewer's hand-worked case files (129 tests pass): `c23346d`
+- [x] Gaps only for `near` (ADR-0023) and the persona test: all 5 fixture personas match on status, timing and gaps: `49e86df`
+- [x] Engine time per persona written to `metrics/.raw/engine-perf.json` with pack ID and fixture flag, for the lead to merge into `metrics/perf.json`: `c5b1920`
+- **Last green task:** `c5b1920`. `app/core`, persona and acceptance Vitest suites: 513 tests pass. The 100 ms checks ran on this machine, not on the test phone.
+- **Rows with passing core-engine tests:** 4, 6, 7, 9, 31, 37, unit halves of 2, 13, 15, 22, 38. Rows 4 and 9 are proven on fixture personas only; real personas come from the data team.
+- **Open blockers:** none. `make gate-p1` not run: it needs the pack build from core-tools.
+- **Next action:** rerun `tests/data/personas/` when the data team's personas land in a built pack (6 by Thu 10:00, 10 by Thu 22:00). The runner picks up `data/packs/` by itself. Any mismatch goes back to the data team and the lead; expected values are never copied from the engine.
+- **Human check still needed:** time vault unlock on the test phone (ADR-0020, P2).
 
 ## core-tools — not spawned (Wed 21:00)
 
@@ -131,7 +149,17 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Default applied:** `/health` returns `pack_id` and `pack_hash` as null when no valid pack is at `PACK_DIR`; the lead has been told.
 - **Open blockers:** none. Waiting on the lead for `psycopg[binary,pool]`, `pyjwt`, `argon2-cffi`, `python-multipart`, `httpx` (server group) and `pixeltable-pgserver` (dev group).
 
-## reviewer — not spawned (Wed 19:00)
+## reviewer — P0 test work committed, P1 acceptance tests next (Wed 18 Nov)
+
+- **Phase:** P0 and P1.
+- [x] Fixture packs, sheet variants and hand-worked case tables in `tests/fixtures/` (CONTRACTS §7, ADR-0020, ADR-0022): `9710018`. Regenerate with `node tests/fixtures/src/generate.mjs`.
+- [x] E2E harness and row 1 P0 spec, offline proven both ways with controls: `0c35c59`.
+- [x] Acceptance tests for rows 4, 6, 7 (also 9, 31, 37) in `tests/acceptance/`, all passing against the engine: `73f7132`.
+- [x] Review notes `docs/reviews/p0-offline-shell.md` and `docs/reviews/p1-engine-acceptance.md`: `2dfbc39`.
+- [ ] P2 specs: rows 1 (packs, badge, resume), 2, 3, 5, 8, 10, 11, 25.
+- **Last green task:** "docs: add review notes for the offline shell and the engine" (`Verify: docs docs/reviews/p0-offline-shell.md docs/reviews/p1-engine-acceptance.md`).
+- **Next action:** write the P2 end-to-end specs against the student screens.
+- **Open blockers:** none of mine. Raised with the lead: ADR-0022's `picture_id` check would fail `tests/fixtures/sheets/base`, whose picture IDs are fake.
 
 ## research — drafting opportunities (Wed 18 Nov)
 
@@ -152,7 +180,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 | Phase | Hard stop | Gate | Status | Tag | Red rows at hard stop |
 |---|---|---|---|---|---|
 | §0 Bootstrap | Wed 19:00 | — | done: contracts committed (`e5b03a0`) | — | — |
-| P0 Foundation | Wed 21:00 | `make gate-p0` | **partial at the hard stop**; fix-forward proposed, deadline Thu 12:00 (app, reviewer, Kaustav for hosting) | `p0-partial` for Kaustav to tag | Row 1 red: no committed offline spec. Deployed app and API URLs missing (B-008) |
+| P0 Foundation | Wed 21:00 | `make gate-p0` | **partial at the hard stop**; fix-forward approved by Kaustav, deadline Thu 12:00 | `p0-partial` | Row 1's P0 spec is now committed. API deployed; app URL and the phone checks are still open (B-008) |
 | P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | not started | — | — |
 | P2 Student flow, offline | Thu 18:00 | `make gate-p2` | not started | — | — |
 | P3 Voice + languages | Fri 10:00 | `make gate-p3` | not started | — | — |

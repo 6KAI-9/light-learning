@@ -38,6 +38,7 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 
 - **What's blocked:** `make gate-p0` needs a deployed API URL, and P0's hard stop is **Wed 21:00**. `/health` is green, and `render.yaml` is ready. No agent has access to a Render account.
 - **Human must:** in Render, choose **New > Blueprint**, select `6KAI-9/light-learning` on branch `integration`, and apply it. Set `ALLOWED_ORIGINS` to the app's deployed origin once it exists. Send the lead the service URL.
+- **Progress, Wed 23:30:** the API is live at `https://light-learning-api-3p53.onrender.com` and `/health` returns 200 after a 24-second cold start. `ALLOWED_ORIGINS` still needs the app's deployed origin.
 - **Decision for Kaustav:** `render.yaml` uses the free plan, which sleeps and can take up to a minute to wake. ADR-0007 allows that only with keep-alive pings through Mon 23 Nov; an always-on plan avoids this but costs money.
 - **Reply:**
 

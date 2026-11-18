@@ -92,6 +92,8 @@ Kaustav is the only developer. His Claude Code session is the **lead** (Opus 5.5
 
 *Git rule superseded by ADR-0017: agents now commit green tasks through `scripts/commit-green.sh`, and Kaustav merges `integration` into `main`. The rest of this decision stands.*
 
+*Model note, 18 Nov: Kaustav reports that Fable wasn't available and core-engine ran on Opus. See ADR-0024.*
+
 ## ADR-0012 — Stack rows ROADMAP §6 lists without an ADR number: local data, backend, LLM
 
 Status: Accepted · Date: 2026-11-16 · Source: ROADMAP §6 (Local data, Backend, LLM), §11; PRD AI-1–3
@@ -173,6 +175,12 @@ Four shapes that app, reviewer and core-tools must share are now fixed. `data/pa
 Status: Accepted · Date: 2026-11-18 · Source: core-engine's contract question; CONTRACTS §1.5; PRD ENG-1, ENG-3
 
 A gap tells a student what step to take next. On a Not eligible result that would mislead: a student ruled out by something that can't change, or by more than two fixable failures, shouldn't be told one fix brings them closer. So `gaps` is filled only for `near`, and hand-worked personas follow the same rule. Rejected: **listing gaps on every failed opportunity** (it implies a route that doesn't exist).
+
+## ADR-0024 — Model plan under the usage limit
+
+Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov; BLOCKERS B-009 · **Supersedes the model assignments in ADR-0011 and ROADMAP §1.6**
+
+Usage is the constraint. The lead runs on Opus 5.5 at medium effort and compacts after every phase. app, server, core-tools and reviewer run on Sonnet 5.5 at high effort, and research at medium. Haiku is only for mechanical subagent jobs such as link checks and formatting. **At most three teammates run at once:** app, server and core-tools first, then reviewer and research as one goes idle. core-engine stays shut down and is respawned on Opus only for `app/core/` fixes. The lead reviews `app/core/` and privacy changes itself, replacing the separate Fable RC1 review, so that review is less independent than planned. **On Fable:** Fable was requested when core-engine and the contracts-drafter were spawned, but Kaustav reports it was unavailable and that core-engine ran on Opus. The lead couldn't see the agent panel. The contracts-drafter's session reported Fable 5.2 but couldn't confirm it, so neither piece of work should be described as Fable-built. Rejected: **keeping five Opus or Fable teammates running** (it exhausted a usage window in about 21 minutes).
 
 ---
 
