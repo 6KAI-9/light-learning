@@ -1,7 +1,13 @@
 question_id,field_id,value_type,tier,sensitive_class,prompt_en,depends_on_field,depends_on_values,priority,picture_id
 q_stage,f_education_stage,enum,1,none,What are you studying now?,,,1,pic_school
 q_gender,f_gender,enum,1,none,Are you a girl or a boy?,,,3,pic_people
+q_college_aicte,f_college_aicte_approved,boolean,1,none,Is your college approved by AICTE?,,,5,pic_school
+q_gap_two_years,f_gap_within_two_years,boolean,1,none,Did you join your course within two years of passing your last exam?,,,5,pic_calendar
+q_college_recognised,f_college_recognised,boolean,1,none,Is your college recognised by AICTE or another regulator?,,,5,pic_school
+q_course_regular,f_course_regular_mode,boolean,1,none,"Is your course a regular course, not distance or correspondence?",,,5,pic_book
 q_class12_mpc,f_class12_stream_mpc,boolean,1,none,"Are you studying Maths, Physics and Chemistry in Intermediate?",f_education_stage,class_11|class_12,6,pic_exam
+q_inter_marks,f_inter_marks_percent,number_range,1,none,"What percentage did you get in Maths, Physics and Chemistry together in Intermediate?",f_education_stage,class_12,6,pic_marks
 q_class12_percentile,f_class12_above_80th_percentile,boolean,1,none,Did your Class 12 result come in the top fifth of your board and stream?,f_education_stage,degree,7,pic_marks
 q_other_benefit,f_gets_other_benefit,boolean,1,none,"Do you get any other scholarship, fee waiver or fee reimbursement?",,,8,pic_money
 q_income,f_family_income_thousand,number_range,3,income,Which band is your family income in each year?,,,30,pic_money
+q_social_category,f_social_category,enum,3,caste,Which group are you in?,,,31,pic_people

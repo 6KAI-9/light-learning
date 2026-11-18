@@ -1,0 +1,9 @@
+question_id,field_id,value_type,tier,sensitive_class,prompt_en,depends_on_field,depends_on_values,priority,picture_id
+q_disability_40,f_disability_40_percent,boolean,3,disability,Do you have a disability of 40 percent or more?,,,32,pic_support
+q_doc_disability_certificate,doc_disability_certificate,document,3,documents_held,Do you have a disability certificate?,,,34,pic_document
+q_gets_other_scholarship,f_gets_other_scholarship,boolean,1,none,Do you get any other scholarship or stipend?,,,8,pic_money
+q_swanath_category,f_swanath_category,enum,1,none,Which of these is true for you?,,,9,pic_people
+q_school_govt_aided,f_school_govt_aided,boolean,1,none,"Is your school a government, government-aided or local body school?",,,5,pic_school
+q_class7_marks,f_class7_marks_percent,number_range,1,none,What percentage did you get in Class 7?,,,6,pic_marks
+q_nmmss_test,f_nmmss_test_passed,boolean,1,none,Did you pass your state NMMSS selection test?,f_school_govt_aided,true,6,pic_exam
+q_diploma_marks,f_diploma_marks_percent,number_range,1,none,What percentage did you get in your diploma?,f_education_stage,polytechnic,6,pic_marks
