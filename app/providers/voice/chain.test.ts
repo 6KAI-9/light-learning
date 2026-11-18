@@ -65,6 +65,23 @@ describe('voice chain (VOI-1, row 19)', () => {
     }
   });
 
+  test('[row 19] say() returns at once, and a clip that hangs too falls through to text within 1.5 s of its turn', async () => {
+    vi.useFakeTimers();
+    try {
+      const voice = createVoiceChain({ device: player('hangs').fake, clip: player('hangs').fake });
+      const before = performance.now();
+      voice.say(line);
+      expect(performance.now() - before).toBeLessThan(50);
+      expect(voice.getStatus().phase).toBe('trying');
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(voice.getStatus().phase).toBe('trying');
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(voice.getStatus()).toEqual({ key: line.key, phase: 'text_only', route: null });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   test('with nothing playable the screen is left as text and pictures', async () => {
     const voice = createVoiceChain({ device: player('fails').fake, clip: player('fails').fake });
     voice.say(line);
