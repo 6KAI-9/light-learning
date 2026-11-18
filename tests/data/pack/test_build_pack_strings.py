@@ -26,7 +26,9 @@ def test_a_strings_row_fills_the_spoken_sentence_of_its_condition(tmp_path):
 
 
 def test_without_a_strings_tab_the_field_stays_empty(tmp_path):
-    settings = fixture_settings(tmp_path, copy_sheets(tmp_path))
+    sheets = copy_sheets(tmp_path)
+    (sheets / "strings.csv").unlink(missing_ok=True)
+    settings = fixture_settings(tmp_path, sheets)
     build_pack(settings)
     conditions = _opportunity(settings, "opp_fixture_d")["conditions"]
     assert all(c["spoken_without_numbers_en"] is None for c in conditions)
