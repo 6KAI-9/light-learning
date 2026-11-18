@@ -88,3 +88,12 @@ export async function loadDataPack(store: PackStore, entry: DataPackEntry, track
   ]);
   return { manifest, opportunities: opportunities.opportunities, questions: questions.questions };
 }
+
+/** "Where to go" (PTH-1): the language item when a pack has it, else the English source text. */
+export function whereLine(
+  bundle: Pick<LanguageBundle, 'has'> | null,
+  record: Pick<OpportunityRecord, 'opportunity_id' | 'where_text_en'>,
+): { key: string; hasItem: boolean; fallbackText: string } {
+  const key = `opp.${record.opportunity_id}.where`;
+  return { key, hasItem: bundle?.has(key) ?? false, fallbackText: record.where_text_en };
+}

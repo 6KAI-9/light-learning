@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import type { Gap, GapFixType, OpportunityResult, PrepareItem } from '../../core';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
-import type { OpportunityRecord } from '../state/content';
+import { whereLine, type OpportunityRecord } from '../state/content';
 import { documentHeld, hasApplied, markPathwayOpened, setApplied, setDocumentHeld } from '../state/profile-state';
 import { formatDate, formatParams, Frame, SpeakerButton, StatusChip, useOnline, useSpeakOnShow } from './common';
 import { lastCycleLine, timingLine } from './MatchesScreen';
@@ -111,12 +111,21 @@ function Checklist({ record }: { record: OpportunityRecord }) {
 }
 
 function HandOff({ record }: { record: OpportunityRecord }) {
-  const { t } = useApp();
+  const { t, bundle } = useApp();
   const online = useOnline();
+  // CONTRACTS §4.4: show the language item; where_text_en is only the English source, used when no pack has the item.
+  const { key: whereKey, hasItem } = whereLine(bundle, record);
   return (
     <section className="ll-section" data-testid="hand-off" data-mode={online ? 'online' : 'offline'}>
       <h2>{t('ui.where_to_go')}</h2>
-      <p data-testid="where-text">{record.where_text_en}</p>
+      {hasItem ? (
+        <div className="ll-spoken">
+          <p data-testid="where-text">{t(whereKey)}</p>
+          <SpeakerButton itemKey={whereKey} testId="play-where-text" />
+        </div>
+      ) : (
+        <p data-testid="where-text">{record.where_text_en}</p>
+      )}
       {online ? (
         <a className="ll-action" href={record.official_url} target="_blank" rel="noopener noreferrer" data-testid="open-portal">
           {t('ui.open_portal')}
