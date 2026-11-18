@@ -109,7 +109,9 @@ def _item(key: str, english: dict, translated: Translation, plain: Translation |
     ]
     return {
         "key": key,
-        "category": CATEGORY[key.split(".")[0]],
+        "category": "pathway_step"
+        if key.endswith(".where") and key.startswith("opp.")
+        else CATEGORY[key.split(".")[0]],
         "text": text,
         "slots": slots,
         "speech": {

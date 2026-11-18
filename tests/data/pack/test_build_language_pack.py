@@ -4,7 +4,7 @@ import csv
 import json
 
 import pytest
-from pack_support import DISTRICT, copy_sheets, fixture_settings
+from pack_support import DISTRICT, copy_sheets, fixture_settings, load_built
 
 from tools.build_pack.build import build_pack
 from tools.build_pack.language import source_hash
@@ -201,3 +201,13 @@ def test_the_built_language_pack_passes_the_completeness_report(tmp_path):
     build_pack(settings)
     report = build_report(settings.out_dir)
     assert report["languages"][0]["problems"] == []
+
+
+def test_row_11_each_opportunity_has_a_where_to_go_sentence_in_the_language_pack(tmp_path):
+    settings = _settings(tmp_path, ("en",))
+    build_pack(settings)
+    local = {i["key"]: i for i in _pack(settings, "en")[2]}
+    opportunities = load_built(settings, "opportunities.json")["opportunities"]
+    for opportunity in opportunities:
+        item = local[f"opp.{opportunity['opportunity_id']}.where"]
+        assert item["text"] == opportunity["where_text_en"]

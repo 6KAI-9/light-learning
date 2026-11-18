@@ -26,6 +26,7 @@ def from_data_pack(folder: Path) -> dict[str, str]:
             found[option["label_key"]] = option["label_en"]
     for opportunity in _load(folder / "opportunities.json")["opportunities"]:
         found[opportunity["name_key"]] = opportunity["name_en"]
+        found[f"opp.{opportunity['opportunity_id']}.where"] = opportunity["where_text_en"]
         for condition in opportunity["conditions"]:
             if condition["step_key"] and condition["fix_step_en"]:
                 found[condition["step_key"]] = condition["fix_step_en"]

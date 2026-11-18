@@ -89,3 +89,11 @@ def test_row_32_a_bad_code_is_refused(tmp_path):
 def test_row_32_with_no_sentences_nothing_is_drafted(tmp_path):
     assert main(["xx", "--strings", str(tmp_path / "none.csv"), "--out", str(tmp_path)]) == 0
     assert not (tmp_path / "xx").exists()
+
+
+def test_row_32_the_where_to_go_sentence_of_each_opportunity_is_collected():
+    strings = from_data_pack(PACK)
+    opportunities = json.loads((PACK / "opportunities.json").read_text(encoding="utf-8"))
+    for opportunity in opportunities["opportunities"]:
+        key = f"opp.{opportunity['opportunity_id']}.where"
+        assert strings[key] == opportunity["where_text_en"]
