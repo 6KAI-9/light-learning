@@ -50,6 +50,7 @@ The engine is pure and deterministic. It reads no clock, storage or network, and
 | `buildProgressSnapshot` | Evaluation result, progress facts, tracker, `now` | Payload of `progress_snapshot` | SYN-2 |
 | `eventAllowedForSync` | Event, current consent level, data pack | Allowed or refused, with the reason (§5.5) | SYN-2, FAM-2, FAM-3 |
 | `reconcileAskAnswer` | Ask response, evaluation result | What the Ask screen shows (§6.8) | AI-2 |
+| `consentGrantor` | Profile input, `now` | Who may grant consent: `self` or `parent_guardian` (§5.5) | FAM-2, FAM-3 |
 | Profile vault functions | See §1.9 | See §1.9 | PRO-2, PRO-3 |
 
 ### 1.2 Profile input
@@ -199,7 +200,7 @@ If several windows qualify at one step, use the earliest closing date at steps 3
 
 #### 1.6.2 Prepare now (TIM-3)
 
-`prepare_now.shown` is true when status is `eligible` or `near` **and** timing is `opens_later` or `closed_this_cycle`. Items, in order: every gap; then each required document not yet answered true; then pathway steps with phase `prepare`, by `step_order`.
+`prepare_now.shown` is true when status is `eligible` or `near` **and** timing is `opens_later` or `closed_this_cycle`. Items, in order: every gap; then each required document not yet answered true; then pathway steps with phase `prepare`, by `step_order`. A document already listed as a gap is not listed again.
 
 ### 1.7 Ranking and filtering (ENG-6, INT-4, ADR-0003)
 
@@ -221,7 +222,7 @@ If several windows qualify at one step, use the earliest closing date at steps 3
 
 ### 1.8 Next interview step (INT-1, INT-2, INT-3, INT-6)
 
-**Definitions.** Fix every answered field. A question **can change a result** if there is some assignment of the remaining unknown fields under which two of the question's possible answers give an opportunity a different status or a different `visible` value. An opportunity is **undecided** if any unanswered question can change its result. A question's **score** is the number of undecided opportunities it can change.
+**Definitions.** Fix every answered field. A question **can change a result** if there is some assignment of the remaining unknown fields under which two of the question's possible answers give an opportunity a different status or a different `visible` value. An opportunity is **undecided** if any unanswered question can change its result. A question's **score** is the number of undecided opportunities it can change. A field answered `unknown` or `prefer_not_to_say` stays unknown in this test, because it is never asked again. A status change on an opportunity that stays hidden by the relocation filter doesn't count, so no sensitive question is asked only for an opportunity the student can't see.
 
 A question is **available** when its field has no entry, its `depends_on` is met by an answered value, and its score is above zero. A follow-up is never available if its parent is `unknown` or `prefer_not_to_say` (INT-3).
 
@@ -250,7 +251,7 @@ A `question` step returns `question_id`, `field_id`, `tier`, the prompt key, the
 | Plain data | Only profile ID, first name, picture and last-used time |
 | Encrypted state | Answers, results, progress, ticks, consent records, gap tracker, **and the outbox** (§5.7) |
 
-The key-derivation scheme and parameters go to the lead for an ADR.
+**Cryptography (ADR-0020).** Key derivation is PBKDF2-HMAC-SHA-256 through Web Crypto, with a 16-byte random salt per profile and 250,000 iterations. The iteration count is stored in each sealed block. Encryption is AES-256-GCM with a non-extractable key and a fresh 12-byte IV from `crypto.getRandomValues` on every seal. The profile ID and record kind (`state` or `name_clip`) are additional authenticated data. A wrong PIN appears as an authentication failure. A 4-digit PIN can be brute-forced by anyone who copies the storage, so this stops a sibling, not a forensic attacker.
 
 ---
 
@@ -468,6 +469,18 @@ Fields carry over from §2.2.1, plus the following.
 | `timing_rows` | From the `timing` tab, each with `source` |
 | `verified_by` | The two sets of initials |
 | `explanation_key` | `opp.<opportunity_id>.explanation` |
+
+**JSON types in pack files (ADR-0020).** The build converts sheet values, and the engine accepts only these forms:
+
+| Value | JSON form |
+|---|---|
+| `yes_no` columns, such as `needs_relocation` and `required` | Boolean |
+| `stages`, `trade_tags`, `interest_tags`, `depends_on_values` | Array of strings |
+| Blank optional values | `null` |
+| Condition `value` | String for `eq` and `neq`; array for `in`, `not_in`, `contains_any`, `contains_none`; number for number and age operators, including the low bound of `between` and `age_between`; `null` for `is_true`, `is_false`, `has_document` |
+| Condition `value_2` | Number, or `null` |
+| Questions | Each carries its `options` |
+| `source` on conditions, documents, pathway steps, learning links and timing rows | `url`, `quote`, `quote_language` where the tab has it, `date_checked` |
 
 **Sensitive flag (DAT-2, PRD §4).** True if and only if either holds:
 1. A condition's field has sensitive class `caste`, `income`, `disability` or `religion_minority`.
@@ -873,7 +886,7 @@ Item numbers are stable, so other documents can cite them.
 |---|---|---|
 | 14 | **New dependencies the contract implies:** PostgreSQL driver, signed-token library, password hashing, form parsing for the token endpoint, and `httpx` as a server runtime dependency for LLM calls (it is dev-only today). PostgreSQL may also need a CI service. | The lead adds each one when server or core-tools requests it with a one-line reason |
 | 15 | **Shared-file changes.** `vite.config.ts` must serve `data/packs/` at `/packs/`. | The lead changes `vite.config.ts` when app requests it. Draft translations live in `tools/draft_translations/drafts/<code>/` (§2.2.9) |
-| 17 | **Key derivation** for the profile vault. | core-engine proposes it for an ADR |
+| 17 | **Key derivation for the profile vault.** | Decided: §1.9, ADR-0020. Unlock time still needs a human check on the test phone | Closed |
 | 20 | **Stale lines in `CLAUDE.md`.** | Closed: the file on disk already reflects ADR-0017 and the Sun 22 Nov freeze |
 
 ### 8.3 Default applies until Kaustav says otherwise

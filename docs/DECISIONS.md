@@ -148,6 +148,12 @@ Status: Accepted · Date: 2026-11-18 · Source: Kaustav's instruction of 18 Nov;
 
 The data-sheet template and opportunity research move from Kaustav and the data team's first pass to a new Opus teammate, `research`, which owns `tools/verify_quotes/` and `data/drafts/`. The tool fetches each official source and proves the quoted sentence is on it word for word. **This doesn't replace double-entry verification.** DAT-1 requires two checkers' initials, and §1.1 says agent output never counts as a human check, so `research` always leaves initials blank, and Rishi and Isha check each row before it enters `data/sheets/`. Without their initials `tools/build_pack` drops the row. Rejected: **letting the teammate write `data/sheets/` or supply initials** (it would break DAT-1 and could put a wrong rule in front of a student).
 
+## ADR-0020 — Vault cryptography and pack value types
+
+Status: Accepted, pending (a person times unlock on the test phone in P2) · Date: 2026-11-18 · Source: core-engine's proposal; CONTRACTS §1.9, §3.2; PRD PRO-2, FAM-2; ROADMAP §12
+
+The profile vault uses **PBKDF2-HMAC-SHA-256 through Web Crypto, 250,000 iterations and a 16-byte random salt per profile**, then **AES-256-GCM** with a non-extractable key, a fresh 12-byte IV per seal, and the profile ID and record kind as additional authenticated data. Web Crypto offers no memory-hard password function, and Argon2 or scrypt would add a dependency and WASM to a 200 KB app. OWASP's PBKDF2-SHA-256 figure is 600,000 iterations; we start lower because a ₹7,000 phone must still unlock quickly, and the count is stored per block so it can rise if the phone check shows headroom. **A 4-digit PIN has 10,000 values, so anyone who copies the storage can brute-force it at any iteration count.** This stops a sibling, not a forensic attacker, and must never be described as stronger. The same change fixes one JSON form for pack values, closing a contract gap, so the engine doesn't accept raw CSV forms, and adds `consentGrantor` so the phone enforces who may grant consent. Rejected: **Argon2 or scrypt through WASM** (size and delivery cost on the critical path) and **tolerating both CSV and JSON forms in the engine** (two ways to read a rule invite silent errors).
+
 ---
 
 ## Dependency log
