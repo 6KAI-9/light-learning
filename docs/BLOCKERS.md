@@ -41,6 +41,12 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Decision for Kaustav:** `render.yaml` uses the free plan, which sleeps and can take up to a minute to wake. ADR-0007 allows that only with keep-alive pings through Mon 23 Nov; an always-on plan avoids this but costs money.
 - **Reply:**
 
+### B-009 · 2026-11-18 · lead · open: the usage limit can't carry the planned team to RC1
+
+- **What's blocked:** every phase. With five teammates running, the 18:10 usage window was gone by about 18:31, and nothing could run again until 23:10. Resets are five hours apart, so about 9 windows remain before RC1 on Fri 20:00. At that rate that is roughly 3 hours of team time, an estimate from one window, against 27 MUST rows that are not yet green.
+- **Human must decide:** add usage capacity (a higher plan or extra usage), or accept a much smaller scope. If capacity can't change, the lead proposes applying the §15 cut order now and building only the demo-path rows.
+- **Reply:**
+
 ## Resolved
 
 ### B-005 · 2026-11-18 · lead · resolved: one line for `eslint.config.js`, which only Kaustav can add

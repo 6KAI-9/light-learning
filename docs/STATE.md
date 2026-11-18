@@ -83,29 +83,67 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 4. Humans: Kaustav commits `docs/ROADMAP.md` v5.2, confirms the backup presenter by 22:00 (B-006), and provides hosting access for P0's deployed URLs.
 5. Next: commit the contracts, then spawn core-engine, app, server, reviewer and research; core-tools follows at 21:00.
 
+**Wed 18 Nov, 23:15 IST**
+1. Phase: P0 passed its 21:00 hard stop as partial; P1 and P2 are running, next hard stops Thu 15:00 and 18:00. No merge at the 18:00 or 22:00 slot, because no gate can pass yet.
+2. Green: contracts, `/health`, app shell and device check, `verify_quotes` with PDF support, pack store; CI green on `integration` at `534b126`.
+3. Red: row 1 and the deployed URLs. **All teammates stopped at about 18:31 on the usage limit, which reset at 23:10** (B-009). core-tools hasn't started, and P1 needs it.
+4. Humans: Render deploy (B-008), usage decision (B-009), backup presenter (B-006), commit ROADMAP v5.2, tag `p0-partial`.
+5. Next: core-engine, reviewer and app resume first and commit their green work; research, server and core-tools follow in the next usage window.
+
 ---
 
-## contracts-drafter — draft ready for the lead's review (Wed 18 Nov)
+## contracts-drafter — contracts committed (Wed 18 Nov)
 
 - **Phase:** §0 Bootstrap.
 - [x] Spawn check: working directory is this checkout; raw `git commit --dry-run` is blocked by the guard hook.
-- [x] `docs/CONTRACTS.md` drafted: all seven sections, plus open questions for the lead.
-- [ ] Lead review and revisions.
-- [ ] Commit through `scripts/commit-green.sh` after the lead approves.
-- **Next action:** wait for the lead's review comments.
-- **Open blockers:** none. Twenty open questions are in `docs/CONTRACTS.md` §8; the first four affect the demo path or a gate.
+- [x] `docs/CONTRACTS.md` drafted: all seven sections, plus §8 Decisions and open items.
+- [x] Lead review applied.
+- [x] Committed and pushed to `integration` through `scripts/commit-green.sh`: `e5b03a0`.
+- **Last green task:** "docs: add interface contracts" (`Verify: docs docs/CONTRACTS.md` passed).
+- **Next action:** none; waiting for the lead to shut this teammate down.
+- **Open blockers:** none. `docs/CONTRACTS.md` §8.3 lists the defaults that stand until Kaustav says otherwise; item 1 (the demo's step 5 sync) affects the demo script.
 
 ## core-engine — not spawned (Wed 19:00)
 
 ## core-tools — not spawned (Wed 21:00)
 
-## app — not spawned (Wed 19:00)
+## app — P0 in progress (Wed 18 Nov, ~18:35 IST)
 
-## server — not spawned (Wed 19:00)
+- **Phase:** P0 Foundation (hard stop Wed 21:00), then P2.
+- [x] App shell, web manifest and icons, service worker source (`app/sw.ts`), offline-shell provider, device-check page at `/device-check`. Commit `0c5f7c5`. Verified by `vitest app/screens/device-check/report.test.ts`, lint and typecheck.
+- [ ] `vite.config.ts` change requested from the lead: emits `/sw.js` with the shell list and publishes packs at `/packs/`. **Until it lands, the committed build has no `/sw.js`, so the app does not work offline.**
+- [ ] Row 1 (P0 half): waits on that change and on the reviewer's offline spec. A private scratch spec, against a scratch build using the requested config, passed browser-offline reload and server-stopped reload. It does not count as the row.
+- [ ] Deploy: config requested from the lead; Kaustav connects hosting.
+- [ ] Device check run by Kaustav on the test phone, a second phone and a laptop's Chrome (needs the deployed URL). Not run yet.
+- **Last green task:** app shell and device check, `0c5f7c5`.
+- **Next action:** start P2 screens against the fixture pack while P0's dependencies land.
+- **Open blockers:** none past the repair limit. Waiting on the lead (`vite.config.ts`, deploy config) and the reviewer (offline spec).
+
+## server — P0 code green, deploy pending (Wed 18 Nov)
+
+- **Phase:** P0 Foundation (hard stop Wed 21:00). P5 and P6 follow.
+- [x] `GET /health` with the §6.2 error shape and CORS from `ALLOWED_ORIGINS`: `35b004c`. `Verify: pytest tests/api/test_health.py` passes (11 tests).
+- [ ] `/health` deployed on Render with keep-alive: needs the lead's deploy config and Kaustav's account.
+- [ ] P5: sync, class codes, teacher sign-in, class view, demo class, OpenAPI check (rows 14, 15, 17, 18, server side of 27; SHOULD 16, 33).
+- [ ] P6: Ask and kill switch (rows 22, 23).
+- **Last green task:** `GET /health`.
+- **Next action:** build sync (row 14) once the requested dependencies are in `pyproject.toml`.
+- **Default applied:** `/health` returns `pack_id` and `pack_hash` as null when no valid pack is at `PACK_DIR`; the lead has been told.
+- **Open blockers:** none. Waiting on the lead for `psycopg[binary,pool]`, `pyjwt`, `argon2-cffi`, `python-multipart`, `httpx` (server group) and `pixeltable-pgserver` (dev group).
 
 ## reviewer — not spawned (Wed 19:00)
 
-## research — not spawned (Wed 19:00)
+## research — drafting opportunities (Wed 18 Nov)
+
+- **Phase:** P1 data, feeding DAT-4 (10 verified opportunities) and PRD Q6, Q7.
+- [x] Data-sheet template and guide in `data/drafts/template/`: `30fb66d`.
+- [x] `tools/verify_quotes` (HTML and plain text; host allowlist; report in `data/drafts/verification.json`): `016d731`.
+- [ ] 6 draft opportunities by Thu 10:00.
+- [ ] 10 draft opportunities and the demo-date timing list by Thu 16:00.
+- **Last green task:** "feat: add verify_quotes source quote checker" (`Verify: pytest tools/verify_quotes` passed).
+- **Next action:** read official sources and draft the first batch in `data/drafts/`, initials blank.
+- **Open blockers:** PDF sources can't be verified until the lead adds `pypdf` (requested Wed evening). The tool fails them with a clear reason.
+- **Known limit of the tool:** it proves the words are on the page. It can't tell whether a quote is a whole sentence or whether it supports the rule, so Rishi and Isha still check both.
 
 ---
 
@@ -113,8 +151,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 
 | Phase | Hard stop | Gate | Status | Tag | Red rows at hard stop |
 |---|---|---|---|---|---|
-| §0 Bootstrap | Wed 19:00 | — | in progress (lead part written; commits and contracts pending) | — | — |
-| P0 Foundation | Wed 21:00 | `make gate-p0` | not started | — | — |
+| §0 Bootstrap | Wed 19:00 | — | done: contracts committed (`e5b03a0`) | — | — |
+| P0 Foundation | Wed 21:00 | `make gate-p0` | **partial at the hard stop**; fix-forward proposed, deadline Thu 12:00 (app, reviewer, Kaustav for hosting) | `p0-partial` for Kaustav to tag | Row 1 red: no committed offline spec. Deployed app and API URLs missing (B-008) |
 | P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | not started | — | — |
 | P2 Student flow, offline | Thu 18:00 | `make gate-p2` | not started | — | — |
 | P3 Voice + languages | Fri 10:00 | `make gate-p3` | not started | — | — |
