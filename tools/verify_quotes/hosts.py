@@ -17,6 +17,9 @@ OFFICIAL_HOSTS = (
     "polycetap.nic.in",  # AP POLYCET
     "iti.ap.gov.in",  # AP ITI admissions
     "jnanabhumi.ap.gov.in",  # AP scholarships
+    "cets.apsche.ap.gov.in",  # AP Council of Higher Education CETs (EAPCET, ECET)
+    "itiadmissions.ap.gov.in",  # AP ITI admissions
+    "polycet.ap.gov.in",  # AP POLYCET
     "diksha.gov.in",  # DIKSHA
     "swayam.gov.in",  # SWAYAM
 )
