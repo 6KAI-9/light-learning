@@ -108,7 +108,7 @@ def _condition_value(row: Row):
     return row["value"]
 
 
-def _condition(row: Row) -> dict:
+def _condition(row: Row, spoken: dict[str, str]) -> dict:
     fixable = row["fix_type"] != "cannot_change"
     return {
         "condition_id": row["condition_id"],
@@ -121,7 +121,7 @@ def _condition(row: Row) -> dict:
         "as_of_date": row["as_of_date"] or None,
         "fix_type": row["fix_type"],
         "fix_step_en": row["fix_step_en"] or None,
-        "spoken_without_numbers_en": None,
+        "spoken_without_numbers_en": spoken.get(f"cond.{row['condition_id']}.step"),
         "step_key": f"cond.{row['condition_id']}.step" if fixable else None,
         "source": _source(row, with_language=True),
     }
@@ -179,7 +179,10 @@ def sensitive_reasons(conditions: list[Row], documents: list[Row], fields: Field
     return sorted(classes & FLAGGING_CLASSES)
 
 
-def opportunity_record(row: Row, selection: Selection, fields: Fields) -> dict:
+def opportunity_record(
+    row: Row, selection: Selection, fields: Fields, spoken: dict[str, str] | None = None
+) -> dict:
+    spoken = spoken or {}
     opportunity_id = row["opportunity_id"]
     conditions = selection.children["conditions"][opportunity_id]
     documents = selection.children["documents"][opportunity_id]
@@ -212,7 +215,7 @@ def opportunity_record(row: Row, selection: Selection, fields: Fields) -> dict:
         "source": _source(row),
         "sensitive": bool(reasons),
         "sensitive_reasons": reasons,
-        "conditions": [_condition(item) for item in conditions],
+        "conditions": [_condition(item, spoken) for item in conditions],
         "documents": [_document(item) for item in documents],
         "pathway_steps": [_step(item) for item in steps],
         "learning_links": [_link(item) for item in selection.links[opportunity_id]],

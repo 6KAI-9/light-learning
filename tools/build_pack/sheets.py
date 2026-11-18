@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 from tools.build_pack.report import Report
-from tools.build_pack.schema import COLUMNS
+from tools.build_pack.schema import COLUMNS, OPTIONAL_COLUMNS
 
 Sheets = dict[str, list["Row"]]
 
@@ -22,10 +22,11 @@ class Row:
 
     @property
     def key(self) -> str:
-        return self.cells[COLUMNS[self.tab][0]]
+        return self.cells[(COLUMNS.get(self.tab) or OPTIONAL_COLUMNS[self.tab])[0]]
 
 
 def _read_tab(path: Path, tab: str, report: Report) -> list[Row]:
+    columns_for_tab = COLUMNS.get(tab) or OPTIONAL_COLUMNS[tab]
     try:
         frame = pd.read_csv(
             path, dtype=str, keep_default_na=False, encoding="utf-8-sig", skip_blank_lines=False
@@ -35,7 +36,7 @@ def _read_tab(path: Path, tab: str, report: Report) -> list[Row]:
             tab, "", "", f"{path.name} can't be read. Export this tab again as a CSV file."
         )
         return []
-    missing = [column for column in COLUMNS[tab] if column not in frame.columns]
+    missing = [column for column in columns_for_tab if column not in frame.columns]
     for column in missing:
         report.fail_at(
             tab, column, "", "this column is missing. Keep the header row exactly as the template."
@@ -43,7 +44,7 @@ def _read_tab(path: Path, tab: str, report: Report) -> list[Row]:
     if missing:
         return []
     rows = []
-    for index, record in enumerate(frame[list(COLUMNS[tab])].to_dict("records")):
+    for index, record in enumerate(frame[list(columns_for_tab)].to_dict("records")):
         cells = {column: str(value).strip() for column, value in record.items()}
         if any(cells.values()):
             rows.append(Row(tab, index + 2, cells))
@@ -62,4 +63,7 @@ def read_sheets(folder: Path, report: Report) -> Sheets | None:
             sheets[tab] = []
             continue
         sheets[tab] = _read_tab(folder / f"{tab}.csv", tab, report)
+    for tab in OPTIONAL_COLUMNS:
+        path = folder / f"{tab}.csv"
+        sheets[tab] = _read_tab(path, tab, report) if path.is_file() else []
     return sheets

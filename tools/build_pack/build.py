@@ -98,7 +98,14 @@ def _write(
     sheets: Sheets, settings: Settings, selection: Selection, fields
 ) -> BuildResult:
     included = selection.included_ids
-    opportunities = [opportunity_record(row, selection, fields) for row in selection.included]
+    spoken = {
+        row["key"]: row["spoken_without_numbers_en"]
+        for row in sheets["strings"]
+        if row["spoken_without_numbers_en"]
+    }
+    opportunities = [
+        opportunity_record(row, selection, fields, spoken) for row in selection.included
+    ]
     bodies = {
         "opportunities.json": to_json({"opportunities": opportunities}),
         "questions.json": to_json({"questions": question_records(sheets)}),

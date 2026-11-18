@@ -49,6 +49,11 @@ COLUMNS: dict[str, tuple[str, ...]] = {
     ),
 }
 
+# Optional tab (CONTRACTS §2.2.9): English sentences the language packs need.
+OPTIONAL_COLUMNS: dict[str, tuple[str, ...]] = {
+    "strings": ("key", "category", "text_en", "slots", "spoken_without_numbers_en"),
+}
+
 TYPES = {
     "scholarship", "apprenticeship", "entrance_exam", "iti_seat", "polytechnic_seat", "internship",
 }
