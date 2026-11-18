@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "data_pack": {
+    "pack_id": "fixture_district_one-v1",
+    "content_hash": "88a84d05c3ba70c4b08083dd011408bfe6e6cee279e73d79c0dc2ccb1f766a03"
+  },
+  "language_packs": [
+    {
+      "pack_id": "lang-en-v1",
+      "content_hash": "479b9d1b62b498a511b1b4484778ca553fc0b892fd1abe905d5f21e6e412c219"
+    },
+    {
+      "pack_id": "lang-hi-v1",
+      "content_hash": "20f73adc96121db63251b52d2c3cf0f6f4b1724753c3e1d9cbe8efbc753c6960"
+    }
+  ],
+  "fixture": true
+}

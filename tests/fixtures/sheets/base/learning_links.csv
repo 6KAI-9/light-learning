@@ -1,0 +1,2 @@
+link_id,opportunity_id,step_id,title_en,url,provider,source_url,source_quote,date_checked,checker_1_initials,checker_2_initials
+link_fixture_a_course,opp_fixture_a,step_fixture_a_prepare,FIXTURE free course,https://fixture.invalid/opp_fixture_a/course,FIXTURE Provider,https://fixture.invalid/link_fixture_a_course,FIXTURE QUOTE: sample rule text for link_fixture_a_course.,2026-11-16,FX,FY

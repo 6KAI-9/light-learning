@@ -1,0 +1,157 @@
+{
+  "now": "2026-11-23T11:00:00+05:30",
+  "persona_id": "per_fixture_asha",
+  "never_asked": [
+    "q_fixture_never_asked",
+    "q_fixture_sensitive_unneeded",
+    "q_fixture_hostel"
+  ],
+  "steps": [
+    {
+      "type": "question",
+      "question_id": "q_fixture_stage",
+      "answer": {
+        "state": "answered",
+        "value": "class_12"
+      },
+      "note": "score 4: A, B, L, M"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_gender",
+      "answer": {
+        "state": "answered",
+        "value": "female"
+      },
+      "note": "score 3: F, N, O; ties with bank, lower priority wins"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_has_bank",
+      "answer": {
+        "state": "answered",
+        "value": false
+      },
+      "note": "score 3: C, E, O. Hostel is now moot because F has failed"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_birth_month",
+      "answer": {
+        "state": "answered",
+        "value": "2009-03"
+      },
+      "note": "score 2: D, R; ties with marks and skills"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_marks",
+      "answer": {
+        "state": "answered",
+        "value": {
+          "min": 60,
+          "max": 79
+        }
+      },
+      "note": "score 2: A, P; ties with skills"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_skills",
+      "answer": {
+        "state": "answered",
+        "value": [
+          "wiring"
+        ]
+      },
+      "note": "score 2: N, Q"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_can_relocate",
+      "answer": {
+        "state": "answered",
+        "value": true
+      },
+      "note": "score 1: M; ties with exam and works"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_exam_passed",
+      "answer": {
+        "state": "answered",
+        "value": false
+      },
+      "note": "score 1: E; C is near either way"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_works",
+      "answer": {
+        "state": "answered",
+        "value": true
+      },
+      "note": "score 1: G"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_work_hours",
+      "answer": {
+        "state": "unknown"
+      },
+      "note": "score 1: G; available now that works is true"
+    },
+    {
+      "type": "interest_cards"
+    },
+    {
+      "type": "why_we_ask"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_doc_marksheet",
+      "answer": {
+        "state": "answered",
+        "value": false
+      },
+      "note": "score 2: B, E"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_income",
+      "answer": {
+        "state": "prefer_not_to_say"
+      },
+      "note": "score 1: H; lowest priority of the four"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_category",
+      "answer": {
+        "state": "answered",
+        "value": "fixture_group_x"
+      },
+      "note": "score 1: I"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_disability",
+      "answer": {
+        "state": "answered",
+        "value": false
+      },
+      "note": "score 1: J"
+    },
+    {
+      "type": "question",
+      "question_id": "q_fixture_minority",
+      "answer": {
+        "state": "unknown"
+      },
+      "note": "score 1: K"
+    },
+    {
+      "type": "done"
+    }
+  ]
+}

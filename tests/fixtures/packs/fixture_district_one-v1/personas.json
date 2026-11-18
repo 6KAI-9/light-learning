@@ -1,0 +1,1070 @@
+{
+  "personas": [
+    {
+      "persona_id": "per_fixture_asha",
+      "first_name": "Asha Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona from the CONTRACTS 7.2 table. Under 18, Class 12, can move.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_one"
+        },
+        "f_education_stage": {
+          "state": "answered",
+          "value": "class_12"
+        },
+        "f_birth_month": {
+          "state": "answered",
+          "value": "2009-03"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "female"
+        },
+        "f_can_relocate": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_marks": {
+          "state": "answered",
+          "value": {
+            "min": 60,
+            "max": 79
+          }
+        },
+        "f_fixture_skills": {
+          "state": "answered",
+          "value": [
+            "wiring"
+          ]
+        },
+        "f_fixture_has_bank": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_exam_passed": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_hostel": {
+          "state": "unknown"
+        },
+        "f_fixture_works": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_income": {
+          "state": "prefer_not_to_say"
+        },
+        "f_fixture_category": {
+          "state": "answered",
+          "value": "fixture_group_x"
+        },
+        "f_fixture_disability": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_minority": {
+          "state": "unknown"
+        },
+        "doc_fixture_marksheet": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_a",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Class 12 is listed and marks 60 to 79 meet 60."
+        },
+        {
+          "opportunity_id": "opp_fixture_b",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_fixture_b_doc"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Stage passes. No mark sheet is one fixable document gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_c",
+          "expected_status": "near",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [
+            "cond_fixture_c_bank",
+            "cond_fixture_c_exam"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "No bank account and no exam: two fixable gaps."
+        },
+        {
+          "opportunity_id": "opp_fixture_d",
+          "expected_status": "near",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [
+            "cond_fixture_d_age"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Aged 17 on D, so the age 18 rule fails and can be waited for."
+        },
+        {
+          "opportunity_id": "opp_fixture_e",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Bank, exam and mark sheet all fail: three fixable gaps is more than two."
+        },
+        {
+          "opportunity_id": "opp_fixture_f",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender rule fails and cannot change. The hostel answer is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_g",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Works passes. Weekly hours are unanswered."
+        },
+        {
+          "opportunity_id": "opp_fixture_h",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Income is prefer not to say, so the group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_i",
+          "expected_status": "eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Group X is on the list."
+        },
+        {
+          "opportunity_id": "opp_fixture_j",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The disability rule fails and cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_k",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Community answer is I do not know."
+        },
+        {
+          "opportunity_id": "opp_fixture_l",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Class 12 is listed. The income certificate is a document, not a condition."
+        },
+        {
+          "opportunity_id": "opp_fixture_m",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Studying now passes, and she can move, so it stays visible."
+        },
+        {
+          "opportunity_id": "opp_fixture_n",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender alternative fails, wiring alternative passes, so the group passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_o",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_o_bank"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Both alternatives fail. The bank alternative is fixable."
+        },
+        {
+          "opportunity_id": "opp_fixture_p",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Marks 60 to 79 sit inside 40 to 79."
+        },
+        {
+          "opportunity_id": "opp_fixture_q",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Her skills do not include welding."
+        },
+        {
+          "opportunity_id": "opp_fixture_r",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Aged 17, which is at most 25."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_bharat",
+      "first_name": "Bharat Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. Over 18, degree student, answers everything.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_one"
+        },
+        "f_education_stage": {
+          "state": "answered",
+          "value": "degree"
+        },
+        "f_birth_month": {
+          "state": "answered",
+          "value": "2005-06"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "male"
+        },
+        "f_can_relocate": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_marks": {
+          "state": "answered",
+          "value": {
+            "min": 80,
+            "max": 100
+          }
+        },
+        "f_fixture_skills": {
+          "state": "answered",
+          "value": [
+            "typing"
+          ]
+        },
+        "f_fixture_has_bank": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_exam_passed": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_hostel": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_works": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_income": {
+          "state": "answered",
+          "value": {
+            "min": 0,
+            "max": 149
+          }
+        },
+        "f_fixture_category": {
+          "state": "answered",
+          "value": "fixture_group_z"
+        },
+        "f_fixture_disability": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_minority": {
+          "state": "answered",
+          "value": "fixture_community_y"
+        },
+        "doc_fixture_marksheet": {
+          "state": "answered",
+          "value": true
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_a",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Degree is listed and marks 80 to 100 meet 60."
+        },
+        {
+          "opportunity_id": "opp_fixture_b",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Degree is not on the stage list, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_c",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Bank account and exam both pass."
+        },
+        {
+          "opportunity_id": "opp_fixture_d",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Aged 21, at least 18."
+        },
+        {
+          "opportunity_id": "opp_fixture_e",
+          "expected_status": "eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Bank, exam and mark sheet all pass."
+        },
+        {
+          "opportunity_id": "opp_fixture_f",
+          "expected_status": "eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Male passes and the hostel answer is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_g",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_g_works"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Does not work: one fixable gap. Hours stay unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_h",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Income 0 to 149 is at most 200."
+        },
+        {
+          "opportunity_id": "opp_fixture_i",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Group Z is not on the list, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_j",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The disability rule passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_k",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Community Y matches."
+        },
+        {
+          "opportunity_id": "opp_fixture_l",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Degree is listed."
+        },
+        {
+          "opportunity_id": "opp_fixture_m",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Studying now passes and he can move."
+        },
+        {
+          "opportunity_id": "opp_fixture_n",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender alternative passes, so the group passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_o",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Both alternatives pass."
+        },
+        {
+          "opportunity_id": "opp_fixture_p",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_p_marks"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Marks 80 to 100 are all above 79: one fixable gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_q",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Typing is not welding."
+        },
+        {
+          "opportunity_id": "opp_fixture_r",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Aged 21, at most 25."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_chitra",
+      "first_name": "Chitra Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. Cannot move; her birthday month is the deciding month.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_one"
+        },
+        "f_education_stage": {
+          "state": "answered",
+          "value": "class_10"
+        },
+        "f_birth_month": {
+          "state": "answered",
+          "value": "2008-11"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "female"
+        },
+        "f_can_relocate": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_marks": {
+          "state": "answered",
+          "value": {
+            "min": 40,
+            "max": 59
+          }
+        },
+        "f_fixture_skills": {
+          "state": "answered",
+          "value": []
+        },
+        "f_fixture_has_bank": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_exam_passed": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_hostel": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_works": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_income": {
+          "state": "answered",
+          "value": {
+            "min": 150,
+            "max": 250
+          }
+        },
+        "f_fixture_category": {
+          "state": "unknown"
+        },
+        "f_fixture_disability": {
+          "state": "unknown"
+        },
+        "f_fixture_minority": {
+          "state": "answered",
+          "value": "fixture_community_x"
+        },
+        "doc_fixture_marksheet": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_a",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Class 10 is not on the stage list, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_b",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_fixture_b_doc"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Class 10 is listed. No mark sheet is one fixable gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_c",
+          "expected_status": "near",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [
+            "cond_fixture_c_exam"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Bank passes, exam fails: one fixable gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_d",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Born Nov 2008: 17 if born on the 30th, 18 if on the 1st, so unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_e",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_fixture_e_doc",
+            "cond_fixture_e_exam"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Bank passes. Exam and mark sheet are two fixable gaps."
+        },
+        {
+          "opportunity_id": "opp_fixture_f",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender rule fails and cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_g",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_g_works"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Does not work: one fixable gap. Hours stay unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_h",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Income band 150 to 250 straddles the 200 limit."
+        },
+        {
+          "opportunity_id": "opp_fixture_i",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Category answer is I do not know."
+        },
+        {
+          "opportunity_id": "opp_fixture_j",
+          "expected_status": "need_info",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Disability answer is I do not know."
+        },
+        {
+          "opportunity_id": "opp_fixture_k",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Community X does not match, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_l",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Class 10 is not on the stage list."
+        },
+        {
+          "opportunity_id": "opp_fixture_m",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Studying now passes. She cannot move, so it is hidden, not failed."
+        },
+        {
+          "opportunity_id": "opp_fixture_n",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_n_skills"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Both alternatives fail. The skills alternative is fixable."
+        },
+        {
+          "opportunity_id": "opp_fixture_o",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender alternative fails, bank alternative passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_p",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Marks 40 to 59 sit inside 40 to 79."
+        },
+        {
+          "opportunity_id": "opp_fixture_q",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "An empty skills list contains no welding."
+        },
+        {
+          "opportunity_id": "opp_fixture_r",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Aged 17 or 18, at most 25 either way."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_dev",
+      "first_name": "Dev Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. Every sensitive answer is prefer not to say; age unknown.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_one"
+        },
+        "f_education_stage": {
+          "state": "answered",
+          "value": "iti"
+        },
+        "f_birth_month": {
+          "state": "unknown"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "male"
+        },
+        "f_can_relocate": {
+          "state": "unknown"
+        },
+        "f_fixture_marks": {
+          "state": "unknown"
+        },
+        "f_fixture_skills": {
+          "state": "unknown"
+        },
+        "f_fixture_has_bank": {
+          "state": "answered",
+          "value": true
+        },
+        "f_fixture_exam_passed": {
+          "state": "answered",
+          "value": false
+        },
+        "f_fixture_hostel": {
+          "state": "unknown"
+        },
+        "f_fixture_works": {
+          "state": "unknown"
+        },
+        "f_fixture_income": {
+          "state": "prefer_not_to_say"
+        },
+        "f_fixture_category": {
+          "state": "prefer_not_to_say"
+        },
+        "f_fixture_disability": {
+          "state": "prefer_not_to_say"
+        },
+        "f_fixture_minority": {
+          "state": "prefer_not_to_say"
+        },
+        "doc_fixture_marksheet": {
+          "state": "prefer_not_to_say"
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_a",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "ITI is not on the stage list, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_b",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "ITI is listed. The mark sheet answer is prefer not to say."
+        },
+        {
+          "opportunity_id": "opp_fixture_c",
+          "expected_status": "near",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [
+            "cond_fixture_c_exam"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Bank passes, exam fails: one fixable gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_d",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Birth month is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_e",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_fixture_e_exam"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Bank passes, exam fails. The mark sheet stays unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_f",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Male passes. The hostel answer is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_g",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Works is unknown and hours are unanswered."
+        },
+        {
+          "opportunity_id": "opp_fixture_h",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Income is prefer not to say."
+        },
+        {
+          "opportunity_id": "opp_fixture_i",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Category is prefer not to say."
+        },
+        {
+          "opportunity_id": "opp_fixture_j",
+          "expected_status": "need_info",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Disability is prefer not to say."
+        },
+        {
+          "opportunity_id": "opp_fixture_k",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Community is prefer not to say."
+        },
+        {
+          "opportunity_id": "opp_fixture_l",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "ITI is not on the stage list."
+        },
+        {
+          "opportunity_id": "opp_fixture_m",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Studying now passes. An unknown move answer keeps it visible."
+        },
+        {
+          "opportunity_id": "opp_fixture_n",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender alternative passes, so the group passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_o",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender alternative passes, so the group passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_p",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Marks are unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_q",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Skills are unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_r",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Birth month is unknown."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_blank",
+      "first_name": "Blank Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. Nothing answered, so nothing may ever be Not eligible.",
+      "answers": {},
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_a",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_b",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_c",
+          "expected_status": "need_info",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_d",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_e",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_f",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_g",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_h",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_i",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_j",
+          "expected_status": "need_info",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_k",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_l",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_m",
+          "expected_status": "need_info",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_n",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_o",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_p",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_q",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_r",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Nothing is answered, so every group is unknown."
+        }
+      ]
+    }
+  ]
+}

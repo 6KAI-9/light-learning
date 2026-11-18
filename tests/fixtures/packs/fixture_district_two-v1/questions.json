@@ -1,0 +1,41 @@
+{
+  "questions": [
+    {
+      "question_id": "q_fixture_two_year",
+      "field_id": "f_fixture_two_year",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_two_year",
+      "prompt_en": "Are you in your final year?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 1,
+      "picture_id": "pic_fixture_two_year",
+      "options": [
+        {
+          "option_id": "opt_fixture_two_year_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_two_year_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_two_year_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_year_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_two_year_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_two_year_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    }
+  ]
+}

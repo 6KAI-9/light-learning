@@ -1,0 +1,20 @@
+question_id,field_id,value_type,tier,sensitive_class,prompt_en,depends_on_field,depends_on_values,priority,picture_id
+q_fixture_stage,f_education_stage,enum,1,none,What are you studying now?,,,1,pic_fixture_stage
+q_fixture_birth_month,f_birth_month,month,1,none,In which month and year were you born?,,,2,pic_fixture_birth_month
+q_fixture_gender,f_gender,enum,1,none,Are you a girl or a boy?,,,3,pic_fixture_gender
+q_fixture_can_relocate,f_can_relocate,boolean,1,none,Can you move to another town?,,,4,pic_fixture_can_relocate
+q_fixture_marks,f_fixture_marks,number_range,1,none,What marks did you get last year?,,,5,pic_fixture_marks
+q_fixture_skills,f_fixture_skills,multi_enum,1,none,Which of these have you tried?,,,6,pic_fixture_skills
+q_fixture_has_bank,f_fixture_has_bank,boolean,1,none,Do you have a bank account?,,,7,pic_fixture_has_bank
+q_fixture_exam_passed,f_fixture_exam_passed,boolean,1,none,Have you passed the fixture exam?,,,8,pic_fixture_exam_passed
+q_fixture_hostel,f_fixture_hostel,boolean,1,none,Do you need a hostel?,,,9,pic_fixture_hostel
+q_fixture_works,f_fixture_works,boolean,1,none,Do you work part time?,,,10,pic_fixture_works
+q_fixture_work_hours,f_fixture_work_hours,number_range,1,none,How many hours do you work each week?,f_fixture_works,true,11,pic_fixture_work_hours
+q_fixture_never_asked,f_fixture_unused,boolean,1,none,FIXTURE question that must never be asked.,,,12,pic_fixture_never_asked
+q_fixture_interest,f_fixture_interest,multi_enum,2,none,Which kind of work do you like?,,,20,pic_fixture_interest
+q_fixture_income,f_fixture_income,number_range,3,income,Which band is your family income in?,,,30,pic_fixture_income
+q_fixture_category,f_fixture_category,enum,3,caste,Which category group are you in?,,,31,pic_fixture_category
+q_fixture_disability,f_fixture_disability,boolean,3,disability,Do you have a disability?,,,32,pic_fixture_disability
+q_fixture_minority,f_fixture_minority,enum,3,religion_minority,Which community are you from?,,,33,pic_fixture_minority
+q_fixture_doc_marksheet,doc_fixture_marksheet,document,3,documents_held,Do you have your mark sheet?,,,34,pic_fixture_doc_marksheet
+q_fixture_sensitive_unneeded,f_fixture_unused_sensitive,enum,3,caste,FIXTURE sensitive question that no opportunity needs.,,,35,pic_fixture_sensitive_unneeded

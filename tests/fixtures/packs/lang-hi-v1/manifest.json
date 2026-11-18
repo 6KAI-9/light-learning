@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "pack_id": "lang-hi-v1",
+  "language": "hi",
+  "version": 1,
+  "native_name": "हिन्दी",
+  "name_item": "ui.language_name",
+  "speech_lang": "hi-IN",
+  "bundled": true,
+  "review_status": "machine_translated",
+  "data_packs": [
+    "fixture_district_one-v1",
+    "fixture_district_two-v1"
+  ],
+  "completeness": {
+    "total": 265,
+    "with_text": 265,
+    "with_voice_route": 264,
+    "reviewed": 0
+  },
+  "has_placeholders": false,
+  "placeholder_items": [],
+  "fixture": true,
+  "content_hash": "20f73adc96121db63251b52d2c3cf0f6f4b1724753c3e1d9cbe8efbc753c6960",
+  "files": [
+    {
+      "path": "audio/2729bf3a284430f5.wav",
+      "bytes": 1644,
+      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+    },
+    {
+      "path": "audio/5dd3610af5311ce8.wav",
+      "bytes": 1644,
+      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+    },
+    {
+      "path": "audio/e95e32920c279aac.wav",
+      "bytes": 1644,
+      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+    },
+    {
+      "path": "district-fixture_district_one.json",
+      "bytes": 78859,
+      "sha256": "be42c9247fed68496bb535b3eebdb32adaea2aa6749e170cdaf226bfdc5475bf"
+    },
+    {
+      "path": "district-fixture_district_two.json",
+      "bytes": 9099,
+      "sha256": "69e6cfe970637cca37ece088c724902ba09352250d25c4f6d074a4b041a8d774"
+    },
+    {
+      "path": "ui.json",
+      "bytes": 89376,
+      "sha256": "c1ea24e043893e088d98b8dc68b354db7d99f1a12b4ae2936315c771c568d0d9"
+    }
+  ]
+}

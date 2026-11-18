@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "pack_id": "lang-en-v1",
+  "language": "en",
+  "version": 1,
+  "native_name": "English",
+  "name_item": "ui.language_name",
+  "speech_lang": "en-IN",
+  "bundled": true,
+  "review_status": "machine_translated",
+  "data_packs": [
+    "fixture_district_one-v1",
+    "fixture_district_two-v1"
+  ],
+  "completeness": {
+    "total": 265,
+    "with_text": 265,
+    "with_voice_route": 264,
+    "reviewed": 0
+  },
+  "has_placeholders": false,
+  "placeholder_items": [],
+  "fixture": true,
+  "content_hash": "479b9d1b62b498a511b1b4484778ca553fc0b892fd1abe905d5f21e6e412c219",
+  "files": [
+    {
+      "path": "audio/2729bf3a284430f5.wav",
+      "bytes": 1644,
+      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+    },
+    {
+      "path": "audio/5dd3610af5311ce8.wav",
+      "bytes": 1644,
+      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+    },
+    {
+      "path": "audio/e95e32920c279aac.wav",
+      "bytes": 1644,
+      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+    },
+    {
+      "path": "district-fixture_district_one.json",
+      "bytes": 70157,
+      "sha256": "3bc42b5d1b4bb90326c9df3b7b4384e8aa441adbd6dd8d243a3367ba1a4904dd"
+    },
+    {
+      "path": "district-fixture_district_two.json",
+      "bytes": 8111,
+      "sha256": "533dbc183bcc83124f258ef58e6a65d01e50941354d447e852f400b70db6a57c"
+    },
+    {
+      "path": "ui.json",
+      "bytes": 78584,
+      "sha256": "2f366b799b82f1a2d0108da45e2f9bb4e3de22942a598ad030fd305ffc41d7fb"
+    }
+  ]
+}

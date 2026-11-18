@@ -1,0 +1,22 @@
+timing_id,opportunity_id,timing_kind,opens_on,closes_on,source_url,source_quote,date_checked,checker_1_initials,checker_2_initials
+tim_fixture_a_1,opp_fixture_a,announced_window,13/11/2026,2026-12-23,https://fixture.invalid/tim_fixture_a_1,FIXTURE QUOTE: sample rule text for tim_fixture_a_1.,2026-11-16,FX,FY
+tim_fixture_b_1,opp_fixture_b,announced_window,2026-11-13,2026-12-07,https://fixture.invalid/tim_fixture_b_1,FIXTURE QUOTE: sample rule text for tim_fixture_b_1.,2026-11-16,FX,FY
+tim_fixture_c_1,opp_fixture_c,rolling,,,https://fixture.invalid/tim_fixture_c_1,FIXTURE QUOTE: sample rule text for tim_fixture_c_1.,2026-11-16,FX,FY
+tim_fixture_d_1,opp_fixture_d,announced_window,2026-12-23,2027-01-22,https://fixture.invalid/tim_fixture_d_1,FIXTURE QUOTE: sample rule text for tim_fixture_d_1.,2026-11-16,FX,FY
+tim_fixture_e_1,opp_fixture_e,last_cycle,2026-01-27,2026-02-26,https://fixture.invalid/tim_fixture_e_1,FIXTURE QUOTE: sample rule text for tim_fixture_e_1.,2026-11-16,FX,FY
+tim_fixture_f_1,opp_fixture_f,announced_window,2026-09-24,2026-10-24,https://fixture.invalid/tim_fixture_f_1,FIXTURE QUOTE: sample rule text for tim_fixture_f_1.,2026-11-16,FX,FY
+tim_fixture_g_1,opp_fixture_g,listed_open,,,https://fixture.invalid/tim_fixture_g_1,FIXTURE QUOTE: sample rule text for tim_fixture_g_1.,2026-11-16,FX,FY
+tim_fixture_h_1,opp_fixture_h,announced_window,2026-12-23,2027-01-22,https://fixture.invalid/tim_fixture_h_1,FIXTURE QUOTE: sample rule text for tim_fixture_h_1.,2026-11-16,FX,FY
+tim_fixture_h_2,opp_fixture_h,last_cycle,2025-12-18,2026-01-17,https://fixture.invalid/tim_fixture_h_2,FIXTURE QUOTE: sample rule text for tim_fixture_h_2.,2026-11-16,FX,FY
+tim_fixture_i_1,opp_fixture_i,last_cycle,2026-01-07,,https://fixture.invalid/tim_fixture_i_1,FIXTURE QUOTE: sample rule text for tim_fixture_i_1.,2026-11-16,FX,FY
+tim_fixture_j_1,opp_fixture_j,rolling,,,https://fixture.invalid/tim_fixture_j_1,FIXTURE QUOTE: sample rule text for tim_fixture_j_1.,2026-11-16,FX,FY
+tim_fixture_k_1,opp_fixture_k,announced_window,2026-11-22,2027-01-02,https://fixture.invalid/tim_fixture_k_1,FIXTURE QUOTE: sample rule text for tim_fixture_k_1.,2026-11-16,FX,FY
+tim_fixture_l_1,opp_fixture_l,announced_window,2026-11-23,2026-11-23,https://fixture.invalid/tim_fixture_l_1,FIXTURE QUOTE: sample rule text for tim_fixture_l_1.,2026-11-16,FX,FY
+tim_fixture_m_1,opp_fixture_m,rolling,,,https://fixture.invalid/tim_fixture_m_1,FIXTURE QUOTE: sample rule text for tim_fixture_m_1.,2026-11-16,FX,FY
+tim_fixture_n_1,opp_fixture_n,announced_window,,2027-01-02,https://fixture.invalid/tim_fixture_n_1,FIXTURE QUOTE: sample rule text for tim_fixture_n_1.,2026-11-16,FX,FY
+tim_fixture_o_1,opp_fixture_o,announced_window,2026-11-18,,https://fixture.invalid/tim_fixture_o_1,FIXTURE QUOTE: sample rule text for tim_fixture_o_1.,2026-11-16,FX,FY
+tim_fixture_p_1,opp_fixture_p,announced_window,2026-11-22,2026-12-08,https://fixture.invalid/tim_fixture_p_1,FIXTURE QUOTE: sample rule text for tim_fixture_p_1.,2026-11-16,FX,FY
+tim_fixture_q_1,opp_fixture_q,announced_window,2026-12-13,2026-12-18,https://fixture.invalid/tim_fixture_q_1,FIXTURE QUOTE: sample rule text for tim_fixture_q_1.,2026-11-16,FX,FY
+tim_fixture_q_2,opp_fixture_q,announced_window,2026-12-03,2026-12-05,https://fixture.invalid/tim_fixture_q_2,FIXTURE QUOTE: sample rule text for tim_fixture_q_2.,2026-11-16,FX,FY
+tim_fixture_r_1,opp_fixture_r,announced_window,2026-11-18,2026-12-03,https://fixture.invalid/tim_fixture_r_1,FIXTURE QUOTE: sample rule text for tim_fixture_r_1.,2026-11-16,FX,FY
+tim_fixture_r_2,opp_fixture_r,announced_window,2026-11-20,2026-11-28,https://fixture.invalid/tim_fixture_r_2,FIXTURE QUOTE: sample rule text for tim_fixture_r_2.,2026-11-16,FX,FY

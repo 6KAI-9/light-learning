@@ -1,0 +1,303 @@
+{
+  "usage": "Copy sheets/base, then copy variants/<id>/*.csv over it, and run the pack build.",
+  "variants": [
+    {
+      "id": "fail_missing_name",
+      "changed_tabs": [
+        "opportunities"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "required field empty",
+        "tab": "opportunities",
+        "column": "name_en",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "fail_condition_no_url",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "condition without a source URL (row 8, DAT-1)",
+        "tab": "conditions",
+        "column": "source_url",
+        "row": "cond_fixture_b_doc"
+      }
+    },
+    {
+      "id": "fail_condition_no_quote",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "condition without a quote (row 8, ENG-5)",
+        "tab": "conditions",
+        "column": "source_quote",
+        "row": "cond_fixture_b_doc"
+      }
+    },
+    {
+      "id": "fail_condition_no_date",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "condition without a date checked (row 8)",
+        "tab": "conditions",
+        "column": "date_checked",
+        "row": "cond_fixture_b_doc"
+      }
+    },
+    {
+      "id": "fail_condition_no_fix_type",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "condition without a fix type (row 8)",
+        "tab": "conditions",
+        "column": "fix_type",
+        "row": "cond_fixture_b_doc"
+      }
+    },
+    {
+      "id": "fail_bad_list_value",
+      "changed_tabs": [
+        "opportunities"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "value not in its list",
+        "tab": "opportunities",
+        "column": "type",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "fail_operator_wrong_type",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "operator does not belong to the condition type",
+        "tab": "conditions",
+        "column": "operator",
+        "row": "cond_fixture_b_doc"
+      }
+    },
+    {
+      "id": "fail_unknown_id",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "unknown ID",
+        "tab": "conditions",
+        "column": "opportunity_id",
+        "row": "cond_fixture_b_doc"
+      }
+    },
+    {
+      "id": "fail_bad_date",
+      "changed_tabs": [
+        "timing"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "malformed date",
+        "tab": "timing",
+        "column": "opens_on",
+        "row": "tim_fixture_a_1"
+      }
+    },
+    {
+      "id": "fail_date_no_source",
+      "changed_tabs": [
+        "timing"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "a date with no source (TIM-2)",
+        "tab": "timing",
+        "column": "source_url",
+        "row": "tim_fixture_a_1"
+      }
+    },
+    {
+      "id": "fail_verified_no_condition",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "fully verified opportunity with no condition",
+        "tab": "conditions",
+        "column": "opportunity_id",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "fail_verified_no_timing",
+      "changed_tabs": [
+        "timing"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "fully verified opportunity with no timing (DAT-3)",
+        "tab": "timing",
+        "column": "opportunity_id",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "fail_verified_no_document",
+      "changed_tabs": [
+        "documents"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "fully verified opportunity with no document (PTH-1)",
+        "tab": "documents",
+        "column": "opportunity_id",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "fail_verified_no_step",
+      "changed_tabs": [
+        "pathway_steps"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "fully verified opportunity with no step (PTH-1)",
+        "tab": "pathway_steps",
+        "column": "opportunity_id",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "fail_verified_no_where",
+      "changed_tabs": [
+        "opportunities"
+      ],
+      "expect": {
+        "result": "build_fails",
+        "rule": "fully verified opportunity with no place to go (PTH-1)",
+        "tab": "opportunities",
+        "column": "where_text_en",
+        "row": "opp_fixture_a"
+      }
+    },
+    {
+      "id": "exclude_condition_one_initial",
+      "changed_tabs": [
+        "conditions"
+      ],
+      "expect": {
+        "result": "excluded",
+        "rule": "an unverified condition removes its whole opportunity",
+        "opportunity_ids": [
+          "opp_fixture_b"
+        ]
+      }
+    },
+    {
+      "id": "exclude_timing_same_initials",
+      "changed_tabs": [
+        "timing"
+      ],
+      "expect": {
+        "result": "excluded",
+        "rule": "the same initials twice are unverified",
+        "opportunity_ids": [
+          "opp_fixture_c"
+        ]
+      }
+    },
+    {
+      "id": "exclude_document_no_initials",
+      "changed_tabs": [
+        "documents"
+      ],
+      "expect": {
+        "result": "excluded",
+        "rule": "an unverified document removes its whole opportunity",
+        "opportunity_ids": [
+          "opp_fixture_d"
+        ]
+      }
+    },
+    {
+      "id": "exclude_step_one_initial",
+      "changed_tabs": [
+        "pathway_steps"
+      ],
+      "expect": {
+        "result": "excluded",
+        "rule": "an unverified step removes its whole opportunity",
+        "opportunity_ids": [
+          "opp_fixture_e"
+        ]
+      }
+    },
+    {
+      "id": "exclude_opportunity_one_initial",
+      "changed_tabs": [
+        "opportunities"
+      ],
+      "expect": {
+        "result": "excluded",
+        "rule": "an unverified opportunity row is excluded",
+        "opportunity_ids": [
+          "opp_fixture_f"
+        ]
+      }
+    },
+    {
+      "id": "drop_link_only",
+      "changed_tabs": [
+        "learning_links"
+      ],
+      "expect": {
+        "result": "link_dropped",
+        "rule": "an unverified learning link drops only that link",
+        "link_ids": [
+          "link_fixture_a_course"
+        ],
+        "opportunity_ids_kept": [
+          "opp_fixture_a"
+        ]
+      }
+    },
+    {
+      "id": "warn_few_and_uncovered",
+      "changed_tabs": [
+        "opportunities",
+        "conditions",
+        "documents",
+        "pathway_steps",
+        "timing",
+        "learning_links",
+        "persona_expected"
+      ],
+      "expect": {
+        "result": "warning",
+        "rule": "fewer than 10 opportunities and uncovered stages warn only (DAT-4)",
+        "opportunity_count": 3,
+        "uncovered_stages": [
+          "class_9_10",
+          "iti_polytechnic",
+          "degree"
+        ]
+      }
+    }
+  ]
+}

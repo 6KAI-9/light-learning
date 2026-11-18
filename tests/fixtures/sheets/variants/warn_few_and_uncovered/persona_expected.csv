@@ -1,0 +1,16 @@
+persona_id,opportunity_id,expected_status,expected_timing_state,expected_gap_condition_ids,worked_by_initials,working_note
+per_fixture_asha,opp_fixture_c,near,rolling,cond_fixture_c_bank|cond_fixture_c_exam,FX,No bank account and no exam: two fixable gaps.
+per_fixture_asha,opp_fixture_h,need_info,opens_later,,FX,"Income is prefer not to say, so the group is unknown."
+per_fixture_asha,opp_fixture_i,eligible,closed_this_cycle,,FX,Group X is on the list.
+per_fixture_bharat,opp_fixture_c,eligible,rolling,,FX,Bank account and exam both pass.
+per_fixture_bharat,opp_fixture_h,eligible,opens_later,,FX,Income 0 to 149 is at most 200.
+per_fixture_bharat,opp_fixture_i,not_eligible,closed_this_cycle,,FX,"Group Z is not on the list, which cannot change."
+per_fixture_chitra,opp_fixture_c,near,rolling,cond_fixture_c_exam,FX,"Bank passes, exam fails: one fixable gap."
+per_fixture_chitra,opp_fixture_h,need_info,opens_later,,FX,Income band 150 to 250 straddles the 200 limit.
+per_fixture_chitra,opp_fixture_i,need_info,closed_this_cycle,,FX,Category answer is I do not know.
+per_fixture_dev,opp_fixture_c,near,rolling,cond_fixture_c_exam,FX,"Bank passes, exam fails: one fixable gap."
+per_fixture_dev,opp_fixture_h,need_info,opens_later,,FX,Income is prefer not to say.
+per_fixture_dev,opp_fixture_i,need_info,closed_this_cycle,,FX,Category is prefer not to say.
+per_fixture_blank,opp_fixture_c,need_info,rolling,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_h,need_info,opens_later,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_i,need_info,closed_this_cycle,,FX,"Nothing is answered, so every group is unknown."

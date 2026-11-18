@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "pack_id": "lang-qaa-v1",
+  "language": "qaa",
+  "version": 1,
+  "native_name": "qaa stub",
+  "name_item": "ui.language_name",
+  "speech_lang": "qaa",
+  "bundled": false,
+  "review_status": "machine_translated",
+  "data_packs": [
+    "fixture_district_one-v1",
+    "fixture_district_two-v1"
+  ],
+  "completeness": {
+    "total": 265,
+    "with_text": 265,
+    "with_voice_route": 0,
+    "reviewed": 0
+  },
+  "has_placeholders": false,
+  "placeholder_items": [],
+  "fixture": true,
+  "content_hash": "997148a39f86ecacbbc02a7abdef7a96d1ee4d479a081e138ae73c966e5bec6c",
+  "files": [
+    {
+      "path": "district-fixture_district_one.json",
+      "bytes": 62004,
+      "sha256": "acba80bcf48eaea60d10e3a6b199ef8a37228d6769d00f9db2432d05b1d8c190"
+    },
+    {
+      "path": "district-fixture_district_two.json",
+      "bytes": 7145,
+      "sha256": "d09363418b90946758534fe122eda0ddef68aecfe927f4547e0f608773cef73f"
+    },
+    {
+      "path": "ui.json",
+      "bytes": 72487,
+      "sha256": "8af1d65e9ad32ea901e0f918515c4141de5dcb1e9ff0578bd99f904afda4329c"
+    }
+  ]
+}

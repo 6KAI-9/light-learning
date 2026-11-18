@@ -1,0 +1,40 @@
+{
+  "personas": [
+    {
+      "persona_id": "per_fixture_two_esha",
+      "first_name": "Esha Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona for the second district pack.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_two"
+        },
+        "f_fixture_two_year": {
+          "state": "answered",
+          "value": true
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_two_a",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year answer is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_b",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs no final year, which cannot change."
+        }
+      ]
+    }
+  ]
+}

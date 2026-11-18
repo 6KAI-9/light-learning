@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "data_packs": [
+    {
+      "pack_id": "fixture_district_one-v1",
+      "district": "fixture_district_one",
+      "version": 1,
+      "content_hash": "88a84d05c3ba70c4b08083dd011408bfe6e6cee279e73d79c0dc2ccb1f766a03",
+      "fixture": true
+    },
+    {
+      "pack_id": "fixture_district_two-v1",
+      "district": "fixture_district_two",
+      "version": 1,
+      "content_hash": "696d46134c93379a85c52fa7ba8c2632f0f04fae46e700617132de2b6abe877d",
+      "fixture": true
+    }
+  ],
+  "language_packs": [
+    {
+      "pack_id": "lang-en-v1",
+      "language": "en",
+      "version": 1,
+      "native_name": "English",
+      "speech_lang": "en-IN",
+      "name_spoken": "English",
+      "bundled": true,
+      "review_status": "machine_translated",
+      "data_packs": [
+        "fixture_district_one-v1",
+        "fixture_district_two-v1"
+      ],
+      "content_hash": "479b9d1b62b498a511b1b4484778ca553fc0b892fd1abe905d5f21e6e412c219",
+      "fixture": true
+    },
+    {
+      "pack_id": "lang-hi-v1",
+      "language": "hi",
+      "version": 1,
+      "native_name": "हिन्दी",
+      "speech_lang": "hi-IN",
+      "name_spoken": "FIXTURE हिन्दी पाठ: English",
+      "bundled": true,
+      "review_status": "machine_translated",
+      "data_packs": [
+        "fixture_district_one-v1",
+        "fixture_district_two-v1"
+      ],
+      "content_hash": "20f73adc96121db63251b52d2c3cf0f6f4b1724753c3e1d9cbe8efbc753c6960",
+      "fixture": true
+    },
+    {
+      "pack_id": "lang-qaa-v1",
+      "language": "qaa",
+      "version": 1,
+      "native_name": "qaa stub",
+      "speech_lang": "qaa",
+      "name_spoken": "",
+      "bundled": false,
+      "review_status": "machine_translated",
+      "data_packs": [
+        "fixture_district_one-v1",
+        "fixture_district_two-v1"
+      ],
+      "content_hash": "997148a39f86ecacbbc02a7abdef7a96d1ee4d479a081e138ae73c966e5bec6c",
+      "fixture": true
+    }
+  ]
+}

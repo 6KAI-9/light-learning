@@ -1,0 +1,6 @@
+persona_id,first_name,is_demo,description
+per_fixture_asha,Asha Fixture,no,"FIXTURE persona from the CONTRACTS 7.2 table. Under 18, Class 12, can move."
+per_fixture_bharat,Bharat Fixture,no,"FIXTURE persona. Over 18, degree student, answers everything."
+per_fixture_chitra,Chitra Fixture,no,FIXTURE persona. Cannot move; her birthday month is the deciding month.
+per_fixture_dev,Dev Fixture,no,FIXTURE persona. Every sensitive answer is prefer not to say; age unknown.
+per_fixture_blank,Blank Fixture,no,"FIXTURE persona. Nothing answered, so nothing may ever be Not eligible."

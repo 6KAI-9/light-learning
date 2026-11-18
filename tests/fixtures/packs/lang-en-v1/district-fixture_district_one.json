@@ -1,0 +1,2404 @@
+{
+  "items": [
+    {
+      "key": "opp.opp_fixture_a.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship A",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship A",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f169ac99078f27b3b112e3aacd2b94e6276759562d823bdc4f54a52d0e6ea006"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_a.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship A.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship A.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ecbc9b52cfbfe01e6d16b1628596fcca5b9ba3775286ae6a4dfce1617252ae83"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_a_marks.step",
+      "category": "gap_step",
+      "text": "Pass the fixture marks exam.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Pass the fixture marks exam.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "24e1e16f7ccab6824e58482466b08e3562e78bd50a6e420fea4c7ecc5cf744e3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_id.name",
+      "category": "document",
+      "text": "FIXTURE identity card",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE identity card",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "347479aae513ba1a538fa7183255654d6ca270e245902b19912987a42f47bff0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_id.where",
+      "category": "document",
+      "text": "Ask at the fixture identity office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask at the fixture identity office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1f6a5b83fdc2f118d860d835ecb3fedf29d589c29fe134b8155d8d7744625a8c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_photo.name",
+      "category": "document",
+      "text": "FIXTURE photograph",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE photograph",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "77a66f61b957a1d44f954ff5af4b3a85a80a9fe8ef0b67966d06019883932fd0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_photo.where",
+      "category": "document",
+      "text": "Get it from the fixture photo shop.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Get it from the fixture photo shop.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2824ae3b223b6877150c63c78c98b7d00d985c68d178444023b1c3a86813e8c3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_a_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_a_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_a_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_b.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship B",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship B",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d9cd1cdb84f0dd169a643a3d9df79bb958d4736832fe1f503683618b0cb9b81e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_b.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship B.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship B.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8771e816b107e9ab62977ae5cd1bf4e4162663799b3ab9f62241de6fd359dd9e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_b_doc.step",
+      "category": "gap_step",
+      "text": "Get your mark sheet from your school office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Get your mark sheet from your school office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f867133ef9edaa2fb5759bedb64ffce3d78da91df3c42d08be9016115cf605ce"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_marksheet.name",
+      "category": "document",
+      "text": "FIXTURE mark sheet",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE mark sheet",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "134eea025e8b510a907fbcaa48b6d5ef23ed5ac1c892fea863f1a08ff9aa5301"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_marksheet.where",
+      "category": "document",
+      "text": "Ask at your school office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask at your school office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7f0ec11234740b6f8bf28b1755850aa6cadff183fc5a77a0da877e780a2f39e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_b_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_b_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_b_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_c.name",
+      "category": "explanation",
+      "text": "FIXTURE Entrance Exam C",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Entrance Exam C",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "15c4c25bb7500d2c10b9787da6de35cfa239252b844ffd80d6610fd863e32a32"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_c.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Entrance Exam C.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Entrance Exam C.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b46c8d38401d6c627406cd90df6af8a3c1aaad255e1d84f83b3e1625440c8d49"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_c_bank.step",
+      "category": "gap_step",
+      "text": "Open a bank account at your nearest branch.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Open a bank account at your nearest branch.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4cee0792280e46bf77ce9f4da1b47332994b777feb1818a5f971e394b377acdb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_c_exam.step",
+      "category": "gap_step",
+      "text": "Pass the fixture entrance exam.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Pass the fixture entrance exam.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "10a5e1b87aad4cf9a9649f1c14e408fd79b05e42534ebfcaf790c78babe867cf"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_c_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_c_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_c_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_d.name",
+      "category": "explanation",
+      "text": "FIXTURE Apprenticeship D",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Apprenticeship D",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ae37c35ff49906e1ee52d3f778647764f8399f3a3082c22fdb6389d15243455a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_d.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Apprenticeship D.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Apprenticeship D.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5255e65ed5e2a588d0047a59f4d5bf0adad6fe6b2ee845457214f6ff5a14aaf9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_d_age.step",
+      "category": "gap_step",
+      "text": "You can apply when you turn old enough, in {months} months.",
+      "slots": [
+        {
+          "name": "months",
+          "kind": "months"
+        }
+      ],
+      "speech": {
+        "spoken_text": "You can apply when you turn old enough, in {months} months.",
+        "no_number_text": "You can apply when you turn old enough.",
+        "audio": "audio/2729bf3a284430f5.wav",
+        "routes": [
+          "device",
+          "prerendered"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f783f2d5893467042ece5b2daa3c0d2df46032ad10ae4c9114f9c2e26af497ed"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_d_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_d_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_d_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_e.name",
+      "category": "explanation",
+      "text": "FIXTURE ITI Seat E",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE ITI Seat E",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "36e08dd547cc1c6c1ebfc38bf0adb2b9f2e8fb410b25821dfb0f6f9fb296f399"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_e.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE ITI Seat E.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE ITI Seat E.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "395dca4398380d15f9e24bd5e9dab3a5c2d0452eb9c668387e4b4b55addb7140"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_e_bank.step",
+      "category": "gap_step",
+      "text": "Open a bank account at your nearest branch.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Open a bank account at your nearest branch.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4cee0792280e46bf77ce9f4da1b47332994b777feb1818a5f971e394b377acdb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_e_exam.step",
+      "category": "gap_step",
+      "text": "Pass the fixture entrance exam.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Pass the fixture entrance exam.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "10a5e1b87aad4cf9a9649f1c14e408fd79b05e42534ebfcaf790c78babe867cf"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_e_doc.step",
+      "category": "gap_step",
+      "text": "Get your mark sheet from your school office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Get your mark sheet from your school office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f867133ef9edaa2fb5759bedb64ffce3d78da91df3c42d08be9016115cf605ce"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_e_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_e_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_e_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_f.name",
+      "category": "explanation",
+      "text": "FIXTURE Polytechnic Seat F",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Polytechnic Seat F",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6fb0a352631dd86073623f3b9977eb9a3c8afb6810e8392477bc5417a5575e0f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_f.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Polytechnic Seat F.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Polytechnic Seat F.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "759cbfe7e8b0b9220da29a421db747583bbe303a5d93f8ed3ce3f7103d8a6a30"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_f_hostel.step",
+      "category": "gap_step",
+      "text": "Ask the fixture office about a hostel place.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask the fixture office about a hostel place.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "997193ce35c25918684d49bc6e4d2329adc3fb6eafe9b38a56ab1e79d3d0e862"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_f_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_f_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_f_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_g.name",
+      "category": "explanation",
+      "text": "FIXTURE Internship G",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Internship G",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9f4048584f35880189580d699bd97bf7fb57172f171db1f0d5aaff497784d7fc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_g.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Internship G.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Internship G.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85191817192b2423a7759ca2ed71701a88bdf519a7a3b02452cb8d0aa06fd3da"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_g_works.step",
+      "category": "gap_step",
+      "text": "Find part-time work near your home.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Find part-time work near your home.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "96b1fd77efc8221725420153ffd6898c022351a5ed04a4f80df90a4552fd829d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_g_hours.step",
+      "category": "gap_step",
+      "text": "Reduce your weekly work hours.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Reduce your weekly work hours.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "58966621f3126dde2198364661ffa41538aa2dc47774dafd76a0d6b5bdbf1b5f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_g_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_g_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_g_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_h.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship H",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship H",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "109f0374a595cc6238dff0fd831b9113954e52ef035c5970173a327bf7700957"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_h.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship H.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship H.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "27f0e32b1f59c25c7d52d9d573c92e8cd24de96cbf7a59d4e01a2aa6b7681e26"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_h_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_h_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_h_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_i.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship I",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship I",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7b96a37e46cdb5aef6757a3079b27850284f974c3babf3816dc30fb43d401f43"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_i.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship I.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship I.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9bdd1545716d0071a426347e880e709e67cbe45c527072deefd28a90a71306ea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_i_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_i_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_i_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_j.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship J",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship J",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c9300aefa7eed3920b7e37a76b67084d9be1f3ed2eb27d69bb0fb208efc87454"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_j.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship J.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship J.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2a5785994ee04b1d644a98a1e288830c3b5d60353cc290295630b1bfead98f2e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_j_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_j_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_j_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_k.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship K",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship K",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "937a37296ddc97aee024fd13444c6cc45fb74cb9923ee30929a0d3d1fb07552a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_k.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship K.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship K.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a0bd7f7d781e1dbe2db55e11b5dec8d9a45df1be2fe82178dd7961e2b34518bd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_k_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_k_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_k_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_l.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship L",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship L",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "624f0f7246644032284c44f211ca148ce2be9ef42c1da72ecbe7f3777a5ed7f3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_l.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship L.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship L.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f2a9a73b48ce5603e9ac0ea60944dd14b0069b736642ce218065f1ba1d3145d0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_income_certificate.name",
+      "category": "document",
+      "text": "FIXTURE income certificate",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE income certificate",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8a7ece5e45b92ed1da2754262d6a999387b9630b7b0807fea83757818dbb5384"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_fixture_income_certificate.where",
+      "category": "document",
+      "text": "Ask at the fixture revenue office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask at the fixture revenue office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3fa0dba49f63ba69b302f546ad0401b1e984aa4ae1936dd6ba16ab9df92fb50d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_l_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_l_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_l_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_m.name",
+      "category": "explanation",
+      "text": "FIXTURE Apprenticeship M",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Apprenticeship M",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d8dca9d700c1991b535d0448bd1cb7564f482902ff01aa149dfb253064f68b91"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_m.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Apprenticeship M.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Apprenticeship M.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9be8b1eded210394c2503dc34df66f52347e205388487f659be9d2ac57186e43"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_m_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_m_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_m_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_n.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship N",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship N",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8db629fee6a4c2c244df6c7773df6e7dfcc44deeda8aa61ffa4de0d4967c18a3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_n.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship N.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship N.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d8bbb2ed0c6d22f54a67e485a8a7788d0ebe587502eaf919428ea6ed7e5aae2b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_n_skills.step",
+      "category": "gap_step",
+      "text": "Join a short wiring or welding class.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Join a short wiring or welding class.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5e6568cce1bc22def59641038fbeadd3b90f8ade934cc7c0ccd7be40e38afdba"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_n_skills.unofficial_translation",
+      "category": "gap_step",
+      "text": "FIXTURE sample rule text in English.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE sample rule text in English.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "545a0b22fa0628f6032f18df4529186b5debb042d849e97249a603a37e12cd61"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_n_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_n_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_n_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_o.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship O",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship O",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b7938e21c538ee5eba5d45f24c2d78fab56775d8d17c383562a2a4ac0102ef9a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_o.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship O.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship O.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "08ca0e78f0f25759a6eed1ad86e8a2c49f4171d893da32c2daddd1d3152f1e69"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_o_bank.step",
+      "category": "gap_step",
+      "text": "Open a bank account at your nearest branch.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Open a bank account at your nearest branch.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4cee0792280e46bf77ce9f4da1b47332994b777feb1818a5f971e394b377acdb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_o_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_o_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_o_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_p.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship P",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship P",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2cc2fc70cdd805c7a31c535b5137b5bf9b7fc2ddf04cc817a9e47ea4794d74e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_p.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship P.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship P.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "af9193bfda292a6a6560de7a30a8d0e2d04efb8016aefd909c199a0ef1f48890"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_p_marks.step",
+      "category": "gap_step",
+      "text": "Sit the fixture marks exam again.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Sit the fixture marks exam again.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "192a808d3b0d8428edd754ef3ea749538fbe0c70c812a9ad000a74cf3882279a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_p_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_p_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_p_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_q.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship Q",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship Q",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "01d39290132e3cedefe19a44cefee9e014b84530eb65ace23564e7c802f88192"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_q.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship Q.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship Q.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "806349f29861d37e6a61fa8b7e38afc21b82bef95041f9ab253fc8804b59f19a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_fixture_q_skills.step",
+      "category": "gap_step",
+      "text": "Finish your welding course first.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Finish your welding course first.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eea0865dd6760e724c72bbcf6cb0af5cea9ffe55d4563f8066f51ffc9480e6be"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_q_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_q_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_q_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_r.name",
+      "category": "explanation",
+      "text": "FIXTURE Scholarship R",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE Scholarship R",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dba3e42c1b657b8c4b70b6eb8a98b23fd2751fe91357aa212d4cfa4585bb6def"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_fixture_r.explanation",
+      "category": "explanation",
+      "text": "This is the fixture explanation of FIXTURE Scholarship R.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This is the fixture explanation of FIXTURE Scholarship R.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b4a9771efdc650f6ec392c225b6f257b3e11f725b8fc742425d2c559439a3520"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_r_prepare.text",
+      "category": "pathway_step",
+      "text": "Collect your papers before the window opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect your papers before the window opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4434e47b36316ccaecd39fcee825f2014966c9d7e13a1891acd17d8ac82e8aea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_r_apply.text",
+      "category": "pathway_step",
+      "text": "Hand in the fixture form at the fixture office.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hand in the fixture form at the fixture office.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "111b366d87f1a7af2612b03949cd2fcb332d0d821d0c415a42da929a7ba1c990"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_fixture_r_after_apply.text",
+      "category": "pathway_step",
+      "text": "Keep your fixture receipt safe.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep your fixture receipt safe.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d73b7d79f9709b7278657173f0ca411b54e5b93e56191a2b368b499014641175"
+      },
+      "placeholder": false
+    }
+  ]
+}

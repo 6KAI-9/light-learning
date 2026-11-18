@@ -1,0 +1,37 @@
+{
+  "now": "2026-11-23T11:00:00+05:30",
+  "cases": [
+    {
+      "operator": "age_gte",
+      "value": 18,
+      "value_2": null,
+      "birth_month": "2009-03",
+      "months": 4,
+      "note": "Nov 2026 to Mar 2027"
+    },
+    {
+      "operator": "age_gte",
+      "value": 18,
+      "value_2": null,
+      "birth_month": "2009-12",
+      "months": 13,
+      "note": "Nov 2026 to Dec 2027"
+    },
+    {
+      "operator": "age_gt",
+      "value": 17,
+      "value_2": null,
+      "birth_month": "2009-03",
+      "months": 4,
+      "note": "above 17 means 18, in Mar 2027"
+    },
+    {
+      "operator": "age_between",
+      "value": 18,
+      "value_2": 25,
+      "birth_month": "2009-03",
+      "months": 4,
+      "note": "the low bound is met in Mar 2027"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "now": "2026-11-23T11:00:00+05:30",
+  "cases": [
+    {
+      "name": "Asha, no interest cards",
+      "persona_id": "per_fixture_asha",
+      "interest_cards": [],
+      "shown": [
+        "opp_fixture_a",
+        "opp_fixture_n",
+        "opp_fixture_p",
+        "opp_fixture_o",
+        "opp_fixture_g",
+        "opp_fixture_k",
+        "opp_fixture_l",
+        "opp_fixture_r",
+        "opp_fixture_b",
+        "opp_fixture_m",
+        "opp_fixture_c",
+        "opp_fixture_q",
+        "opp_fixture_i",
+        "opp_fixture_d",
+        "opp_fixture_h"
+      ],
+      "see_all": [
+        "opp_fixture_e",
+        "opp_fixture_f",
+        "opp_fixture_j"
+      ],
+      "hidden": [],
+      "counts": {
+        "eligible": 8,
+        "near": 4,
+        "need_info": 3,
+        "not_eligible": 3
+      }
+    },
+    {
+      "name": "Asha with the wiring card: P, R move up, no status changes",
+      "persona_id": "per_fixture_asha",
+      "interest_cards": [
+        "opt_fixture_interest_wiring"
+      ],
+      "shown": [
+        "opp_fixture_p",
+        "opp_fixture_a",
+        "opp_fixture_n",
+        "opp_fixture_o",
+        "opp_fixture_g",
+        "opp_fixture_k",
+        "opp_fixture_r",
+        "opp_fixture_l",
+        "opp_fixture_b",
+        "opp_fixture_m",
+        "opp_fixture_c",
+        "opp_fixture_q",
+        "opp_fixture_i",
+        "opp_fixture_d",
+        "opp_fixture_h"
+      ],
+      "see_all": [
+        "opp_fixture_e",
+        "opp_fixture_f",
+        "opp_fixture_j"
+      ],
+      "hidden": [],
+      "counts": {
+        "eligible": 8,
+        "near": 4,
+        "need_info": 3,
+        "not_eligible": 3
+      }
+    },
+    {
+      "name": "Chitra cannot move, so M is hidden and left out of the counts",
+      "persona_id": "per_fixture_chitra",
+      "interest_cards": [],
+      "shown": [
+        "opp_fixture_o",
+        "opp_fixture_p",
+        "opp_fixture_g",
+        "opp_fixture_n",
+        "opp_fixture_r",
+        "opp_fixture_b",
+        "opp_fixture_c",
+        "opp_fixture_j",
+        "opp_fixture_q",
+        "opp_fixture_e",
+        "opp_fixture_d",
+        "opp_fixture_h",
+        "opp_fixture_i"
+      ],
+      "see_all": [
+        "opp_fixture_a",
+        "opp_fixture_f",
+        "opp_fixture_k",
+        "opp_fixture_l"
+      ],
+      "hidden": [
+        "opp_fixture_m"
+      ],
+      "counts": {
+        "eligible": 4,
+        "near": 5,
+        "need_info": 4,
+        "not_eligible": 4
+      }
+    }
+  ]
+}

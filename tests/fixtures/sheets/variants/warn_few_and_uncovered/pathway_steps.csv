@@ -1,0 +1,10 @@
+step_id,opportunity_id,step_order,step_phase,text_en,source_url,source_quote,date_checked,checker_1_initials,checker_2_initials
+step_fixture_c_prepare,opp_fixture_c,1,prepare,Collect your papers before the window opens.,https://fixture.invalid/step_fixture_c_prepare,FIXTURE QUOTE: sample rule text for step_fixture_c_prepare.,2026-11-16,FX,FY
+step_fixture_c_apply,opp_fixture_c,2,apply,Hand in the fixture form at the fixture office.,https://fixture.invalid/step_fixture_c_apply,FIXTURE QUOTE: sample rule text for step_fixture_c_apply.,2026-11-16,FX,FY
+step_fixture_c_after_apply,opp_fixture_c,3,after_apply,Keep your fixture receipt safe.,https://fixture.invalid/step_fixture_c_after_apply,FIXTURE QUOTE: sample rule text for step_fixture_c_after_apply.,2026-11-16,FX,FY
+step_fixture_h_prepare,opp_fixture_h,1,prepare,Collect your papers before the window opens.,https://fixture.invalid/step_fixture_h_prepare,FIXTURE QUOTE: sample rule text for step_fixture_h_prepare.,2026-11-16,FX,FY
+step_fixture_h_apply,opp_fixture_h,2,apply,Hand in the fixture form at the fixture office.,https://fixture.invalid/step_fixture_h_apply,FIXTURE QUOTE: sample rule text for step_fixture_h_apply.,2026-11-16,FX,FY
+step_fixture_h_after_apply,opp_fixture_h,3,after_apply,Keep your fixture receipt safe.,https://fixture.invalid/step_fixture_h_after_apply,FIXTURE QUOTE: sample rule text for step_fixture_h_after_apply.,2026-11-16,FX,FY
+step_fixture_i_prepare,opp_fixture_i,1,prepare,Collect your papers before the window opens.,https://fixture.invalid/step_fixture_i_prepare,FIXTURE QUOTE: sample rule text for step_fixture_i_prepare.,2026-11-16,FX,FY
+step_fixture_i_apply,opp_fixture_i,2,apply,Hand in the fixture form at the fixture office.,https://fixture.invalid/step_fixture_i_apply,FIXTURE QUOTE: sample rule text for step_fixture_i_apply.,2026-11-16,FX,FY
+step_fixture_i_after_apply,opp_fixture_i,3,after_apply,Keep your fixture receipt safe.,https://fixture.invalid/step_fixture_i_after_apply,FIXTURE QUOTE: sample rule text for step_fixture_i_after_apply.,2026-11-16,FX,FY

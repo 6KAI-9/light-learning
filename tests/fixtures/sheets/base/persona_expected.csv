@@ -1,0 +1,91 @@
+persona_id,opportunity_id,expected_status,expected_timing_state,expected_gap_condition_ids,worked_by_initials,working_note
+per_fixture_asha,opp_fixture_a,eligible,open_now,,FX,Class 12 is listed and marks 60 to 79 meet 60.
+per_fixture_asha,opp_fixture_b,near,closing_soon,cond_fixture_b_doc,FX,Stage passes. No mark sheet is one fixable document gap.
+per_fixture_asha,opp_fixture_c,near,rolling,cond_fixture_c_bank|cond_fixture_c_exam,FX,No bank account and no exam: two fixable gaps.
+per_fixture_asha,opp_fixture_d,near,opens_later,cond_fixture_d_age,FX,"Aged 17 on D, so the age 18 rule fails and can be waited for."
+per_fixture_asha,opp_fixture_e,not_eligible,closed_this_cycle,,FX,"Bank, exam and mark sheet all fail: three fixable gaps is more than two."
+per_fixture_asha,opp_fixture_f,not_eligible,closed_this_cycle,,FX,Gender rule fails and cannot change. The hostel answer is unknown.
+per_fixture_asha,opp_fixture_g,need_info,open_now,,FX,Works passes. Weekly hours are unanswered.
+per_fixture_asha,opp_fixture_h,need_info,opens_later,,FX,"Income is prefer not to say, so the group is unknown."
+per_fixture_asha,opp_fixture_i,eligible,closed_this_cycle,,FX,Group X is on the list.
+per_fixture_asha,opp_fixture_j,not_eligible,rolling,,FX,The disability rule fails and cannot change.
+per_fixture_asha,opp_fixture_k,need_info,open_now,,FX,Community answer is I do not know.
+per_fixture_asha,opp_fixture_l,eligible,closing_soon,,FX,"Class 12 is listed. The income certificate is a document, not a condition."
+per_fixture_asha,opp_fixture_m,eligible,rolling,,FX,"Studying now passes, and she can move, so it stays visible."
+per_fixture_asha,opp_fixture_n,eligible,open_now,,FX,"Gender alternative fails, wiring alternative passes, so the group passes."
+per_fixture_asha,opp_fixture_o,near,open_now,cond_fixture_o_bank,FX,Both alternatives fail. The bank alternative is fixable.
+per_fixture_asha,opp_fixture_p,eligible,open_now,,FX,Marks 60 to 79 sit inside 40 to 79.
+per_fixture_asha,opp_fixture_q,eligible,opens_later,,FX,Her skills do not include welding.
+per_fixture_asha,opp_fixture_r,eligible,closing_soon,,FX,"Aged 17, which is at most 25."
+per_fixture_bharat,opp_fixture_a,eligible,open_now,,FX,Degree is listed and marks 80 to 100 meet 60.
+per_fixture_bharat,opp_fixture_b,not_eligible,closing_soon,,FX,"Degree is not on the stage list, which cannot change."
+per_fixture_bharat,opp_fixture_c,eligible,rolling,,FX,Bank account and exam both pass.
+per_fixture_bharat,opp_fixture_d,eligible,opens_later,,FX,"Aged 21, at least 18."
+per_fixture_bharat,opp_fixture_e,eligible,closed_this_cycle,,FX,"Bank, exam and mark sheet all pass."
+per_fixture_bharat,opp_fixture_f,eligible,closed_this_cycle,,FX,Male passes and the hostel answer is yes.
+per_fixture_bharat,opp_fixture_g,near,open_now,cond_fixture_g_works,FX,Does not work: one fixable gap. Hours stay unknown.
+per_fixture_bharat,opp_fixture_h,eligible,opens_later,,FX,Income 0 to 149 is at most 200.
+per_fixture_bharat,opp_fixture_i,not_eligible,closed_this_cycle,,FX,"Group Z is not on the list, which cannot change."
+per_fixture_bharat,opp_fixture_j,eligible,rolling,,FX,The disability rule passes.
+per_fixture_bharat,opp_fixture_k,eligible,open_now,,FX,Community Y matches.
+per_fixture_bharat,opp_fixture_l,eligible,closing_soon,,FX,Degree is listed.
+per_fixture_bharat,opp_fixture_m,eligible,rolling,,FX,Studying now passes and he can move.
+per_fixture_bharat,opp_fixture_n,eligible,open_now,,FX,"Gender alternative passes, so the group passes."
+per_fixture_bharat,opp_fixture_o,eligible,open_now,,FX,Both alternatives pass.
+per_fixture_bharat,opp_fixture_p,near,open_now,cond_fixture_p_marks,FX,Marks 80 to 100 are all above 79: one fixable gap.
+per_fixture_bharat,opp_fixture_q,eligible,opens_later,,FX,Typing is not welding.
+per_fixture_bharat,opp_fixture_r,eligible,closing_soon,,FX,"Aged 21, at most 25."
+per_fixture_chitra,opp_fixture_a,not_eligible,open_now,,FX,"Class 10 is not on the stage list, which cannot change."
+per_fixture_chitra,opp_fixture_b,near,closing_soon,cond_fixture_b_doc,FX,Class 10 is listed. No mark sheet is one fixable gap.
+per_fixture_chitra,opp_fixture_c,near,rolling,cond_fixture_c_exam,FX,"Bank passes, exam fails: one fixable gap."
+per_fixture_chitra,opp_fixture_d,need_info,opens_later,,FX,"Born Nov 2008: 17 if born on the 30th, 18 if on the 1st, so unknown."
+per_fixture_chitra,opp_fixture_e,near,closed_this_cycle,cond_fixture_e_doc|cond_fixture_e_exam,FX,Bank passes. Exam and mark sheet are two fixable gaps.
+per_fixture_chitra,opp_fixture_f,not_eligible,closed_this_cycle,,FX,Gender rule fails and cannot change.
+per_fixture_chitra,opp_fixture_g,near,open_now,cond_fixture_g_works,FX,Does not work: one fixable gap. Hours stay unknown.
+per_fixture_chitra,opp_fixture_h,need_info,opens_later,,FX,Income band 150 to 250 straddles the 200 limit.
+per_fixture_chitra,opp_fixture_i,need_info,closed_this_cycle,,FX,Category answer is I do not know.
+per_fixture_chitra,opp_fixture_j,need_info,rolling,,FX,Disability answer is I do not know.
+per_fixture_chitra,opp_fixture_k,not_eligible,open_now,,FX,"Community X does not match, which cannot change."
+per_fixture_chitra,opp_fixture_l,not_eligible,closing_soon,,FX,Class 10 is not on the stage list.
+per_fixture_chitra,opp_fixture_m,eligible,rolling,,FX,"Studying now passes. She cannot move, so it is hidden, not failed."
+per_fixture_chitra,opp_fixture_n,near,open_now,cond_fixture_n_skills,FX,Both alternatives fail. The skills alternative is fixable.
+per_fixture_chitra,opp_fixture_o,eligible,open_now,,FX,"Gender alternative fails, bank alternative passes."
+per_fixture_chitra,opp_fixture_p,eligible,open_now,,FX,Marks 40 to 59 sit inside 40 to 79.
+per_fixture_chitra,opp_fixture_q,eligible,opens_later,,FX,An empty skills list contains no welding.
+per_fixture_chitra,opp_fixture_r,eligible,closing_soon,,FX,"Aged 17 or 18, at most 25 either way."
+per_fixture_dev,opp_fixture_a,not_eligible,open_now,,FX,"ITI is not on the stage list, which cannot change."
+per_fixture_dev,opp_fixture_b,need_info,closing_soon,,FX,ITI is listed. The mark sheet answer is prefer not to say.
+per_fixture_dev,opp_fixture_c,near,rolling,cond_fixture_c_exam,FX,"Bank passes, exam fails: one fixable gap."
+per_fixture_dev,opp_fixture_d,need_info,opens_later,,FX,Birth month is unknown.
+per_fixture_dev,opp_fixture_e,near,closed_this_cycle,cond_fixture_e_exam,FX,"Bank passes, exam fails. The mark sheet stays unknown."
+per_fixture_dev,opp_fixture_f,need_info,closed_this_cycle,,FX,Male passes. The hostel answer is unknown.
+per_fixture_dev,opp_fixture_g,need_info,open_now,,FX,Works is unknown and hours are unanswered.
+per_fixture_dev,opp_fixture_h,need_info,opens_later,,FX,Income is prefer not to say.
+per_fixture_dev,opp_fixture_i,need_info,closed_this_cycle,,FX,Category is prefer not to say.
+per_fixture_dev,opp_fixture_j,need_info,rolling,,FX,Disability is prefer not to say.
+per_fixture_dev,opp_fixture_k,need_info,open_now,,FX,Community is prefer not to say.
+per_fixture_dev,opp_fixture_l,not_eligible,closing_soon,,FX,ITI is not on the stage list.
+per_fixture_dev,opp_fixture_m,eligible,rolling,,FX,Studying now passes. An unknown move answer keeps it visible.
+per_fixture_dev,opp_fixture_n,eligible,open_now,,FX,"Gender alternative passes, so the group passes."
+per_fixture_dev,opp_fixture_o,eligible,open_now,,FX,"Gender alternative passes, so the group passes."
+per_fixture_dev,opp_fixture_p,need_info,open_now,,FX,Marks are unknown.
+per_fixture_dev,opp_fixture_q,need_info,opens_later,,FX,Skills are unknown.
+per_fixture_dev,opp_fixture_r,need_info,closing_soon,,FX,Birth month is unknown.
+per_fixture_blank,opp_fixture_a,need_info,open_now,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_b,need_info,closing_soon,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_c,need_info,rolling,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_d,need_info,opens_later,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_e,need_info,closed_this_cycle,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_f,need_info,closed_this_cycle,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_g,need_info,open_now,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_h,need_info,opens_later,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_i,need_info,closed_this_cycle,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_j,need_info,rolling,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_k,need_info,open_now,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_l,need_info,closing_soon,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_m,need_info,rolling,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_n,need_info,open_now,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_o,need_info,open_now,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_p,need_info,open_now,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_q,need_info,opens_later,,FX,"Nothing is answered, so every group is unknown."
+per_fixture_blank,opp_fixture_r,need_info,closing_soon,,FX,"Nothing is answered, so every group is unknown."

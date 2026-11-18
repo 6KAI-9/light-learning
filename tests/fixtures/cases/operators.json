@@ -1,0 +1,1158 @@
+{
+  "today": "2026-11-23",
+  "rules": [
+    {
+      "condition_type": "choice",
+      "operator": "eq",
+      "value_type": "enum",
+      "value": "x",
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "x"
+          },
+          "expected": "pass",
+          "note": "same value"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "y"
+          },
+          "expected": "fail",
+          "note": "other value"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "choice",
+      "operator": "neq",
+      "value_type": "enum",
+      "value": "x",
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "y"
+          },
+          "expected": "pass",
+          "note": "other value"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "x"
+          },
+          "expected": "fail",
+          "note": "same value"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "choice",
+      "operator": "in",
+      "value_type": "enum",
+      "value": [
+        "x",
+        "y"
+      ],
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "y"
+          },
+          "expected": "pass",
+          "note": "on the list"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "z"
+          },
+          "expected": "fail",
+          "note": "off the list"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "choice",
+      "operator": "not_in",
+      "value_type": "enum",
+      "value": [
+        "x",
+        "y"
+      ],
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "z"
+          },
+          "expected": "pass",
+          "note": "off the list"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "x"
+          },
+          "expected": "fail",
+          "note": "on the list"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "multi_choice",
+      "operator": "contains_any",
+      "value_type": "multi_enum",
+      "value": [
+        "a",
+        "b"
+      ],
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": [
+              "b",
+              "c"
+            ]
+          },
+          "expected": "pass",
+          "note": "b is shared"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": [
+              "c"
+            ]
+          },
+          "expected": "fail",
+          "note": "nothing shared"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": []
+          },
+          "expected": "fail",
+          "note": "an empty answer shares nothing"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "multi_choice",
+      "operator": "contains_none",
+      "value_type": "multi_enum",
+      "value": [
+        "a",
+        "b"
+      ],
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": [
+              "c"
+            ]
+          },
+          "expected": "pass",
+          "note": "nothing shared"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": []
+          },
+          "expected": "pass",
+          "note": "an empty answer shares nothing"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": [
+              "a",
+              "c"
+            ]
+          },
+          "expected": "fail",
+          "note": "a is shared"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "flag",
+      "operator": "is_true",
+      "value_type": "boolean",
+      "value": null,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": true
+          },
+          "expected": "pass",
+          "note": "true"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": false
+          },
+          "expected": "fail",
+          "note": "false"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "flag",
+      "operator": "is_false",
+      "value_type": "boolean",
+      "value": null,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": false
+          },
+          "expected": "pass",
+          "note": "false"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": true
+          },
+          "expected": "fail",
+          "note": "true"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "number",
+      "operator": "gte",
+      "value_type": "number_range",
+      "value": 50,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 50,
+              "max": 60
+            }
+          },
+          "expected": "pass",
+          "note": "a is 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 50,
+              "max": 50
+            }
+          },
+          "expected": "pass",
+          "note": "an exact number on the limit"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 50
+            }
+          },
+          "expected": "pass",
+          "note": "unbounded above, a is 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 10,
+              "max": 49
+            }
+          },
+          "expected": "fail",
+          "note": "b is below 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "max": 49
+            }
+          },
+          "expected": "fail",
+          "note": "unbounded below, b is below 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 40,
+              "max": 60
+            }
+          },
+          "expected": "unknown",
+          "note": "the band straddles 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "max": 60
+            }
+          },
+          "expected": "unknown",
+          "note": "unbounded below, b is above 50"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "number",
+      "operator": "gt",
+      "value_type": "number_range",
+      "value": 50,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 51,
+              "max": 60
+            }
+          },
+          "expected": "pass",
+          "note": "a is above 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 10,
+              "max": 50
+            }
+          },
+          "expected": "fail",
+          "note": "b is 50, not above it"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 50,
+              "max": 60
+            }
+          },
+          "expected": "unknown",
+          "note": "a is 50 and b is above it"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "number",
+      "operator": "lte",
+      "value_type": "number_range",
+      "value": 50,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 10,
+              "max": 50
+            }
+          },
+          "expected": "pass",
+          "note": "b is 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 51,
+              "max": 60
+            }
+          },
+          "expected": "fail",
+          "note": "a is above 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 40,
+              "max": 60
+            }
+          },
+          "expected": "unknown",
+          "note": "the band straddles 50"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "number",
+      "operator": "lt",
+      "value_type": "number_range",
+      "value": 50,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 10,
+              "max": 49
+            }
+          },
+          "expected": "pass",
+          "note": "b is below 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 50,
+              "max": 60
+            }
+          },
+          "expected": "fail",
+          "note": "a is 50"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 40,
+              "max": 50
+            }
+          },
+          "expected": "unknown",
+          "note": "b is 50 and a is below it"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "number",
+      "operator": "between",
+      "value_type": "number_range",
+      "value": 40,
+      "value_2": 60,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 45,
+              "max": 55
+            }
+          },
+          "expected": "pass",
+          "note": "inside"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 40,
+              "max": 60
+            }
+          },
+          "expected": "pass",
+          "note": "exactly the limits, which are inclusive"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 10,
+              "max": 39
+            }
+          },
+          "expected": "fail",
+          "note": "all below"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 61,
+              "max": 70
+            }
+          },
+          "expected": "fail",
+          "note": "all above"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 30,
+              "max": 50
+            }
+          },
+          "expected": "unknown",
+          "note": "straddles the low limit"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": {
+              "min": 30,
+              "max": 70
+            }
+          },
+          "expected": "unknown",
+          "note": "covers the whole band and more"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "age",
+      "operator": "age_gte",
+      "value_type": "month",
+      "value": 18,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-01"
+          },
+          "expected": "pass",
+          "note": "turned 18 by 31 Jan 2026 at the latest"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2009-03"
+          },
+          "expected": "fail",
+          "note": "aged 17 whichever day in March"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-12"
+          },
+          "expected": "fail",
+          "note": "turns 18 in Dec 2026, after D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-11"
+          },
+          "expected": "unknown",
+          "note": "deciding month: 18 if born 1 Nov, 17 if born 30 Nov"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "age",
+      "operator": "age_gte",
+      "value_type": "month",
+      "value": 18,
+      "value_2": null,
+      "as_of_date": "2027-01-01",
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-12"
+          },
+          "expected": "pass",
+          "note": "18 by 1 Jan 2027 whichever day in December"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "age",
+      "operator": "age_gt",
+      "value_type": "month",
+      "value": 18,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2007-01"
+          },
+          "expected": "pass",
+          "note": "aged 19 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-01"
+          },
+          "expected": "fail",
+          "note": "aged 18 on D, not above it"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2007-11"
+          },
+          "expected": "unknown",
+          "note": "19 if born 1 Nov, 18 if born 30 Nov"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "age",
+      "operator": "age_lte",
+      "value_type": "month",
+      "value": 18,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-01"
+          },
+          "expected": "pass",
+          "note": "aged 18 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2007-01"
+          },
+          "expected": "fail",
+          "note": "aged 19 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2007-11"
+          },
+          "expected": "unknown",
+          "note": "19 if born 1 Nov, 18 if born 30 Nov"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "age",
+      "operator": "age_lt",
+      "value_type": "month",
+      "value": 18,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2009-03"
+          },
+          "expected": "pass",
+          "note": "aged 17 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-01"
+          },
+          "expected": "fail",
+          "note": "aged 18 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-11"
+          },
+          "expected": "unknown",
+          "note": "18 if born 1 Nov, 17 if born 30 Nov"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "age",
+      "operator": "age_between",
+      "value_type": "month",
+      "value": 18,
+      "value_2": 25,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2005-06"
+          },
+          "expected": "pass",
+          "note": "aged 21 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2009-03"
+          },
+          "expected": "fail",
+          "note": "aged 17 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2000-01"
+          },
+          "expected": "fail",
+          "note": "aged 26 on D"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2008-11"
+          },
+          "expected": "unknown",
+          "note": "deciding month at the low limit"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": "2000-11"
+          },
+          "expected": "unknown",
+          "note": "deciding month at the high limit: 26 if born 1 Nov, 25 if born 30 Nov"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    },
+    {
+      "condition_type": "document",
+      "operator": "has_document",
+      "value_type": "document",
+      "value": null,
+      "value_2": null,
+      "as_of_date": null,
+      "cases": [
+        {
+          "answer": {
+            "state": "answered",
+            "value": true
+          },
+          "expected": "pass",
+          "note": "held"
+        },
+        {
+          "answer": {
+            "state": "answered",
+            "value": false
+          },
+          "expected": "fail",
+          "note": "not held"
+        },
+        {
+          "answer": null,
+          "expected": "unknown",
+          "note": "no entry at all"
+        },
+        {
+          "answer": {
+            "state": "unknown"
+          },
+          "expected": "unknown",
+          "note": "I do not know"
+        },
+        {
+          "answer": {
+            "state": "prefer_not_to_say"
+          },
+          "expected": "unknown",
+          "note": "prefer not to say"
+        }
+      ]
+    }
+  ]
+}

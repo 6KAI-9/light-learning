@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "pack_id": "fixture_district_one-v1",
+  "district": "fixture_district_one",
+  "version": 1,
+  "content_hash": "88a84d05c3ba70c4b08083dd011408bfe6e6cee279e73d79c0dc2ccb1f766a03",
+  "files": [
+    {
+      "path": "opportunities.json",
+      "bytes": 94386,
+      "sha256": "72521325331042d75efca5bf03e27663339325319a8b51106111f8383fcb4ccc"
+    },
+    {
+      "path": "personas.json",
+      "bytes": 36602,
+      "sha256": "e1f226c138f81131eb4a94c8331f346f00b76370d8bc4ee3207b8391cdad7b27"
+    },
+    {
+      "path": "questions.json",
+      "bytes": 27079,
+      "sha256": "469a12f576b6a2717a3e293b754014885eae515eea3b1980d642105fc27f695a"
+    }
+  ],
+  "opportunity_count": 18,
+  "sensitive_count": 5,
+  "stage_coverage": {
+    "class_9_10": 2,
+    "class_11_12": 12,
+    "iti_polytechnic": 5,
+    "degree": 6
+  },
+  "excluded": [],
+  "demo_clock": "2026-11-23T11:00:00+05:30",
+  "has_placeholders": false,
+  "placeholder_items": [],
+  "fixture": true
+}

@@ -1,0 +1,846 @@
+{
+  "questions": [
+    {
+      "question_id": "q_fixture_stage",
+      "field_id": "f_education_stage",
+      "value_type": "enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_stage",
+      "prompt_en": "What are you studying now?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 1,
+      "picture_id": "pic_fixture_stage",
+      "options": [
+        {
+          "option_id": "opt_fixture_stage_class_9",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_stage_class_9",
+          "label_en": "Class 9",
+          "picture_id": "pic_fixture_stage_class_9",
+          "value": "class_9",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_class_10",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_stage_class_10",
+          "label_en": "Class 10",
+          "picture_id": "pic_fixture_stage_class_10",
+          "value": "class_10",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_class_11",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_stage_class_11",
+          "label_en": "Class 11",
+          "picture_id": "pic_fixture_stage_class_11",
+          "value": "class_11",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_class_12",
+          "option_order": 4,
+          "label_key": "option.opt_fixture_stage_class_12",
+          "label_en": "Class 12",
+          "picture_id": "pic_fixture_stage_class_12",
+          "value": "class_12",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_iti",
+          "option_order": 5,
+          "label_key": "option.opt_fixture_stage_iti",
+          "label_en": "ITI",
+          "picture_id": "pic_fixture_stage_iti",
+          "value": "iti",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_polytechnic",
+          "option_order": 6,
+          "label_key": "option.opt_fixture_stage_polytechnic",
+          "label_en": "Polytechnic",
+          "picture_id": "pic_fixture_stage_polytechnic",
+          "value": "polytechnic",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_degree",
+          "option_order": 7,
+          "label_key": "option.opt_fixture_stage_degree",
+          "label_en": "Degree",
+          "picture_id": "pic_fixture_stage_degree",
+          "value": "degree",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_stage_not_studying",
+          "option_order": 8,
+          "label_key": "option.opt_fixture_stage_not_studying",
+          "label_en": "Not studying now",
+          "picture_id": "pic_fixture_stage_not_studying",
+          "value": "not_studying",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_birth_month",
+      "field_id": "f_birth_month",
+      "value_type": "month",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_birth_month",
+      "prompt_en": "In which month and year were you born?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 2,
+      "picture_id": "pic_fixture_birth_month",
+      "options": []
+    },
+    {
+      "question_id": "q_fixture_gender",
+      "field_id": "f_gender",
+      "value_type": "enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_gender",
+      "prompt_en": "Are you a girl or a boy?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 3,
+      "picture_id": "pic_fixture_gender",
+      "options": [
+        {
+          "option_id": "opt_fixture_gender_female",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_gender_female",
+          "label_en": "Girl",
+          "picture_id": "pic_fixture_gender_female",
+          "value": "female",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_gender_male",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_gender_male",
+          "label_en": "Boy",
+          "picture_id": "pic_fixture_gender_male",
+          "value": "male",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_gender_other",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_gender_other",
+          "label_en": "Other",
+          "picture_id": "pic_fixture_gender_other",
+          "value": "other",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_can_relocate",
+      "field_id": "f_can_relocate",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_can_relocate",
+      "prompt_en": "Can you move to another town?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 4,
+      "picture_id": "pic_fixture_can_relocate",
+      "options": [
+        {
+          "option_id": "opt_fixture_can_relocate_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_can_relocate_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_can_relocate_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_can_relocate_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_can_relocate_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_can_relocate_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_marks",
+      "field_id": "f_fixture_marks",
+      "value_type": "number_range",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_marks",
+      "prompt_en": "What marks did you get last year?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 5,
+      "picture_id": "pic_fixture_marks",
+      "options": [
+        {
+          "option_id": "opt_fixture_marks_low",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_marks_low",
+          "label_en": "FIXTURE marks band one",
+          "picture_id": "pic_fixture_marks_low",
+          "value": null,
+          "range_min": 0,
+          "range_max": 39,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_marks_mid",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_marks_mid",
+          "label_en": "FIXTURE marks band two",
+          "picture_id": "pic_fixture_marks_mid",
+          "value": null,
+          "range_min": 40,
+          "range_max": 59,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_marks_good",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_marks_good",
+          "label_en": "FIXTURE marks band three",
+          "picture_id": "pic_fixture_marks_good",
+          "value": null,
+          "range_min": 60,
+          "range_max": 79,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_marks_top",
+          "option_order": 4,
+          "label_key": "option.opt_fixture_marks_top",
+          "label_en": "FIXTURE marks band four",
+          "picture_id": "pic_fixture_marks_top",
+          "value": null,
+          "range_min": 80,
+          "range_max": 100,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_skills",
+      "field_id": "f_fixture_skills",
+      "value_type": "multi_enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_skills",
+      "prompt_en": "Which of these have you tried?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 6,
+      "picture_id": "pic_fixture_skills",
+      "options": [
+        {
+          "option_id": "opt_fixture_skills_wiring",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_skills_wiring",
+          "label_en": "Wiring",
+          "picture_id": "pic_fixture_skills_wiring",
+          "value": "wiring",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_skills_welding",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_skills_welding",
+          "label_en": "Welding",
+          "picture_id": "pic_fixture_skills_welding",
+          "value": "welding",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_skills_typing",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_skills_typing",
+          "label_en": "Typing",
+          "picture_id": "pic_fixture_skills_typing",
+          "value": "typing",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_has_bank",
+      "field_id": "f_fixture_has_bank",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_has_bank",
+      "prompt_en": "Do you have a bank account?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 7,
+      "picture_id": "pic_fixture_has_bank",
+      "options": [
+        {
+          "option_id": "opt_fixture_has_bank_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_has_bank_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_has_bank_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_has_bank_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_has_bank_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_has_bank_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_exam_passed",
+      "field_id": "f_fixture_exam_passed",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_exam_passed",
+      "prompt_en": "Have you passed the fixture exam?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 8,
+      "picture_id": "pic_fixture_exam_passed",
+      "options": [
+        {
+          "option_id": "opt_fixture_exam_passed_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_exam_passed_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_exam_passed_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_exam_passed_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_exam_passed_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_exam_passed_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_hostel",
+      "field_id": "f_fixture_hostel",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_hostel",
+      "prompt_en": "Do you need a hostel?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 9,
+      "picture_id": "pic_fixture_hostel",
+      "options": [
+        {
+          "option_id": "opt_fixture_hostel_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_hostel_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_hostel_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_hostel_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_hostel_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_hostel_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_works",
+      "field_id": "f_fixture_works",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_works",
+      "prompt_en": "Do you work part time?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 10,
+      "picture_id": "pic_fixture_works",
+      "options": [
+        {
+          "option_id": "opt_fixture_works_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_works_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_works_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_works_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_works_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_works_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_work_hours",
+      "field_id": "f_fixture_work_hours",
+      "value_type": "number_range",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_work_hours",
+      "prompt_en": "How many hours do you work each week?",
+      "depends_on_field": "f_fixture_works",
+      "depends_on_values": [
+        "true"
+      ],
+      "priority": 11,
+      "picture_id": "pic_fixture_work_hours",
+      "options": [
+        {
+          "option_id": "opt_fixture_work_hours_few",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_work_hours_few",
+          "label_en": "FIXTURE hours band one",
+          "picture_id": "pic_fixture_work_hours_few",
+          "value": null,
+          "range_min": 0,
+          "range_max": 20,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_work_hours_many",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_work_hours_many",
+          "label_en": "FIXTURE hours band two",
+          "picture_id": "pic_fixture_work_hours_many",
+          "value": null,
+          "range_min": 21,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_never_asked",
+      "field_id": "f_fixture_unused",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_never_asked",
+      "prompt_en": "FIXTURE question that must never be asked.",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 12,
+      "picture_id": "pic_fixture_never_asked",
+      "options": [
+        {
+          "option_id": "opt_fixture_never_asked_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_never_asked_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_never_asked_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_never_asked_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_never_asked_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_never_asked_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_interest",
+      "field_id": "f_fixture_interest",
+      "value_type": "multi_enum",
+      "tier": 2,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_interest",
+      "prompt_en": "Which kind of work do you like?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 20,
+      "picture_id": "pic_fixture_interest",
+      "options": [
+        {
+          "option_id": "opt_fixture_interest_wiring",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_interest_wiring",
+          "label_en": "Wiring",
+          "picture_id": "pic_fixture_interest_wiring",
+          "value": "wiring",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": [
+            "Electrician"
+          ]
+        },
+        {
+          "option_id": "opt_fixture_interest_machines",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_interest_machines",
+          "label_en": "Machines",
+          "picture_id": "pic_fixture_interest_machines",
+          "value": "machines",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": [
+            "Fitter"
+          ]
+        },
+        {
+          "option_id": "opt_fixture_interest_computers",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_interest_computers",
+          "label_en": "Computers",
+          "picture_id": "pic_fixture_interest_computers",
+          "value": "computers",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": [
+            "Computer Operator"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_income",
+      "field_id": "f_fixture_income",
+      "value_type": "number_range",
+      "tier": 3,
+      "sensitive_class": "income",
+      "prompt_key": "prompt.q_fixture_income",
+      "prompt_en": "Which band is your family income in?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 30,
+      "picture_id": "pic_fixture_income",
+      "options": [
+        {
+          "option_id": "opt_fixture_income_low",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_income_low",
+          "label_en": "FIXTURE income band one",
+          "picture_id": "pic_fixture_income_low",
+          "value": null,
+          "range_min": 0,
+          "range_max": 149,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_income_straddle",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_income_straddle",
+          "label_en": "FIXTURE income band two",
+          "picture_id": "pic_fixture_income_straddle",
+          "value": null,
+          "range_min": 150,
+          "range_max": 250,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_income_high",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_income_high",
+          "label_en": "FIXTURE income band three",
+          "picture_id": "pic_fixture_income_high",
+          "value": null,
+          "range_min": 251,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_category",
+      "field_id": "f_fixture_category",
+      "value_type": "enum",
+      "tier": 3,
+      "sensitive_class": "caste",
+      "prompt_key": "prompt.q_fixture_category",
+      "prompt_en": "Which category group are you in?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 31,
+      "picture_id": "pic_fixture_category",
+      "options": [
+        {
+          "option_id": "opt_fixture_category_group_x",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_category_group_x",
+          "label_en": "FIXTURE group X",
+          "picture_id": "pic_fixture_category_group_x",
+          "value": "fixture_group_x",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_category_group_y",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_category_group_y",
+          "label_en": "FIXTURE group Y",
+          "picture_id": "pic_fixture_category_group_y",
+          "value": "fixture_group_y",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_category_group_z",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_category_group_z",
+          "label_en": "FIXTURE group Z",
+          "picture_id": "pic_fixture_category_group_z",
+          "value": "fixture_group_z",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_disability",
+      "field_id": "f_fixture_disability",
+      "value_type": "boolean",
+      "tier": 3,
+      "sensitive_class": "disability",
+      "prompt_key": "prompt.q_fixture_disability",
+      "prompt_en": "Do you have a disability?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 32,
+      "picture_id": "pic_fixture_disability",
+      "options": [
+        {
+          "option_id": "opt_fixture_disability_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_disability_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_disability_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_disability_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_disability_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_disability_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_minority",
+      "field_id": "f_fixture_minority",
+      "value_type": "enum",
+      "tier": 3,
+      "sensitive_class": "religion_minority",
+      "prompt_key": "prompt.q_fixture_minority",
+      "prompt_en": "Which community are you from?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 33,
+      "picture_id": "pic_fixture_minority",
+      "options": [
+        {
+          "option_id": "opt_fixture_minority_community_x",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_minority_community_x",
+          "label_en": "FIXTURE community X",
+          "picture_id": "pic_fixture_minority_community_x",
+          "value": "fixture_community_x",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_minority_community_y",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_minority_community_y",
+          "label_en": "FIXTURE community Y",
+          "picture_id": "pic_fixture_minority_community_y",
+          "value": "fixture_community_y",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_doc_marksheet",
+      "field_id": "doc_fixture_marksheet",
+      "value_type": "document",
+      "tier": 3,
+      "sensitive_class": "documents_held",
+      "prompt_key": "prompt.q_fixture_doc_marksheet",
+      "prompt_en": "Do you have your mark sheet?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 34,
+      "picture_id": "pic_fixture_doc_marksheet",
+      "options": [
+        {
+          "option_id": "opt_fixture_doc_marksheet_have",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_doc_marksheet_have",
+          "label_en": "I have it",
+          "picture_id": "pic_fixture_doc_marksheet_have",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_doc_marksheet_missing",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_doc_marksheet_missing",
+          "label_en": "I do not have it",
+          "picture_id": "pic_fixture_doc_marksheet_missing",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_sensitive_unneeded",
+      "field_id": "f_fixture_unused_sensitive",
+      "value_type": "enum",
+      "tier": 3,
+      "sensitive_class": "caste",
+      "prompt_key": "prompt.q_fixture_sensitive_unneeded",
+      "prompt_en": "FIXTURE sensitive question that no opportunity needs.",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 35,
+      "picture_id": "pic_fixture_sensitive_unneeded",
+      "options": [
+        {
+          "option_id": "opt_fixture_sensitive_unneeded_group_x",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_sensitive_unneeded_group_x",
+          "label_en": "FIXTURE group X",
+          "picture_id": "pic_fixture_sensitive_unneeded_group_x",
+          "value": "fixture_group_x",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_sensitive_unneeded_group_y",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_sensitive_unneeded_group_y",
+          "label_en": "FIXTURE group Y",
+          "picture_id": "pic_fixture_sensitive_unneeded_group_y",
+          "value": "fixture_group_y",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_sensitive_unneeded_group_z",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_sensitive_unneeded_group_z",
+          "label_en": "FIXTURE group Z",
+          "picture_id": "pic_fixture_sensitive_unneeded_group_z",
+          "value": "fixture_group_z",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    }
+  ]
+}
