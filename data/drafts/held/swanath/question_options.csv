@@ -1,0 +1,6 @@
+option_id,question_id,option_order,label_en,picture_id,value,range_min,range_max,interest_tags
+opt_swanath_orphan,q_swanath_category,1,I have lost both parents,pic_people,orphan,,,
+opt_swanath_parent_died_covid,q_swanath_category,2,A parent died of Covid-19,pic_people,parent_died_covid,,,
+opt_swanath_parent_martyred,q_swanath_category,3,A parent was martyred in the armed or paramilitary forces,pic_people,parent_martyred,,,
+opt_swanath_parent_critical_illness,q_swanath_category,4,A parent has a life-threatening illness or died or was severely disabled in an accident,pic_people,parent_critical_illness,,,
+opt_swanath_none,q_swanath_category,5,None of these,pic_no,none,,,

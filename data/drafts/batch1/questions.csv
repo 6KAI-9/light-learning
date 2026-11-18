@@ -10,4 +10,7 @@ q_inter_marks,f_inter_marks_percent,number_range,1,none,"What percentage did you
 q_class12_percentile,f_class12_above_80th_percentile,boolean,1,none,Did your Class 12 result come in the top fifth of your board and stream?,f_education_stage,degree,7,pic_marks
 q_other_benefit,f_gets_other_benefit,boolean,1,none,"Do you get any other scholarship, fee waiver or fee reimbursement?",,,8,pic_money
 q_income,f_family_income_thousand,number_range,3,income,Which band is your family income in each year?,,,30,pic_money
+q_pragati_girls,f_pragati_girls_in_family,number_range,1,none,"Including you, how many girls from your family get or apply for this scholarship?",f_gender,female,9,pic_girl
+q_belongs_ap,f_belongs_to_ap,boolean,1,none,Do you belong to the State of Andhra Pradesh?,,,4,pic_home
+q_ap_local,f_ap_local_status_ok,boolean,1,none,Do you meet the Andhra Pradesh local or non-local status rule for admission?,f_belongs_to_ap,true,4,pic_school
 q_social_category,f_social_category,enum,3,caste,Which group are you in?,,,31,pic_people
