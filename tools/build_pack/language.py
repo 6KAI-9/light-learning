@@ -6,6 +6,7 @@ never marked reviewed.
 
 import csv
 import hashlib
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -165,6 +166,17 @@ def language_pack_files(code: str, english: dict[str, dict], district: str, rows
     return ui, local
 
 
+def _earlier_districts(folder: Path, encoded: dict[str, bytes], data_pack: str) -> list[str]:
+    """Keeps the district files of data packs already built into this language pack."""
+    packs = {data_pack}
+    manifest_path = folder / "manifest.json"
+    if manifest_path.is_file():
+        packs |= set(json.loads(manifest_path.read_text(encoding="utf-8"))["data_packs"])
+        for path in folder.glob("district-*.json"):
+            encoded.setdefault(path.name, path.read_bytes())
+    return sorted(packs)
+
+
 def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_dir=None):
     """Writes data/packs/lang-<code>-v<n>/ and refreshes index.json. Returns the manifest."""
     english = english_items(sheets, data_strings)
@@ -187,8 +199,10 @@ def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_
         f"district-{settings.district}.json": to_json({"items": local}),
     }
     encoded = {path: text.encode("utf-8") for path, text in bodies.items()}
+    pack_id = f"lang-{code}-v{settings.version}"
+    data_packs = _earlier_districts(settings.out_dir / pack_id, encoded, data_pack)
     files = file_entries(encoded)
-    items = ui + local
+    items = [i for body in encoded.values() for i in json.loads(body)["items"]]
     placeholders = [item["key"] for item in items if item["placeholder"]]
     reviewed = sum(1 for item in items if item["review"]["status"] == "reviewed")
     name = next(item["text"] for item in ui if item["key"] == NAME_ITEM)
@@ -202,7 +216,7 @@ def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_
         "speech_lang": SPEECH_LANG.get(code, code),
         "bundled": code in BUNDLED,
         "review_status": "reviewed" if items and reviewed == len(items) else "machine_translated",
-        "data_packs": [data_pack],
+        "data_packs": data_packs,
         "completeness": {
             "total": len(items),
             "with_text": sum(1 for item in items if item["text"]),
