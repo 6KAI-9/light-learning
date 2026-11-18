@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
 import { RouterProvider, useRouter } from './router';
 import { AppProvider, useApp, type Services } from './state/AppContext';
+import { ClassScreen } from './student/ClassScreen';
 import { HomeScreen } from './student/HomeScreen';
 import { InterviewScreen } from './student/InterviewScreen';
 import { MatchesScreen } from './student/MatchesScreen';
@@ -60,6 +61,7 @@ function StudentRoutes() {
   }
   if (path === '/interview') return <InterviewScreen />;
   if (path === '/matches') return <MatchesScreen />;
+  if (path === '/class') return <ClassScreen />;
   return <HomeScreen />;
 }
 

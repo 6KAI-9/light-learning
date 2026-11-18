@@ -46,6 +46,14 @@ export function HomeScreen() {
       <button
         type="button"
         className="ll-action ll-action--quiet"
+        data-testid="open-class"
+        onClick={() => router.go('/class')}
+      >
+        {t('ui.join_class')}
+      </button>
+      <button
+        type="button"
+        className="ll-action ll-action--quiet"
         data-testid="switch-student"
         onClick={() => {
           lock();

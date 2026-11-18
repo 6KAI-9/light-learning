@@ -1,11 +1,15 @@
 // The student's private state, kept inside the encrypted vault (PRO-2, CONTRACTS §1.9).
 // Every change goes through one of these pure functions, then is sealed and saved.
-import type { Answer, ProfileInput, ProgressFacts } from '../../core';
+import type { Answer, ProfileInput, ProgressFacts, SyncEvent } from '../../core';
 
 export interface ProfileState {
   schema_version: 1;
   input: ProfileInput;
   facts: ProgressFacts;
+  /** Sync events waiting to be sent (CONTRACTS §5.4). Absent in states saved before the outbox existed. */
+  outbox?: SyncEvent[];
+  /** The last `seq` given to an event of this profile. */
+  last_seq?: number;
 }
 
 const WHY_WE_ASK_ACK = 'f_why_we_ask_ack';

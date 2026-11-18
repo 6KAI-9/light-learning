@@ -53,3 +53,8 @@ timing.opens_later,timing,Opens on {date}.,date:date,This opens later. The date 
 timing.closed_this_cycle,timing,Closed for this cycle.,,
 timing.last_cycle,timing,"Last cycle this opened in {month}. This is last cycle, not this year.",month:month,The screen shows when this opened last cycle.
 district.guntur.name,ui,Guntur,,
+ui.join_class,ui,Join my teacher's class,,
+ui.class_code_prompt,ui,Enter the 6 numbers your teacher gave you.,,
+ui.class_code_invalid,ui,That code is not 6 numbers. Please check it.,,
+ui.class_saved,ui,Saved. Your teacher will see you when you are online.,,
+ui.class_code_current,ui,Your class code:,,Your class code is saved on this phone.
