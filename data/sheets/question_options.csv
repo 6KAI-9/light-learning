@@ -65,3 +65,9 @@ opt_kids_3,q_disabled_children,3,Me and two or more other children,pic_support,,
 opt_goal_money,q_goal,1,Money for my studies,pic_money,money,,,scholarship
 opt_goal_course,q_goal,2,A place in a course or college,pic_degree,course,,,entrance_exam|iti_seat|polytechnic_seat
 opt_goal_training,q_goal,3,Training or a job,pic_tools,training,,,apprenticeship|internship
+
+opt_swanath_orphan,q_swanath_category,1,I have lost both parents,pic_people,orphan,,,
+opt_swanath_parent_died_covid,q_swanath_category,2,A parent died of Covid-19,pic_people,parent_died_covid,,,
+opt_swanath_parent_martyred,q_swanath_category,3,A parent was martyred in the armed or paramilitary forces,pic_people,parent_martyred,,,
+opt_swanath_parent_critical_illness,q_swanath_category,4,"A parent has a life-threatening illness, or died or was severely disabled (above 80 per cent) in an accident",pic_people,parent_critical_illness,,,
+opt_swanath_none,q_swanath_category,5,None of these,pic_no,none,,,

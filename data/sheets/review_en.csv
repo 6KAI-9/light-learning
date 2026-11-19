@@ -296,3 +296,41 @@ prompt.q_goal,026bf62b3e7ad4326b085d1395f285a3854b9aecd1221c54560f56de556af508,W
 option.opt_goal_money,4f10fce5fe57ba39fbca8ac68a1d40033312d8a5d8ca4e1bb0dfdd8e417f3153,Money for my studies,,,KC,2026-11-20
 option.opt_goal_course,aa284f6cd963681ca517cba885dee11735681f087fe949c7fe3330001264e328,A place in a course or college,,,KC,2026-11-20
 option.opt_goal_training,ae96b5227567dea4af0d83f224e5a53c4667ad0e37ff9b3574550c4f4f4229dc,Training or a job,,,KC,2026-11-20
+cond.cond_ecet_stage.step,010cd64e204e2b09603b17263be62394f61a5801d1ce232014d3cf18de49abbb,"Apply in your final year of diploma, once you have passed all your diploma subjects before college admission.",,,KC,2026-11-20
+cond.cond_swanath_no_other.step,c4660b69a716804c235f1acc8fa51117a70429b0db1b7fe3219d02c77c299a89,"Choose between this scholarship and your other Central, State or AICTE scholarship.",,,KC,2026-11-20
+cond.cond_swanath_stage.step,72a818a2db378523555a879d0b203f450c95e8d82b28b32dea0a35bd49ce2dd3,Get admitted to a regular diploma or degree course at an AICTE-approved institution first.,,,KC,2026-11-20
+doc.doc_bonafide_certificate.name,f99f3248b51cabef4463ca278a06fc23d01ad3048739b2ff04971bb5daafa74c,Bonafide certificate from your institution,,,KC,2026-11-20
+doc.doc_bonafide_certificate.where,0b5f39d9d1593f0e09e07379d4aa2364d292058748e4912f221288f2f2192a39,From your college or institute.,,,KC,2026-11-20
+doc.doc_caste_certificate_ecet.name,c82f5512b39b374ecd9af8a053f6481b38ec201bb7c5554b396d1eb0db46b7d5,"Caste certificate, if you are SC, ST or BC",,,KC,2026-11-20
+doc.doc_caste_certificate_ecet.where,7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4,Keep it ready before you open the online form.,,,KC,2026-11-20
+doc.doc_death_certificate_parent.name,c424ee94d30521b5c036d8ab4b55c4d61434bbbf04abc3dfe873ea92a333f5b4,"Death certificate of your parent, if a parent died",,,KC,2026-11-20
+doc.doc_death_certificate_parent.where,bd8084f1f63fc4e59925703a8cb19a7f0064ebe5e910f3a4e1c6b43dde370351,Upload it on the National Scholarship Portal.,,,KC,2026-11-20
+doc.doc_diploma_hall_ticket.name,8a5130fdcb8c484ab810fbec8de018d36d4b56cf90d818cb37ec062980f76c4d,Hall ticket number of your diploma or degree exam,,,KC,2026-11-20
+doc.doc_diploma_hall_ticket.where,7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4,Keep it ready before you open the online form.,,,KC,2026-11-20
+doc.doc_income_certificate_ecet.name,1fc6d0512186753328dd539d40c484eaa1c737f2fc2734637e827078c9d12bdd,Income certificate,,,KC,2026-11-20
+doc.doc_income_certificate_ecet.where,7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4,Keep it ready before you open the online form.,,,KC,2026-11-20
+doc.doc_passport_photo.name,d4a25a348abca03a76346069e654481d50b8ff982bedf392a6669afbee307f69,Passport size photograph as a small JPG file,,,KC,2026-11-20
+doc.doc_passport_photo.where,c39adbd03a9b2d353cc2084060d09f55ed136c7aee440906d21f9c697f94d1cf,Keep the file ready before you open the online form.,,,KC,2026-11-20
+doc.doc_ration_card.name,f73a6b8b46be848a7b74557669217da668a21279999a7ee57cb25272ebd0b3df,Ration card of your family,,,KC,2026-11-20
+doc.doc_ration_card.where,7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4,Keep it ready before you open the online form.,,,KC,2026-11-20
+doc.doc_shaheed_certificate.name,9a241396aa1b172cd3690200a3bf1991c73dd0ef36025b419e4efb5a91593a3b,"Shaheed certificate of your parent, if a parent was martyred",,,KC,2026-11-20
+doc.doc_shaheed_certificate.where,cb6367d2e78c4af0d6e83e5b5c4e5bd556bbd6f3cbb8765fcdac86838eb63875,Issued by the Armed Forces or Central Paramilitary Forces.,,,KC,2026-11-20
+doc.doc_signature_scan.name,9e561d95840198e2c61646471b4a6c504dfd9a5fe1b1842547ccf200b260c1c9,Scanned signature as a small JPG file,,,KC,2026-11-20
+doc.doc_signature_scan.where,c39adbd03a9b2d353cc2084060d09f55ed136c7aee440906d21f9c697f94d1cf,Keep the file ready before you open the online form.,,,KC,2026-11-20
+opp.opp_ap_ecet.name,2b7fd108694155877ebbe9d1ec0a561a48e0e2db2830e21a9179d6e446d2b933,AP ECET for diploma holders,,,KC,2026-11-20
+opp.opp_ap_ecet.where,6194467dff0b04e848adeaf4d347798402fb0416020395a59ca8058f23f8f92e,Apply online on the AP ECET website. You sit the exam at a test centre.,,,KC,2026-11-20
+opp.opp_swanath.name,4a08839514228212dda52611f26c0a7eb0857d77daa2f2a4e9963b59f5ca4fe7,AICTE Swanath scholarship for orphans and wards of martyrs,,,KC,2026-11-20
+opp.opp_swanath.where,dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5,Apply online on the National Scholarship Portal. Your college then verifies the application.,,,KC,2026-11-20
+option.opt_swanath_none,161f67caacbea0e80387a8a2af8b750ebcfe8ca5b61abe07f1732f9bf5d0ac94,None of these,,,KC,2026-11-20
+option.opt_swanath_orphan,138e60c5739d561ea52abd61621db1f333eb831a056496fda04c515c9848eb6c,I have lost both parents,,,KC,2026-11-20
+option.opt_swanath_parent_critical_illness,4d3090dda949a9ba644ee13c4f4adddfcd5a3e44c5425ab854ba9349d50fee40,"A parent has a life-threatening illness, or died or was severely disabled (above 80 per cent) in an accident",,,KC,2026-11-20
+option.opt_swanath_parent_died_covid,56703febecd38401e0bad5af06a1ea43870a05cfc51c1f4d2b29af61a731b65c,A parent died of Covid-19,,,KC,2026-11-20
+option.opt_swanath_parent_martyred,e280a47cefc18fc67aca0320071e6eeec0e3c9e12fe3b80e2eb9d1f51e654797,A parent was martyred in the armed or paramilitary forces,,,KC,2026-11-20
+prompt.q_swanath_category,187e09d14ac06794cc345c77ea520945fd575eeb41a0b9b0eca6e2cfb8a75cbb,Which of these is true for you?,,,KC,2026-11-20
+step.step_ap_ecet_nationality.text,a6ddd2324a799e7ed4a256bcae8865b111c61e8e0395366de0e731d9fb201f52,Check that you are an Indian national before you apply.,,,KC,2026-11-20
+step.step_ecet_1.text,226fc73fe80b42b42c1001835d1bfee2993ae206fca052bd00bb8e92a7556a53,Pass all your diploma subjects before you ask for college admission.,,,KC,2026-11-20
+step.step_ecet_2.text,14f582eaad6a83e7d86ad02af7ad9dde83ea2618f12661963474094a3ac8707b,Appear and qualify in the ECET test to be considered for lateral entry.,,,KC,2026-11-20
+step.step_swanath_1.text,c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea,Get a valid income certificate issued by the State or Union Territory Government before you apply.,,,KC,2026-11-20
+step.step_swanath_2.text,0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950,Apply online on the National Scholarship Portal after the application process opens.,,,KC,2026-11-20
+step.step_swanath_3.text,ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d,Your college must verify your online application.,,,KC,2026-11-20
+step.step_swanath_4.text,26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94,"If you are selected, the scholarship is paid into your bank account.",,,KC,2026-11-20

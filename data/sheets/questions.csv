@@ -23,3 +23,5 @@ q_class7_marks,f_class7_marks_percent,number_range,1,none,What percentage did yo
 q_nmmss_test,f_nmmss_test_passed,boolean,1,none,Did you pass your state NMMSS selection test?,f_school_govt_aided,true,6,pic_exam
 q_diploma_marks,f_diploma_marks_percent,number_range,1,none,What percentage did you get in your diploma?,f_education_stage,polytechnic,6,pic_marks
 q_goal,f_goal,multi_enum,2,none,What are you looking for now?,,,20,pic_question
+
+q_swanath_category,f_swanath_category,enum,3,family_circumstance,Which of these is true for you?,,,35,pic_people
