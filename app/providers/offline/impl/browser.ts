@@ -1,5 +1,6 @@
 // Browser implementation of the offline shell: registers /sw.js and asks it how much of
 // the app shell is stored on this phone.
+import { watchForUpdate } from './update-watch';
 import { INITIAL_SHELL_STATUS, type OfflineShell, type ShellStatus } from '../index';
 
 const STATUS_TIMEOUT_MS = 3000;
@@ -28,6 +29,8 @@ function askWorker(worker: ServiceWorker): Promise<StatusReply | null> {
 export function createBrowserOfflineShell(): OfflineShell {
   let status: ShellStatus = INITIAL_SHELL_STATUS;
   let started = false;
+  let accepted = false;
+  let waiting: ServiceWorkerRegistration | null = null;
   const listeners = new Set<() => void>();
 
   const publish = (next: ShellStatus): void => {
@@ -35,7 +38,8 @@ export function createBrowserOfflineShell(): OfflineShell {
       next.state === status.state &&
       next.build === status.build &&
       next.cachedFiles === status.cachedFiles &&
-      next.totalFiles === status.totalFiles;
+      next.totalFiles === status.totalFiles &&
+      next.updateWaiting === status.updateWaiting;
     if (same) return;
     status = next;
     listeners.forEach((listener) => listener());
@@ -49,6 +53,7 @@ export function createBrowserOfflineShell(): OfflineShell {
     const complete = reply.totalFiles > 0 && reply.cachedFiles >= reply.totalFiles;
     publish({
       state: complete ? 'ready' : 'installing',
+      updateWaiting: status.updateWaiting,
       build: reply.build,
       cachedFiles: reply.cachedFiles,
       totalFiles: reply.totalFiles,
@@ -65,8 +70,15 @@ export function createBrowserOfflineShell(): OfflineShell {
 
   const register = async (): Promise<void> => {
     try {
-      await navigator.serviceWorker.register('/sw.js');
-      navigator.serviceWorker.addEventListener('controllerchange', () => void track());
+      const registration = await navigator.serviceWorker.register('/sw.js');
+      waiting = registration;
+      watchForUpdate(registration, () => navigator.serviceWorker.controller !== null, () => publish({ ...status, updateWaiting: true }));
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        // Only an accepted update reloads the page; the first install takes control quietly.
+        if (accepted) window.location.reload();
+        else void track();
+      });
+      if (navigator.onLine) void registration.update().catch(() => undefined);
       await track();
     } catch {
       // A page already served by a working service worker stays usable offline, where
@@ -87,6 +99,10 @@ export function createBrowserOfflineShell(): OfflineShell {
       void register();
     },
     getStatus: () => status,
+    applyUpdate() {
+      accepted = true;
+      waiting?.waiting?.postMessage({ type: 'LL_SKIP_WAITING' });
+    },
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);

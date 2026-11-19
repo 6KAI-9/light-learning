@@ -138,6 +138,15 @@ function ReadyOffline() {
   return (
     <>
       <span className="ll-offscreen" data-testid="shell-status" data-state={status.state} />
+      {status.updateWaiting && (
+        <span className="ll-update" role="status" data-testid="update-prompt">
+          <span aria-hidden="true">⟳ </span>
+          {t('ui.update_ready')}
+          <button type="button" className="ll-bar__button" data-testid="update-accept" onClick={shell.applyUpdate}>
+            {t('ui.update_now')}
+          </button>
+        </span>
+      )}
       {status.state === 'ready' && packsComplete && (
         <span className="ll-ready" data-testid="ready-offline">
           <span aria-hidden="true">✓ </span>

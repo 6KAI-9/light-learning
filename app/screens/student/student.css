@@ -473,3 +473,13 @@
   padding-left: 12px;
   border-left: 4px solid var(--ll-turmeric);
 }
+
+.ll-update {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  font-weight: 700;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+}

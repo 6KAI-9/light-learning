@@ -8,6 +8,8 @@ export interface ShellStatus {
   build: string | null;
   cachedFiles: number;
   totalFiles: number;
+  /** A newer version has been downloaded and waits for the student to accept it (APP-3). */
+  updateWaiting: boolean;
 }
 
 export interface OfflineShell {
@@ -15,6 +17,8 @@ export interface OfflineShell {
   start(): void;
   /** The latest status. Returns the same object until something changes. */
   getStatus(): ShellStatus;
+  /** The student said yes: the waiting version takes over and the page reloads on it. */
+  applyUpdate(): void;
   /** Calls the listener after each status change, and returns the unsubscribe function. */
   subscribe(listener: () => void): () => void;
 }
@@ -24,4 +28,5 @@ export const INITIAL_SHELL_STATUS: ShellStatus = {
   build: null,
   cachedFiles: 0,
   totalFiles: 0,
+  updateWaiting: false,
 };
