@@ -112,6 +112,13 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 4. All teammates are shut down. Respawn from this file: app (SHOULD rows: recorded-name clip, alumni slot, mic fallback), reviewer (P2 note, fixing the Hindi specs, e2e for /teacher, /ask, /preflight, Sync now).
 5. Next: P2 gate in a clean checkout and the merge, then the P3 work (rows 19, 20, 26; hard stop Fri 10:00).
 
+**Thu 19 Nov, evening (P3 block)**
+1. Phase: P3 to Fri 10:00. `p2-green` tagged on `77c7362`. Vercel boot error fixed (ADR-0029): packs and `release.json` (with `app_version`) committed `d8a1940`; build fails without packs, rewrite excludes `/packs/`, `/assets/`, `/sw.js`, and `scripts/smoke-live.mjs` (`make smoke-live`, inside `gate-p0`) added in `d40eb30`; `__APP_VERSION__` injected `21396c3`. **`make smoke-live APP_URL=https://light-learning.vercel.app` passes**, and headless Chromium boots the live app to the language picker with no console errors.
+2. Row 20: English signed by Kaustav (`KC`, 2026-11-19), 283 of 283 items, in `data/sheets/review_en.csv`, written at his instruction. **Kaustav must commit that file himself**; until then the committed `lang-en-v1` says `reviewed` but a rebuild from committed sheets would not. Hindi: Kaustav is the reviewer, due Fri 12:00; stays `machine_translated` (0 of 283). `make pack`, `make completeness` and `tools.release_check` pass.
+3. Respawned app and reviewer (Sonnet 5.5, high effort). app: row 19 hooks `330f01c`, preflight app-version check `c46c83a`. reviewer, in order: row 19 spec, the 5 Hindi spec faults (spec or app fault first, never weakened), row 26 spec, P2 review note with fault injection, e2e for Ask, `/preflight`, `/demo` and `/class`.
+4. Reverted `tests/data/pack/test_build_pack_rules.py` to `HEAD` (formatter reflow only; tests pass). `docs/ROADMAP.md` left for Kaustav.
+5. Humans: Kaustav runs the device check on the live URL, commits `data/sheets/review_en.csv` and signs Hindi by Fri 12:00. Follow-ups: a CI check that rebuilds the packs and diffs them against the committed copy; bump `package.json` version at release; data has 9 opportunities, all flagged sensitive (DAT-4 and DAT-2 warnings).
+
 ---
 
 ## contracts-drafter — contracts committed (Wed 18 Nov)
@@ -194,6 +201,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Last green task:** Ask commit (after `9deaf50`). `make e2e`: 33 passed, 5 failed, all the Hindi spec faults above.
 - **CI note:** the row 1 failure at `d2bfba8` (30 s locator timeout) matches the cause fixed in `f0f7639`: `shell-status` was `hidden`, so `waitForOfflineShell` never saw it as visible. `make e2e` passed locally with the fix, but I have not seen a CI run at `f0f7639`.
 - **Next action:** P6 Ask screen and mic (rows 23, 24; server's `/v1/ask` is live at 4cd59e3), the recorded-name clip and alumni slot (SHOULD), unknown_class_code message. Earlier note: and the teacher route once server endpoints are live. Fixture packs lack the newer keys (`ui.heard_*`, `ui.fix_*`, ...), so e2e shows `[key]` for them until the packs include them.
+- [x] P3 (Thu 19 Nov evening): row 19 hooks `330f01c` (`voice-status` probe with data-key/phase/route; `data-voice-route` on speaker buttons; chain already unit-proved). Row 26 app half needs no code: pickers are built from `index.json`, switching language loads only the bundle. Row 32 app side: the picker downloads any listed language on tap and labels unreviewed packs (`language-<code>-unreviewed`); not proved by e2e. Preflight `app_version` check (11th) `c46c83a`; lead defined `__APP_VERSION__` (`21396c3`). `make e2e` not re-run since `2581dc6`.
 - **Open blockers:** none.
 
 ## server — P5 sync green (`1748bb1`), Ask green (`4cd59e3`)
