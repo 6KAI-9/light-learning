@@ -1,0 +1,58 @@
+// The teacher's view of a class, read from the server (TCH-1, TCH-2, CONTRACTS §6.5, §6.6).
+// This is the one part of the app that needs a network; the student flow never calls it.
+
+export type ConsentLevel = 'none' | 'basic' | 'full';
+export type JourneyStage = 'discover' | 'learn' | 'apply' | 'family';
+
+export interface ClassSummary {
+  class_code: string;
+  name: string;
+  student_count: number;
+}
+
+export interface StudentMatch {
+  opportunity_id: string;
+  status: 'eligible' | 'near' | 'need_info';
+  gaps: { fix_type: string; step_key: string }[];
+  applied: boolean;
+  sensitive: boolean;
+}
+
+export interface ClassStudent {
+  profile_id: string;
+  first_name: string;
+  journey_stage: JourneyStage;
+  counts: { eligible: number; near: number; need_info: number; not_eligible: number };
+  applied_total: number;
+  stuck: boolean;
+  stuck_reasons: ('inactive' | 'near_gap')[];
+  last_active_at: string | null;
+  last_sync_at: string | null;
+  consent_level: ConsentLevel;
+  followed_up: boolean;
+  /** Absent when the student shares at the `none` level. */
+  matches?: StudentMatch[];
+}
+
+export interface ClassView {
+  class_code: string;
+  name: string;
+  generated_at: string;
+  students: ClassStudent[];
+}
+
+export type TeacherError = 'bad_login' | 'signed_out' | 'offline' | 'failed';
+
+export class TeacherApiError extends Error {
+  constructor(readonly kind: TeacherError) {
+    super(kind);
+  }
+}
+
+export interface TeacherApi {
+  /** Resolves with a token held in memory only. Rejects with TeacherApiError. */
+  signIn(username: string, password: string): Promise<string>;
+  classes(token: string): Promise<ClassSummary[]>;
+  classView(token: string, classCode: string): Promise<ClassView>;
+  setFollowedUp(token: string, classCode: string, profileId: string, followedUp: boolean): Promise<ClassStudent>;
+}

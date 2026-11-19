@@ -15,6 +15,7 @@ import type { LanguageBundle, SlotValues } from '../../providers/language';
 import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
+import type { TeacherApi } from '../../providers/teacher';
 import type { VoiceOut } from '../../providers/voice';
 import { endDemo, startDemo, type DemoStart } from '../../demo/demo-session';
 import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
@@ -26,6 +27,7 @@ export interface Services {
   storage: AppStorage;
   voice: VoiceOut;
   clock: Clock;
+  teacher: TeacherApi;
 }
 
 export interface Session {

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
+import { TeacherScreen } from './teacher/TeacherScreen';
 import { RouterProvider, useRouter } from './router';
 import { AppProvider, useApp, type Services } from './state/AppContext';
 import { DemoScreen } from './student/DemoScreen';
@@ -78,6 +79,7 @@ function Routes({ services }: { services: Services }) {
       </Suspense>
     );
   }
+  if (path === '/teacher') return <TeacherScreen api={services.teacher} packs={services.packs} />;
   return (
     <AppProvider services={services}>
       <StudentRoutes />
