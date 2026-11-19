@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { DataPackEntry } from '../../providers/packs';
-import { newestPackFor } from './newest-pack';
+import { newestPackFor, regionChoices } from './newest-pack';
 
 const entry = (district: string, version: number): DataPackEntry =>
   ({ pack_id: `${district}-v${version}`, district, version }) as unknown as DataPackEntry;
@@ -20,5 +20,9 @@ describe('newest data pack per district (ADR-0031)', () => {
   });
   test('[APP-1] no pack for the district gives undefined', () => {
     expect(newestPackFor([entry('krishna', 5)], 'guntur')).toBeUndefined();
+  });
+  test('[APP-1] two Guntur entries give one region row, the newest', () => {
+    const rows = regionChoices([entry('guntur', 1), entry('krishna', 1), entry('guntur', 2)]);
+    expect(rows.map((r) => r.pack_id)).toEqual(['guntur-v2', 'krishna-v1']);
   });
 });

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { LanguagePackEntry } from '../../providers/packs';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
+import { regionChoices } from '../state/newest-pack';
 import { Frame, SpeakerButton, useSpeakOnShow } from './common';
 
 const PRIMARY = ['en', 'hi'];
@@ -119,7 +120,7 @@ export function RegionScreen() {
         <SpeakerButton itemKey="ui.choose_region" testId="replay-prompt" large />
       </div>
       <div className="ll-list" role="group">
-        {(index?.data_packs ?? []).map((pack) => (
+        {regionChoices(index?.data_packs ?? []).map((pack) => (
           <button
             type="button"
             key={pack.pack_id}

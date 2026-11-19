@@ -9,3 +9,9 @@ export function newestPackFor(entries: readonly DataPackEntry[], district: strin
   }
   return best;
 }
+
+/** One entry per district, each the newest pack for that district, in first-listed district order. */
+export function regionChoices(entries: readonly DataPackEntry[]): DataPackEntry[] {
+  const districts = [...new Set(entries.map((entry) => entry.district))];
+  return districts.flatMap((district) => newestPackFor(entries, district) ?? []);
+}
