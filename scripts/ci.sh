@@ -103,7 +103,8 @@ check_urls() {
     echo "      set APP_URL and API_URL to the deployed URLs: make gate-p0 APP_URL=https://… API_URL=https://…"
     return 1
   fi
-  curl -fsS --max-time 15 -o /dev/null "$APP_URL" && curl -fsS --max-time 15 -o /dev/null "${API_URL%/}/health"
+  curl -fsS --max-time 15 -o /dev/null "$APP_URL" && curl -fsS --max-time 15 -o /dev/null "${API_URL%/}/health" &&
+    node scripts/smoke-live.mjs "$APP_URL"
 }
 
 coverage_core() {

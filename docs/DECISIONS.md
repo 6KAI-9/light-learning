@@ -216,6 +216,12 @@ At P1's hard stop `data/sheets/` was empty, so no real pack existed. Kaustav wai
 
 ---
 
+## ADR-0029 — Built packs are committed; the pack build freezes `release.json`; Vercel serves them
+
+Status: Accepted · Date: 2026-11-19 · Source: Kaustav's decisions of Thu 19 Nov evening; ADR-0026, ADR-0027; B-008
+
+**Problem.** The live Vercel app showed "The app could not load its content". `data/packs/` had never been committed, so Vercel's clone had no packs; `vite.config.ts` skipped the copy silently; and the catch-all rewrite in `vercel.json` answered `/packs/index.json` with `index.html`. **Decision.** (1) The built packs under `data/packs/` are committed, as the frozen release: demo mode and `tools/release_check` already refuse packs that differ from `release.json`, and Vercel's build stays Node-only. (2) `tools/build_pack` writes `data/packs/release.json` on every build, in the ADR-0027 shape plus `app_version` (from `package.json`). Kaustav approved the lead making this change in core-tools' folder without respawning core-tools; the lead commits it under `--role core-tools`. (3) `vite build` fails if the pack folder has no `index.json` or `release.json`. (4) The rewrite excludes `/packs/`, `/assets/` and `/sw.js`, so a missing file is a 404, not HTML. (5) `scripts/smoke-live.mjs` (`make smoke-live APP_URL=…`, and inside `gate-p0`) checks the deployed shell, worker, packs, hashes against `release.json`, and the 404. **Reviews (row 20, AI-1).** Kaustav signed English as reviewed (`KC`, 2026-11-19) for all 283 items in `data/sheets/review_en.csv`; the lead's session wrote the file at his instruction and **he commits it himself** (`data/sheets/` has no agent owner), which is his signature. Any later change to an English sentence clears its review through `source_hash`. Hindi: Kaustav is the named reviewer, due Fri 12:00; `lang-hi-v1` stays `machine_translated` until he signs. **Limits:** committed packs can drift from the sheets; a rebuild-and-diff CI check is the follow-up. `app_version` is `0.0.0` until `package.json` is bumped for a release. Rejected: **running `build_pack` on Vercel** (adds uv and Python to Vercel's build, and the release would no longer be a reviewed, committed artifact).
+
 ## Dependency log
 
 One line per dependency: why it's here, and the ADR it serves. Exact versions live in `package-lock.json` and `uv.lock`. Add the line **before** adding the dependency (§1.1).

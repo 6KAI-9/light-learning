@@ -14,7 +14,7 @@ API_URL ?=
 export APP_URL API_URL
 
 .PHONY: help install ci lint typecheck test-unit pack completeness size e2e test-api \
-	openapi-check rows-report release-check build preview clean $(GATES)
+	openapi-check rows-report release-check smoke-live build preview clean $(GATES)
 
 help: ## List targets
 	@grep -E '^[a-z0-9%-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 18
@@ -36,6 +36,10 @@ typecheck: ## tsc --noEmit only
 
 test-unit: ## Vitest unit/acceptance/tooling + pytest under tools/ and server/
 	@$(CI) unit
+
+smoke-live: ## Check a deployed APP_URL serves the shell, worker and frozen packs
+	@test -n "$(APP_URL)" || { echo 'usage: make smoke-live APP_URL=https://…'; exit 1; }
+	node scripts/smoke-live.mjs "$(APP_URL)"
 
 pack: ## Build the data pack and run persona and pack data tests
 	@$(CI) pack

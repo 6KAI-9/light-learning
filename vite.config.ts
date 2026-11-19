@@ -44,7 +44,16 @@ function offlineShell(): Plugin {
       const source = readFileSync(swPath, 'utf8');
       if (!SW_PLACEHOLDER.test(source)) throw new Error('sw.js has no precache placeholder');
       writeFileSync(swPath, source.replace(SW_PLACEHOLDER, () => JSON.stringify(JSON.stringify({ build, files }))));
-      if (existsSync(PACK_SOURCE)) cpSync(PACK_SOURCE, path.join(outDir, 'packs'), { recursive: true });
+      // Fail loudly: a build without packs boots to "could not load its content" on every phone.
+      for (const required of ['index.json', 'release.json']) {
+        if (!existsSync(path.join(PACK_SOURCE, required))) {
+          throw new Error(`${PACK_SOURCE}/${required} is missing. Run \`make pack\`, or set LL_PACK_DIR.`);
+        }
+      }
+      cpSync(PACK_SOURCE, path.join(outDir, 'packs'), {
+        recursive: true,
+        filter: (source) => !path.basename(source).startsWith('.'),
+      });
     },
   };
 }
