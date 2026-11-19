@@ -1,6 +1,121 @@
 {
   "components": {
     "schemas": {
+      "AskCitation": {
+        "properties": {
+          "eligibility_claim": {
+            "enum": [
+              "says_can_apply",
+              "says_cannot_apply",
+              "no_claim"
+            ],
+            "title": "Eligibility Claim",
+            "type": "string"
+          },
+          "opportunity_id": {
+            "title": "Opportunity Id",
+            "type": "string"
+          },
+          "timing_claim": {
+            "enum": [
+              "says_open",
+              "says_closed",
+              "no_claim"
+            ],
+            "title": "Timing Claim",
+            "type": "string"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "eligibility_claim",
+          "timing_claim"
+        ],
+        "title": "AskCitation",
+        "type": "object"
+      },
+      "AskRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "opportunity_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opportunity Id"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest",
+        "type": "object"
+      },
+      "AskResponse": {
+        "properties": {
+          "answer_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Text"
+          },
+          "citations": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AskCitation"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citations"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "outcome": {
+            "enum": [
+              "answered",
+              "no_grounded_answer",
+              "timeout"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "AskResponse",
+        "type": "object"
+      },
       "Body_token_v1_auth_token_post": {
         "properties": {
           "grant_type": {
@@ -180,6 +295,33 @@
           "followed_up"
         ],
         "title": "StudentPatch",
+        "type": "object"
+      },
+      "SwitchBody": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "SwitchBody",
+        "type": "object"
+      },
+      "SwitchState": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "SwitchState",
         "type": "object"
       },
       "SyncRequest": {
@@ -373,6 +515,110 @@
         "summary": "Is the API up, and which data pack does it hold?",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/v1/admin/ask-switch": {
+      "put": {
+        "operationId": "set_switch_v1_admin_ask_switch_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Turn Ask on or off without a redeploy",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/v1/ask": {
+      "post": {
+        "description": "Answers only from the pack's records and always cites them. The request holds the question\nand at most one opportunity ID, nothing that identifies a student.",
+        "operationId": "ask_v1_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask a question (anonymous)",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/v1/ask/status": {
+      "get": {
+        "operationId": "ask_status_v1_ask_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Is Ask on?",
+        "tags": [
+          "ask"
         ]
       }
     },

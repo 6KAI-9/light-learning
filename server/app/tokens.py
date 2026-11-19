@@ -85,3 +85,12 @@ def demo_teacher_principal(
 
 
 DemoTeacherDep = Annotated[Principal, Depends(demo_teacher_principal)]
+
+
+def admin_principal(principal: Annotated[Principal, Depends(current_principal)]) -> Principal:
+    if principal.role != "admin":
+        raise ApiError(403, "forbidden", "Only the admin account can do that.")
+    return principal
+
+
+AdminDep = Annotated[Principal, Depends(admin_principal)]

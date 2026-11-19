@@ -59,6 +59,9 @@ def test_row_18_every_contract_endpoint_that_is_built_is_documented():
         "/v1/teacher/classes/{class_code}/students/{profile_id}": "patch",
         "/v1/demo/status": "get",
         "/v1/demo/reset": "post",
+        "/v1/ask": "post",
+        "/v1/ask/status": "get",
+        "/v1/admin/ask-switch": "put",
     }
     for path, method in expected.items():
         assert method in paths[path], path

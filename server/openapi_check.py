@@ -26,6 +26,9 @@ REQUIRED_OPERATIONS = {
     "/v1/teacher/classes/{class_code}/students/{profile_id}": "patch",
     "/v1/demo/status": "get",
     "/v1/demo/reset": "post",
+    "/v1/ask": "post",
+    "/v1/ask/status": "get",
+    "/v1/admin/ask-switch": "put",
 }
 
 
