@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "app_version": "0.0.0",
   "data_pack": {
     "pack_id": "fixture_district_one-v1",
     "content_hash": "88a84d05c3ba70c4b08083dd011408bfe6e6cee279e73d79c0dc2ccb1f766a03"

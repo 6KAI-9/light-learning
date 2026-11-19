@@ -9,7 +9,7 @@
 // sheets/   the data sheet as CSV: base/ is valid, variants/ holds one overlay per §2.3 rule
 // pictures/ fake SVG drawings, one per picture_id in the question banks (ADR-0022)
 // cases/    hand-worked tables: operators, wait months, ranking, an interview walk
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMO_CLOCK, DISTRICT_ONE, DISTRICT_TWO, PACK_ONE, PACK_TWO, contentHash, fileList, json } from './common.mjs';
@@ -130,6 +130,8 @@ function generate(outDir) {
   const shipped = languagePacks.filter(({ manifest }) => manifest.bundled);
   const release = {
     schema_version: 1,
+    // ADR-0029: the version the release was cut for, read from package.json so it cannot drift.
+    app_version: JSON.parse(readFileSync('package.json', 'utf8')).version,
     data_pack: { pack_id: PACK_ONE, content_hash: dataPacks[0].manifest.content_hash },
     language_packs: shipped.map(({ manifest }) => ({ pack_id: manifest.pack_id, content_hash: manifest.content_hash })),
     fixture: true,
