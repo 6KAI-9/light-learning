@@ -16,7 +16,7 @@ import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
 import type { VoiceOut } from '../../providers/voice';
-import { loadBundle, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
+import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
 import { createProfileState, type ProfileState } from './profile-state';
 
 export interface Services {
@@ -44,6 +44,8 @@ export interface AppValue {
   pack: LoadedPack | null;
   chooseLanguage(language: string): Promise<void>;
   chooseDistrict(district: string): Promise<void>;
+  /** A language pack for the family summary, which can differ from the student's (FAM-1). */
+  loadFamilyBundle(language: string): Promise<LanguageBundle>;
   /** Every file this student needs is stored on the phone (CONTRACTS §4.5). */
   packsComplete: boolean;
   profiles: PickerData[];
@@ -110,6 +112,7 @@ export function AppProvider({ services, children }: { services: Services; childr
         setBundle(nextBundle);
         setProfiles(people);
         setBoot('ready');
+        if (saved.language) void prefetchBundledLanguages(packs, loaded);
       } catch {
         if (active) setBoot('failed');
       }
@@ -133,6 +136,14 @@ export function AppProvider({ services, children }: { services: Services; childr
       await storage.saveSettings(next);
     },
     [index, packs, settings, storage, track],
+  );
+
+  const loadFamilyBundle = useCallback(
+    async (language: string) => {
+      if (!index) throw new Error('packs are not loaded');
+      return loadBundle(packs, index, language, settings.district, () => undefined);
+    },
+    [index, packs, settings.district],
   );
 
   const chooseDistrict = useCallback(
@@ -227,6 +238,7 @@ export function AppProvider({ services, children }: { services: Services; childr
     packsComplete: pack !== null && bundle !== null && Object.values(packStates).every(Boolean),
     chooseLanguage,
     chooseDistrict,
+    loadFamilyBundle,
     profiles,
     session,
     createProfile,

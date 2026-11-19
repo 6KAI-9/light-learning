@@ -59,15 +59,23 @@ export function stopBackgroundFetches(): void {
  * The words and data are stored before the screen opens. The audio arrives afterwards, in the
  * background, and "Ready offline" waits for it (APP-1, CONTRACTS §4.5).
  */
-async function requirePack(store: PackStore, packId: string, hash: string, track: PackTracker): Promise<void> {
+async function requirePack(
+  store: PackStore,
+  packId: string,
+  hash: string,
+  track: PackTracker,
+  quiet = false,
+): Promise<void> {
   await store.ensurePack(packId, hash, undefined, { include: (file) => !isAudioFile(file) });
-  const key = `${packId}@${hash}`;
+  const key = `${packId}@${hash}${quiet ? '#quiet' : ''}`;
   if (started.has(key)) return;
-  track(packId, false);
+  if (!quiet) track(packId, false);
   started.add(key);
   void fetchInBackground({
     ensure: () => store.ensurePack(packId, hash),
-    report: (complete) => track(packId, complete),
+    report: (complete) => {
+      if (!quiet) track(packId, complete);
+    },
     waitToRetry: () => waitForConnectionOrPause(background.signal),
   });
 }
@@ -122,4 +130,15 @@ export function whereLine(
 ): { key: string; hasItem: boolean; fallbackText: string } {
   const key = `opp.${record.opportunity_id}.where`;
   return { key, hasItem: bundle?.has(key) ?? false, fallbackText: record.where_text_en };
+}
+
+/**
+ * English and Hindi ship with the app, so they are stored on the phone too, even when the student uses
+ * another language. A family can then hear the summary in either one with no network (FAM-1). This
+ * never holds up "Ready offline", which covers only what the student chose.
+ */
+export async function prefetchBundledLanguages(store: PackStore, index: PackIndex): Promise<void> {
+  for (const entry of index.language_packs.filter((pack) => pack.bundled)) {
+    await requirePack(store, entry.pack_id, entry.content_hash, () => undefined, true).catch(() => undefined);
+  }
 }

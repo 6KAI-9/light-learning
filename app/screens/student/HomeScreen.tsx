@@ -43,6 +43,11 @@ export function HomeScreen() {
       >
         {t('ui.matches')}
       </button>
+      {finished && (
+        <button type="button" className="ll-action ll-action--quiet" data-testid="open-family" onClick={() => router.go('/family')}>
+          {t('ui.family_summary')}
+        </button>
+      )}
       <button
         type="button"
         className="ll-action ll-action--quiet"

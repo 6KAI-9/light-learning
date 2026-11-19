@@ -58,3 +58,17 @@ ui.class_code_prompt,ui,Enter the 6 numbers your teacher gave you.,,
 ui.class_code_invalid,ui,That code is not 6 numbers. Please check it.,,
 ui.class_saved,ui,Saved. Your teacher will see you when you are online.,,
 ui.class_code_current,ui,Your class code:,,Your class code is saved on this phone.
+ui.family_summary,ui,Tell my family,,
+ui.family_language,ui,Which language does your family prefer?,,
+ui.family_language_missing,ui,This language is not on the phone yet. Connect to the internet once to get it.,,
+ui.play_summary,ui,Play the summary,,
+ui.share_with_teacher,ui,Share my matches with my teacher?,,
+ui.consent_parent_confirm,ui,A parent or guardian is choosing for me.,,
+summary.opening,summary_sentence,{name} has looked at what they can do next.,name:name,Your child has looked at what they can do next.
+summary.top_match,summary_sentence,The best match is {opportunity}.,opportunity:name,The best match is on the screen.
+summary.next_step,summary_sentence,The next step is to collect the documents.,,
+summary.due,summary_sentence,It is due on {date}.,date:date,The date is on the screen.
+summary.closing,summary_sentence,Please help {name} with this step.,name:name,Please help your child with this step.
+consent.none.notice,consent,Nothing about matches is shared with the teacher.,,
+consent.basic.notice,consent,The teacher sees matches and gaps that do not show private details.,,
+consent.full.notice,consent,The teacher also sees matches that may show category or income.,,
