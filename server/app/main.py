@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from server.app import API_VERSION
+from server.app.clock import Clock, SystemClock
 from server.app.config import Settings
+from server.app.db import Database
+from server.app.demo import prepare_database
 from server.app.errors import install_error_handlers
+from server.app.limits import BodySizeLimit, RateLimiter
 from server.app.packs import load_pack
 from server.app.routes_health import router as health_router
+from server.app.routes_sync import router as sync_router
 
 DESCRIPTION = (
     "Sync, teacher view and online extras for Light Learning. "
@@ -17,12 +25,28 @@ DESCRIPTION = (
 )
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
-    resolved = settings if settings is not None else Settings.from_env()
-    app = FastAPI(title="Light Learning API", version=API_VERSION, description=DESCRIPTION)
-    app.state.settings = resolved
-    app.state.pack = load_pack(resolved.pack_dir)
+@asynccontextmanager
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+    app.state.db.close()
 
+
+def create_app(settings: Settings | None = None, clock: Clock | None = None) -> FastAPI:
+    resolved = settings if settings is not None else Settings.from_env()
+    app = FastAPI(
+        title="Light Learning API",
+        version=API_VERSION,
+        description=DESCRIPTION,
+        lifespan=_lifespan,
+    )
+    app.state.settings = resolved
+    app.state.clock = clock if clock is not None else SystemClock()
+    app.state.pack = load_pack(resolved.pack_dir)
+    app.state.rate_limiter = RateLimiter(resolved.rate_limit_per_minute)
+    app.state.db = Database(resolved.database_url, lambda conn: prepare_database(conn, resolved))
+
+    # The last middleware added runs first, so size errors still carry CORS headers.
+    app.add_middleware(BodySizeLimit)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(resolved.allowed_origins),
@@ -31,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     install_error_handlers(app)
     app.include_router(health_router)
+    app.include_router(sync_router)
     return app
 
 
