@@ -137,6 +137,26 @@
           ],
           "worked_by_initials": "agent-adr0028",
           "working_note": "Govt school, income 0-250 <= 350, marks 55-100 pass both mark groups; test not passed is one exam gap. Window closed 15 Nov."
+        },
+        {
+          "opportunity_id": "opp_ap_ecet",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_ecet_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage class_10 not polytechnic: one fixable (wait) failed group. Belongs to AP passes; marks_general passes on BC; local status and diploma marks unanswered = unknown. Only a last_cycle row, so closed_this_cycle."
+        },
+        {
+          "opportunity_id": "opp_swanath",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_swanath_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage class_10 not polytechnic or degree: one fixable (action) failed group. Income 0-250 <= 800 passes; no other scholarship (false) passes; category, AICTE, regular mode unanswered = unknown. Window 2026-06-01 to 2026-11-30, 7 days left on 23 Nov: closing_soon."
         }
       ]
     },
@@ -253,6 +273,24 @@
           "expected_gap_condition_ids": [],
           "worked_by_initials": "agent-adr0028",
           "working_note": "Income 251-350 <= 350 passes; school, marks, test unanswered and category prefer_not_to_say = unknown. No failed group. (NMMSS stage is not modelled: CHECK_FIRST item 8.)"
+        },
+        {
+          "opportunity_id": "opp_ap_ecet",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Does not belong to AP: cond_ecet_ap fails, cannot_change. Stage iti also fails (wait) but rule 1 decides. Category prefer_not_to_say stays unknown, never a fail. Last_cycle row only."
+        },
+        {
+          "opportunity_id": "opp_swanath",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_swanath_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage iti not polytechnic or degree: one fixable (action) failed group. Income 251-350 <= 800 passes; no other scholarship passes; category, AICTE, regular mode unanswered = unknown. Closes 30 Nov: closing_soon."
         }
       ]
     },
@@ -383,6 +421,22 @@
           "expected_gap_condition_ids": [],
           "worked_by_initials": "agent-adr0028",
           "working_note": "Income 451-800 > 350 fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_ap_ecet",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Polytechnic passes stage; belongs to AP passes; marks_general passes on BC; local status and diploma marks unanswered = unknown; no failed group. Last_cycle row only."
+        },
+        {
+          "opportunity_id": "opp_swanath",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Polytechnic passes stage; income 451-800 has upper bound 800 <= 800 so passes; AICTE yes passes; category, regular mode and other scholarship unanswered = unknown; no failed group. Closes 30 Nov: closing_soon."
         }
       ]
     },
@@ -539,6 +593,24 @@
           "expected_gap_condition_ids": [],
           "worked_by_initials": "agent-adr0028",
           "working_note": "Income passes; marks_general passes on SC; school, class 7 marks, test unanswered = unknown. No failed group. (NMMSS stage not modelled.)"
+        },
+        {
+          "opportunity_id": "opp_ap_ecet",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_ecet_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage degree not polytechnic: one fixable (wait) failed group. Belongs to AP passes; marks_general passes on SC; local status and diploma marks unanswered = unknown. Last_cycle row only."
+        },
+        {
+          "opportunity_id": "opp_swanath",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Degree passes stage; income 0-250 passes; AICTE yes, regular mode yes, no other scholarship all pass; category unanswered = unknown, so need_info. Closes 30 Nov: closing_soon."
         }
       ]
     }

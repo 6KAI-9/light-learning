@@ -64,6 +64,27 @@
       "placeholder": false
     },
     {
+      "key": "cond.cond_ecet_stage.step",
+      "category": "gap_step",
+      "text": "डिप्लोमा के आख़िरी साल में आवेदन कीजिए, जब आप डिप्लोमा के सभी विषय पास कर चुके हों, कॉलेज में दाख़िले से पहले।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "डिप्लोमा के आख़िरी साल में आवेदन कीजिए, जब आप डिप्लोमा के सभी विषय पास कर चुके हों, कॉलेज में दाख़िले से पहले।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "010cd64e204e2b09603b17263be62394f61a5801d1ce232014d3cf18de49abbb"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_nmmss_test.step",
       "category": "gap_step",
       "text": "अपने राज्य की NMMSS चयन परीक्षा पास कीजिए।",
@@ -274,6 +295,48 @@
       "placeholder": false
     },
     {
+      "key": "cond.cond_swanath_no_other.step",
+      "category": "gap_step",
+      "text": "इस छात्रवृत्ति और अपनी दूसरी केंद्र, राज्य या AICTE की छात्रवृत्ति में से एक चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस छात्रवृत्ति और अपनी दूसरी केंद्र, राज्य या AICTE की छात्रवृत्ति में से एक चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c4660b69a716804c235f1acc8fa51117a70429b0db1b7fe3219d02c77c299a89"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_swanath_stage.step",
+      "category": "gap_step",
+      "text": "पहले AICTE से मान्यता प्राप्त संस्थान में नियमित डिप्लोमा या डिग्री कोर्स में दाख़िला लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले AICTE से मान्यता प्राप्त संस्थान में नियमित डिप्लोमा या डिग्री कोर्स में दाख़िला लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "72a818a2db378523555a879d0b203f450c95e8d82b28b32dea0a35bd49ce2dd3"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_aadhaar.name",
       "category": "document",
       "text": "आधार नंबर",
@@ -358,6 +421,48 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_bonafide_certificate.name",
+      "category": "document",
+      "text": "आपके संस्थान का बोनाफ़ाइड प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके संस्थान का बोनाफ़ाइड प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "f99f3248b51cabef4463ca278a06fc23d01ad3048739b2ff04971bb5daafa74c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_bonafide_certificate.where",
+      "category": "document",
+      "text": "अपने कॉलेज या संस्थान से मिलेगा।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने कॉलेज या संस्थान से मिलेगा।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "0b5f39d9d1593f0e09e07379d4aa2364d292058748e4912f221288f2f2192a39"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_caste_certificate.name",
       "category": "document",
       "text": "जाति प्रमाणपत्र, अगर आप SC, ST या BC हैं",
@@ -380,6 +485,48 @@
     },
     {
       "key": "doc.doc_caste_certificate.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate_ecet.name",
+      "category": "document",
+      "text": "जाति प्रमाणपत्र, अगर आप SC, ST या BC हैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जाति प्रमाणपत्र, अगर आप SC, ST या BC हैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c82f5512b39b374ecd9af8a053f6481b38ec201bb7c5554b396d1eb0db46b7d5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate_ecet.where",
       "category": "document",
       "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
       "slots": [],
@@ -568,6 +715,90 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_death_certificate_parent.name",
+      "category": "document",
+      "text": "माता या पिता का मृत्यु प्रमाणपत्र, अगर उनका देहांत हो गया हो",
+      "slots": [],
+      "speech": {
+        "spoken_text": "माता या पिता का मृत्यु प्रमाणपत्र, अगर उनका देहांत हो गया हो",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c424ee94d30521b5c036d8ab4b55c4d61434bbbf04abc3dfe873ea92a333f5b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_death_certificate_parent.where",
+      "category": "document",
+      "text": "इसे नेशनल स्कॉलरशिप पोर्टल पर अपलोड कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इसे नेशनल स्कॉलरशिप पोर्टल पर अपलोड कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "bd8084f1f63fc4e59925703a8cb19a7f0064ebe5e910f3a4e1c6b43dde370351"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_diploma_hall_ticket.name",
+      "category": "document",
+      "text": "आपकी डिप्लोमा या डिग्री परीक्षा का हॉल टिकट नंबर",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपकी डिप्लोमा या डिग्री परीक्षा का हॉल टिकट नंबर",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "8a5130fdcb8c484ab810fbec8de018d36d4b56cf90d818cb37ec062980f76c4d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_diploma_hall_ticket.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_disability_certificate.name",
       "category": "document",
       "text": "विकलांगता प्रमाणपत्र",
@@ -694,6 +925,48 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_income_certificate_ecet.name",
+      "category": "document",
+      "text": "आय प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आय प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "1fc6d0512186753328dd539d40c484eaa1c737f2fc2734637e827078c9d12bdd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_ecet.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_income_certificate_parent.name",
       "category": "document",
       "text": "आपके माता या पिता का आय प्रमाणपत्र",
@@ -778,6 +1051,48 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_passport_photo.name",
+      "category": "document",
+      "text": "पासपोर्ट साइज़ फ़ोटो, छोटी JPG फ़ाइल में",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पासपोर्ट साइज़ फ़ोटो, छोटी JPG फ़ाइल में",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "d4a25a348abca03a76346069e654481d50b8ff982bedf392a6669afbee307f69"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_passport_photo.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले फ़ाइल तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले फ़ाइल तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c39adbd03a9b2d353cc2084060d09f55ed136c7aee440906d21f9c697f94d1cf"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_qualifying_hall_ticket.name",
       "category": "document",
       "text": "आपकी क्वालिफ़ाइंग परीक्षा का हॉल टिकट नंबर",
@@ -820,6 +1135,132 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_ration_card.name",
+      "category": "document",
+      "text": "आपके परिवार का राशन कार्ड",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके परिवार का राशन कार्ड",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "f73a6b8b46be848a7b74557669217da668a21279999a7ee57cb25272ebd0b3df"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_ration_card.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_shaheed_certificate.name",
+      "category": "document",
+      "text": "माता या पिता का शहीद प्रमाणपत्र, अगर वे शहीद हुए हों",
+      "slots": [],
+      "speech": {
+        "spoken_text": "माता या पिता का शहीद प्रमाणपत्र, अगर वे शहीद हुए हों",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "9a241396aa1b172cd3690200a3bf1991c73dd0ef36025b419e4efb5a91593a3b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_shaheed_certificate.where",
+      "category": "document",
+      "text": "सशस्त्र बल या केंद्रीय अर्धसैनिक बल जारी करते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सशस्त्र बल या केंद्रीय अर्धसैनिक बल जारी करते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "cb6367d2e78c4af0d6e83e5b5c4e5bd556bbd6f3cbb8765fcdac86838eb63875"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_signature_scan.name",
+      "category": "document",
+      "text": "आपके हस्ताक्षर की स्कैन, छोटी JPG फ़ाइल में",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके हस्ताक्षर की स्कैन, छोटी JPG फ़ाइल में",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "9e561d95840198e2c61646471b4a6c504dfd9a5fe1b1842547ccf200b260c1c9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_signature_scan.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले फ़ाइल तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले फ़ाइल तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c39adbd03a9b2d353cc2084060d09f55ed136c7aee440906d21f9c697f94d1cf"
+      },
+      "placeholder": false
+    },
+    {
       "key": "opp.opp_ap_eapcet_engineering.name",
       "category": "explanation",
       "text": "AP EAPCET (इंजीनियरिंग)",
@@ -858,6 +1299,48 @@
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-20",
         "source_hash": "505cc57df5d13ff2def04b63ff348df03cc36fda8a0c0e4320d4264b043ca636"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_ap_ecet.name",
+      "category": "explanation",
+      "text": "डिप्लोमा धारकों के लिए AP ECET",
+      "slots": [],
+      "speech": {
+        "spoken_text": "डिप्लोमा धारकों के लिए AP ECET",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "2b7fd108694155877ebbe9d1ec0a561a48e0e2db2830e21a9179d6e446d2b933"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_ap_ecet.where",
+      "category": "pathway_step",
+      "text": "AP ECET की वेबसाइट पर ऑनलाइन आवेदन कीजिए। परीक्षा आप टेस्ट सेंटर पर देते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "AP ECET की वेबसाइट पर ऑनलाइन आवेदन कीजिए। परीक्षा आप टेस्ट सेंटर पर देते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "6194467dff0b04e848adeaf4d347798402fb0416020395a59ca8058f23f8f92e"
       },
       "placeholder": false
     },
@@ -1198,6 +1681,69 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_swanath.name",
+      "category": "explanation",
+      "text": "अनाथ और शहीदों के बच्चों के लिए AICTE स्वनाथ छात्रवृत्ति",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अनाथ और शहीदों के बच्चों के लिए AICTE स्वनाथ छात्रवृत्ति",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "4a08839514228212dda52611f26c0a7eb0857d77daa2f2a4e9963b59f5ca4fe7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_swanath.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_ap_ecet_nationality.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले जाँच लीजिए कि आप भारतीय नागरिक हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले जाँच लीजिए कि आप भारतीय नागरिक हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "a6ddd2324a799e7ed4a256bcae8865b111c61e8e0395366de0e731d9fb201f52"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_csss_1.text",
       "category": "pathway_step",
       "text": "अपने नाम से बचत बैंक खाता खुलवाइए।",
@@ -1362,6 +1908,48 @@
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-20",
         "source_hash": "3dc75f29bbb3736b9f68bb750cb2abeabf62ae162a48d36275a767bb3935dd3b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_ecet_1.text",
+      "category": "pathway_step",
+      "text": "कॉलेज में दाख़िला माँगने से पहले डिप्लोमा के सभी विषय पास कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कॉलेज में दाख़िला माँगने से पहले डिप्लोमा के सभी विषय पास कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "226fc73fe80b42b42c1001835d1bfee2993ae206fca052bd00bb8e92a7556a53"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_ecet_2.text",
+      "category": "pathway_step",
+      "text": "सीधे दूसरे साल में दाख़िले पर विचार होने के लिए ECET परीक्षा दीजिए और उसमें उत्तीर्ण होइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सीधे दूसरे साल में दाख़िले पर विचार होने के लिए ECET परीक्षा दीजिए और उसमें उत्तीर्ण होइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "14f582eaad6a83e7d86ad02af7ad9dde83ea2618f12661963474094a3ac8707b"
       },
       "placeholder": false
     },
@@ -1960,6 +2548,90 @@
       "slots": [],
       "speech": {
         "spoken_text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_1.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_2.text",
+      "category": "pathway_step",
+      "text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_3.text",
+      "category": "pathway_step",
+      "text": "आपके कॉलेज को आपका ऑनलाइन आवेदन सत्यापित करना होगा।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके कॉलेज को आपका ऑनलाइन आवेदन सत्यापित करना होगा।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_4.text",
+      "category": "pathway_step",
+      "text": "अगर आपका चयन होता है, तो छात्रवृत्ति आपके बैंक खाते में भेजी जाती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगर आपका चयन होता है, तो छात्रवृत्ति आपके बैंक खाते में भेजी जाती है।",
         "no_number_text": null,
         "audio": null,
         "routes": [

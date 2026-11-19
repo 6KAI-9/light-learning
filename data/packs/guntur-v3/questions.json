@@ -1111,6 +1111,76 @@
           ]
         }
       ]
+    },
+    {
+      "question_id": "q_swanath_category",
+      "field_id": "f_swanath_category",
+      "value_type": "enum",
+      "tier": 3,
+      "sensitive_class": "family_circumstance",
+      "prompt_key": "prompt.q_swanath_category",
+      "prompt_en": "Which of these is true for you?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 35,
+      "picture_id": "pic_people",
+      "options": [
+        {
+          "option_id": "opt_swanath_orphan",
+          "option_order": 1,
+          "label_key": "option.opt_swanath_orphan",
+          "label_en": "I have lost both parents",
+          "picture_id": "pic_people",
+          "value": "orphan",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_swanath_parent_died_covid",
+          "option_order": 2,
+          "label_key": "option.opt_swanath_parent_died_covid",
+          "label_en": "A parent died of Covid-19",
+          "picture_id": "pic_people",
+          "value": "parent_died_covid",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_swanath_parent_martyred",
+          "option_order": 3,
+          "label_key": "option.opt_swanath_parent_martyred",
+          "label_en": "A parent was martyred in the armed or paramilitary forces",
+          "picture_id": "pic_people",
+          "value": "parent_martyred",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_swanath_parent_critical_illness",
+          "option_order": 4,
+          "label_key": "option.opt_swanath_parent_critical_illness",
+          "label_en": "A parent has a life-threatening illness, or died or was severely disabled (above 80 per cent) in an accident",
+          "picture_id": "pic_people",
+          "value": "parent_critical_illness",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_swanath_none",
+          "option_order": 5,
+          "label_key": "option.opt_swanath_none",
+          "label_en": "None of these",
+          "picture_id": "pic_no",
+          "value": "none",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
     }
   ]
 }

@@ -64,6 +64,27 @@
       "placeholder": false
     },
     {
+      "key": "cond.cond_ecet_stage.step",
+      "category": "gap_step",
+      "text": "Apply in your final year of diploma, once you have passed all your diploma subjects before college admission.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Apply in your final year of diploma, once you have passed all your diploma subjects before college admission.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "010cd64e204e2b09603b17263be62394f61a5801d1ce232014d3cf18de49abbb"
+      },
+      "placeholder": false
+    },
+    {
       "key": "cond.cond_nmmss_test.step",
       "category": "gap_step",
       "text": "Pass your state NMMSS selection test.",
@@ -274,6 +295,48 @@
       "placeholder": false
     },
     {
+      "key": "cond.cond_swanath_no_other.step",
+      "category": "gap_step",
+      "text": "Choose between this scholarship and your other Central, State or AICTE scholarship.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Choose between this scholarship and your other Central, State or AICTE scholarship.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c4660b69a716804c235f1acc8fa51117a70429b0db1b7fe3219d02c77c299a89"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_swanath_stage.step",
+      "category": "gap_step",
+      "text": "Get admitted to a regular diploma or degree course at an AICTE-approved institution first.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Get admitted to a regular diploma or degree course at an AICTE-approved institution first.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "72a818a2db378523555a879d0b203f450c95e8d82b28b32dea0a35bd49ce2dd3"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_aadhaar.name",
       "category": "document",
       "text": "Aadhaar number",
@@ -358,6 +421,48 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_bonafide_certificate.name",
+      "category": "document",
+      "text": "Bonafide certificate from your institution",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Bonafide certificate from your institution",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "f99f3248b51cabef4463ca278a06fc23d01ad3048739b2ff04971bb5daafa74c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_bonafide_certificate.where",
+      "category": "document",
+      "text": "From your college or institute.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "From your college or institute.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "0b5f39d9d1593f0e09e07379d4aa2364d292058748e4912f221288f2f2192a39"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_caste_certificate.name",
       "category": "document",
       "text": "Caste certificate, if you are SC, ST or BC",
@@ -395,6 +500,48 @@
         "status": "reviewed",
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-19",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate_ecet.name",
+      "category": "document",
+      "text": "Caste certificate, if you are SC, ST or BC",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Caste certificate, if you are SC, ST or BC",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c82f5512b39b374ecd9af8a053f6481b38ec201bb7c5554b396d1eb0db46b7d5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate_ecet.where",
+      "category": "document",
+      "text": "Keep it ready before you open the online form.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep it ready before you open the online form.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
         "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
       },
       "placeholder": false
@@ -568,6 +715,90 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_death_certificate_parent.name",
+      "category": "document",
+      "text": "Death certificate of your parent, if a parent died",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Death certificate of your parent, if a parent died",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c424ee94d30521b5c036d8ab4b55c4d61434bbbf04abc3dfe873ea92a333f5b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_death_certificate_parent.where",
+      "category": "document",
+      "text": "Upload it on the National Scholarship Portal.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Upload it on the National Scholarship Portal.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "bd8084f1f63fc4e59925703a8cb19a7f0064ebe5e910f3a4e1c6b43dde370351"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_diploma_hall_ticket.name",
+      "category": "document",
+      "text": "Hall ticket number of your diploma or degree exam",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hall ticket number of your diploma or degree exam",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "8a5130fdcb8c484ab810fbec8de018d36d4b56cf90d818cb37ec062980f76c4d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_diploma_hall_ticket.where",
+      "category": "document",
+      "text": "Keep it ready before you open the online form.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep it ready before you open the online form.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_disability_certificate.name",
       "category": "document",
       "text": "Disability certificate",
@@ -694,6 +925,48 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_income_certificate_ecet.name",
+      "category": "document",
+      "text": "Income certificate",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Income certificate",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "1fc6d0512186753328dd539d40c484eaa1c737f2fc2734637e827078c9d12bdd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_ecet.where",
+      "category": "document",
+      "text": "Keep it ready before you open the online form.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep it ready before you open the online form.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_income_certificate_parent.name",
       "category": "document",
       "text": "Income certificate of your parent",
@@ -778,6 +1051,48 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_passport_photo.name",
+      "category": "document",
+      "text": "Passport size photograph as a small JPG file",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Passport size photograph as a small JPG file",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "d4a25a348abca03a76346069e654481d50b8ff982bedf392a6669afbee307f69"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_passport_photo.where",
+      "category": "document",
+      "text": "Keep the file ready before you open the online form.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep the file ready before you open the online form.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c39adbd03a9b2d353cc2084060d09f55ed136c7aee440906d21f9c697f94d1cf"
+      },
+      "placeholder": false
+    },
+    {
       "key": "doc.doc_qualifying_hall_ticket.name",
       "category": "document",
       "text": "Hall ticket number of your qualifying exam",
@@ -820,6 +1135,132 @@
       "placeholder": false
     },
     {
+      "key": "doc.doc_ration_card.name",
+      "category": "document",
+      "text": "Ration card of your family",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ration card of your family",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "f73a6b8b46be848a7b74557669217da668a21279999a7ee57cb25272ebd0b3df"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_ration_card.where",
+      "category": "document",
+      "text": "Keep it ready before you open the online form.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep it ready before you open the online form.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_shaheed_certificate.name",
+      "category": "document",
+      "text": "Shaheed certificate of your parent, if a parent was martyred",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Shaheed certificate of your parent, if a parent was martyred",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "9a241396aa1b172cd3690200a3bf1991c73dd0ef36025b419e4efb5a91593a3b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_shaheed_certificate.where",
+      "category": "document",
+      "text": "Issued by the Armed Forces or Central Paramilitary Forces.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Issued by the Armed Forces or Central Paramilitary Forces.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "cb6367d2e78c4af0d6e83e5b5c4e5bd556bbd6f3cbb8765fcdac86838eb63875"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_signature_scan.name",
+      "category": "document",
+      "text": "Scanned signature as a small JPG file",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Scanned signature as a small JPG file",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "9e561d95840198e2c61646471b4a6c504dfd9a5fe1b1842547ccf200b260c1c9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_signature_scan.where",
+      "category": "document",
+      "text": "Keep the file ready before you open the online form.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Keep the file ready before you open the online form.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c39adbd03a9b2d353cc2084060d09f55ed136c7aee440906d21f9c697f94d1cf"
+      },
+      "placeholder": false
+    },
+    {
       "key": "opp.opp_ap_eapcet_engineering.name",
       "category": "explanation",
       "text": "AP EAPCET (Engineering)",
@@ -858,6 +1299,48 @@
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-19",
         "source_hash": "505cc57df5d13ff2def04b63ff348df03cc36fda8a0c0e4320d4264b043ca636"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_ap_ecet.name",
+      "category": "explanation",
+      "text": "AP ECET for diploma holders",
+      "slots": [],
+      "speech": {
+        "spoken_text": "AP ECET for diploma holders",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "2b7fd108694155877ebbe9d1ec0a561a48e0e2db2830e21a9179d6e446d2b933"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_ap_ecet.where",
+      "category": "pathway_step",
+      "text": "Apply online on the AP ECET website. You sit the exam at a test centre.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Apply online on the AP ECET website. You sit the exam at a test centre.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "6194467dff0b04e848adeaf4d347798402fb0416020395a59ca8058f23f8f92e"
       },
       "placeholder": false
     },
@@ -1198,6 +1681,69 @@
       "placeholder": false
     },
     {
+      "key": "opp.opp_swanath.name",
+      "category": "explanation",
+      "text": "AICTE Swanath scholarship for orphans and wards of martyrs",
+      "slots": [],
+      "speech": {
+        "spoken_text": "AICTE Swanath scholarship for orphans and wards of martyrs",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "4a08839514228212dda52611f26c0a7eb0857d77daa2f2a4e9963b59f5ca4fe7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_swanath.where",
+      "category": "pathway_step",
+      "text": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_ap_ecet_nationality.text",
+      "category": "pathway_step",
+      "text": "Check that you are an Indian national before you apply.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Check that you are an Indian national before you apply.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "a6ddd2324a799e7ed4a256bcae8865b111c61e8e0395366de0e731d9fb201f52"
+      },
+      "placeholder": false
+    },
+    {
       "key": "step.step_csss_1.text",
       "category": "pathway_step",
       "text": "Open a savings bank account in your own name.",
@@ -1362,6 +1908,48 @@
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-19",
         "source_hash": "3dc75f29bbb3736b9f68bb750cb2abeabf62ae162a48d36275a767bb3935dd3b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_ecet_1.text",
+      "category": "pathway_step",
+      "text": "Pass all your diploma subjects before you ask for college admission.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Pass all your diploma subjects before you ask for college admission.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "226fc73fe80b42b42c1001835d1bfee2993ae206fca052bd00bb8e92a7556a53"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_ecet_2.text",
+      "category": "pathway_step",
+      "text": "Appear and qualify in the ECET test to be considered for lateral entry.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Appear and qualify in the ECET test to be considered for lateral entry.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "14f582eaad6a83e7d86ad02af7ad9dde83ea2618f12661963474094a3ac8707b"
       },
       "placeholder": false
     },
@@ -1970,6 +2558,90 @@
         "status": "reviewed",
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-19",
+        "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_1.text",
+      "category": "pathway_step",
+      "text": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_2.text",
+      "category": "pathway_step",
+      "text": "Apply online on the National Scholarship Portal after the application process opens.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Apply online on the National Scholarship Portal after the application process opens.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_3.text",
+      "category": "pathway_step",
+      "text": "Your college must verify your online application.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Your college must verify your online application.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
+        "source_hash": "ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_swanath_4.text",
+      "category": "pathway_step",
+      "text": "If you are selected, the scholarship is paid into your bank account.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "If you are selected, the scholarship is paid into your bank account.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-20",
         "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
       },
       "placeholder": false

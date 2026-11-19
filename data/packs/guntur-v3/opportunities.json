@@ -2341,6 +2341,642 @@
         "kc-adr0028"
       ],
       "explanation_key": "opp.opp_nmmss.explanation"
+    },
+    {
+      "opportunity_id": "opp_ap_ecet",
+      "name_en": "AP ECET for diploma holders",
+      "name_key": "opp.opp_ap_ecet.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "entrance_exam",
+      "provider": "APSCHE, conducted by JNT University Anantapur",
+      "geographic_scope": "state",
+      "district": null,
+      "state": "Andhra Pradesh",
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic"
+      ],
+      "benefit_text": "none",
+      "benefit_source_url": null,
+      "benefit_quote": null,
+      "where_type": "portal",
+      "where_text_en": "Apply online on the AP ECET website. You sit the exam at a test centre.",
+      "official_url": "https://cets.apsche.ap.gov.in",
+      "trade_tags": [],
+      "official_text": "They should belong to the State of Andhra Pradesh.",
+      "source": {
+        "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+        "quote": "The Candidates satisfying the following requirements shall be eligible to appear for ECET:",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "caste",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_ecet_stage",
+          "group_id": "grp_ecet_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "polytechnic"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "wait",
+          "fix_step_en": "Apply in your final year of diploma, once you have passed all your diploma subjects before college admission.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_ecet_stage.step",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(iv) Candidates who are pursuing a Diploma course shall be eligible for entry into the relevant B.E./B.Tech./B.Pharmacy courses provided they have completed the prescribed course and passed all the subjects for the award of diploma course before admission in to the college.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_ecet_ap",
+          "group_id": "grp_ecet_ap",
+          "field_id": "f_belongs_to_ap",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(ii) They should belong to the State of Andhra Pradesh. The candidates should satisfy local/non- local status requirements as per the Government of A.P orders for 2026-27.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_ecet_local",
+          "group_id": "grp_ecet_local",
+          "field_id": "f_ap_local_status_ok",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(ii) They should belong to the State of Andhra Pradesh. The candidates should satisfy local/non- local status requirements as per the Government of A.P orders for 2026-27.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_ecet_marks_floor",
+          "group_id": "grp_ecet_marks_floor",
+          "field_id": "f_diploma_marks_percent",
+          "condition_type": "number",
+          "operator": "gte",
+          "value": 40,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(v) Candidates should have passed Diploma in Engineering and Technology/Pharmacy/B.Sc. Degree with at least 45% marks (40% incase of candidates belonging to BC/SC/ST) for entry into relevant courses.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_ecet_marks_45",
+          "group_id": "grp_ecet_marks_general",
+          "field_id": "f_diploma_marks_percent",
+          "condition_type": "number",
+          "operator": "gte",
+          "value": 45,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(v) Candidates should have passed Diploma in Engineering and Technology/Pharmacy/B.Sc. Degree with at least 45% marks (40% incase of candidates belonging to BC/SC/ST) for entry into relevant courses.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_ecet_reserved",
+          "group_id": "grp_ecet_marks_general",
+          "field_id": "f_social_category",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "sc",
+            "st",
+            "bc"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(v) Candidates should have passed Diploma in Engineering and Technology/Pharmacy/B.Sc. Degree with at least 45% marks (40% incase of candidates belonging to BC/SC/ST) for entry into relevant courses.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_diploma_hall_ticket",
+          "name_en": "Hall ticket number of your diploma or degree exam",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_diploma_hall_ticket.name",
+          "where_key": "doc.doc_diploma_hall_ticket.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "qualifying examination(diploma or degree as the case may be),hall ticket number",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_class10_hall_ticket",
+          "name_en": "Hall ticket number of your Class 10 exam",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_class10_hall_ticket.name",
+          "where_key": "doc.doc_class10_hall_ticket.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "SSC or 10 th class hall ticket number",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_caste_certificate_ecet",
+          "name_en": "Caste certificate, if you are SC, ST or BC",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": false,
+          "reveals_sensitive": "caste",
+          "name_key": "doc.doc_caste_certificate_ecet.name",
+          "where_key": "doc.doc_caste_certificate_ecet.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "caste category - Meeseva Certificate number",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_income_certificate_ecet",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": false,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate_ecet.name",
+          "where_key": "doc.doc_income_certificate_ecet.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "Income certificate -Meeseva certificate number",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_ration_card",
+          "name_en": "Ration card of your family",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": false,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_ration_card.name",
+          "where_key": "doc.doc_ration_card.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "Ration card of the family",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_aadhaar",
+          "name_en": "Aadhaar number",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_aadhaar.name",
+          "where_key": "doc.doc_aadhaar.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "The Aadhar Card number of the candidate is mandatory.",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_passport_photo",
+          "name_en": "Passport size photograph as a small JPG file",
+          "where_to_get_en": "Keep the file ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_passport_photo.name",
+          "where_key": "doc.doc_passport_photo.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "good quality passport size photograph in .jpg or .jpeg format of 50 Kb size",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_signature_scan",
+          "name_en": "Scanned signature as a small JPG file",
+          "where_to_get_en": "Keep the file ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_signature_scan.name",
+          "where_key": "doc.doc_signature_scan.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "scanned image of Signature affixed with a black pen on a whitepaper in.jpg or .jpeg format of30Kb size",
+            "date_checked": "2026-11-20"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_ap_ecet_nationality",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Check that you are an Indian national before you apply.",
+          "text_key": "step.step_ap_ecet_nationality.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(i) They should be of Indian Nationality.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_ecet_1",
+          "step_order": 2,
+          "step_phase": "prepare",
+          "text_en": "Pass all your diploma subjects before you ask for college admission.",
+          "text_key": "step.step_ecet_1.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "(iv) Candidates who are pursuing a Diploma course shall be eligible for entry into the relevant B.E./B.Tech./B.Pharmacy courses provided they have completed the prescribed course and passed all the subjects for the award of diploma course before admission in to the college.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_ecet_2",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Appear and qualify in the ECET test to be considered for lateral entry.",
+          "text_key": "step.step_ecet_2.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "Candidates should have appeared and qualified at the APECET-2026.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_ecet_last_cycle",
+          "timing_kind": "last_cycle",
+          "opens_on": "2026-02-04",
+          "closes_on": "2026-03-12",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf",
+            "quote": "2 Commencement of submission of online Applications 04.02.2026 (Wednesday) 3 Last date for submission of online Applications without late fee 12.03.2026 (Thursday)",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_ap_ecet.explanation"
+    },
+    {
+      "opportunity_id": "opp_swanath",
+      "name_en": "AICTE Swanath scholarship for orphans and wards of martyrs",
+      "name_key": "opp.opp_swanath.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "AICTE",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic",
+        "degree"
+      ],
+      "benefit_text": "Rs 50,000 a year, for up to 4 years at degree level or 3 years at diploma level.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+      "benefit_quote": "Rs. 50,000.00 per annum for every year of study i.e. maximum 4 years duration for first year admitted Degree students and maximum 3 years for Diploma Students",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "1) The candidate should be from any one of the following categories: (i) Orphan OR (ii) Either or both parents died due to Covid 19 OR (iii) Wards of Armed Forces and Central Paramilitary Forces martyred in action (Shaheed)",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+        "quote": "The Scheme is being implemented by AICTE to provide encouragement and support to orphans, wards of parents died due to Covid-19, wards of Armed Forces and Central Paramilitary Forces martyred in action (Shaheed) to pursue education.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "family_circumstance",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_swanath_category",
+          "group_id": "grp_swanath_category",
+          "field_id": "f_swanath_category",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "orphan",
+            "parent_died_covid",
+            "parent_martyred",
+            "parent_critical_illness"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "(i) Orphan OR (ii) Either or both parents died due to Covid 19 OR (iii) Wards of Armed Forces and Central Paramilitary Forces martyred in action (Shaheed) OR (iv) Parent is suffering from critical life threatening disease (Like Cancer etc.)/ Died or severely disabled (above 80%) in accident (as per RPwD Act 2016)",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_swanath_income",
+          "group_id": "grp_swanath_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 800,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "Family income from all sources should not be more than Rs. 8 lakh per annum during the financial year of the application.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_swanath_stage",
+          "group_id": "grp_swanath_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "polytechnic",
+            "degree"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Get admitted to a regular diploma or degree course at an AICTE-approved institution first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_swanath_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "The candidate should be currently studying in the AICTE Approved institutions and courses at Degree/ Diploma level in regular mode (in 1st /2nd / 3rd /4th year).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_swanath_aicte",
+          "group_id": "grp_swanath_aicte",
+          "field_id": "f_college_aicte_approved",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "The candidate should be currently studying in the AICTE Approved institutions and courses at Degree/ Diploma level in regular mode (in 1st /2nd / 3rd /4th year).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_swanath_regular",
+          "group_id": "grp_swanath_regular",
+          "field_id": "f_course_regular_mode",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "The candidate should be currently studying in the AICTE Approved institutions and courses at Degree/ Diploma level in regular mode (in 1st /2nd / 3rd /4th year).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_swanath_no_other",
+          "group_id": "grp_swanath_no_other",
+          "field_id": "f_gets_other_scholarship",
+          "condition_type": "flag",
+          "operator": "is_false",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Choose between this scholarship and your other Central, State or AICTE scholarship.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_swanath_no_other.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "The candidate should NOT be Recipient of any of the Central Govt. / State Govt. / AICTE Sponsored scholarships.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Issued by the State or Union Territory Government.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate.name",
+          "where_key": "doc.doc_income_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "A valid income certificate issued by State/UT Government is to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_bonafide_certificate",
+          "name_en": "Bonafide certificate from your institution",
+          "where_to_get_en": "From your college or institute.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_bonafide_certificate.name",
+          "where_key": "doc.doc_bonafide_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "(ii) Bonafide Certificate issued by the institution.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_death_certificate_parent",
+          "name_en": "Death certificate of your parent, if a parent died",
+          "where_to_get_en": "Upload it on the National Scholarship Portal.",
+          "required": false,
+          "reveals_sensitive": "family_circumstance",
+          "name_key": "doc.doc_death_certificate_parent.name",
+          "where_key": "doc.doc_death_certificate_parent.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "(i) Death Certificates of both Father & Mother (if available)",
+            "date_checked": "2026-11-20"
+          }
+        },
+        {
+          "document_id": "doc_shaheed_certificate",
+          "name_en": "Shaheed certificate of your parent, if a parent was martyred",
+          "where_to_get_en": "Issued by the Armed Forces or Central Paramilitary Forces.",
+          "required": false,
+          "reveals_sensitive": "family_circumstance",
+          "name_key": "doc.doc_shaheed_certificate.name",
+          "where_key": "doc.doc_shaheed_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "(ii) Shaheed Certificate issued by the Armed Forces/ Central Paramilitary Forces",
+            "date_checked": "2026-11-20"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_swanath_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+          "text_key": "step.step_swanath_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "A valid income certificate issued by State/UT Government is to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_swanath_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal after the application process opens.",
+          "text_key": "step.step_swanath_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "The candidate fulfilling the eligibility conditions is required to apply online on National Scholarship Portal (NSP) after initiation of application process and notice to be published on AICTE/NSP website.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_swanath_3",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Your college must verify your online application.",
+          "text_key": "step.step_swanath_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "The host institution where the candidate is studying, will be required to verify the online application.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_swanath_4",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "If you are selected, the scholarship is paid into your bank account.",
+          "text_key": "step.step_swanath_4.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "quote": "After selection, the awardee will be paid scholarship through DBT mode on annual basis.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_swanath_degree_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "AICTE - Swanath Scholarship Scheme ( Technical Degree) (Welfare Based Scheme) Scheme Open from : 01-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "timing_id": "tim_swanath_diploma_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "AICTE - Swanath Scholarship Scheme (Technical Diploma) (Welfare Based Scheme) Scheme Open from : 01-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_swanath.explanation"
     }
   ]
 }

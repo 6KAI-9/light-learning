@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "pack_id": "guntur-v3",
+  "district": "guntur",
+  "version": 3,
+  "content_hash": "7ed3b3abb37499a2a0ee2f874264fdc0509d8b156150d87c650781f8cc632844",
+  "files": [
+    {
+      "path": "opportunities.json",
+      "bytes": 133878,
+      "sha256": "135c003fab349c9076bdd150f8bdd9d85847447cff737f7ef535aafdeaa4cad8"
+    },
+    {
+      "path": "personas.json",
+      "bytes": 23527,
+      "sha256": "a9b91e382ca15bb871f31e76349d4cdc7caa4b67fe6b01368f8ef8afafe4f8d9"
+    },
+    {
+      "path": "questions.json",
+      "bytes": 34950,
+      "sha256": "57776e0bb811eea2a1e5945131fe5d5a1d6e02548e92ac1e8ed6289c7b74375f"
+    }
+  ],
+  "opportunity_count": 11,
+  "sensitive_count": 11,
+  "stage_coverage": {
+    "class_9_10": 2,
+    "class_11_12": 2,
+    "iti_polytechnic": 5,
+    "degree": 5
+  },
+  "excluded": [],
+  "demo_clock": "2026-11-23T11:00:00+05:30",
+  "has_placeholders": false,
+  "placeholder_items": [],
+  "fixture": false
+}
