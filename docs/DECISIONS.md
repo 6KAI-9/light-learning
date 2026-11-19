@@ -40,6 +40,8 @@ The canvas promised pre-recorded audio prompts and Bhashini text-to-speech. We u
 
 *Date superseded by ADR-0014: the P0 device check is now Wed 18 Nov, by 21:00. The decision stands.*
 
+**Device check result (Thu 19 Nov evening, Kaustav's Android phone, live URL; his phone-check table row to follow).** Speaks on a screen change without a fresh tap: **yes**. Speech recognition, Hindi and English: **yes**. Hindi speech offline: **no** ("Hindi not downloaded"). **Leading tier:** (1) device speech for English; for Hindi, device speech only where the phone has the Hindi voice installed. Offline Hindi on a phone without it falls to (2), and since no pre-rendered audio is built yet (core-tools gap), in practice to (3) text plus pictures. Row 19's chain already does this within 1.5 s. **Follow-ups:** install the Hindi offline voice on the demo phone before the demo (an Android setting, not app code), and decide whether to pre-render Hindi clips (tier 2) before RC1. The mic stays online-only per P6; no server speech-to-text fallback is needed on this phone.
+
 ## ADR-0005 — Privacy: sensitive fields and sensitive-flagged results stay on the phone without consent; default sync is counts and flags
 
 Status: Accepted · Date: 2026-11-16 · Source: ROADMAP §6 (Privacy), §12; PRD §4, PRO-2, SYN-2, FAM-2, FAM-3, DAT-2, AI-2
