@@ -100,7 +100,16 @@ export function useApp(): AppValue {
   return value;
 }
 
-export function AppProvider({ services, children }: { services: Services; children: ReactNode }) {
+export function AppProvider({
+  services,
+  onBootError,
+  children,
+}: {
+  services: Services;
+  /** Start-up failed: the error goes to the local log (DEM-3, row 28). */
+  onBootError?: (error: unknown) => void;
+  children: ReactNode;
+}) {
   const { packs, storage, voice } = services;
   const [boot, setBoot] = useState<Boot>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -150,8 +159,11 @@ export function AppProvider({ services, children }: { services: Services; childr
         setProfiles(people);
         setBoot('ready');
         if (saved.language) void prefetchBundledLanguages(packs, loaded);
-      } catch {
-        if (active) setBoot('failed');
+      } catch (failure) {
+        if (active) {
+          onBootError?.(failure);
+          setBoot('failed');
+        }
       }
     })();
     return () => {

@@ -126,7 +126,7 @@ function Routes({ services, log }: { services: Services; log: ErrorLog }) {
   }
   if (path === '/teacher') return <TeacherScreen api={services.teacher} packs={services.packs} />;
   return (
-    <AppProvider services={services}>
+    <AppProvider services={services} onBootError={(error) => log.record(error, 'start-up')}>
       <ErrorBoundary log={log} where={placeOf(path)} resetKey={path} fallback={(reset) => <Recover reset={reset} />}>
         <StudentRoutes />
       </ErrorBoundary>
