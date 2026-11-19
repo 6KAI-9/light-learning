@@ -162,6 +162,7 @@ export function AppProvider({ services, children }: { services: Services; childr
       const next = { ...settings, language };
       setSettings(next);
       await storage.saveSettings(next);
+      void prefetchBundledLanguages(packs, index);
     },
     [index, packs, settings, storage, track],
   );
@@ -211,6 +212,7 @@ export function AppProvider({ services, children }: { services: Services; childr
       const next = { ...settings, district };
       setSettings(next);
       await storage.saveSettings(next);
+      void prefetchBundledLanguages(packs, index);
     },
     [index, openDistrict, packs, settings, storage, track],
   );
