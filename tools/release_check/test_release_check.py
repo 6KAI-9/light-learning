@@ -121,3 +121,31 @@ def test_row_21_the_command_exits_1_on_failure_and_0_on_success(packs, capsys):
     assert main(["--packs", str(packs), "--allow-fixture"]) == 0
     assert main(["--packs", str(packs)]) == 1
     assert "FAIL" in capsys.readouterr().out
+
+
+def _list_v2(packs):
+    index = _read(packs / "index.json")
+    v1 = next(p for p in index["data_packs"] if p["pack_id"] == DATA)
+    index["data_packs"].append({**v1, "pack_id": "fixture_district_one-v2", "version": 2})
+    _write(packs / "index.json", index)
+
+
+def test_row_21_a_release_older_than_the_newest_pack_of_its_district_fails(packs):
+    _list_v2(packs)
+    outcome = run_check(packs, allow_fixture=True)
+    assert not outcome.ok
+    message = " ".join(outcome.failures)
+    assert DATA in message and "fixture_district_one-v2" in message
+
+
+def test_row_21_a_release_naming_the_newest_pack_passes(packs):
+    _list_v2(packs)
+    release = _read(packs / "release.json")
+    release["data_pack"]["pack_id"] = "fixture_district_one-v2"
+    _write(packs / "release.json", release)
+    shutil.copytree(packs / DATA, packs / "fixture_district_one-v2")
+    manifest = _read(packs / "fixture_district_one-v2" / "manifest.json")
+    manifest["pack_id"] = "fixture_district_one-v2"
+    _write(packs / "fixture_district_one-v2" / "manifest.json", manifest)
+    outcome = run_check(packs, allow_fixture=True)
+    assert outcome.ok, outcome.failures

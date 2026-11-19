@@ -68,6 +68,27 @@ def _check_one(folder: Path, frozen: dict, allow_fixture: bool, out: Outcome) ->
     return manifest
 
 
+def _check_newest(packs_dir: Path, release: dict, out: Outcome) -> None:
+    """The release pack must be the newest data pack of its district (ADR-0031 item 4)."""
+    index_path = packs_dir / "index.json"
+    if not index_path.is_file():
+        return
+    listed = _load(index_path)["data_packs"]
+    frozen_id = release["data_pack"]["pack_id"]
+    mine = next((p for p in listed if p["pack_id"] == frozen_id), None)
+    if mine is None:
+        out.failures.append(f"{frozen_id}: the frozen release pack is not listed in index.json.")
+        return
+    same = [p for p in listed if p["district"] == mine["district"]]
+    newest = max(same, key=lambda p: p["version"])
+    if newest["version"] > mine["version"]:
+        out.failures.append(
+            f"The release names {frozen_id}, but index.json lists the newer {newest['pack_id']} "
+            f"for the same district. Phones would use {newest['pack_id']} while demo mode checks "
+            f"{frozen_id}. Freeze the newest pack, or remove the newer one from data/packs."
+        )
+
+
 def run_check(packs_dir: Path, allow_fixture: bool = False) -> Outcome:
     out = Outcome()
     release_path = packs_dir / "release.json"
@@ -78,6 +99,7 @@ def run_check(packs_dir: Path, allow_fixture: bool = False) -> Outcome:
     data = _check_one(
         packs_dir / release["data_pack"]["pack_id"], release["data_pack"], allow_fixture, out
     )
+    _check_newest(packs_dir, release, out)
     for frozen in release["language_packs"]:
         _check_one(packs_dir / frozen["pack_id"], frozen, allow_fixture, out)
     on_disk = {p.name for p in packs_dir.iterdir() if (p / "manifest.json").is_file()}

@@ -302,3 +302,15 @@ def test_a_translated_slotted_item_needs_its_no_number_sentence_reviewed_too(tmp
     }
     assert items["ui.applied_count"]["review"]["status"] == "machine_translated"
     assert clip_text(items["ui.applied_count"]) is None
+
+
+def test_audio_and_the_prerendered_route_always_come_together(tmp_path):
+    settings = _settings(tmp_path)
+    build_pack(settings)
+    for stage in ("before clips", "after clips"):
+        _, items = _pack(settings)
+        for item in items.values():
+            has_route = "prerendered" in item["speech"]["routes"]
+            assert has_route == bool(item["speech"]["audio"]), (stage, item["key"])
+        _render(settings)
+        build_pack(settings)
