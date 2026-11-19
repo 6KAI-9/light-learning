@@ -2,7 +2,7 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and the lead merges to `main` through `scripts/merge-green.sh` (ADR-0017, ADR-0018).
 
-**Now:** Thu 19 Nov 2026, 19:05 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P2 past its 18:00 hard stop (gate and merge pending, off-slot, Kaustav approved), P3 to Fri 10:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
+**Now:** Thu 19 Nov 2026, 19:05 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P2 past its 18:00 hard stop (gate and merge pending, off-slot, Kaustav approved), P3 to Fri 10:00 · **Last merge to `main`:** `77c7362` (Thu ~19:20, gate p2) · **Branch:** `integration`
 
 ---
 
@@ -244,7 +244,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 | §0 Bootstrap | Wed 19:00 | — | done: contracts committed (`e5b03a0`) | — | — |
 | P0 Foundation | Wed 21:00 | `make gate-p0` | **partial at the hard stop**; fix-forward approved by Kaustav, deadline Thu 12:00 | `p0-partial` | Row 1's P0 spec is now committed. API deployed; app URL and the phone checks are still open (B-008) |
 | P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | **gate green ~15:25 on the real pack** (guntur-v1, 9 opportunities; 4 agent-worked personas, 36 of 36 match), under ADR-0028 and its addendum; gate hole fixed `a09a0f5` | `p1-partial` (a `p1-green` tag is Kaustav's call, given the ADR-0028 waiver) | none by machine; a person still has to check the source readings (CHECK_FIRST) |
-| P2 Student flow, offline | Thu 18:00 | `make gate-p2` | not started | — | — |
+| P2 Student flow, offline | Thu 18:00 | `make gate-p2` | **green**: clean-checkout gate at `77c7362` (rows 1, 2, 3, 5, 8, 10, 11, 25; optional 29, 31, 36), merged to `main` Thu ~19:20, off-slot after the 16:30–19:00 usage-limit outage (Kaustav approved) | `p2-green` (Kaustav to tag) | none; the 5 uncommitted reviewer Hindi specs are outside the gate |
 | P3 Voice + languages | Fri 10:00 | `make gate-p3` | not started | — | — |
 | P5 Sync + backend + teacher | Fri 13:00 | `make gate-p5` | not started | — | — |
 | P4 Family + consent + alumni | Fri 14:00 | `make gate-p4` | not started | — | — |
