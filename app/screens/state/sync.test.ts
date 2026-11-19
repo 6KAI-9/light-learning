@@ -123,3 +123,12 @@ describe('applySyncResults (§5.7)', () => {
     expect(applySyncResults(base, [], NOW).state.outbox).toHaveLength(events.length);
   });
 });
+
+describe('class code refusal (TCH-0)', () => {
+  test('[row 17] an unknown class code is reported to the screen so the student can check it', () => {
+    const joined = { ...start(), outbox: [{ event_id: newId(), profile_id: who.profile_id, type: 'class_joined', seq: 1, occurred_at: NOW, schema_version: 1, payload: { class_code: '999999', first_name: 'Asha' } }] };
+    const applied = applySyncResults(joined, [{ event_id: joined.outbox[0]!.event_id, result: 'rejected', code: 'unknown_class_code', retryable: false }], NOW);
+    expect(applied.refused).toContain('unknown_class_code');
+    expect(applied.state.outbox).toEqual([]);
+  });
+});

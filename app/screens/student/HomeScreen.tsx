@@ -8,7 +8,7 @@ import { Frame, Picture, SpeakerButton, useSpeakOnShow } from './common';
 
 export function HomeScreen() {
   const { session, pack, now, t, syncNow, syncAndLock } = useApp();
-  const [syncState, setSyncState] = useState<'idle' | 'busy' | SyncOutcome['status']>('idle');
+  const [syncState, setSyncState] = useState<'idle' | 'busy' | 'check_code' | SyncOutcome['status']>('idle');
   const router = useRouter();
   const input = session?.state.input;
   const finished = useMemo(
@@ -64,7 +64,10 @@ export function HomeScreen() {
         disabled={syncState === 'busy'}
         onClick={() => {
           setSyncState('busy');
-          void syncNow().then((outcome) => setSyncState(outcome.status), () => setSyncState('failed'));
+          void syncNow().then(
+            (outcome) => setSyncState(outcome.status === 'done' && outcome.refused.includes('unknown_class_code') ? 'check_code' : outcome.status),
+            () => setSyncState('failed'),
+          );
         }}
       >
         {t('ui.sync_now')}
