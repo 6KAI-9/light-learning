@@ -2,7 +2,7 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and the lead merges to `main` through `scripts/merge-green.sh` (ADR-0017, ADR-0018).
 
-**Now:** Wed 18 Nov 2026, ~17:00 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** §0 Bootstrap, finishing from 17:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
+**Now:** Thu 19 Nov 2026, ~15:45 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P1 at hard stop (partial), P2 running to 18:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
 
 ---
 
@@ -97,6 +97,13 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 4. Lead review: `app/core/sync` (payload, consent, progress), `app/core/vault` and the build's sensitive flag match CONTRACTS §5 and §3.2, and their 90 tests pass. No privacy defect found. Not yet reviewed: the rest of the engine, and server sync, which is uncommitted.
 5. Humans: `ALLOWED_ORIGINS` after the deploy, phone checks, English prompts by Thu 16:00 including `app/screens/i18n/strings-needed.csv`, ROADMAP v5.2 commit, backup presenter (B-006).
 
+**Thu 19 Nov, 15:45 IST**
+1. Phase: P1 reached its 15:00 hard stop. Kaustav waived the two-person row check (ADR-0028): `data/sheets/` was exported from the drafts with `auto-vq` / `kc-adr0028` in place of initials, AP ECET held, document IDs split by issuer. `make pack` built **guntur-v1, 9 opportunities** (DAT-4 warns: fewer than 10; all 9 flagged sensitive).
+2. **P1 is not green in substance:** `make pack` fails, because `tests/data/personas/personas.test.ts:59` needs a persona and the persona tabs are empty (personas are hand-worked by the data team, §1.1). `make gate-p1` still printed PASS: **gate hole**, a suite that crashes on load reports 0 failed tests, so the rows check never sees it; and build-pack exits 0 with no sheets. Rows 4 and 9 are proven on fixture personas only. Record P1 as `p1-partial`.
+3. Respawned **app and server only** (Kaustav, to save usage). app: Hindi and accessibility e2e failures (7 now: `hindi.spec.ts` x5, `accessibility.spec.ts` x2, both reviewer-owned and uncommitted), then commit the family screen. server: the demo-student count fix, then commit sync.
+4. Humans: Isha hand-works personas for the 9 opportunities (P1 fix-forward); Kaustav commits `data/sheets/` himself (no agent owner), checks the `CHECK_FIRST.md` judgment items and 15 spacing-insensitive quotes, and decides on the gate hole and ECET. `strings.csv` is not in the sheets, so no real language pack is built yet.
+5. Next: the P2 hard stop at 18:00; the 18:00 merge slot needs `make gate-p2` green in a clean checkout.
+
 ---
 
 ## contracts-drafter — contracts committed (Wed 18 Nov)
@@ -137,16 +144,16 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] `tools/completeness_report`, `6dc576a`. Reads `data/packs/lang-*`, writes `metrics/languages.json`, exits 1 on any row 20 problem (number with no plain sentence, stitched speech, missing clip, review with no person).
 - [x] `tools/release_check`, `c88a3db`. Fails on placeholders, a changed file, a pack that differs from `data/packs/release.json`, or a test pack (`--allow-fixture` is for tests only). Warns on fewer than 10 opportunities or an uncovered stage.
 - [x] `tools/draft_translations`, `1342299`. Writes `tools/draft_translations/drafts/<code>/review_<code>.csv` and `status.json` ("Machine-translated, not yet reviewed"). **Only a stub translator exists.** Official quotes are never collected.
-- [ ] `tests/data/pack/test_build_pack_output.py` is **uncommitted, 1 failing case** (`test_row_8_a_valid_sheet_builds_the_specified_pack[opportunities.json]`): the base fixture sheet needs a `strings.csv` with the `cond.cond_fixture_d_age.step` row (reviewer). A scratch sheet with that row builds the exact fixture pack. It also holds the row 11 and row 15 tests.
+- [x] `tests/data/pack/test_build_pack_output.py` (golden row 8, plus rows 11 and 15) now passes against the reviewer's `strings.csv` (`414b2a8`), no expected value changed: `956dc95`. All of `tests/data/pack` passes.
 - **Not run:** `make pack`, `make gate-p1`, the persona runner on a built pack, a real build against `app/public/pictures/` (no sheet exists yet).
 - [x] Language-pack builder in `tools/build_pack/language.py`, `bec92d8`. `--languages en,hi` (default; built only when `strings.csv` has rows). Review status comes only from a signed `review_<code>.csv` row whose `source_hash` matches the current English; otherwise the draft (sheet row, else `tools/draft_translations/drafts/<code>/`) is `machine_translated`. Explanations come only from `strings.csv`; none are generated.
 - **Gaps, for the lead:** (1) For non-English slotted sentences the no-number sentence is read from a review/draft row keyed `<key>.no_number` (CONTRACTS §2.2.9 has no column for it); `draft_translations` writes those rows. Needs a contract line. (2) Voice routes are `device` for any item with text; no pre-rendered audio is built. (3) Hindi and Telugu drafts wait on the lead's ruling on a translator. (4) `release.json` is read in the fixture shape (`data_pack`, `language_packs`), as the lead ruled.
 - **Build rules the contract doesn't state:** a district-scoped row for another district fails the build; a `learning_links` row needs `step_id`; a `has_document` condition needs its document listed for that opportunity; a choice value must be one of the question's option values; a persona with `prefer_not_to_say` on a non-sensitive field fails.
 - [x] `opp.<id>.where` in language packs and drafts: `8c0deff`.
 - [x] Row 26 data half, `12ccddd`: `tests/data/pack/test_row_26_extension_packs.py` builds a second fixture district and a stub language (`qaa`) through the normal build in a scratch folder. A language pack now merges districts built later (`data_packs` is the union, one `district-<d>.json` each).
-- **Next action:** when a reviewer slot opens and adds the base fixture sheet's `strings.csv` row, run `uv run --locked pytest tests/data/pack`, then commit `tests/data/pack/test_build_pack_output.py` (still red, uncommitted). Then `make pack` and `make gate-p1` once the data team's sheet exists.
+- **Next action:** `make pack` and `make gate-p1` once the data team's sheet exists.
 
-## app — P0 and P2 demo-path rows green in e2e (Wed 18 Nov, ~23:40 IST)
+## app — rows 12, 13 and 27 logic committed, screens uncommitted (Wed 18 Nov)
 
 - **Phase:** P0 fix-forward and P2. `make e2e` passes 30 of 30 on the production build, against fixture packs, with `f0f7639`'s code.
 - [x] App shell, manifest, icons, service worker, device-check page at `/device-check`: `0c5f7c5`.
@@ -155,29 +162,30 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] 33 drawn pictures with `app/public/pictures/index.json`, and `app/screens/i18n/strings-needed.csv`: `d2bfba8`.
 - [x] Machine e2e proof for rows 1, 2, 3, 5, 8, 10, 11, 25 (reviewer's specs, passing through `commit-green.sh`).
 - [ ] **Not yet done by a person:** install and airplane-mode reload on the test phone (row 1); device check on the test phone, a second phone and a laptop; voice tier in ADR-0004. These need the deployed URL.
-- [ ] Not started, by the lead's priority: "heard of this?" (row 29), class-code entry (with P5).
-- **Known gaps:** the "where to go" sentence shows `where_text_en` in every language, because CONTRACTS §4.4 has no key for it. Keys added since the fixture was built (`ui.fix_*`, `ui.outcome_*`, `ui.date_checked`, `ui.what_is_missing`, `ui.switch_student`) show as `[key]` until the packs include them.
-- **Last green task:** `f0f7639`.
+- [x] `opp.<id>.where` shown with `where_text_en` only as fallback: `f8b247b`. Class-code entry offline, `/class`, queues one `class_joined` event in the encrypted state's `outbox`: `a581fcc`. Audio fetched in the background with retry until "Ready offline" is true: `26b11b9`. Voice chain row 19 unit proof: `5944b20`.
+- [ ] Not started: "heard of this?" (row 29), rows 31 and 36. The outbox is only written to so far; sending it and "Sync now" are P5.
+- **Known gaps:** five new keys for class entry (`ui.join_class`, `ui.class_code_prompt`, `ui.class_code_invalid`, `ui.class_saved`, `ui.class_code_current`) need sheet rows. Keys added since the fixture was built (`ui.fix_*`, `ui.outcome_*`, `ui.date_checked`, `ui.what_is_missing`, `ui.switch_student`) show as `[key]` until the packs include them.
+- [x] Pure logic for rows 12, 13 and 27, unit-green, commit `3558924`: `app/screens/state/consent.ts` (`recordConsent`: grantor from core `consentGrantor`, `granted_by` only in encrypted state, lower level drops unsent events above it), `outbox.ts` (`queueEvent` and `eventsToSend`, both through `eventAllowedForSync`), `family-summary.ts`, `app/providers/voice/sequence.ts` (whole sentences, one utterance each), `app/demo/demo-check.ts` and `personas.ts`. **Privacy-relevant: the lead reviews `3558924` himself.**
+- [x] Family screen, Hindi home wiring, strings: `b41a113`.
+- **Hindi e2e (5 failures in `tests/e2e/hindi.spec.ts`) are SPEC faults, not app faults; `prefetchBundledLanguages` is not the cause.** Reviewer must fix:
+  1. Rows 5, 8 (x2), 11 (spec lines 54, 65, 77, 88): `openMatch` in `tests/e2e/support/flow.ts:186` asserts `name_en` in every language. The Hindi fixture pack translates opportunity names (with the fixture prefix), so the app shows `FIXTURE हिन्दी पाठ: FIXTURE Scholarship A`; expected `FIXTURE Scholarship A`.
+  2. Row 3 (spec line 48): the first question `q_fixture_stage` is the fixture's PRERENDERED_ONLY item (`tests/fixtures/src/language.mjs:152`), so it plays a clip and never calls device speech. The spec should check `playedClips`. The prompt text on screen passes.
+- **Last green task (before this block):** `5944b20`. `make e2e` 30 of 30 after the background-fetch change.
 - **CI note:** the row 1 failure at `d2bfba8` (30 s locator timeout) matches the cause fixed in `f0f7639`: `shell-status` was `hidden`, so `waitForOfflineShell` never saw it as visible. `make e2e` passed locally with the fix, but I have not seen a CI run at `f0f7639`.
-- **Next action:** (1) Check the latest CI run on `integration` at or after `f0f7639`; if row 1 is still red, start from `tests/e2e/support/harness.ts` `waitForOfflineShell` and the `ll-offscreen` status element in `app/screens/student/common.tsx` and `app/screens/App.tsx`. (2) Then P3 as the lead directs: the voice chain is in `app/providers/voice/`; language-pack switching and background fetch are still to finish. All my finished work is committed; there is nothing half-written in my folders.
+- **Next action:** (1) CI at or after `f0f7639` is still unconfirmed (all runs cancelled by rapid pushes); if row 1 is red there, start from `tests/e2e/support/harness.ts` `waitForOfflineShell` and the `ll-offscreen` status element in `app/screens/student/common.tsx` and `app/screens/App.tsx`. (2) Then "heard of this?" (row 29), then rows 31 and 36. The picker, language switching with no data-pack reload, and the voice chain are done. All my finished work is committed; there is nothing half-written in my folders.
 - **Open blockers:** none.
 
-## server — P0 code green, deploy pending (Wed 18 Nov)
+## server — P5 sync green (`1748bb1`), sign-in and class view next (Thu 19 Nov)
 
 - **Phase:** P0 Foundation (hard stop Wed 21:00). P5 and P6 follow.
 - [x] `GET /health` with the §6.2 error shape and CORS from `ALLOWED_ORIGINS`: `35b004c`. `Verify: pytest tests/api/test_health.py` passes (11 tests).
 - [ ] `/health` deployed on Render with keep-alive: needs the lead's deploy config and Kaustav's account.
-- [ ] P5 sync (rows 14, 15, join side of 17): **written, uncommitted, not green.** `uv run --locked pytest tests/api` gives 125 passed, 24 failed.
+- [x] P5 sync (rows 14, 15, join side of 17): `1748bb1`. `uv run --locked pytest tests/api` gives 149 passed. The student counts use `count_real_students` (excludes demo class 000000).
 - [ ] P5 still to build: teacher sign-in, class view, `followed_up` PATCH, demo status and reset routes, `server/openapi_check.py` (rows 17, 18, server side of 27; SHOULD 16, 33).
 - [ ] P6: Ask and kill switch (rows 22, 23).
-- **Last green task:** `GET /health` (`35b004c`). Nothing newer is committed.
-- **Why the 24 fail:** every one is a `students` count that is off by exactly 1, at `tests/api/test_sync.py:42`, `:158`, `:169`, `:230` and `tests/api/test_sync_privacy.py:78`. The tests forgot the seeded demo student Kiran, whom §6.7 requires in every database. The server code is not at fault.
-- **Next action, in order:**
-  1. In `tests/api/api_support.py` add a helper that counts students outside the demo class (`class_code <> '000000'`). Use it at those 5 lines, keeping the expected 1, 2, 0, 0, 0. Also change `test_row_15_an_id_cannot_be_smuggled_through_the_first_name` in `test_sync_privacy.py` to expect 0 from the helper (it now expects 1 from `count`).
-  2. Run `uv run --locked pytest tests/api`; all 149 must pass. `uv run --locked ruff check server tests/api`.
-  3. `scripts/commit-green.sh --role server -m "feat: add idempotent sync with server-side privacy checks" --verify "pytest tests/api/test_health.py tests/api/test_sync.py tests/api/test_sync_privacy.py" -- server tests/api` (`tests/api/conftest.py` and `api_support.py` must go in this commit).
-  4. Tell app and reviewer that `POST /v1/sync` (§6.4) is live on `integration`, then build `POST /v1/auth/token` and the class view (row 17).
-- **Already in the uncommitted code:** real-PostgreSQL test fixtures (embedded, `TEST_DATABASE_URL` overrides), lazy database start so `/health` never depends on it, `0001_init.sql`, account and class helpers (`accounts.py`), demo class and Kiran seed (`demo.py`), pack reader that checks file hashes, body-size limit and in-memory rate limiter.
+- **Last green task:** sync (`1748bb1`).
+- **Next action:** build `POST /v1/auth/token` (HS256 via `pyjwt`, see plan below) and the class view (row 17), tests first.
+- **Now committed:** real-PostgreSQL test fixtures (embedded, `TEST_DATABASE_URL` overrides), lazy database start so `/health` never depends on it, `0001_init.sql`, account and class helpers (`accounts.py`), demo class and Kiran seed (`demo.py`), pack reader that checks file hashes, body-size limit and in-memory rate limiter.
 - **Choices the contract leaves open, made in that code; tell the lead when committing:** sync refuses events for Kiran's fixed profile ID (`invalid_event`). `first_name` allows letters, marks, spaces and `.'-` only, so no ID can travel in it. Before the first snapshot, `last_active_at` is the `class_joined` time. The seeded student's `last_sync_at` equals their `last_active_at`. `opportunities.json` may be a list or `{"opportunities": [...]}` until core-tools fixes the shape. `sync_events` stores no payload.
 - **Plan for sign-in:** HS256 through `pyjwt`, expiry checked against the injected clock (not PyJWT's own), 503 if `TOKEN_SIGNING_KEY` is unset, `verify_password` already equalises unknown usernames.
 - **Default accepted by the lead:** `/health` returns `pack_id` and `pack_hash` as null when no valid pack is at `PACK_DIR`.
@@ -198,39 +206,15 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Next action, in order:** (1) break a scratch copy of `app/screens` to confirm the P2 specs can fail, as in the P1 note; (2) write `docs/reviews/p2-student-flow.md` and commit it with `--verify "docs docs/reviews/p2-student-flow.md"`; (3) send app the three points above; (4) add a Hindi run of the interview and "Why?" screens; (5) start P3 specs: rows 19, 26, 32. When app adds a string, copy it from `app/screens/i18n/strings-needed.csv` into `tests/fixtures/src/language.mjs` and run `node tests/fixtures/src/generate.mjs`.
 - **Open blockers:** none of mine. Raised with the lead: ADR-0022's `picture_id` check would fail `tests/fixtures/sheets/base`, whose picture IDs are fake.
 
-## research — shut down Wed 18 Nov for the model change (ADR-0024); respawn from this section
+## research — 10 opportunities, Swanath held (`2a1e4e6`)
 
-- **Phase:** P1 data, feeding DAT-4 (10 verified opportunities) and PRD Q6, Q7.
-- [x] Data-sheet template and guide in `data/drafts/template/`: `30fb66d`, `picture_id` rule added in `63c6eef`.
-- [x] `tools/verify_quotes` (HTML, plain text, PDF; host allowlist; report in `data/drafts/verification.json`): `016d731`, `d9f662b`, `e1f12b4`.
-- [ ] 6 draft opportunities by Thu 10:00. **No draft rows exist yet.**
-- [ ] 10 draft opportunities and the demo-date timing list by Thu 16:00. **Not started.**
-- **Last green task:** "docs: add picture_id rule to the data-sheet guide" (`Verify: pytest tools/verify_quotes/test_template.py`, `docs data/drafts/template/GUIDE.md`).
-- **Open decision for the lead (blocks drafting from PDFs):** `e1f12b4` compares PDF quotes with all whitespace ignored, because Word-exported PDFs extract as "school s" and "Government - aided". Only whitespace is ignored, and HTML stays strict, but it landed before the lead's instruction not to loosen the match. If the lead rejects it, set `ignore_spacing` to false in `SourceReader._load` (`tools/verify_quotes/checks.py`) and update the tests that cover it. Most scholarship rules below then fail verification and need another source.
-- **Known limit of the tool:** it proves the words are on the page. It can't tell whether a quote is a whole sentence or supports the rule, so Rishi and Isha still check both.
-
-**Exact next step:** get the lead's answer on `e1f12b4`. Then add `cets.apsche.ap.gov.in`, `itiadmissions.ap.gov.in` and `polycet.ap.gov.in` to `tools/verify_quotes/hosts.py` with a test, and draft batch 1 in `data/drafts/batch1/`, one CSV per tab, initials blank, `date_checked` set to the day you re-read the source. Suggested first six: Pragati Diploma, Pragati Degree, PM-USP CSSS, NMMSS, AP EAPCET, one ITI or Saksham row. Run `uv run --locked python -m tools.verify_quotes data/drafts/batch1/*.csv`, drop any row that fails, and tell the lead which and why.
-
-**Source notes from 18 Nov. Leads only: nothing here has been drafted, verified or checked by a person. Re-read each source before quoting it.**
-
-| Topic | Official source | What was found |
-|---|---|---|
-| Application windows | `https://scholarships.gov.in/All-Scholarships` (clean HTML; quote the scheme name with its dates) | Until 30-11-2026: Pragati, Saksham and Swanath (degree and diploma, from 01-06-2026), PM-USP CSSS (from 02-06-2026), Post Matric Disabilities (from 25-07-2026), PM YASASVI Schools (from 22-10-2026). Closed: NMMSS (01-06-2026 to 15-11-2026), Pre Matric Disabilities (25-07-2026 to 31-10-2026). The same page links each scheme's guideline and FAQ |
-| One scholarship rule | `https://scholarships.gov.in/officer-announcements`; AICTE corrigendum of 18.08.2026 (OCR text, linked from the AICTE Pragati page) | A student may hold one merit-based and one or more welfare-based scholarships. **Don't use the older "no other scholarship" wording** in the Pragati FAQ or guideline clause 11(6) |
-| Pragati | `https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf` (diploma), `AICTE_2010_G.pdf` (degree), `AICTE_2011_F.pdf` (FAQ, documents list at Q22) | Guidelines are dated July 2020 and the corrigendum keeps other conditions in force. AICTE hosts its own copies, which I fetched but did not compare |
-| Saksham, Swanath | `AICTE_2012_G`, `AICTE_2013_G`, `AICTE_3038_G`, `AICTE_3039_G` in the same folder | Fetched, not read |
-| PM-USP CSSS | `https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf`, FAQ `FAQ_DOHE_CSSS.pdf` | Guideline read and clean. Its fee-waiver and reimbursement exclusion matters for AP students |
-| NMMSS | `https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf` | Clean text. `NMMSSGuidelines.pdf` is OCR with errors such as "Govemment", and its stated approval runs to 2025-26. The selection-test rule still needs a clean source. NSP's linked `public/FAQ/NMSSS_FAQ.pdf` fails in pypdf |
-| PM YASASVI Schools | `https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf` | OCR text, and only for listed Top Class Schools |
-| AP EAPCET (Class 12) | `https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf` | 2026 dates are last cycle: applications from 04-02-2026, last date with the highest late fee 10-04-2026. Eligibility section not read yet. ECET booklet (`/ECET/PDF/APECET2026_InstructionBooklet_V6.pdf`) fetched, not read |
-| AP ITI | `https://itiadmissions.ap.gov.in/iti/` | States Phase 7 ran 13-10-2026 to 15-10-2026. `itilist.jsp` and `trade_display1.jsp` not read. Eligibility source not found yet |
-| AP POLYCET | `https://polycet.ap.gov.in/DefaultPage.aspx` | Fetched, not read. `polycetap.ap.gov.in` returned 503. `polycetap.nic.in` and `iti.ap.gov.in` did not resolve from this machine |
-| NAPS | `https://www.msde.gov.in/static/uploads/2024/04/Guidelines-for-NAPS.pdf` | Fetched, not read. `apprenticeshipindia.gov.in` returns no text without JavaScript, so no Guntur listing has been confirmed |
-| PM Internship | `https://pminternship.mca.gov.in/` | Home page is JavaScript-only. `/login/` has text but no eligibility rules |
-
-**Gaps to raise when drafting:** `conditions` rows need question fields, and `questions` needs a `picture_id` that exists in `app/public/pictures/`, so agree the new fields with the lead first. Income answer bands should break exactly at the limits in the rules, or those students get Need info.
-
----
+- [x] ADR-0025 marker (`match` field), hosts, batch 1 (`b83c7c5`), then batch 2 + EAPCET fixes + `data/drafts/demo_timing.csv` (`a4219de`).
+- **Lead rulings applied (`2a1e4e6`):** Swanath moved to `data/drafts/held/swanath/` (personal question, no sensitive class). Added Pragati two-girls, DEPD two-children, local-status and belongs-to-AP conditions; nationality as quoted steps; `data/drafts/CHECK_FIRST.md` for checkers. 167 of 167 quotes pass.
+- **Was 11 opportunities, now 10 (Swanath held):** batch1: Pragati Diploma, Pragati Degree, PM-USP CSSS, AP EAPCET (Engineering). batch2: Saksham Diploma, Saksham Degree, Swanath, Pre-matric disabilities (class 9-10), Post-matric disabilities, NMMSS (class 9-10), AP ECET. 162 of 162 quotes pass (15 spacing-insensitive, eye check).
+- **Demo-date states (23 Nov 2026 11:00 IST):** closing_soon for Pragati x2, CSSS, Saksham x2, Swanath, Post-matric; closed_this_cycle for NMMSS, Pre-matric, EAPCET, ECET.
+- **Not drafted:** NAPS (guideline is about employers; no apprentice-facing benefit, no timing, no Guntur listing), PM YASASVI (Top Class Schools only, OCR text), ITI, POLYCET (no official AP source), NMMSS amount (no clean source).
+- **Not modelled (humans decide):** Pragati "maximum two girls per family"; EAPCET/ECET local status, Indian nationality, B.Sc and diploma-route alternatives; "reserved category" in EAPCET is undefined in the booklet (modelled as SC, ST or BC; ECET names BC/SC/ST); CSSS reservation; NMMSS stage and school-year; Pre-matric school-type; DEPD "two children per family", "repeat class" and UDID/Aadhaar biometric rules; old AICTE "no other source" clause (Pragati 11(6), Saksham 8(5)) left out per the 18.08.2026 corrigendum, which I could not read.
+- **Next:** more rows only if the lead asks; otherwise answer reviewer questions.
 
 ## Phase ledger (gates, ROADMAP §15)
 
@@ -238,7 +222,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 |---|---|---|---|---|---|
 | §0 Bootstrap | Wed 19:00 | — | done: contracts committed (`e5b03a0`) | — | — |
 | P0 Foundation | Wed 21:00 | `make gate-p0` | **partial at the hard stop**; fix-forward approved by Kaustav, deadline Thu 12:00 | `p0-partial` | Row 1's P0 spec is now committed. API deployed; app URL and the phone checks are still open (B-008) |
-| P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | not started | — | — |
+| P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | **partial**: gate prints PASS but the real-pack persona suite fails (no personas); ADR-0028 waiver | `p1-partial` (Kaustav to tag) | Rows 4 and 9 on real data (no personas); gate hole in `scripts/rows-lib.mjs` |
 | P2 Student flow, offline | Thu 18:00 | `make gate-p2` | not started | — | — |
 | P3 Voice + languages | Fri 10:00 | `make gate-p3` | not started | — | — |
 | P5 Sync + backend + teacher | Fri 13:00 | `make gate-p5` | not started | — | — |
