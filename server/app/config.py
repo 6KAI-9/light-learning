@@ -47,9 +47,7 @@ class Settings:
             allowed_origins=tuple(o.strip() for o in origins.split(",") if o.strip()),
             demo_teacher_password=_optional(source, "DEMO_TEACHER_PASSWORD"),
             admin_password=_optional(source, "ADMIN_PASSWORD"),
-            llm_api_key=_optional(source, "ANTHROPIC_API_KEY") or _optional(source, "LLM_API_KEY"),
-            llm_model=_optional(source, "ASK_MODEL")
-            or _optional(source, "LLM_MODEL")
-            or DEFAULT_ASK_MODEL,
+            llm_api_key=_optional(source, "LLM_API_KEY"),
+            llm_model=_optional(source, "LLM_MODEL") or DEFAULT_ASK_MODEL,
             llm_base_url=_optional(source, "LLM_BASE_URL") or DEFAULT_LLM_BASE_URL,
         )

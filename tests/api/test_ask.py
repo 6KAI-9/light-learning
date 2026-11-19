@@ -345,14 +345,22 @@ def test_row_23_without_a_pack_ask_is_503(full_settings, clock):
 # ---- settings and the Anthropic provider (the HTTP boundary is faked, nothing else) ----------
 
 
-def test_row_22_settings_read_the_key_and_model_from_the_environment():
-    settings = Settings.from_env({"ANTHROPIC_API_KEY": KEY, "ASK_MODEL": "claude-test-model"})
+def test_row_22_settings_read_the_key_and_model_from_the_contract_names():
+    settings = Settings.from_env({"LLM_API_KEY": KEY, "LLM_MODEL": "claude-test-model"})
 
     assert settings.llm_api_key == KEY
     assert settings.llm_model == "claude-test-model"
+    assert settings.llm_base_url == "https://api.anthropic.com"
     assert Settings.from_env({}).llm_api_key is None
     assert Settings.from_env({}).llm_model == "claude-haiku-5-5"
     assert KEY not in repr(settings)
+
+
+def test_row_22_settings_ignore_the_old_anthropic_names():
+    settings = Settings.from_env({"ANTHROPIC_API_KEY": KEY, "ASK_MODEL": "claude-other"})
+
+    assert settings.llm_api_key is None
+    assert settings.llm_model == "claude-haiku-5-5"
 
 
 def reply_with(content, status=200, stop_reason="end_turn"):
