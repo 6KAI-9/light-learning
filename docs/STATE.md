@@ -2,7 +2,7 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and the lead merges to `main` through `scripts/merge-green.sh` (ADR-0017, ADR-0018).
 
-**Now:** Thu 19 Nov 2026, ~15:45 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P1 at hard stop (partial), P2 running to 18:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
+**Now:** Thu 19 Nov 2026, ~15:30 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P1 at hard stop (partial), P2 running to 18:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
 
 ---
 
@@ -97,12 +97,13 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 4. Lead review: `app/core/sync` (payload, consent, progress), `app/core/vault` and the build's sensitive flag match CONTRACTS §5 and §3.2, and their 90 tests pass. No privacy defect found. Not yet reviewed: the rest of the engine, and server sync, which is uncommitted.
 5. Humans: `ALLOWED_ORIGINS` after the deploy, phone checks, English prompts by Thu 16:00 including `app/screens/i18n/strings-needed.csv`, ROADMAP v5.2 commit, backup presenter (B-006).
 
-**Thu 19 Nov, 15:45 IST**
+**Thu 19 Nov, 15:10 IST**
 1. Phase: P1 reached its 15:00 hard stop. Kaustav waived the two-person row check (ADR-0028): `data/sheets/` was exported from the drafts with `auto-vq` / `kc-adr0028` in place of initials, AP ECET held, document IDs split by issuer. `make pack` built **guntur-v1, 9 opportunities** (DAT-4 warns: fewer than 10; all 9 flagged sensitive).
 2. **P1 is not green in substance:** `make pack` fails, because `tests/data/personas/personas.test.ts:59` needs a persona and the persona tabs are empty (personas are hand-worked by the data team, §1.1). `make gate-p1` still printed PASS: **gate hole**, a suite that crashes on load reports 0 failed tests, so the rows check never sees it; and build-pack exits 0 with no sheets. Rows 4 and 9 are proven on fixture personas only. Record P1 as `p1-partial`.
 3. Respawned **app and server only** (Kaustav, to save usage). app: Hindi and accessibility e2e failures (7 now: `hindi.spec.ts` x5, `accessibility.spec.ts` x2, both reviewer-owned and uncommitted), then commit the family screen. server: the demo-student count fix, then commit sync.
 4. Humans: Isha hand-works personas for the 9 opportunities (P1 fix-forward); Kaustav commits `data/sheets/` himself (no agent owner), checks the `CHECK_FIRST.md` judgment items and 15 spacing-insensitive quotes, and decides on the gate hole and ECET. `strings.csv` is not in the sheets, so no real language pack is built yet.
 5. Next: the P2 hard stop at 18:00; the 18:00 merge slot needs `make gate-p2` green in a clean checkout.
+6. **~15:25 update:** personas, `strings.csv` and the gate fix landed (ADR-0028 addendum). `make pack` and `make gate-p1` pass on the real pack. Kaustav commits `data/sheets/` (personas, strings). Open: `lang-hi-v1` has no Hindi text (translator ruling needed); English items are labelled `machine_translated`; Ravi's PRD story has no ITI or NAPS opportunity to apply to; NMMSS has no stage condition, so adults get `need_info`.
 
 ---
 
@@ -163,19 +164,24 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] Machine e2e proof for rows 1, 2, 3, 5, 8, 10, 11, 25 (reviewer's specs, passing through `commit-green.sh`).
 - [ ] **Not yet done by a person:** install and airplane-mode reload on the test phone (row 1); device check on the test phone, a second phone and a laptop; voice tier in ADR-0004. These need the deployed URL.
 - [x] `opp.<id>.where` shown with `where_text_en` only as fallback: `f8b247b`. Class-code entry offline, `/class`, queues one `class_joined` event in the encrypted state's `outbox`: `a581fcc`. Audio fetched in the background with retry until "Ready offline" is true: `26b11b9`. Voice chain row 19 unit proof: `5944b20`.
-- [ ] Not started: "heard of this?" (row 29), rows 31 and 36. The outbox is only written to so far; sending it and "Sync now" are P5.
+- [ ] Not started: rows 31 and 36. The outbox is only written to so far; sending it and "Sync now" are P5.
 - **Known gaps:** five new keys for class entry (`ui.join_class`, `ui.class_code_prompt`, `ui.class_code_invalid`, `ui.class_saved`, `ui.class_code_current`) need sheet rows. Keys added since the fixture was built (`ui.fix_*`, `ui.outcome_*`, `ui.date_checked`, `ui.what_is_missing`, `ui.switch_student`) show as `[key]` until the packs include them.
 - [x] Pure logic for rows 12, 13 and 27, unit-green, commit `3558924`: `app/screens/state/consent.ts` (`recordConsent`: grantor from core `consentGrantor`, `granted_by` only in encrypted state, lower level drops unsent events above it), `outbox.ts` (`queueEvent` and `eventsToSend`, both through `eventAllowedForSync`), `family-summary.ts`, `app/providers/voice/sequence.ts` (whole sentences, one utterance each), `app/demo/demo-check.ts` and `personas.ts`. **Privacy-relevant: the lead reviews `3558924` himself.**
 - [x] Family screen, Hindi home wiring, strings: `b41a113`.
 - **Hindi e2e (5 failures in `tests/e2e/hindi.spec.ts`) are SPEC faults, not app faults; `prefetchBundledLanguages` is not the cause.** Reviewer must fix:
   1. Rows 5, 8 (x2), 11 (spec lines 54, 65, 77, 88): `openMatch` in `tests/e2e/support/flow.ts:186` asserts `name_en` in every language. The Hindi fixture pack translates opportunity names (with the fixture prefix), so the app shows `FIXTURE हिन्दी पाठ: FIXTURE Scholarship A`; expected `FIXTURE Scholarship A`.
   2. Row 3 (spec line 48): the first question `q_fixture_stage` is the fixture's PRERENDERED_ONLY item (`tests/fixtures/src/language.mjs:152`), so it plays a clip and never calls device speech. The spec should check `playedClips`. The prompt text on screen passes.
-- **Last green task (before this block):** `5944b20`. `make e2e` 30 of 30 after the background-fetch change.
+- [x] Demo mode logic and `/demo` screen: `672378f` (`app/demo/demo-session.ts`, `DemoScreen.tsx`, `AppStorage.clearProfiles`, `DeviceSettings.demo`, `PackStore.readRelease`). Starts only when every pack matches `release.json` and none is a fixture or has placeholders; replaces profiles with the two demo students under new IDs, PIN `1234`; clock fixed while `demo` is on. Unit-proved only (it refuses fixture packs); needs the real pack for a live run. Also `html lang` follows the chosen language and the first-run language screen has an h1, so the reviewer's `accessibility.spec.ts` passes.
+- [x] Row 29 "heard of this?": `21062d6`. `ProfileState.heard`, prompt on first opening of an opportunity, tally line on matches. Stays on the phone. Unit tests tagged `[row 29]`; no e2e yet (reviewer).
+- [x] Teacher route `/teacher` (sign-in, class view stuck-first, matches by consent level with names from the pack, follow-up toggle), API provider `app/providers/teacher`: `836e352`. Needs `VITE_API_URL` at build time (empty means same origin); no e2e yet (reviewer). Gap text shows the fix type only, because the step sentences need slot values the teacher view does not have.
+- [x] Preflight screen `/preflight` (ten checks from ROADMAP §19.7, each forced-red in unit tests) and a joint phone and server reset using `GET /v1/demo/status` and `POST /v1/demo/reset`: `11aa786`. Gaps: no app-version check (release.json has no app version field); Ask check is permanently red until P6; the voices check looks at device voices only; the reset needs the demo teacher password typed in. Built against CONTRACTS §6.7, not run against the server yet.
+- **Rows 31 and 36 are not app tasks:** TEST_PLAN assigns 31 to core-engine (ranking) and 36 to core-tools (pack data); nothing for app to build.
+- **Last green task:** `11aa786`. `make e2e`: 33 passed, 5 failed, all the Hindi spec faults above.
 - **CI note:** the row 1 failure at `d2bfba8` (30 s locator timeout) matches the cause fixed in `f0f7639`: `shell-status` was `hidden`, so `waitForOfflineShell` never saw it as visible. `make e2e` passed locally with the fix, but I have not seen a CI run at `f0f7639`.
-- **Next action:** (1) CI at or after `f0f7639` is still unconfirmed (all runs cancelled by rapid pushes); if row 1 is red there, start from `tests/e2e/support/harness.ts` `waitForOfflineShell` and the `ll-offscreen` status element in `app/screens/student/common.tsx` and `app/screens/App.tsx`. (2) Then "heard of this?" (row 29), then rows 31 and 36. The picker, language switching with no data-pack reload, and the voice chain are done. All my finished work is committed; there is nothing half-written in my folders.
+- **Next action:** Sync now (outbox send via POST /v1/sync with core's sync-payload rule), then error states with a local log (row 28), the update prompt (row 34), the size budget (row 35). Before that and the teacher route once server endpoints are live. Fixture packs lack the newer keys (`ui.heard_*`, `ui.fix_*`, ...), so e2e shows `[key]` for them until the packs include them.
 - **Open blockers:** none.
 
-## server — P5 sync green (`1748bb1`), sign-in and class view next (Thu 19 Nov)
+## server — P5 sync green (`1748bb1`), sign-in and class view green (`7dc52d5`)
 
 - **Phase:** P0 Foundation (hard stop Wed 21:00). P5 and P6 follow.
 - [x] `GET /health` with the §6.2 error shape and CORS from `ALLOWED_ORIGINS`: `35b004c`. `Verify: pytest tests/api/test_health.py` passes (11 tests).
@@ -183,8 +189,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] P5 sync (rows 14, 15, join side of 17): `1748bb1`. `uv run --locked pytest tests/api` gives 149 passed. The student counts use `count_real_students` (excludes demo class 000000).
 - [ ] P5 still to build: teacher sign-in, class view, `followed_up` PATCH, demo status and reset routes, `server/openapi_check.py` (rows 17, 18, server side of 27; SHOULD 16, 33).
 - [ ] P6: Ask and kill switch (rows 22, 23).
-- **Last green task:** sync (`1748bb1`).
-- **Next action:** build `POST /v1/auth/token` (HS256 via `pyjwt`, see plan below) and the class view (row 17), tests first.
+- **Last green task:** teacher sign-in, class view, `followed_up` PATCH (`7dc52d5`; rows 17, 33, 16 tests in `tests/api/test_teacher.py`).
+- **Next action:** demo status and reset routes (row 27), then `server/openapi_check.py` (row 18), then P6 Ask. Note: PyJWT's `iat` check is off because it reads the system clock.
 - **Now committed:** real-PostgreSQL test fixtures (embedded, `TEST_DATABASE_URL` overrides), lazy database start so `/health` never depends on it, `0001_init.sql`, account and class helpers (`accounts.py`), demo class and Kiran seed (`demo.py`), pack reader that checks file hashes, body-size limit and in-memory rate limiter.
 - **Choices the contract leaves open, made in that code; tell the lead when committing:** sync refuses events for Kiran's fixed profile ID (`invalid_event`). `first_name` allows letters, marks, spaces and `.'-` only, so no ID can travel in it. Before the first snapshot, `last_active_at` is the `class_joined` time. The seeded student's `last_sync_at` equals their `last_active_at`. `opportunities.json` may be a list or `{"opportunities": [...]}` until core-tools fixes the shape. `sync_events` stores no payload.
 - **Plan for sign-in:** HS256 through `pyjwt`, expiry checked against the injected clock (not PyJWT's own), 503 if `TOKEN_SIGNING_KEY` is unset, `verify_password` already equalises unknown usernames.
@@ -222,7 +228,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 |---|---|---|---|---|---|
 | §0 Bootstrap | Wed 19:00 | — | done: contracts committed (`e5b03a0`) | — | — |
 | P0 Foundation | Wed 21:00 | `make gate-p0` | **partial at the hard stop**; fix-forward approved by Kaustav, deadline Thu 12:00 | `p0-partial` | Row 1's P0 spec is now committed. API deployed; app URL and the phone checks are still open (B-008) |
-| P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | **partial**: gate prints PASS but the real-pack persona suite fails (no personas); ADR-0028 waiver | `p1-partial` (Kaustav to tag) | Rows 4 and 9 on real data (no personas); gate hole in `scripts/rows-lib.mjs` |
+| P1 Data pipeline + engine | Thu 15:00 | `make gate-p1` | **gate green ~15:25 on the real pack** (guntur-v1, 9 opportunities; 4 agent-worked personas, 36 of 36 match), under ADR-0028 and its addendum; gate hole fixed `a09a0f5` | `p1-partial` (a `p1-green` tag is Kaustav's call, given the ADR-0028 waiver) | none by machine; a person still has to check the source readings (CHECK_FIRST) |
 | P2 Student flow, offline | Thu 18:00 | `make gate-p2` | not started | — | — |
 | P3 Voice + languages | Fri 10:00 | `make gate-p3` | not started | — | — |
 | P5 Sync + backend + teacher | Fri 13:00 | `make gate-p5` | not started | — | — |

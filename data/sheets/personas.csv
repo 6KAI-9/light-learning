@@ -1,1 +1,5 @@
 persona_id,first_name,is_demo,description
+per_lakshmi,Lakshmi,yes,"Fictional demo student (PRD 3.1). 16, girl, Class 10 at a government school in Guntur, shares her mother's phone, cannot relocate, uses English. BC. Has not passed the NMMSS test."
+per_ravi,Ravi,yes,"Fictional demo student (PRD 3.1). 19, boy, ITI electrician; family moved to Guntur from Bihar, speaks Hindi at home. Does not belong to AP. Prefers not to say his category."
+per_sravani,Sravani,no,"Fictional. 18, girl, first-year diploma at an AICTE-approved polytechnic, one sister, BC, belongs to AP."
+per_prakash,Prakash,no,"Fictional. 20, boy, degree student with a 40% or more disability but no disability certificate yet, SC, belongs to AP."

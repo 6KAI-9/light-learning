@@ -1,1 +1,37 @@
 persona_id,opportunity_id,expected_status,expected_timing_state,expected_gap_condition_ids,worked_by_initials,working_note
+per_lakshmi,opp_pragati_diploma,near,closing_soon,cond_pragati_diploma_stage,agent-adr0028,"Stage class_10 not polytechnic: one fixable (action) failed group. Gender, income pass; AICTE, family, gap unanswered = unknown."
+per_lakshmi,opp_pragati_degree,near,closing_soon,cond_pragati_degree_stage,agent-adr0028,Stage not degree: one fixable failed group; rest pass or unknown.
+per_lakshmi,opp_pm_usp_csss,near,closing_soon,cond_csss_stage,agent-adr0028,"Stage not degree (action). Income 0-250 <= 450 passes; percentile, other benefit, recognised, regular unknown."
+per_lakshmi,opp_ap_eapcet_engineering,near,closed_this_cycle,cond_eapcet_stage,agent-adr0028,"Stage not class_12 (wait, fixable). Marks unknown; marks_general passes on BC; belongs to AP passes; local, MPC unknown. Last-cycle row only."
+per_lakshmi,opp_saksham_diploma,not_eligible,closing_soon,,agent-adr0028,Disability false fails a cannot_change group.
+per_lakshmi,opp_saksham_degree,not_eligible,closing_soon,,agent-adr0028,Disability false fails a cannot_change group.
+per_lakshmi,opp_pre_matric_disability,not_eligible,closed_this_cycle,,agent-adr0028,Stage passes; disability false fails cannot_change. Window closed 31 Oct.
+per_lakshmi,opp_post_matric_disability,not_eligible,closing_soon,,agent-adr0028,Disability false fails cannot_change.
+per_lakshmi,opp_nmmss,near,closed_this_cycle,cond_nmmss_test,agent-adr0028,"Govt school, income 0-250 <= 350, marks 55-100 pass both mark groups; test not passed is one exam gap. Window closed 15 Nov."
+per_ravi,opp_pragati_diploma,not_eligible,closing_soon,,agent-adr0028,Gender male fails cannot_change.
+per_ravi,opp_pragati_degree,not_eligible,closing_soon,,agent-adr0028,Gender male fails cannot_change.
+per_ravi,opp_pm_usp_csss,near,closing_soon,cond_csss_stage,agent-adr0028,Stage iti not degree (action). Income 251-350 <= 450 passes; other groups unanswered = unknown.
+per_ravi,opp_ap_eapcet_engineering,not_eligible,closed_this_cycle,,agent-adr0028,"Does not belong to AP: cannot_change failure. Category prefer_not_to_say stays unknown, never a fail."
+per_ravi,opp_saksham_diploma,not_eligible,closing_soon,,agent-adr0028,Disability false fails cannot_change.
+per_ravi,opp_saksham_degree,not_eligible,closing_soon,,agent-adr0028,Disability false fails cannot_change.
+per_ravi,opp_pre_matric_disability,not_eligible,closed_this_cycle,,agent-adr0028,Stage iti not class 9-10: cannot_change.
+per_ravi,opp_post_matric_disability,not_eligible,closing_soon,,agent-adr0028,Stage iti passes; disability false fails cannot_change.
+per_ravi,opp_nmmss,need_info,closed_this_cycle,,agent-adr0028,"Income 251-350 <= 350 passes; school, marks, test unanswered and category prefer_not_to_say = unknown. No failed group. (NMMSS stage is not modelled: CHECK_FIRST item 8.)"
+per_sravani,opp_pragati_diploma,eligible,closing_soon,,agent-adr0028,"Polytechnic, female, income 451-800 <= 800, AICTE yes, two girls <= 2, gap within two years: every group passes."
+per_sravani,opp_pragati_degree,near,closing_soon,cond_pragati_degree_stage,agent-adr0028,"Only the stage (degree, action) fails."
+per_sravani,opp_pm_usp_csss,not_eligible,closing_soon,,agent-adr0028,Income 451-800: lowest value 451 > 450 fails cannot_change.
+per_sravani,opp_ap_eapcet_engineering,near,closed_this_cycle,cond_eapcet_stage,agent-adr0028,"Stage not class_12 (wait). marks_general passes on BC; AP passes; marks, local, MPC unknown."
+per_sravani,opp_saksham_diploma,not_eligible,closing_soon,,agent-adr0028,Disability false fails cannot_change.
+per_sravani,opp_saksham_degree,not_eligible,closing_soon,,agent-adr0028,Disability false fails cannot_change.
+per_sravani,opp_pre_matric_disability,not_eligible,closed_this_cycle,,agent-adr0028,Stage polytechnic not class 9-10: cannot_change.
+per_sravani,opp_post_matric_disability,not_eligible,closing_soon,,agent-adr0028,Disability false fails cannot_change.
+per_sravani,opp_nmmss,not_eligible,closed_this_cycle,,agent-adr0028,Income 451-800 > 350 fails cannot_change.
+per_prakash,opp_pragati_diploma,not_eligible,closing_soon,,agent-adr0028,Gender male fails cannot_change.
+per_prakash,opp_pragati_degree,not_eligible,closing_soon,,agent-adr0028,Gender male fails cannot_change.
+per_prakash,opp_pm_usp_csss,not_eligible,closing_soon,,agent-adr0028,Class 12 above 80th percentile is false: cannot_change.
+per_prakash,opp_ap_eapcet_engineering,near,closed_this_cycle,cond_eapcet_stage,agent-adr0028,"Stage degree not class_12 (wait). marks_general passes on SC; AP passes; marks, local, MPC unknown."
+per_prakash,opp_saksham_diploma,near,closing_soon,cond_saksham_diploma_stage,agent-adr0028,"Only stage (polytechnic, action) fails; AICTE, disability, income, gap pass."
+per_prakash,opp_saksham_degree,eligible,closing_soon,,agent-adr0028,"Degree, AICTE, disability, income 0-250 <= 800, gap: every group passes."
+per_prakash,opp_pre_matric_disability,not_eligible,closed_this_cycle,,agent-adr0028,Stage degree not class 9-10: cannot_change.
+per_prakash,opp_post_matric_disability,near,closing_soon,cond_post_matric_certificate,agent-adr0028,"Stage, disability, income <= 250, one disabled child, no other scholarship pass; no certificate is one document gap."
+per_prakash,opp_nmmss,need_info,closed_this_cycle,,agent-adr0028,"Income passes; marks_general passes on SC; school, class 7 marks, test unanswered = unknown. No failed group. (NMMSS stage not modelled.)"
