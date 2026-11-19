@@ -42,4 +42,22 @@ describe('playSequence (FAM-1, VOI-3)', () => {
     voice.say(line('other'));
     await expect(pending).resolves.toBe(false);
   });
+
+  test('[row 19] a sequence of clip items plays one clip per sentence, never joined, before device speech', async () => {
+    const clips: string[] = [];
+    const clip: VoicePlayer = {
+      start(spoken, onEnd) {
+        clips.push(spoken.clipUrl ?? '');
+        queueMicrotask(onEnd);
+        return Promise.resolve();
+      },
+      stop() {},
+    };
+    const device = instantPlayer();
+    const voice = createVoiceChain({ device: device.player, clip });
+    const withClip = (key: string): SpokenLine => ({ ...line(key), clipUrl: `/packs/p/audio/${key}.mp3` });
+    await expect(playSequence(voice, [withClip('a'), withClip('b')])).resolves.toBe(true);
+    expect(clips).toEqual(['/packs/p/audio/a.mp3', '/packs/p/audio/b.mp3']);
+    expect(device.said).toEqual([]);
+  });
 });

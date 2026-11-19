@@ -1,5 +1,5 @@
-// The voice chain (VOI-1, ADR-0004): the phone's voice, then a pre-rendered clip, then text
-// and pictures. Nothing ever waits on audio: a tier gets 1.5 s to start, then the next one
+// The voice chain (VOI-1, ADR-0004, ADR-0032): an item's pre-rendered clip first when it has one,
+// then the phone's voice, then text and pictures. Items with no clip start with the phone's voice. Nothing ever waits on audio: a tier gets 1.5 s to start, then the next one
 // takes over, and the screen works throughout.
 import type { SpokenLine } from '../language';
 
@@ -74,10 +74,10 @@ export function createVoiceChain(options: VoiceChainOptions): VoiceOut {
     const onEnd = () => {
       if (mine === turn) publish({ key: line.key, phase: 'idle', route: null });
     };
-    const tiers: [VoiceRoute, VoicePlayer, boolean][] = [
-      ['device', options.device, line.deviceText !== null],
-      ['clip', options.clip, line.clipUrl !== null],
-    ];
+    const deviceTier: [VoiceRoute, VoicePlayer, boolean] = ['device', options.device, line.deviceText !== null];
+    const clipTier: [VoiceRoute, VoicePlayer, boolean] = ['clip', options.clip, line.clipUrl !== null];
+    // ADR-0032: an item that has a clip plays it first; an item without one starts with the phone's voice.
+    const tiers = line.clipUrl !== null ? [clipTier, deviceTier] : [deviceTier, clipTier];
     for (const [route, player, available] of tiers) {
       if (!available) continue;
       const started = await attempt(player, line, onEnd);

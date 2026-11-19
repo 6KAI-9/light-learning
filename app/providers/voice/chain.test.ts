@@ -30,42 +30,71 @@ const settled = async (voice: VoiceOut, phases: string[]) => {
 };
 
 describe('voice chain (VOI-1, row 19)', () => {
-  test('uses the phone voice when it starts', async () => {
+  const noClip: SpokenLine = { ...line, clipUrl: null };
+
+  test('[row 19] an item with a clip asks for the clip before any device utterance', async () => {
     const device = player('starts');
     const clip = player('starts');
     const voice = createVoiceChain({ device: device.fake, clip: clip.fake });
     voice.say(line);
     await settled(voice, ['speaking']);
+    expect(voice.getStatus()).toEqual({ key: line.key, phase: 'speaking', route: 'clip' });
+    expect(clip.started).toEqual([line.key]);
+    expect(device.started).toEqual([]);
+  });
+
+  test('[row 19] a clip that fails falls to the phone voice at once', async () => {
+    const device = player('starts');
+    const voice = createVoiceChain({ device: device.fake, clip: player('fails').fake });
+    voice.say(line);
+    await settled(voice, ['speaking']);
+    expect(voice.getStatus().route).toBe('device');
+    expect(device.started).toEqual([line.key]);
+  });
+
+  test('[row 19] an item with no clip starts with the phone voice, unchanged', async () => {
+    const device = player('starts');
+    const clip = player('starts');
+    const voice = createVoiceChain({ device: device.fake, clip: clip.fake });
+    voice.say(noClip);
+    await settled(voice, ['speaking']);
     expect(voice.getStatus()).toEqual({ key: line.key, phase: 'speaking', route: 'device' });
     expect(clip.started).toEqual([]);
   });
 
-  test('moves to the clip at once when the phone has no voice', async () => {
-    const clip = player('starts');
-    const voice = createVoiceChain({ device: player('fails').fake, clip: clip.fake });
-    voice.say(line);
-    await settled(voice, ['speaking']);
-    expect(voice.getStatus().route).toBe('clip');
-  });
-
-  test('a voice that never starts is abandoned at the time limit', async () => {
+  test('[row 19] a clip that is slow beyond the limit is abandoned at 1.5 s for the phone voice', async () => {
     vi.useFakeTimers();
     try {
-      const device = player('hangs');
-      const clip = player('starts');
+      const device = player('starts');
+      const clip = player('hangs');
       const voice = createVoiceChain({ device: device.fake, clip: clip.fake });
       voice.say(line);
       await vi.advanceTimersByTimeAsync(1499);
-      expect(clip.started).toEqual([]);
+      expect(device.started).toEqual([]);
       await vi.advanceTimersByTimeAsync(1);
-      expect(clip.started).toEqual([line.key]);
-      expect(voice.getStatus().route).toBe('clip');
+      expect(device.started).toEqual([line.key]);
+      expect(clip.stops()).toBeGreaterThan(0);
+      expect(voice.getStatus().route).toBe('device');
     } finally {
       vi.useRealTimers();
     }
   });
 
-  test('[row 19] say() returns at once, and a clip that hangs too falls through to text within 1.5 s of its turn', async () => {
+  test('a device voice that never starts is abandoned at the time limit (no-clip item goes to text)', async () => {
+    vi.useFakeTimers();
+    try {
+      const voice = createVoiceChain({ device: player('hangs').fake, clip: player('starts').fake });
+      voice.say(noClip);
+      await vi.advanceTimersByTimeAsync(1499);
+      expect(voice.getStatus().phase).toBe('trying');
+      await vi.advanceTimersByTimeAsync(1);
+      expect(voice.getStatus()).toEqual({ key: line.key, phase: 'text_only', route: null });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test('[row 19] say() returns at once, and every tier that hangs falls through to text within 1.5 s each', async () => {
     vi.useFakeTimers();
     try {
       const voice = createVoiceChain({ device: player('hangs').fake, clip: player('hangs').fake });
@@ -100,14 +129,14 @@ describe('voice chain (VOI-1, row 19)', () => {
   test('a new prompt replaces one that is still trying to start', async () => {
     vi.useFakeTimers();
     try {
-      const device = player('hangs');
-      const clip = player('starts');
+      const device = player('starts');
+      const clip = player('hangs');
       const voice = createVoiceChain({ device: device.fake, clip: clip.fake });
       voice.say(line);
       voice.say({ ...line, key: 'prompt.q_next', clipUrl: null, deviceText: null });
       await vi.advanceTimersByTimeAsync(2000);
       expect(voice.getStatus()).toEqual({ key: 'prompt.q_next', phase: 'text_only', route: null });
-      expect(clip.started).toEqual([]);
+      expect(device.started).toEqual([]);
     } finally {
       vi.useRealTimers();
     }
@@ -116,7 +145,7 @@ describe('voice chain (VOI-1, row 19)', () => {
   test('returns to idle when the sentence ends', async () => {
     const device = player('starts');
     const voice = createVoiceChain({ device: device.fake, clip: player('starts').fake });
-    voice.say(line);
+    voice.say(noClip);
     await settled(voice, ['speaking']);
     device.end();
     expect(voice.getStatus().phase).toBe('idle');
