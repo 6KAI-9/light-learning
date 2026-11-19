@@ -2818,6 +2818,27 @@
       "placeholder": false
     },
     {
+      "key": "ui.delete_name",
+      "category": "ui",
+      "text": "Delete",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Delete",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.documents",
       "category": "ui",
       "text": "Documents",
@@ -3437,6 +3458,27 @@
       "placeholder": false
     },
     {
+      "key": "ui.play_name",
+      "category": "ui",
+      "text": "Hear my name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hear my name",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "af7688c251d3a0d94c7004053748013da197b91f562832bc41cf3e9e35648001"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.play_summary",
       "category": "ui",
       "text": "Play the summary",
@@ -3496,6 +3538,153 @@
         "reviewer_initials": "KC",
         "reviewed_on": "2026-11-19",
         "source_hash": "a78eb4e6c8d18da6b738ee63e7adb56c5fc8ca0f07ccec637bf1dfeb6eb677f3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name",
+      "category": "ui",
+      "text": "My name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "My name",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "f4bf32faaa0e8593a108d55189a21b982fd0b603ff13fc4839ff15f20cbb4373"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_again",
+      "category": "ui",
+      "text": "Record again",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Record again",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "eb8d93c61887e4014d6ecd1444066a0ae5a0c84fdd0d1e031dd8c8237385f26c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_button",
+      "category": "ui",
+      "text": "Record my name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Record my name",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "eb251c04c8029b1424d03e1a2c8cd08239f1e0939ebe6a294b1cc9b7dcc24c4e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_denied",
+      "category": "ui",
+      "text": "The microphone is not allowed. You can skip this. The voice will say your name.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The microphone is not allowed. You can skip this. The voice will say your name.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "85e72e3b03cbca393470c6ea769378144576d7e2d4843979b3f9ed2fd8535c1b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_explain",
+      "category": "ui",
+      "text": "Say your name in your own voice. It takes up to three seconds. Your phone will ask to use the microphone. The recording stays on this phone and is locked with your PIN. You can skip this.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Say your name in your own voice. It takes up to three seconds. Your phone will ask to use the microphone. The recording stays on this phone and is locked with your PIN. You can skip this.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "5bdc166a8c26ca3d26fd73d5193923bec6b4761bc9c395ac6ea240400b4fbac1"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_failed",
+      "category": "ui",
+      "text": "The recording did not work. You can skip this or try again.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The recording did not work. You can skip this or try again.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "3ba39270b901dded98a23b4e1c4cc17daff1d26cd5816467307da23b2e3e2951"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.recording_name",
+      "category": "ui",
+      "text": "Recording",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Recording",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "80e8dd1a5a05f7071a7ff71bccab5ed94aef4ad940c86bee6d2034d458f3946c"
       },
       "placeholder": false
     },

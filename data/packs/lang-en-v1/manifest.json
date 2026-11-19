@@ -12,15 +12,15 @@
     "guntur-v1"
   ],
   "completeness": {
-    "total": 284,
-    "with_text": 284,
-    "with_voice_route": 284,
-    "reviewed": 284
+    "total": 293,
+    "with_text": 293,
+    "with_voice_route": 293,
+    "reviewed": 293
   },
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": false,
-  "content_hash": "7586de021b5ca19a3c4b8129e1f24e235fc91510f9a48a5b993ff59e67ff7241",
+  "content_hash": "8531f1c8de3687d1b9dffe413c9b8adf1d90ab0c472721630613220e47b6a58b",
   "files": [
     {
       "path": "district-guntur.json",
@@ -29,8 +29,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 108082,
-      "sha256": "e846ed51a5a6b03040e6519b9a8d69d9f08c5d3d071b9a80165b09ef083dc920"
+      "bytes": 113469,
+      "sha256": "9f9aa5d717ee7a19fca3df471d4a93cc178594834e190ff4f2d73c49921e3e0a"
     }
   ]
 }
