@@ -559,7 +559,7 @@ Ordinary documents do not set it, and a `has_document` condition on an ordinary 
 | `audio` | Path of a pre-rendered clip of `spoken_text` when there are no slots, or of `no_number_text` when there are. Otherwise empty. Clips are mono MP3, rendered at build time from reviewed text only (ADR-0030) |
 | `routes` | Any of `device`, `prerendered`. Empty means text and pictures only |
 
-At run time the chain tries the clip first when the item has one, then device speech, then text and pictures (ADR-0032); an item without a clip starts with device speech. It never blocks more than 1.5 s. If the clip of `no_number_text` plays, the number stays on screen. Clips are never joined together. A sentence is never built from word or phrase items.
+At run time an item without slots tries its clip first when it has one, then device speech, then text and pictures (ADR-0032). An item with slots, or without a clip, starts with device speech, which speaks the values; a slotted item's no-number clip is its fallback. It never blocks more than 1.5 s. If the clip of `no_number_text` plays, the number stays on screen. Clips are never joined together. A sentence is never built from word or phrase items.
 
 ### 4.4 Keys
 
