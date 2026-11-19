@@ -14,6 +14,7 @@ ask.saved_pathway,5a2c70045f8033b60eaf5b9e4924306b0859e70d2191ae0c9249bea3d3973a
 ask.send,b8c209cdead61a095ec097b7a13c4fc9264c04b3e3bd0fca42ec8dbaeebeeafe,Ask,,,KC,2026-11-19
 ask.thinking,2f1ee0a43cf07b91101b35c6441f3a262bc6e3de3e5e6b1bdf46c40d3c98b15b,Looking for an answer,,,KC,2026-11-19
 common.dont_know,fe9868c119de5acc77f8623dd2cd0212869655c131d634d9e428a369ffa1ed74,I do not know,,,KC,2026-11-19
+common.none_of_these,161f67caacbea0e80387a8a2af8b750ebcfe8ca5b61abe07f1732f9bf5d0ac94,None of these,,,KC,2026-11-19
 common.prefer_not_to_say,3605563caedcbfbf23a6ed40c9dca270045c8001574af63989996790ac31a201,I prefer not to say,,,KC,2026-11-19
 cond.cond_csss_no_other_benefit.step,e288918e5363496f9e710e35abfdbec5737d4d730207354561620f59ca1c72f3,"Choose between this scholarship and your other scholarship, fee waiver or fee reimbursement.",,,KC,2026-11-19
 cond.cond_csss_stage.step,0fdccfaec09dabb8868f3304884f3e5e70905c94859c830b02fafe14e4c47ad9,Get admitted to a regular degree course at a recognised college first.,,,KC,2026-11-19
