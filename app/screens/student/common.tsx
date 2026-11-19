@@ -80,6 +80,7 @@ export function SpeakerButton({
       aria-label={t('ui.replay')}
       data-testid={testId}
       data-voice-phase={voice.key === itemKey ? voice.phase : 'idle'}
+      data-voice-route={voice.key === itemKey ? (voice.route ?? 'none') : 'none'}
       onClick={() => say(itemKey, values)}
     >
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
@@ -131,12 +132,27 @@ export function StatusChip({ status, testId }: { status: Status; testId?: string
   );
 }
 
+/** Row 19 hook: the voice chain's current line, tier and phase. Never blocks anything. */
+function VoiceStatusProbe() {
+  const voice = useVoiceStatus();
+  return (
+    <span
+      className="ll-offscreen"
+      data-testid="voice-status"
+      data-key={voice.key ?? ''}
+      data-phase={voice.phase}
+      data-route={voice.route ?? 'none'}
+    />
+  );
+}
+
 function ReadyOffline() {
   const { t, packsComplete, services } = useApp();
   const { shell } = services;
   const status = useSyncExternalStore(shell.subscribe, shell.getStatus);
   return (
     <>
+      <VoiceStatusProbe />
       <span className="ll-offscreen" data-testid="shell-status" data-state={status.state} />
       {status.updateWaiting && (
         <span className="ll-update" role="status" data-testid="update-prompt">
