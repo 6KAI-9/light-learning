@@ -76,3 +76,8 @@ ui.heard_of_this,ui,Have you heard of this before?,,
 ui.heard_yes,ui,Yes,,
 ui.heard_no,ui,No,,
 ui.heard_tally,ui,{count} of the matches you answered about were new to you.,count:number,Some of these matches were new to you. The number is on the screen.
+ui.sync_now,ui,Send to my teacher,,
+ui.sync_done,ui,Sent. Your teacher can see your progress.,,
+ui.sync_nothing,ui,Nothing new to send.,,
+ui.sync_offline,ui,No internet. It will send when you are online.,,
+ui.sync_failed,ui,It could not send. Try again later.,,

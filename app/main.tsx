@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { systemClock } from './providers/clock';
 import { createBrowserOfflineShell } from './providers/offline/impl/browser';
 import { createBrowserPackStore } from './providers/packs/impl/cache-store';
+import { createHttpSync } from './providers/sync/impl/http';
 import { createHttpTeacherApi } from './providers/teacher/impl/http';
 import { createDexieStorage } from './providers/storage/impl/dexie';
 import { createBrowserVoice } from './providers/voice/impl/browser';
@@ -19,6 +20,7 @@ const services: Services = {
   voice: createBrowserVoice(),
   clock: systemClock,
   teacher: createHttpTeacherApi(import.meta.env.VITE_API_URL ?? ''),
+  sync: createHttpSync(import.meta.env.VITE_API_URL ?? ''),
 };
 
 // The service worker only exists in the production build (ROADMAP §14.1).

@@ -16,10 +16,13 @@ import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
 import type { TeacherApi } from '../../providers/teacher';
+import { MAX_EVENTS_PER_REQUEST, SyncError, type SyncTransport } from '../../providers/sync';
 import type { VoiceOut } from '../../providers/voice';
 import { endDemo, startDemo, type DemoStart } from '../../demo/demo-session';
 import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
+import { consentLevel } from './consent';
 import { createProfileState, type ProfileState } from './profile-state';
+import { applySyncResults, prepareOutbox, sendableEvents } from './sync';
 
 export interface Services {
   shell: OfflineShell;
@@ -28,7 +31,13 @@ export interface Services {
   voice: VoiceOut;
   clock: Clock;
   teacher: TeacherApi;
+  sync: SyncTransport;
 }
+
+export type SyncOutcome =
+  | { status: 'done'; accepted: number; refused: string[]; waiting: number }
+  | { status: 'nothing' }
+  | { status: 'offline' | 'failed'; waiting: number };
 
 export interface Session {
   profile: PickerData;
@@ -59,6 +68,10 @@ export interface AppValue {
   createProfile(firstName: string, picture: string, pin: string): Promise<void>;
   unlock(profile: PickerData, pin: string): Promise<boolean>;
   lock(): void;
+  /** Sends the unlocked profile's waiting events (SYN-1, CONTRACTS §5.7). Never needed for the core flow. */
+  syncNow(): Promise<SyncOutcome>;
+  /** Tries one sync when online, then locks. */
+  syncAndLock(): Promise<void>;
   update(change: (state: ProfileState, now: string) => ProfileState): Promise<void>;
   evaluation: EvaluationResult | null;
   now(): string;
@@ -262,6 +275,59 @@ export function AppProvider({ services, children }: { services: Services; childr
     [clock, storage],
   );
 
+  const syncing = useRef(false);
+  const syncNow = useCallback(async (): Promise<SyncOutcome> => {
+    const active = current.current;
+    if (!active || !pack || syncing.current) return { status: 'nothing' };
+    syncing.current = true;
+    try {
+      const level = consentLevel(active.state);
+      const who = { profile_id: active.profile.profile_id };
+      const evaluated = evaluateOpportunities(active.state.input, pack, clock.now());
+      await update((state, now) => prepareOutbox(state, who, evaluated, level, pack, now, () => crypto.randomUUID()));
+      let accepted = 0;
+      const refused: string[] = [];
+      for (;;) {
+        const ready = current.current;
+        if (!ready) return { status: 'nothing' };
+        const batch = sendableEvents(ready.state, level, pack).slice(0, MAX_EVENTS_PER_REQUEST);
+        if (batch.length === 0) return accepted + refused.length === 0 ? { status: 'nothing' } : { status: 'done', accepted, refused, waiting: 0 };
+        let results;
+        try {
+          results = await services.sync.send(who.profile_id, batch);
+        } catch (failure) {
+          return { status: failure instanceof SyncError ? failure.kind : 'failed', waiting: (ready.state.outbox ?? []).length };
+        }
+        let outcome: ReturnType<typeof applySyncResults> | null = null;
+        await update((state, now) => {
+          outcome = applySyncResults(state, results, now);
+          return outcome.state;
+        });
+        const applied = outcome as ReturnType<typeof applySyncResults> | null;
+        accepted += applied?.accepted ?? 0;
+        refused.push(...(applied?.refused ?? []));
+        // A batch that changed nothing would repeat for ever, so stop and report what is still waiting.
+        if (!applied || applied.accepted + applied.refused.length === 0) {
+          return { status: 'done', accepted, refused, waiting: applied?.waiting ?? 0 };
+        }
+      }
+    } finally {
+      syncing.current = false;
+    }
+  }, [clock, pack, services.sync, update]);
+
+  const syncAndLock = useCallback(async () => {
+    if (navigator.onLine) await syncNow().catch(() => undefined);
+    lock();
+  }, [lock, syncNow]);
+
+  // Connection returns while a profile is open: send what is waiting (§5.7).
+  useEffect(() => {
+    const onOnline = () => void syncNow();
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [syncNow]);
+
   const evaluation = useMemo(
     () => (session && pack ? evaluateOpportunities(session.state.input, pack, clock.now()) : null),
     [clock, pack, session],
@@ -286,6 +352,8 @@ export function AppProvider({ services, children }: { services: Services; childr
     createProfile,
     unlock,
     lock,
+    syncNow,
+    syncAndLock,
     update,
     evaluation,
     now: () => clock.now(),

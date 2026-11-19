@@ -1,7 +1,8 @@
 // The student's private state, kept inside the encrypted vault (PRO-2, CONTRACTS §1.9).
 // Every change goes through one of these pure functions, then is sealed and saved.
 import type { ConsentRecord } from './consent';
-import type { Answer, ProfileInput, ProgressFacts, SyncEvent } from '../../core';
+import type { Answer, GapTracker, ProfileInput, ProgressFacts, SyncEvent } from '../../core';
+import type { SharedResult, SyncErrorRecord } from './sync';
 
 export interface ProfileState {
   schema_version: 1;
@@ -13,6 +14,14 @@ export interface ProfileState {
   consent?: ConsentRecord;
   /** "Have you heard of this before?" per opportunity (PTH-3). Stays on the phone, never synced (CONTRACTS §5.4). */
   heard?: Record<string, boolean>;
+  /** When each gap was first seen, for the stuck flag (CONTRACTS §5.6). */
+  gap_tracker?: GapTracker;
+  /** What the server already has for each opportunity at the current consent level, so only changes are sent. */
+  shared?: Record<string, SharedResult>;
+  /** The newest progress snapshot queued, as JSON, so an unchanged one is not sent again. */
+  last_snapshot?: string;
+  /** Events the server refused for good (§5.7). Never sent anywhere. */
+  sync_errors?: SyncErrorRecord[];
   /** The last `seq` given to an event of this profile. */
   last_seq?: number;
 }

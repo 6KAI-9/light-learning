@@ -1,13 +1,14 @@
 // The student's home: who is signed in, applications sent (PTH-6), and the next thing to do.
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { nextInterviewStep } from '../../core';
 import { useRouter } from '../router';
-import { useApp } from '../state/AppContext';
+import { useApp, type SyncOutcome } from '../state/AppContext';
 import { appliedCount } from '../state/profile-state';
 import { Frame, Picture, SpeakerButton, useSpeakOnShow } from './common';
 
 export function HomeScreen() {
-  const { session, pack, now, t, lock } = useApp();
+  const { session, pack, now, t, syncNow, syncAndLock } = useApp();
+  const [syncState, setSyncState] = useState<'idle' | 'busy' | SyncOutcome['status']>('idle');
   const router = useRouter();
   const input = session?.state.input;
   const finished = useMemo(
@@ -59,10 +60,26 @@ export function HomeScreen() {
       <button
         type="button"
         className="ll-action ll-action--quiet"
+        data-testid="sync-now"
+        disabled={syncState === 'busy'}
+        onClick={() => {
+          setSyncState('busy');
+          void syncNow().then((outcome) => setSyncState(outcome.status), () => setSyncState('failed'));
+        }}
+      >
+        {t('ui.sync_now')}
+      </button>
+      {syncState !== 'idle' && syncState !== 'busy' && (
+        <p className="ll-note" role="status" data-testid="sync-status" data-state={syncState}>
+          {t(`ui.sync_${syncState}`)}
+        </p>
+      )}
+      <button
+        type="button"
+        className="ll-action ll-action--quiet"
         data-testid="switch-student"
         onClick={() => {
-          lock();
-          router.replace('/');
+          void syncAndLock().then(() => router.replace('/'));
         }}
       >
         {t('ui.switch_student')}
