@@ -19,3 +19,6 @@ Telugu itself (not built yet); real review status of Hindi; picker speech on a r
 Rules at risk: none (no weakened assertion; expected strings come from the fixture rule and the stub's `[qaa] <key>` format).
 
 Verdict: **fix needed (app): prefetch bundled languages after the first language choice.** Green tests: pass.
+
+## Update: app fault fixed
+App fixed the first-session prefetch in `1102a82` (`chooseLanguage` and `chooseDistrict` now start `prefetchBundledLanguages` without awaiting it). `language-offline.spec.ts` now passes unchanged and is committed. Verdict for row 26: **pass**.
