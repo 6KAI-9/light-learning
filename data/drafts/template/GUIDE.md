@@ -34,8 +34,8 @@ One Google Sheet, one tab per CSV in this folder. Import each CSV as a tab with 
 | `condition_type` | `choice,multi_choice,flag,number,age,document` | `conditions.condition_type` |
 | `operator` | `eq,neq,in,not_in,contains_any,contains_none,is_true,is_false,gte,gt,lte,lt,between,age_gte,age_gt,age_lte,age_lt,age_between,has_document` | `conditions.operator` (must belong to the type, below) |
 | `fix_type` | `document,action,wait,exam,cannot_change` | `conditions.fix_type` |
-| `reveals_sensitive` | `none,caste,income,disability,religion_minority` | `documents.reveals_sensitive` |
-| `sensitive_class` | `none,caste,income,disability,religion_minority,documents_held` | `questions.sensitive_class` |
+| `reveals_sensitive` | `none,caste,income,disability,religion_minority,family_circumstance` | `documents.reveals_sensitive` |
+| `sensitive_class` | `none,caste,income,disability,religion_minority,family_circumstance,documents_held` | `questions.sensitive_class` |
 | `timing_kind` | `announced_window,rolling,listed_open,last_cycle` | `timing.timing_kind` |
 | `step_phase` | `prepare,apply,after_apply` | `pathway_steps.step_phase` |
 | `value_type` | `enum,multi_enum,boolean,number_range,month,document` | `questions.value_type` |
