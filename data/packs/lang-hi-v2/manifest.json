@@ -7,7 +7,7 @@
   "name_item": "ui.language_name",
   "speech_lang": "hi-IN",
   "bundled": true,
-  "review_status": "machine_translated",
+  "review_status": "reviewed",
   "data_packs": [
     "guntur-v2"
   ],
@@ -15,22 +15,22 @@
     "total": 297,
     "with_text": 297,
     "with_voice_route": 297,
-    "reviewed": 0
+    "reviewed": 297
   },
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": false,
-  "content_hash": "74bc1a2bebf9fe9cf355bf90e9ceb414d4ec6d768ad2cd598cf77003d87a15c8",
+  "content_hash": "6b3061b2084ef0db52d7bd7e397b9e76b56bd2605516a5161bed2ad00c5e12f2",
   "files": [
     {
       "path": "district-guntur.json",
-      "bytes": 79787,
-      "sha256": "37116f308be20224b8872a07f782a78c2b03aba83798887c74e398ad549d28b0"
+      "bytes": 79599,
+      "sha256": "85988f5385d87ee3fba51a31edd4b2628a044b3401b07abd2a6453996df76355"
     },
     {
       "path": "ui.json",
-      "bytes": 134223,
-      "sha256": "c49d0371163a748c6eb69d38baef742562e06aff74a91e853d13b96a4bafca87"
+      "bytes": 133817,
+      "sha256": "e7c26fdd3745a59cb2b4665b65a913e60b4841b598899b202536c9bae30e1115"
     }
   ]
 }

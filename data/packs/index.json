@@ -33,11 +33,11 @@
       "speech_lang": "hi-IN",
       "name_spoken": "हिन्दी",
       "bundled": true,
-      "review_status": "machine_translated",
+      "review_status": "reviewed",
       "data_packs": [
         "guntur-v2"
       ],
-      "content_hash": "74bc1a2bebf9fe9cf355bf90e9ceb414d4ec6d768ad2cd598cf77003d87a15c8",
+      "content_hash": "6b3061b2084ef0db52d7bd7e397b9e76b56bd2605516a5161bed2ad00c5e12f2",
       "fixture": false
     }
   ]
