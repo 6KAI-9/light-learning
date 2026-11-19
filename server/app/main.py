@@ -16,8 +16,10 @@ from server.app.demo import prepare_database
 from server.app.errors import install_error_handlers
 from server.app.limits import BodySizeLimit, RateLimiter
 from server.app.packs import load_pack
+from server.app.routes_auth import router as auth_router
 from server.app.routes_health import router as health_router
 from server.app.routes_sync import router as sync_router
+from server.app.routes_teacher import router as teacher_router
 
 DESCRIPTION = (
     "Sync, teacher view and online extras for Light Learning. "
@@ -56,6 +58,8 @@ def create_app(settings: Settings | None = None, clock: Clock | None = None) -> 
     install_error_handlers(app)
     app.include_router(health_router)
     app.include_router(sync_router)
+    app.include_router(auth_router)
+    app.include_router(teacher_router)
     return app
 
 
