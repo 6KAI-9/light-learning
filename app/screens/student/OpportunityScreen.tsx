@@ -5,7 +5,7 @@ import type { Gap, GapFixType, OpportunityResult, PrepareItem } from '../../core
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
 import { whereLine, type OpportunityRecord } from '../state/content';
-import { documentHeld, hasApplied, markPathwayOpened, setApplied, setDocumentHeld } from '../state/profile-state';
+import { documentHeld, hasApplied, heardAnswer, markPathwayOpened, setApplied, setDocumentHeld, setHeard } from '../state/profile-state';
 import { formatDate, formatParams, Frame, SpeakerButton, StatusChip, useOnline, useSpeakOnShow } from './common';
 import { lastCycleLine, timingLine } from './MatchesScreen';
 
@@ -137,6 +137,30 @@ function HandOff({ record }: { record: OpportunityRecord }) {
   );
 }
 
+function HeardPrompt({ opportunityId }: { opportunityId: string }) {
+  const { t, update } = useApp();
+  useSpeakOnShow('ui.heard_of_this');
+  const answer = (heard: boolean) => void update((state, now) => setHeard(state, opportunityId, heard, now));
+  return (
+    <section className="ll-section" data-testid="heard-prompt">
+      <div className="ll-ask">
+        <h2>{t('ui.heard_of_this')}</h2>
+        <SpeakerButton itemKey="ui.heard_of_this" testId="play-heard-prompt" />
+      </div>
+      <div className="ll-list">
+        <button type="button" className="ll-action" data-testid="heard-yes" onClick={() => answer(true)}>
+          <span aria-hidden="true">✓ </span>
+          {t('ui.heard_yes')}
+        </button>
+        <button type="button" className="ll-action ll-action--quiet" data-testid="heard-no" onClick={() => answer(false)}>
+          <span aria-hidden="true">✗ </span>
+          {t('ui.heard_no')}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function OpportunityScreen({ opportunityId }: { opportunityId: string }) {
   const { evaluation, pack, session, t, update } = useApp();
   const router = useRouter();
@@ -168,6 +192,7 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
       <h1 className="ll-title" data-testid="opportunity-name">{t(record.name_key)}</h1>
       <StatusChip status={result.status} testId="opportunity-status" />
       <SpokenRow itemKey={record.explanation_key} testId="explanation" />
+      {heardAnswer(session.state, opportunityId) === null && <HeardPrompt opportunityId={opportunityId} />}
       <button type="button" className="ll-action ll-action--quiet" data-testid="why" onClick={() => router.go(`/opportunity/${opportunityId}/why`)}>
         {t('ui.why')}
       </button>

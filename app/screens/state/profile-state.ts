@@ -11,6 +11,8 @@ export interface ProfileState {
   outbox?: SyncEvent[];
   /** The latest consent choice and who made it. `granted_by` never leaves the phone (CONTRACTS §5.4). */
   consent?: ConsentRecord;
+  /** "Have you heard of this before?" per opportunity (PTH-3). Stays on the phone, never synced (CONTRACTS §5.4). */
+  heard?: Record<string, boolean>;
   /** The last `seq` given to an event of this profile. */
   last_seq?: number;
 }
@@ -96,4 +98,17 @@ export function markPathwayOpened(state: ProfileState, now: string): ProfileStat
 
 export function markFamilySummaryPlayed(state: ProfileState, now: string): ProfileState {
   return { ...state, facts: { ...state.facts, family_summary_played: true, last_active_at: now } };
+}
+
+/** The student's answer to "have you heard of this before?", or null when not asked yet (PTH-3). */
+export const heardAnswer = (state: ProfileState, opportunityId: string): boolean | null => state.heard?.[opportunityId] ?? null;
+
+export function setHeard(state: ProfileState, opportunityId: string, heard: boolean, now: string): ProfileState {
+  return { ...state, heard: { ...state.heard, [opportunityId]: heard }, facts: { ...state.facts, last_active_at: now } };
+}
+
+/** Of the matches the student answered for, how many were new to them. */
+export function heardTally(state: ProfileState, opportunityIds: string[]): { answered: number; new_to_you: number } {
+  const answers = opportunityIds.map((id) => heardAnswer(state, id)).filter((answer): answer is boolean => answer !== null);
+  return { answered: answers.length, new_to_you: answers.filter((heard) => !heard).length };
 }

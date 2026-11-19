@@ -72,3 +72,7 @@ summary.closing,summary_sentence,Please help {name} with this step.,name:name,Pl
 consent.none.notice,consent,Nothing about matches is shared with the teacher.,,
 consent.basic.notice,consent,The teacher sees matches and gaps that do not show private details.,,
 consent.full.notice,consent,The teacher also sees matches that may show category or income.,,
+ui.heard_of_this,ui,Have you heard of this before?,,
+ui.heard_yes,ui,Yes,,
+ui.heard_no,ui,No,,
+ui.heard_tally,ui,{count} of the matches you answered about were new to you.,count:number,Some of these matches were new to you. The number is on the screen.

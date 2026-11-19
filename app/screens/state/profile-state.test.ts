@@ -8,7 +8,10 @@ import {
   markPathwayOpened,
   recordAnswer,
   setApplied,
+  heardAnswer,
+  heardTally,
   setDocumentHeld,
+  setHeard,
 } from './profile-state';
 
 const NOW = '2026-11-23T11:00:00+05:30';
@@ -89,4 +92,24 @@ describe('"I applied" (PTH-6)', () => {
 
 test('opening a pathway is recorded for the journey stage', () => {
   expect(markPathwayOpened(createProfileState('d'), NOW).facts.pathway_opened).toBe(true);
+});
+
+describe('"have you heard of this before?" (PTH-3)', () => {
+  test('[row 29] is recorded per opportunity and starts unanswered', () => {
+    const base = createProfileState('d');
+    expect(heardAnswer(base, 'opp_a')).toBeNull();
+    const state = setHeard(setHeard(base, 'opp_a', true, NOW), 'opp_b', false, NOW);
+    expect(heardAnswer(state, 'opp_a')).toBe(true);
+    expect(heardAnswer(state, 'opp_b')).toBe(false);
+    expect(heardAnswer(state, 'opp_c')).toBeNull();
+  });
+  test('[row 29] counts how many answered matches were new to the student', () => {
+    const state = setHeard(setHeard(setHeard(createProfileState('d'), 'a', true, NOW), 'b', false, NOW), 'c', false, NOW);
+    expect(heardTally(state, ['a', 'b', 'c', 'd'])).toEqual({ answered: 3, new_to_you: 2 });
+    expect(heardTally(state, ['d'])).toEqual({ answered: 0, new_to_you: 0 });
+  });
+  test('[row 29] an answer changes nothing the server would be sent', () => {
+    const state = setHeard(createProfileState('d'), 'a', false, NOW);
+    expect(state.outbox).toBeUndefined();
+  });
 });

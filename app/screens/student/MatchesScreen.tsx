@@ -4,6 +4,7 @@ import type { OpportunityResult, Timing } from '../../core';
 import type { SlotValues } from '../../providers/language';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
+import { heardTally } from '../state/profile-state';
 import { formatDate, formatMonth, Frame, SpeakerButton, StatusChip, useSpeakOnShow } from './common';
 
 export function timingLine(timing: Timing, locale: string): { key: string; values?: SlotValues } {
@@ -50,13 +51,14 @@ function MatchCard({ result, nameKey }: { result: OpportunityResult; nameKey: st
 }
 
 export function MatchesScreen() {
-  const { evaluation, pack, t } = useApp();
+  const { evaluation, pack, session, t } = useApp();
   const router = useRouter();
   const [showAll, setShowAll] = useState(false);
   const count = evaluation?.shown.length ?? 0;
   useSpeakOnShow('ui.matches_so_far', { count });
 
   if (!evaluation || !pack) return <Frame showBack>{null}</Frame>;
+  const tally = session ? heardTally(session.state, evaluation.shown) : null;
   const resultFor = (id: string) => evaluation.results.find((result) => result.opportunity_id === id);
   const nameKey = (id: string) => pack.opportunities.find((o) => o.opportunity_id === id)?.name_key ?? `opp.${id}.name`;
 
@@ -74,6 +76,11 @@ export function MatchesScreen() {
         </h1>
         <SpeakerButton itemKey="ui.matches_so_far" values={{ count }} testId="replay-prompt" large />
       </div>
+      {tally && tally.answered > 0 && (
+        <p className="ll-note" data-testid="heard-tally" data-new={tally.new_to_you} data-answered={tally.answered}>
+          {t('ui.heard_tally', { count: tally.new_to_you })}
+        </p>
+      )}
       <div className="ll-list" data-testid="matches">
         {cards(evaluation.shown)}
       </div>
