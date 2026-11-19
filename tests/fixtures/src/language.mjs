@@ -163,7 +163,7 @@ function routesFor(key, hasAudio) {
   return ['device'];
 }
 
-export const audioPath = (key) => `audio/${sha256(key).slice(0, 16)}.wav`;
+export const audioPath = (key, extension = 'wav') => `audio/${sha256(key).slice(0, 16)}.${extension}`;
 
 /** A 0.1 second silent WAV. It is a real, decodable clip with no content in it. */
 export function silentClip() {
@@ -184,6 +184,17 @@ export function silentClip() {
   return Buffer.concat([header, Buffer.alloc(samples * 2)]);
 }
 
+/**
+ * A 0.52 second silent MP3: 20 MPEG-1 Layer III frames (44.1 kHz, 128 kbit/s, mono) whose side info
+ * and audio data are all zero. It is a real, decodable file with no content, never a voice.
+ */
+export function silentMp3() {
+  const frameBytes = 417; // floor(144 * 128000 / 44100)
+  const frame = Buffer.alloc(frameBytes);
+  frame.set([0xff, 0xfb, 0x90, 0xc0], 0);
+  return Buffer.concat(Array.from({ length: 20 }, () => frame));
+}
+
 function slotsOf(text) {
   return [...text.matchAll(/\{([a-z_]+)\}/g)].map((match) => ({
     name: match[1],
@@ -191,7 +202,7 @@ function slotsOf(text) {
   }));
 }
 
-function buildItem(key, en, noNumberEn, render, withAudio) {
+function buildItem(key, en, noNumberEn, render, withAudio, extension) {
   const slots = slotsOf(en);
   const hasAudio = withAudio && [PRERENDERED_ONLY, BOTH_ROUTES, SLOTTED_CLIP].includes(key);
   const routes = routesFor(key, hasAudio);
@@ -204,7 +215,7 @@ function buildItem(key, en, noNumberEn, render, withAudio) {
     speech: {
       spoken_text: spoken,
       no_number_text: slots.length ? render(noNumberEn ?? 'The details are on the screen.') : null,
-      audio: hasAudio ? audioPath(key) : null,
+      audio: hasAudio ? audioPath(key, extension) : null,
       routes,
     },
     review: { status: 'machine_translated', reviewer_initials: null, reviewed_on: null, source_hash: sha256(en) },
@@ -232,6 +243,8 @@ const LANGUAGES = {
     bundled: true,
     render: (text) => `FIXTURE हिन्दी पाठ: ${text}`,
     audio: true,
+    // The Hindi pack's clips are MP3, the format ADR-0030 ships; the English pack's stay WAV.
+    audioExtension: 'mp3',
   },
   qaa: { native_name: 'qaa stub', speech_lang: 'qaa', bundled: false, stub: true, audio: false },
 };
@@ -243,7 +256,7 @@ export function buildLanguagePack(code, packs) {
   const language = LANGUAGES[code];
   const { ui, district, noNumber } = englishItems(packs);
   const make = (key, en) =>
-    language.stub ? stubItem(key) : buildItem(key, en, noNumber.get(key), language.render, language.audio);
+    language.stub ? stubItem(key) : buildItem(key, en, noNumber.get(key), language.render, language.audio, language.audioExtension ?? 'wav');
   const uiItems = [...ui.entries()].map(([key, en]) => make(key, en));
   const files = { 'ui.json': { items: uiItems } };
   const all = [...uiItems];
@@ -253,7 +266,7 @@ export function buildLanguagePack(code, packs) {
     all.push(...items);
   }
   const audio = {};
-  for (const item of all) if (item.speech.audio) audio[item.speech.audio] = silentClip();
+  for (const item of all) if (item.speech.audio) audio[item.speech.audio] = item.speech.audio.endsWith('.mp3') ? silentMp3() : silentClip();
   const manifest = {
     schema_version: 1,
     pack_id: `lang-${code}-v1`,

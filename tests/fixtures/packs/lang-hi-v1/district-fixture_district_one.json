@@ -664,7 +664,7 @@
       "speech": {
         "spoken_text": "FIXTURE हिन्दी पाठ: You can apply when you turn old enough, in {months} months.",
         "no_number_text": "FIXTURE हिन्दी पाठ: You can apply when you turn old enough.",
-        "audio": "audio/2729bf3a284430f5.wav",
+        "audio": "audio/2729bf3a284430f5.mp3",
         "routes": [
           "device",
           "prerendered"

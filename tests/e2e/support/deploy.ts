@@ -17,6 +17,7 @@ const TYPES: Record<string, string> = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
 };
 const MANIFEST = /JSON\.parse\("((?:\\.|[^"\\])*)"\)/;
 const sha = (data: string | Buffer, length: number) => createHash('sha256').update(data).digest('hex').slice(0, length);

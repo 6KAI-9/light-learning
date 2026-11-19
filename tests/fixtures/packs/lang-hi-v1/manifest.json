@@ -21,27 +21,27 @@
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "d74305cef3a114874ec76b436a5f71998519434543e5e980784623017369c7f4",
+  "content_hash": "54f5c09d84f10079672723fdc138a0e596e1b47304cd3a6fd2d59bfc765d57d1",
   "files": [
     {
-      "path": "audio/2729bf3a284430f5.wav",
-      "bytes": 1644,
-      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+      "path": "audio/2729bf3a284430f5.mp3",
+      "bytes": 8340,
+      "sha256": "f8c0dd251ff45a54cbaa86cf581c335a74541decd04abe4e00defc85df0c99b7"
     },
     {
-      "path": "audio/5dd3610af5311ce8.wav",
-      "bytes": 1644,
-      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+      "path": "audio/5dd3610af5311ce8.mp3",
+      "bytes": 8340,
+      "sha256": "f8c0dd251ff45a54cbaa86cf581c335a74541decd04abe4e00defc85df0c99b7"
     },
     {
-      "path": "audio/e95e32920c279aac.wav",
-      "bytes": 1644,
-      "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
+      "path": "audio/e95e32920c279aac.mp3",
+      "bytes": 8340,
+      "sha256": "f8c0dd251ff45a54cbaa86cf581c335a74541decd04abe4e00defc85df0c99b7"
     },
     {
       "path": "district-fixture_district_one.json",
       "bytes": 91171,
-      "sha256": "ab9555cbc1b193c4c6603b492b4c3e0d3dfed5d13d03d0a34fcaa869e1956999"
+      "sha256": "ac18d2025d653cf2d6212e9afd3406b86c34c6f6d5af2ca2b0a48e650c7576d5"
     },
     {
       "path": "district-fixture_district_two.json",
@@ -51,7 +51,7 @@
     {
       "path": "ui.json",
       "bytes": 96320,
-      "sha256": "075f4bc897c5651f71a429f88c53a2b2ff6508cc8b27ad0f8a56db8f0150b07f"
+      "sha256": "22eda32a00b2067d3b6ddb6546a9b134975cc5e9ee079e5ff180d463ba092290"
     }
   ]
 }

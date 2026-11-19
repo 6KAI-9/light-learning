@@ -50,7 +50,7 @@
       "speech": {
         "spoken_text": "FIXTURE हिन्दी पाठ: Ready offline",
         "no_number_text": null,
-        "audio": "audio/5dd3610af5311ce8.wav",
+        "audio": "audio/5dd3610af5311ce8.mp3",
         "routes": [
           "device",
           "prerendered"
@@ -1653,7 +1653,7 @@
       "speech": {
         "spoken_text": "FIXTURE हिन्दी पाठ: What are you studying now?",
         "no_number_text": null,
-        "audio": "audio/e95e32920c279aac.wav",
+        "audio": "audio/e95e32920c279aac.mp3",
         "routes": [
           "prerendered"
         ]
