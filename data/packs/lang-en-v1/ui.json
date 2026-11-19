@@ -316,6 +316,27 @@
       "placeholder": false
     },
     {
+      "key": "common.none_of_these",
+      "category": "ui",
+      "text": "None of these",
+      "slots": [],
+      "speech": {
+        "spoken_text": "None of these",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewer_initials": "KC",
+        "reviewed_on": "2026-11-19",
+        "source_hash": "161f67caacbea0e80387a8a2af8b750ebcfe8ca5b61abe07f1732f9bf5d0ac94"
+      },
+      "placeholder": false
+    },
+    {
       "key": "common.prefer_not_to_say",
       "category": "ui",
       "text": "I prefer not to say",
