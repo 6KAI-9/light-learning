@@ -29,3 +29,6 @@ A real phone's microphone and the voices (human checks in the plan), a parent un
 Rules at risk: none found. The Basic and Full tests read the phone's outgoing request at the network edge only.
 
 Verdict: rows 12 and 13 **pass**; row 38 **not yet built**.
+
+## Update: row 38 built (app-3, `ee7099f`); spec committed
+`name-clip.spec.ts` passes 4 of 4 against the real build. Fault injection (scratch copy): recorder cap tripled (all 4 fail), clip not played first in the summary (summary test fails), audio stored in plain next to the sealed record (encryption test fails), delete that only hides the clip on screen (failed at first: my delete test did not reload, so I added a lock, unlock and re-open check, which then catches it). Verdict for row 38: **pass**.
