@@ -220,20 +220,19 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Default accepted by the lead:** `/health` returns `pack_id` and `pack_hash` as null when no valid pack is at `PACK_DIR`.
 - **Open blockers:** none. Dependencies are in at `e416d32`; `pixeltable-pgserver` stays dev-only (ADR-0021).
 
-## reviewer — P0 test work committed, P1 acceptance tests next (Wed 18 Nov)
+## reviewer — P3 specs done, one app fault open (Thu 19 Nov, evening)
 
-- **Phase:** P0 and P1.
-- [x] Fixture packs, sheet variants and hand-worked case tables in `tests/fixtures/` (CONTRACTS §7, ADR-0020, ADR-0022): `9710018`. Regenerate with `node tests/fixtures/src/generate.mjs`.
-- [x] E2E harness and row 1 P0 spec, offline proven both ways with controls: `0c35c59`.
-- [x] Acceptance tests for rows 4, 6, 7 (also 9, 31, 37) in `tests/acceptance/`, all passing against the engine: `73f7132`.
-- [x] Review notes `docs/reviews/p0-offline-shell.md` and `docs/reviews/p1-engine-acceptance.md`: `2dfbc39`.
-- [x] P2 specs for rows 1 (journey offline both ways, resume), 2, 3, 5, 8, 10, 11, 25: `bee5ea3`. 30 of 30 end-to-end tests pass on the production build, including the row 1 P0 spec. The same commit fixes the harness, which waited for `shell-status` to be visible although the app now hides it.
-- [ ] Review note for P2: `docs/reviews/p2-student-flow.md`, not written.
-- **Last green task:** "test: add P2 student journey end-to-end tests" (`Verify: vitest tests/acceptance/fixture-pack.test.ts`; `Verify: playwright tests/e2e/offline-reload.spec.ts tests/e2e/profiles.spec.ts tests/e2e/interview.spec.ts tests/e2e/matches.spec.ts tests/e2e/offline-journey.spec.ts`).
-- **Not proven yet:** the P2 specs ran only against finished screens, so they were never seen failing. They have had no fault-injection check like the one in `docs/reviews/p1-engine-acceptance.md`. They run in English only, on fixture packs.
-- **To raise with app (not yet sent, no test covers them):** (1) the hand-off shows `where_text_en` in English in every language, and CONTRACTS §4.4 has no key for it, which may be an LNG-1 gap for the lead; (2) on a `multi_enum` question `next` is disabled with nothing picked, so a student with none of the options can only answer "I don't know"; (3) a Near gap on a not-open opportunity renders twice with the same test IDs.
-- **Next action, in order:** (1) break a scratch copy of `app/screens` to confirm the P2 specs can fail, as in the P1 note; (2) write `docs/reviews/p2-student-flow.md` and commit it with `--verify "docs docs/reviews/p2-student-flow.md"`; (3) send app the three points above; (4) add a Hindi run of the interview and "Why?" screens; (5) start P3 specs: rows 19, 26, 32. When app adds a string, copy it from `app/screens/i18n/strings-needed.csv` into `tests/fixtures/src/language.mjs` and run `node tests/fixtures/src/generate.mjs`.
-- **Open blockers:** none of mine. Raised with the lead: ADR-0022's `picture_id` check would fail `tests/fixtures/sheets/base`, whose picture IDs are fake.
+- **Phase:** P3 (rows 19, 26, SHOULD 32) plus P2 review.
+- [x] Fixture packs, harness, P1 acceptance (rows 4, 6, 7), P2 specs (rows 1, 2, 3, 5, 8, 10, 11, 25): earlier commits, see git log.
+- [x] Row 19 spec `tests/e2e/voice-chain.spec.ts` (4 tests) and the 5 Hindi spec faults fixed (all were spec faults, none weakened): `50dba57`. Note `docs/reviews/p3-row19-and-hindi-specs.md`.
+- [x] Row 26 specs `tests/e2e/language-packs.spec.ts` (4 tests): `0b88441`. Note `docs/reviews/p3-row26-language-packs.md`.
+- [x] P2 review note with fault injection; it found 3 of 5 injected faults uncaught, so added `tests/e2e/status-and-ready.spec.ts` and committed `accessibility.spec.ts`: `b3e3447`. Note `docs/reviews/p2-student-flow.md`.
+- [x] E2E for /class, /ask, /demo, /preflight (10 tests, tagged by PRD ID, not rows): `dd54cb0`. Note `docs/reviews/p3-new-screens-e2e.md`.
+- **RED, uncommitted:** `tests/e2e/language-offline.spec.ts` (row 26, LNG-3). App fault: Hindi is prefetched only on the second launch, so offline language switching fails in the first session. Sent to app. **Row 26 cannot be green until app fixes it; then I commit this file.**
+- **Last green task:** "test: e2e for class code, Ask, demo mode and preflight screens".
+- **Next action:** when app fixes the prefetch, run `language-offline.spec.ts` and commit it. Row 32 spec (SHOULD) not started. P4 (12, 13, 38) next.
+- **Not proven by any e2e yet:** rows 12, 13, 29, 38 (consent, family voice summary), sync and teacher (P5), real packs.
+- **Open blockers:** none of mine.
 
 ## research — 10 opportunities, Swanath held (`2a1e4e6`)
 
