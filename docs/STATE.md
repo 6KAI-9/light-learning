@@ -2,7 +2,7 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and the lead merges to `main` through `scripts/merge-green.sh` (ADR-0017, ADR-0018).
 
-**Now:** Thu 19 Nov 2026, ~15:30 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P1 at hard stop (partial), P2 running to 18:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
+**Now:** Thu 19 Nov 2026, 19:05 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P2 past its 18:00 hard stop (gate and merge pending, off-slot, Kaustav approved), P3 to Fri 10:00 · **Last merge to `main`:** `fdc1d2f` · **Branch:** `integration`
 
 ---
 
@@ -104,6 +104,13 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 4. Humans: Isha hand-works personas for the 9 opportunities (P1 fix-forward); Kaustav commits `data/sheets/` himself (no agent owner), checks the `CHECK_FIRST.md` judgment items and 15 spacing-insensitive quotes, and decides on the gate hole and ECET. `strings.csv` is not in the sheets, so no real language pack is built yet.
 5. Next: the P2 hard stop at 18:00; the 18:00 merge slot needs `make gate-p2` green in a clean checkout.
 6. **~15:25 update:** personas, `strings.csv` and the gate fix landed (ADR-0028 addendum). `make pack` and `make gate-p1` pass on the real pack. Kaustav commits `data/sheets/` (personas, strings). Open: `lang-hi-v1` has no Hindi text (translator ruling needed); English items are labelled `machine_translated`; Ravi's PRD story has no ITI or NAPS opportunity to apply to; NMMSS has no stage condition, so adults get `need_info`.
+
+**Thu 19 Nov, 19:05 IST**
+1. Phase: the usage limit stopped every session from about 16:30 to 19:00, so the 18:00 merge slot was missed. Kaustav approved an off-slot P2 gate and merge once his data and state commit has green CI.
+2. Green on `integration` (CI success at `0682224`): server sync, sign-in, class view, demo reset, OpenAPI check, Ask and kill switch (`1748bb1` to `a5d8746`); app family screen, demo mode, row 29, teacher route, preflight, Sync now, rows 28, 34, 35, class-code message, Ask and mic (`b41a113` to `583397b`); Hindi drafts, machine-translated (`1c1fe0e`, `0682224`); gate crash fix (`a09a0f5`).
+3. Red or open: 5 uncommitted reviewer Hindi specs (spec faults per app's section); no Hindi reviewer named; live Ask call, `VITE_API_URL`, `ALLOWED_ORIGINS`, `LLM_API_KEY` wait on Kaustav's hosting accounts; nothing writes `release.json`; device check not run; ECET held; Ravi's story has no ITI opportunity.
+4. All teammates are shut down. Respawn from this file: app (SHOULD rows: recorded-name clip, alumni slot, mic fallback), reviewer (P2 note, fixing the Hindi specs, e2e for /teacher, /ask, /preflight, Sync now).
+5. Next: P2 gate in a clean checkout and the merge, then the P3 work (rows 19, 20, 26; hard stop Fri 10:00).
 
 ---
 
