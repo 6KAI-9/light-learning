@@ -24,14 +24,16 @@ async function factsOf(packs: PackStore, packId: string, fixture: boolean | unde
   };
 }
 
-/** Everything demo mode needs, or the reasons it must refuse. Changes nothing on the phone. */
+/** Everything demo mode needs, or the reasons it must refuse. Changes nothing on the phone.
+ * Uses exactly the data pack named in release.json, never a district lookup (DEM-1, ADR-0031). */
 export async function checkDemo(packs: PackStore, index: PackIndex, district: string) {
-  const entry = index.data_packs.find((candidate) => candidate.district === district);
-  if (!entry) return { problems: [] as DemoProblem[], reason: 'not_on_phone' as const };
   try {
+    const release = await packs.readRelease();
+    if (!release) return { problems: [{ kind: 'not_the_release', pack_id: 'none' }] as DemoProblem[] };
+    const entry = index.data_packs.find((candidate) => candidate.pack_id === release.data_pack.pack_id && candidate.district === district);
+    if (!entry) return { problems: [] as DemoProblem[], reason: 'not_on_phone' as const };
     const languages = index.language_packs.filter((pack) => pack.bundled && pack.data_packs.includes(entry.pack_id));
-    const [release, dataPack, languagePacks] = await Promise.all([
-      packs.readRelease(),
+    const [dataPack, languagePacks] = await Promise.all([
       factsOf(packs, entry.pack_id, entry.fixture),
       Promise.all(languages.map((pack) => factsOf(packs, pack.pack_id, pack.fixture))),
     ]);
