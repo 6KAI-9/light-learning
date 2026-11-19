@@ -232,6 +232,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] E2E for /class, /ask, /demo, /preflight (10 tests, tagged by PRD ID, not rows): `dd54cb0`. Note `docs/reviews/p3-new-screens-e2e.md`.
 - **RED, uncommitted:** `tests/e2e/language-offline.spec.ts` (row 26, LNG-3). App fault: Hindi is prefetched only on the second launch, so offline language switching fails in the first session. Sent to app. **Row 26 cannot be green until app fixes it; then I commit this file.**
 - **Last green task:** "test: e2e for class code, Ask, demo mode and preflight screens".
+- [x] P4 specs for rows 12 and 13 (already passing; fault-injected): `e495107`. Note `docs/reviews/p4-family-and-consent.md`.
+- **RED, uncommitted (waits for app):** `tests/e2e/name-clip.spec.ts`, row 38 (PRO-3), 4 tests. Nothing built yet. Proposed hooks: `record-name`, `name-clip` (data-state, data-ms), `play-name-clip`, `delete-name-clip` on the family screen.
 - **Next action:** when app fixes the prefetch, run `language-offline.spec.ts` and commit it. Row 32 spec (SHOULD) not started. P4 (12, 13, 38) next.
 - **Not proven by any e2e yet:** rows 12, 13, 29, 38 (consent, family voice summary), sync and teacher (P5), real packs.
 - **Open blockers:** none of mine.
