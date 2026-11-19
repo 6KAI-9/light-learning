@@ -139,7 +139,14 @@ STAGES = ("class_9_10", "class_11_12", "iti_polytechnic", "degree")
 YES_NO = {"yes", "no"}
 WHERE_TYPES = {"office", "portal", "both"}
 FIX_TYPES = {"document", "action", "wait", "exam", "cannot_change"}
-REVEALS_SENSITIVE = {"none", "caste", "income", "disability", "religion_minority"}
+REVEALS_SENSITIVE = {
+    "none",
+    "caste",
+    "income",
+    "disability",
+    "religion_minority",
+    "family_circumstance",
+}
 SENSITIVE_CLASSES = REVEALS_SENSITIVE | {"documents_held"}
 FLAGGING_CLASSES = REVEALS_SENSITIVE - {"none"}
 TIMING_KINDS = {"announced_window", "rolling", "listed_open", "last_cycle"}
