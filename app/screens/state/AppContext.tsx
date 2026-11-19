@@ -4,6 +4,8 @@ import {
   createProfileVault,
   evaluateOpportunities,
   fixedClock,
+  openNameClip,
+  sealNameClip,
   sealProfileState,
   unlockProfileVault,
   type Clock,
@@ -16,6 +18,7 @@ import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
 import type { AskTransport } from '../../providers/ask';
+import type { ClipRecorder } from '../../providers/recorder';
 import type { SpeechIn } from '../../providers/speech';
 import type { TeacherApi } from '../../providers/teacher';
 import { MAX_EVENTS_PER_REQUEST, SyncError, type SyncTransport } from '../../providers/sync';
@@ -23,6 +26,7 @@ import type { VoiceOut } from '../../providers/voice';
 import { endDemo, startDemo, type DemoStart } from '../../demo/demo-session';
 import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
 import { consentLevel } from './consent';
+import { packNameClip, unpackNameClip, type NameClip } from './name-clip';
 import { createProfileState, type ProfileState } from './profile-state';
 import { applySyncResults, prepareOutbox, sendableEvents } from './sync';
 
@@ -36,6 +40,7 @@ export interface Services {
   sync: SyncTransport;
   ask: AskTransport;
   speech: SpeechIn;
+  recorder: ClipRecorder;
 }
 
 export type SyncOutcome =
@@ -77,6 +82,10 @@ export interface AppValue {
   /** Tries one sync when online, then locks. */
   syncAndLock(): Promise<void>;
   update(change: (state: ProfileState, now: string) => ProfileState): Promise<void>;
+  /** The student's recorded name, kept as its own encrypted record (PRO-3). Null when there is none. */
+  readNameClip(): Promise<NameClip | null>;
+  saveNameClip(clip: NameClip): Promise<void>;
+  deleteNameClip(): Promise<void>;
   evaluation: EvaluationResult | null;
   now(): string;
   t(key: string, values?: SlotValues): string;
@@ -281,6 +290,27 @@ export function AppProvider({ services, children }: { services: Services; childr
     [clock, storage],
   );
 
+  const readNameClip = useCallback(async (): Promise<NameClip | null> => {
+    const key = vault.current;
+    if (!key) return null;
+    const record = await storage.readNameClip(key.profile_id);
+    const packed = record ? await openNameClip(key, record) : null;
+    return packed ? unpackNameClip(packed) : null;
+  }, [storage]);
+
+  const saveNameClip = useCallback(
+    async (clip: NameClip) => {
+      const key = vault.current;
+      if (key) await storage.saveNameClip(key.profile_id, await sealNameClip(key, packNameClip(clip)));
+    },
+    [storage],
+  );
+
+  const deleteNameClip = useCallback(async () => {
+    const key = vault.current;
+    if (key) await storage.deleteNameClip(key.profile_id);
+  }, [storage]);
+
   const syncing = useRef(false);
   const syncNow = useCallback(async (): Promise<SyncOutcome> => {
     const active = current.current;
@@ -361,6 +391,9 @@ export function AppProvider({ services, children }: { services: Services; childr
     syncNow,
     syncAndLock,
     update,
+    readNameClip,
+    saveNameClip,
+    deleteNameClip,
     evaluation,
     now: () => clock.now(),
     t: (key, values) => bundle?.text(key, values) ?? '',

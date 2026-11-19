@@ -4,17 +4,85 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ConsentLevel } from '../../core';
 import type { LanguageBundle } from '../../providers/language';
+import { NAME_CLIP_MAX_MS, RecordError } from '../../providers/recorder';
 import { playSequence } from '../../providers/voice/sequence';
+import type { NameClip } from '../state/name-clip';
 import { useApp } from '../state/AppContext';
 import { consentLevel, recordConsent, whoMayConsent } from '../state/consent';
 import { buildFamilySummary } from '../state/family-summary';
 import { markFamilySummaryPlayed } from '../state/profile-state';
-import { formatDate, Frame, useVoiceStatus } from './common';
+import { formatDate, Frame, SpeakerButton, useVoiceStatus } from './common';
 
 const LEVELS: ConsentLevel[] = ['none', 'basic', 'full'];
 
+type NameProblem = 'denied' | 'failed' | null;
+
+/** PRO-3: the student's own recorded name, 3 seconds at most. Optional; the voice says the typed name without it. */
+function NameClipSection({ clip, onChange }: { clip: NameClip | null; onChange: (clip: NameClip | null) => void }) {
+  const { services, saveNameClip, deleteNameClip, t } = useApp();
+  const [recording, setRecording] = useState(false);
+  const [problem, setProblem] = useState<NameProblem>(null);
+  const text = (key: string, fallback: string) => t(key) || fallback;
+
+  if (!services.recorder.supported()) return null;
+
+  const record = async () => {
+    setProblem(null);
+    setRecording(true);
+    try {
+      const made = await services.recorder.record(NAME_CLIP_MAX_MS);
+      const next = { ms: made.ms, mime: made.mime, bytes: made.bytes };
+      await saveNameClip(next);
+      onChange(next);
+    } catch (error) {
+      setProblem(error instanceof RecordError && error.kind === 'denied' ? 'denied' : 'failed');
+    } finally {
+      setRecording(false);
+    }
+  };
+
+  return (
+    <section className="ll-section" data-testid="name-clip-section">
+      <h2>{text('ui.record_name', 'My name')}</h2>
+      <p className="ll-ask">
+        <span>{text('ui.record_name_explain', 'Say your name in your own voice, up to three seconds. Your phone will ask to use the microphone. The recording stays on this phone, locked with your PIN. You can skip this.')}</span>
+        <SpeakerButton itemKey="ui.record_name_explain" testId="replay-record-name-explain" />
+      </p>
+      <button type="button" className="ll-action" disabled={recording} data-testid="record-name" data-state={recording ? 'recording' : 'idle'} onClick={() => void record()}>
+        <span aria-hidden="true">{recording ? '● ' : '🎤 '}</span>
+        {recording ? text('ui.recording_name', 'Recording…') : clip ? text('ui.record_name_again', 'Record again') : text('ui.record_name_button', 'Record my name')}
+      </button>
+      {clip && (
+        <div className="ll-standing__row" data-testid="name-clip" data-state="recorded" data-ms={clip.ms}>
+          <button type="button" className="ll-action ll-action--quiet" data-testid="play-name-clip" onClick={() => void services.recorder.play(clip)}>
+            <span aria-hidden="true">▶ </span>
+            {text('ui.play_name', 'Hear my name')}
+          </button>
+          <button
+            type="button"
+            className="ll-action ll-action--quiet"
+            data-testid="delete-name-clip"
+            onClick={() => void deleteNameClip().then(() => onChange(null))}
+          >
+            <span aria-hidden="true">✕ </span>
+            {text('ui.delete_name', 'Delete')}
+          </button>
+        </div>
+      )}
+      {problem && (
+        <p className="ll-alert" role="alert" data-testid="name-clip-problem">
+          <span aria-hidden="true">! </span>
+          {problem === 'denied'
+            ? text('ui.record_name_denied', 'The microphone is not allowed. You can skip this; the voice will say your name.')
+            : text('ui.record_name_failed', 'The recording did not work. You can skip this or try again.')}
+        </p>
+      )}
+    </section>
+  );
+}
+
 export function FamilyScreen() {
-  const { session, evaluation, pack, index, settings, bundle, loadFamilyBundle, services, update, now, t } = useApp();
+  const { session, evaluation, pack, index, settings, bundle, loadFamilyBundle, services, update, now, t, readNameClip } = useApp();
   const voiceStatus = useVoiceStatus();
   const [language, setLanguage] = useState(settings.language);
   const [family, setFamily] = useState<LanguageBundle | null>(bundle);
@@ -22,6 +90,15 @@ export function FamilyScreen() {
   const [playing, setPlaying] = useState(false);
   const [parentConfirmed, setParentConfirmed] = useState(false);
   const [consentProblem, setConsentProblem] = useState(false);
+  const [nameClip, setNameClip] = useState<NameClip | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void readNameClip().then((found) => active && setNameClip(found));
+    return () => {
+      active = false;
+    };
+  }, [readNameClip, session?.profile.profile_id]);
 
   useEffect(() => {
     if (!language) return;
@@ -64,6 +141,8 @@ export function FamilyScreen() {
   const play = async () => {
     if (playing || lines.length === 0) return;
     setPlaying(true);
+    // The student's own recording opens the summary; nothing is spoken before it.
+    if (nameClip) await services.recorder.play(nameClip);
     const finished = await playSequence(services.voice, lines);
     setPlaying(false);
     if (finished) await update((state, instant) => markFamilySummaryPlayed(state, instant));
@@ -108,6 +187,8 @@ export function FamilyScreen() {
           </p>
         )}
       </section>
+
+      <NameClipSection clip={nameClip} onChange={setNameClip} />
 
       <section className="ll-section" data-testid="family-summary" data-language={language ?? ''}>
         <h2>{t('ui.family_summary')}</h2>

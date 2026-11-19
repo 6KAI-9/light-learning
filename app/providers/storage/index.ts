@@ -16,6 +16,10 @@ export interface AppStorage {
   /** Resolves only after the write is committed, so a saved answer survives a kill. */
   saveSealed(profileId: string, sealed: SealedBlock): Promise<void>;
   markUsed(profileId: string, at: string): Promise<void>;
+  /** The student's recorded name: its own sealed record, apart from the main state block (PRO-2, PRO-3). */
+  readNameClip(profileId: string): Promise<SealedBlock | null>;
+  saveNameClip(profileId: string, sealed: SealedBlock): Promise<void>;
+  deleteNameClip(profileId: string): Promise<void>;
   readSettings(): Promise<DeviceSettings>;
   saveSettings(settings: DeviceSettings): Promise<void>;
   /** Removes every profile and its sealed state, and nothing else. The demo reset uses it (CONTRACTS §6.7). */

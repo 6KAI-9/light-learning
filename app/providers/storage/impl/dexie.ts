@@ -16,10 +16,12 @@ class LightLearningDb extends Dexie {
   profiles!: Table<PickerData, string>;
   vaults!: Table<VaultRow, string>;
   settings!: Table<SettingsRow, string>;
+  nameClips!: Table<VaultRow, string>;
 
   constructor() {
     super('light-learning');
     this.version(1).stores({ profiles: 'profile_id', vaults: 'profile_id', settings: 'id' });
+    this.version(2).stores({ nameClips: 'profile_id' });
   }
 }
 
@@ -39,6 +41,13 @@ export function createDexieStorage(): AppStorage {
     markUsed: async (profileId, at) => {
       await db.profiles.update(profileId, { last_used_at: at });
     },
+    readNameClip: async (profileId) => (await db.nameClips.get(profileId))?.sealed ?? null,
+    saveNameClip: async (profileId, sealed) => {
+      await db.nameClips.put({ profile_id: profileId, sealed });
+    },
+    deleteNameClip: async (profileId) => {
+      await db.nameClips.delete(profileId);
+    },
     readSettings: async () => {
       const row = await db.settings.get('device');
       return { language: row?.language ?? null, district: row?.district ?? null, demo: row?.demo ?? false };
@@ -47,9 +56,10 @@ export function createDexieStorage(): AppStorage {
       await db.settings.put({ id: 'device', ...settings });
     },
     clearProfiles: () =>
-      db.transaction('rw', db.profiles, db.vaults, async () => {
+      db.transaction('rw', db.profiles, db.vaults, db.nameClips, async () => {
         await db.profiles.clear();
         await db.vaults.clear();
+        await db.nameClips.clear();
       }),
   };
 }

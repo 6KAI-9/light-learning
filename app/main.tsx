@@ -10,6 +10,7 @@ import { createBrowserSpeechIn } from './providers/speech/impl/browser';
 import { createHttpSync } from './providers/sync/impl/http';
 import { createHttpTeacherApi } from './providers/teacher/impl/http';
 import { createDexieStorage } from './providers/storage/impl/dexie';
+import { createBrowserRecorder } from './providers/recorder/impl/browser';
 import { createBrowserVoice } from './providers/voice/impl/browser';
 import { App } from './screens/App';
 import type { Services } from './screens/state/AppContext';
@@ -25,6 +26,7 @@ const services: Services = {
   sync: createHttpSync(import.meta.env.VITE_API_URL ?? ''),
   ask: createHttpAsk(import.meta.env.VITE_API_URL ?? ''),
   speech: createBrowserSpeechIn(),
+  recorder: createBrowserRecorder(),
 };
 
 // The service worker only exists in the production build (ROADMAP §14.1).
