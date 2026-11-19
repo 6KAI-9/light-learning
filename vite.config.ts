@@ -58,8 +58,12 @@ function offlineShell(): Plugin {
   };
 }
 
+// The release this build is for; /preflight compares it with release.json's app_version (ADR-0029).
+const APP_VERSION: string = JSON.parse(readFileSync('package.json', 'utf8')).version;
+
 export default defineConfig({
   root: 'app',
+  define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
   publicDir: 'public',
   plugins: [react(), offlineShell()],
   build: {
