@@ -62,6 +62,11 @@ export function parseVitest(json, source = 'vitest') {
       const status = a.status === 'passed' ? 'passed' : a.status === 'failed' ? 'failed' : 'skipped';
       out.push({ runner: 'vitest', source, file: file.name, title, status });
     }
+    // A file that failed with no failed test crashed on load: its tagged tests never ran.
+    const anyFailed = (file.assertionResults ?? []).some((a) => a.status === 'failed');
+    if (file.status === 'failed' && !anyFailed) {
+      out.push({ runner: 'vitest', source, file: file.name, title: 'suite crashed on load', status: 'failed', crashed: true });
+    }
   }
   return out;
 }
@@ -80,6 +85,10 @@ export function parsePlaywright(json) {
     for (const child of suite.suites ?? []) walk(child, here);
   };
   for (const s of json.suites ?? []) walk(s, []);
+  for (const e of json.errors ?? []) {
+    const file = e.location?.file ?? 'playwright';
+    out.push({ runner: 'playwright', source: 'playwright', file, title: 'suite crashed on load', status: 'failed', crashed: true });
+  }
   return out;
 }
 
@@ -98,7 +107,8 @@ export function parseJUnit(xml, source = 'pytest') {
     const status = /<(failure|error)\b/.test(body) ? 'failed' : /<skipped\b/.test(body) ? 'skipped' : 'passed';
     const classname = attr(attrs, 'classname');
     const name = attr(attrs, 'name');
-    out.push({ runner: 'pytest', source, file: classname, title: `${classname}::${name}`, status });
+    const crashed = classname === '' && /<error\b[^>]*collection failure/.test(body);
+    out.push({ runner: 'pytest', source, file: classname || name, title: `${classname}::${name}`, status, ...(crashed ? { crashed } : {}) });
   }
   return out;
 }
@@ -141,6 +151,12 @@ export function evaluateGate(phase, results, ctx) {
   if (!spec) return { ok: false, lines: [`unknown gate "${phase}" (known: ${Object.keys(PHASES).join(', ')})`] };
   const lines = [];
   let ok = true;
+
+  // A crashed suite hides its rows' results, so no gate can pass while one exists (ADR-0028).
+  for (const c of results.filter((x) => x.crashed)) {
+    ok = false;
+    lines.push(`  RED   suite crashed on load: ${c.file} (${c.source}); its rows cannot be counted`);
+  }
 
   const required = spec.allMust ? MUST_ROWS.map((row) => req(row)) : (spec.rows ?? []);
   for (const { row, runners } of required) {

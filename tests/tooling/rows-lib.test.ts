@@ -99,3 +99,48 @@ describe('gates never pass on missing or skipped tests', () => {
     expect(out.rows[4].demo_path).toBe(true);
   });
 });
+
+// A test file that crashes on load reports no tagged tests, so its rows could look green from
+// other files. Found at the P1 hard stop (ADR-0028): personas.test.ts crashed and gate-p1 passed.
+describe('crashed suites never give a false PASS', () => {
+  const p1Green = () => {
+    const results = [4, 6, 7, 9, 2, 15].map((n) => r('vitest', `[row ${n}] ok`));
+    results.push(r('pytest', 'm::test_row_8_build_fails_without_quote'));
+    return results;
+  };
+  const stages = { passed: new Set(['build-pack', 'coverage']), failed: new Set<string>(), skipped: new Set<string>() };
+
+  test('a Vitest file that failed with no failed test is recorded as crashed', () => {
+    const json = { testResults: [{ name: 'personas.test.ts', status: 'failed', message: 'TypeError: x', assertionResults: [] }] };
+    const [only] = lib.parseVitest(json);
+    expect(only).toMatchObject({ status: 'failed', crashed: true, file: 'personas.test.ts' });
+  });
+
+  test('a Vitest file whose tests ran keeps its own results and is not crashed', () => {
+    const json = { testResults: [{ name: 'a.test.ts', status: 'failed', assertionResults: [
+      { fullName: '[row 4] x', title: '[row 4] x', status: 'failed' },
+    ] }] };
+    expect(lib.parseVitest(json).some((x: { crashed?: boolean }) => x.crashed)).toBe(false);
+  });
+
+  test('a pytest collection error is recorded as crashed', () => {
+    const xml = '<testsuite><testcase classname="" name="tests.api.test_sync" time="0"><error message="collection failure">boom</error></testcase></testsuite>';
+    expect(lib.parseJUnit(xml)[0]).toMatchObject({ status: 'failed', crashed: true });
+  });
+
+  test('a Playwright load error is recorded as crashed', () => {
+    const json = { suites: [], errors: [{ message: 'SyntaxError in hindi.spec.ts', location: { file: 'hindi.spec.ts' } }] };
+    expect(lib.parsePlaywright(json)).toEqual([expect.objectContaining({ status: 'failed', crashed: true })]);
+  });
+
+  test('any crashed suite fails the gate even when every required row is green', () => {
+    const results = [...p1Green(), { runner: 'vitest', source: 'vitest-data', file: 'personas.test.ts', title: 'suite crashed on load', status: 'failed', crashed: true }];
+    const out = lib.evaluateGate('p1', results, ctx(stages));
+    expect(out.ok).toBe(false);
+    expect(out.lines.join('\n')).toContain('personas.test.ts');
+  });
+
+  test('without a crash the same results still pass', () => {
+    expect(lib.evaluateGate('p1', p1Green(), ctx(stages)).ok).toBe(true);
+  });
+});
