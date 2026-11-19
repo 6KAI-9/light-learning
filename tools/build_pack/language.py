@@ -11,9 +11,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from tools.build_pack.clips import attach_clips, carry_over_audio
 from tools.build_pack.output import content_hash, file_entries, to_json, write_index, write_pack
 from tools.build_pack.report import BuildFailed, Problem
 from tools.build_pack.sheets import Sheets
+from tools.render_audio.store import CLIPS_DIR
 
 NAME_ITEM = "ui.language_name"
 BUNDLED = {"en", "hi"}
@@ -103,7 +105,18 @@ def english_items(sheets: Sheets, data_strings: dict[str, str]) -> dict[str, dic
     return found
 
 
-def _item(key: str, english: dict, translated: Translation, plain: Translation | None) -> dict:
+def _reviewed(
+    translated: Translation, plain: Translation | None, slots: list, language: str
+) -> bool:
+    """A translated sentence with slots is reviewed only if its no-number sentence is too."""
+    if not translated.reviewed:
+        return False
+    return language == "en" or not slots or not plain or plain.reviewed
+
+
+def _item(
+    key: str, english: dict, translated: Translation, plain: Translation | None, language: str
+) -> dict:
     text = translated.text
     slots = [
         {"name": n, "kind": SLOT_KINDS.get(n, "number")} for n in SLOT.findall(english["text"])
@@ -122,7 +135,9 @@ def _item(key: str, english: dict, translated: Translation, plain: Translation |
             "routes": ["device"] if text else [],
         },
         "review": {
-            "status": "reviewed" if translated.reviewed else "machine_translated",
+            "status": "reviewed"
+            if _reviewed(translated, plain, slots, language)
+            else "machine_translated",
             "reviewer_initials": translated.initials,
             "reviewed_on": translated.reviewed_on,
             "source_hash": source_hash(english["text"]),
@@ -162,7 +177,9 @@ def language_pack_files(code: str, english: dict[str, dict], district: str, rows
             )
         else:
             translated = translation_of(key, entry["text"], rows, drafts)
-        (local if prefix in DISTRICT_PREFIXES else ui).append(_item(key, entry, translated, plain))
+        (local if prefix in DISTRICT_PREFIXES else ui).append(
+            _item(key, entry, translated, plain, code)
+        )
     return ui, local
 
 
@@ -194,6 +211,7 @@ def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_
                 )
             ]
         )
+    clips = attach_clips(code, ui + local, settings.clips_dir or CLIPS_DIR)
     bodies = {
         "ui.json": to_json({"items": ui}),
         f"district-{settings.district}.json": to_json({"items": local}),
@@ -201,8 +219,15 @@ def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_
     encoded = {path: text.encode("utf-8") for path, text in bodies.items()}
     pack_id = f"lang-{code}-v{settings.version}"
     data_packs = _earlier_districts(settings.out_dir / pack_id, encoded, data_pack)
+    encoded.update(clips)
+    carry_over_audio(encoded, settings.out_dir / pack_id)
     files = file_entries(encoded)
-    items = [i for body in encoded.values() for i in json.loads(body)["items"]]
+    items = [
+        i
+        for path, body in encoded.items()
+        if path.endswith(".json")
+        for i in json.loads(body)["items"]
+    ]
     placeholders = [item["key"] for item in items if item["placeholder"]]
     reviewed = sum(1 for item in items if item["review"]["status"] == "reviewed")
     name = next(item["text"] for item in ui if item["key"] == NAME_ITEM)

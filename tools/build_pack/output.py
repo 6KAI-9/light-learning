@@ -34,6 +34,7 @@ def write_pack(out_dir: Path, pack_id: str, bodies: dict[str, bytes], manifest: 
     shutil.rmtree(building, ignore_errors=True)
     building.mkdir()
     for path, body in bodies.items():
+        (building / path).parent.mkdir(parents=True, exist_ok=True)
         (building / path).write_bytes(body)
     (building / "manifest.json").write_text(to_json(manifest), encoding="utf-8")
     target = out_dir / pack_id

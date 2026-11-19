@@ -48,6 +48,7 @@ class Settings:
     languages: tuple[str, ...] = ()
     drafts_dir: Path | None = None
     app_version: str = ""
+    clips_dir: Path | None = None
 
     @property
     def pack_id(self) -> str:
