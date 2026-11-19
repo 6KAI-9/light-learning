@@ -1046,6 +1046,25 @@
       "placeholder": false
     },
     {
+      "key": "common.none_of_these",
+      "category": "ui",
+      "text": "[qaa] common.none_of_these",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b6a57bb1be8eab6f9371f34c366c03c5c6de7d10005a828ede2b32ebab1315c4"
+      },
+      "placeholder": false
+    },
+    {
       "key": "common.prefer_not_to_say",
       "category": "ui",
       "text": "[qaa] common.prefer_not_to_say",

@@ -62,6 +62,7 @@ const UI_TEXT = {
 
 const COMMON_TEXT = {
   'common.dont_know': 'I do not know',
+  'common.none_of_these': 'None of these',
   'common.prefer_not_to_say': 'Prefer not to say',
 };
 

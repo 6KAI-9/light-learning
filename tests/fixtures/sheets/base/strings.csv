@@ -54,6 +54,7 @@ ui.outcome_fail,ui,You do not meet this yet,,
 ui.outcome_unknown,ui,We do not know yet,,
 ui.date_checked,ui,Checked on {date}.,date:date,The date this was checked is on the screen.
 common.dont_know,ui,I do not know,,
+common.none_of_these,ui,None of these,,
 common.prefer_not_to_say,ui,Prefer not to say,,
 timing.open_now,timing,Open now.,,
 timing.closing_soon,timing,"Closing soon, on {date}.",date:date,This closes soon. The date is on the screen.
