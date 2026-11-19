@@ -41,6 +41,15 @@ export interface ClassView {
   students: ClassStudent[];
 }
 
+/** The server's demo class (CONTRACTS §6.7). No names. */
+export interface DemoStatus {
+  class_code: string;
+  clock: string;
+  is_clean: boolean;
+  seeded_stuck_present: boolean;
+  student_count: number;
+}
+
 export type TeacherError = 'bad_login' | 'signed_out' | 'offline' | 'failed';
 
 export class TeacherApiError extends Error {
@@ -54,5 +63,9 @@ export interface TeacherApi {
   signIn(username: string, password: string): Promise<string>;
   classes(token: string): Promise<ClassSummary[]>;
   classView(token: string, classCode: string): Promise<ClassView>;
+  /** No sign-in needed. Also tells how long the server took, which preflight shows. */
+  demoStatus(): Promise<DemoStatus>;
+  /** Needs the demo teacher's token. Deletes everything in the demo class and restores the seed. */
+  demoReset(token: string): Promise<DemoStatus>;
   setFollowedUp(token: string, classCode: string, profileId: string, followedUp: boolean): Promise<ClassStudent>;
 }

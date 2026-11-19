@@ -51,6 +51,9 @@ export function DemoScreen() {
       <button type="button" className="ll-action" data-testid="demo-start" disabled={outcome.state === 'busy'} onClick={() => void start()}>
         {settings.demo ? 'Reset the demo' : 'Start demo mode'}
       </button>
+      <button type="button" className="ll-action ll-action--quiet" data-testid="demo-open-preflight" onClick={() => router.go('/preflight')}>
+        Run the preflight
+      </button>
       {settings.demo && (
         <>
           <button type="button" className="ll-action ll-action--quiet" data-testid="demo-open-profiles" onClick={() => router.go('/profiles')}>

@@ -1,5 +1,5 @@
 // The teacher API over HTTP. The base URL is a build setting, never a secret.
-import { TeacherApiError, type ClassStudent, type ClassSummary, type ClassView, type TeacherApi } from '../index';
+import { TeacherApiError, type ClassStudent, type DemoStatus, type ClassSummary, type ClassView, type TeacherApi } from '../index';
 
 export function createHttpTeacherApi(baseUrl: string, fetcher: typeof fetch = (input, init) => window.fetch(input, init)): TeacherApi {
   async function call(path: string, init: RequestInit, token?: string): Promise<Response> {
@@ -39,6 +39,12 @@ export function createHttpTeacherApi(baseUrl: string, fetcher: typeof fetch = (i
     async classView(token, classCode) {
       const response = await call(`/v1/teacher/classes/${encodeURIComponent(classCode)}`, { method: 'GET' }, token);
       return (await response.json()) as ClassView;
+    },
+    async demoStatus() {
+      return (await (await call('/v1/demo/status', { method: 'GET' })).json()) as DemoStatus;
+    },
+    async demoReset(token) {
+      return (await (await call('/v1/demo/reset', { method: 'POST' }, token)).json()) as DemoStatus;
     },
     async setFollowedUp(token, classCode, profileId, followedUp) {
       const response = await call(

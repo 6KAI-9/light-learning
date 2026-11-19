@@ -43,4 +43,16 @@ describe('teacher API client (TCH-1)', () => {
     expect(calls[0]?.init.body).toBe('{"followed_up":true}');
     expect(calls[0]?.url).toBe('https://api.test/v1/teacher/classes/000000/students/p');
   });
+  test('[row 27] reads the demo status without a token and resets with one', async () => {
+    const status = { class_code: '000000', clock: 'c', is_clean: true, seeded_stuck_present: true, student_count: 1 };
+    const read = fake(200, status);
+    expect(await read.api.demoStatus()).toEqual(status);
+    expect(read.calls[0]?.url).toBe('https://api.test/v1/demo/status');
+    expect(new Headers(read.calls[0]?.init.headers).get('Authorization')).toBeNull();
+    const reset = fake(200, status);
+    await reset.api.demoReset('tok');
+    expect(reset.calls[0]?.init.method).toBe('POST');
+    expect(reset.calls[0]?.url).toBe('https://api.test/v1/demo/reset');
+    expect(new Headers(reset.calls[0]?.init.headers).get('Authorization')).toBe('Bearer tok');
+  });
 });
