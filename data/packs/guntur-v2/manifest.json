@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "pack_id": "guntur-v1",
+  "pack_id": "guntur-v2",
   "district": "guntur",
-  "version": 1,
-  "content_hash": "53bc699fd910d6b7af8598380776355a0981a4f03b2c00d4d864460c1bff556e",
+  "version": 2,
+  "content_hash": "568f20ce8d5249d6f088a9ac210d73dee93a49c53efa74c5225229a6c589ceef",
   "files": [
     {
       "path": "opportunities.json",
@@ -17,8 +17,8 @@
     },
     {
       "path": "questions.json",
-      "bytes": 30917,
-      "sha256": "cc7123b6a774d8400e4715601a99d4a003de4c623fdfeaead77300bf9cdf3d7f"
+      "bytes": 32543,
+      "sha256": "d968d869ccf558ecd42814c5a88960d9772efb2a0a1f87111e1fbf93a15857bd"
     }
   ],
   "opportunity_count": 9,

@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "pack_id": "lang-en-v1",
+  "pack_id": "lang-en-v2",
   "language": "en",
-  "version": 1,
+  "version": 2,
   "native_name": "English",
   "name_item": "ui.language_name",
   "speech_lang": "en-IN",
   "bundled": true,
   "review_status": "reviewed",
   "data_packs": [
-    "guntur-v1"
+    "guntur-v2"
   ],
   "completeness": {
-    "total": 293,
-    "with_text": 293,
-    "with_voice_route": 293,
-    "reviewed": 293
+    "total": 297,
+    "with_text": 297,
+    "with_voice_route": 297,
+    "reviewed": 297
   },
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": false,
-  "content_hash": "8531f1c8de3687d1b9dffe413c9b8adf1d90ab0c472721630613220e47b6a58b",
+  "content_hash": "fc23369742313160fc635e08f3752aa68e86d891604230ddb1ad0d9dcd62b4f5",
   "files": [
     {
       "path": "district-guntur.json",
@@ -29,8 +29,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 113469,
-      "sha256": "9f9aa5d717ee7a19fca3df471d4a93cc178594834e190ff4f2d73c49921e3e0a"
+      "bytes": 115737,
+      "sha256": "f9b497d178012a54e3dc05f4c797304282d66904ed784961a94a4b11c0690387"
     }
   ]
 }

@@ -1054,6 +1054,63 @@
           "interest_tags": []
         }
       ]
+    },
+    {
+      "question_id": "q_goal",
+      "field_id": "f_goal",
+      "value_type": "multi_enum",
+      "tier": 2,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_goal",
+      "prompt_en": "What are you looking for now?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 20,
+      "picture_id": "pic_question",
+      "options": [
+        {
+          "option_id": "opt_goal_money",
+          "option_order": 1,
+          "label_key": "option.opt_goal_money",
+          "label_en": "Money for my studies",
+          "picture_id": "pic_money",
+          "value": "money",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": [
+            "scholarship"
+          ]
+        },
+        {
+          "option_id": "opt_goal_course",
+          "option_order": 2,
+          "label_key": "option.opt_goal_course",
+          "label_en": "A place in a course or college",
+          "picture_id": "pic_degree",
+          "value": "course",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": [
+            "entrance_exam",
+            "iti_seat",
+            "polytechnic_seat"
+          ]
+        },
+        {
+          "option_id": "opt_goal_training",
+          "option_order": 3,
+          "label_key": "option.opt_goal_training",
+          "label_en": "Training or a job",
+          "picture_id": "pic_tools",
+          "value": "training",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": [
+            "apprenticeship",
+            "internship"
+          ]
+        }
+      ]
     }
   ]
 }

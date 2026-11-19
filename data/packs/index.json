@@ -2,42 +2,42 @@
   "schema_version": 1,
   "data_packs": [
     {
-      "pack_id": "guntur-v1",
+      "pack_id": "guntur-v2",
       "district": "guntur",
-      "version": 1,
-      "content_hash": "53bc699fd910d6b7af8598380776355a0981a4f03b2c00d4d864460c1bff556e",
+      "version": 2,
+      "content_hash": "568f20ce8d5249d6f088a9ac210d73dee93a49c53efa74c5225229a6c589ceef",
       "fixture": false
     }
   ],
   "language_packs": [
     {
-      "pack_id": "lang-en-v1",
+      "pack_id": "lang-en-v2",
       "language": "en",
-      "version": 1,
+      "version": 2,
       "native_name": "English",
       "speech_lang": "en-IN",
       "name_spoken": "English",
       "bundled": true,
       "review_status": "reviewed",
       "data_packs": [
-        "guntur-v1"
+        "guntur-v2"
       ],
-      "content_hash": "8531f1c8de3687d1b9dffe413c9b8adf1d90ab0c472721630613220e47b6a58b",
+      "content_hash": "fc23369742313160fc635e08f3752aa68e86d891604230ddb1ad0d9dcd62b4f5",
       "fixture": false
     },
     {
-      "pack_id": "lang-hi-v1",
+      "pack_id": "lang-hi-v2",
       "language": "hi",
-      "version": 1,
+      "version": 2,
       "native_name": "हिन्दी",
       "speech_lang": "hi-IN",
       "name_spoken": "हिन्दी",
       "bundled": true,
       "review_status": "machine_translated",
       "data_packs": [
-        "guntur-v1"
+        "guntur-v2"
       ],
-      "content_hash": "4b88e6f0e04456e8bc222da3e6d3ab836ec28aff86c9eb8f59d09dbd2c59535e",
+      "content_hash": "74bc1a2bebf9fe9cf355bf90e9ceb414d4ec6d768ad2cd598cf77003d87a15c8",
       "fixture": false
     }
   ]
