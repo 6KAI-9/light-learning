@@ -26,6 +26,7 @@ import type { VoiceOut } from '../../providers/voice';
 import { endDemo, startDemo, type DemoStart } from '../../demo/demo-session';
 import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
 import { consentLevel } from './consent';
+import { newestPackFor } from './newest-pack';
 import { packNameClip, unpackNameClip, type NameClip } from './name-clip';
 import { createProfileState, type ProfileState } from './profile-state';
 import { applySyncResults, prepareOutbox, sendableEvents } from './sync';
@@ -137,7 +138,7 @@ export function AppProvider({
 
   const openDistrict = useCallback(
     async (loaded: PackIndex, district: string) => {
-      const entry = loaded.data_packs.find((candidate) => candidate.district === district);
+      const entry = newestPackFor(loaded.data_packs, district);
       if (!entry) throw new Error(`no pack for district ${district}`);
       setPack(await loadDataPack(packs, entry, track));
     },

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { checkDemo } from '../../demo/demo-session';
 import { personaMismatches, runPreflight, type PreflightCheck, type PreflightPersona, type PreflightProbes } from '../../demo/preflight';
 import { useApp } from '../state/AppContext';
+import { newestPackFor } from '../state/newest-pack';
 import { Frame } from './common';
 
 interface BatteryManager {
@@ -36,7 +37,7 @@ export function PreflightScreen() {
         return status ? { ms: performance.now() - started, is_clean: status.is_clean, seeded_stuck_present: status.seeded_stuck_present } : null;
       },
       personaMismatches: async () => {
-        const entry = index?.data_packs.find((candidate) => candidate.district === settings.district);
+        const entry = index && settings.district ? newestPackFor(index.data_packs, settings.district) : undefined;
         if (!entry || !pack) return ['no data pack loaded'];
         const { personas } = await services.packs.readJson<{ personas: PreflightPersona[] }>(entry.pack_id, 'personas.json');
         return personaMismatches(personas, pack, now());
