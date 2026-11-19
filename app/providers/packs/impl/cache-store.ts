@@ -1,10 +1,11 @@
 // Pack storage on the phone, in the browser's Cache Storage. Files arrive one by one, are
 // checked against their manifest hash, and are never fetched twice (APP-1, §4.5).
-import type { EnsureOptions, PackFile, PackIndex, PackManifest, PackProgress, PackStore } from '../index';
+import type { EnsureOptions, PackFile, PackIndex, PackManifest, PackProgress, PackStore, ReleaseRecord } from '../index';
 
 export const PACK_CACHE_NAME = 'll-packs-v1';
 
 const INDEX_KEY = '/packs/index.json';
+const RELEASE_KEY = '/packs/release.json';
 const SHA_HEADER = 'x-ll-sha256';
 const PARALLEL_DOWNLOADS = 3;
 const DEFAULT_RETRY_DELAYS_MS = [1000, 4000];
@@ -135,6 +136,22 @@ export function createCachePackStore(options: PackStoreOptions): PackStore {
       const stored = await cache.match(packUrl(packId, path));
       if (!stored) throw new Error(`${packId}/${path} is not on this phone`);
       return (await stored.json()) as T;
+    },
+
+    async readRelease() {
+      const cache = await openCache();
+      try {
+        const response = await request(RELEASE_KEY);
+        if (response.ok) {
+          const body = await response.text();
+          await cache.put(RELEASE_KEY, new Response(body, { headers: { 'content-type': 'application/json' } }));
+          return JSON.parse(body) as ReleaseRecord;
+        }
+      } catch {
+        // Offline: fall back to the copy kept on the phone.
+      }
+      const stored = await cache.match(RELEASE_KEY);
+      return stored ? ((await stored.json()) as ReleaseRecord) : null;
     },
   };
 }

@@ -5,6 +5,8 @@ import type { PickerData, SealedBlock } from '../../core';
 export interface DeviceSettings {
   language: string | null;
   district: string | null;
+  /** Demo mode is on: the clock is fixed and the two demo students are on the phone (DEM-1). */
+  demo: boolean;
 }
 
 export interface AppStorage {
@@ -16,4 +18,6 @@ export interface AppStorage {
   markUsed(profileId: string, at: string): Promise<void>;
   readSettings(): Promise<DeviceSettings>;
   saveSettings(settings: DeviceSettings): Promise<void>;
+  /** Removes every profile and its sealed state, and nothing else. The demo reset uses it (CONTRACTS §6.7). */
+  clearProfiles(): Promise<void>;
 }

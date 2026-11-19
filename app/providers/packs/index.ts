@@ -72,4 +72,12 @@ export interface PackStore {
   ): Promise<PackProgress>;
   /** Reads a stored JSON file. Rejects if that file is not on the phone. */
   readJson<T>(packId: string, path: string): Promise<T>;
+  /** The frozen release record (CONTRACTS §3.2), or null when there is none on the server or the phone. */
+  readRelease(): Promise<ReleaseRecord | null>;
+}
+
+export interface ReleaseRecord {
+  data_pack: { pack_id: string; content_hash: string };
+  language_packs: { pack_id: string; content_hash: string }[];
+  fixture?: boolean;
 }

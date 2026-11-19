@@ -16,6 +16,7 @@ import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
 import type { VoiceOut } from '../../providers/voice';
+import { endDemo, startDemo, type DemoStart } from '../../demo/demo-session';
 import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
 import { createProfileState, type ProfileState } from './profile-state';
 
@@ -46,6 +47,9 @@ export interface AppValue {
   chooseDistrict(district: string): Promise<void>;
   /** A language pack for the family summary, which can differ from the student's (FAM-1). */
   loadFamilyBundle(language: string): Promise<LanguageBundle>;
+  /** Starts demo mode, or resets it: the two demo students come back under new profile IDs (DEM-1, DEM-3). */
+  startDemoMode(): Promise<DemoStart>;
+  leaveDemoMode(): Promise<void>;
   /** Every file this student needs is stored on the phone (CONTRACTS §4.5). */
   packsComplete: boolean;
   profiles: PickerData[];
@@ -73,7 +77,7 @@ export function AppProvider({ services, children }: { services: Services; childr
   const [boot, setBoot] = useState<Boot>('loading');
   const [attempt, setAttempt] = useState(0);
   const [index, setIndex] = useState<PackIndex | null>(null);
-  const [settings, setSettings] = useState<DeviceSettings>({ language: null, district: null });
+  const [settings, setSettings] = useState<DeviceSettings>({ language: null, district: null, demo: false });
   const [bundle, setBundle] = useState<LanguageBundle | null>(null);
   const [pack, setPack] = useState<LoadedPack | null>(null);
   const [packStates, setPackStates] = useState<Record<string, boolean>>({});
@@ -84,6 +88,11 @@ export function AppProvider({ services, children }: { services: Services; childr
   const saving = useRef<Promise<unknown>>(Promise.resolve());
 
   useEffect(() => stopBackgroundFetches, []);
+
+  // Screen readers and the browser's own translation need the page language (WCAG 3.1.1).
+  useEffect(() => {
+    document.documentElement.lang = settings.language ?? 'en';
+  }, [settings.language]);
 
   const track = useCallback((packId: string, complete: boolean) => {
     setPackStates((states) => ({ ...states, [packId]: complete }));
@@ -123,8 +132,8 @@ export function AppProvider({ services, children }: { services: Services; childr
   }, [attempt, openDistrict, packs, storage, track]);
 
   const clock = useMemo(
-    () => (pack?.manifest.fixture && pack.manifest.demo_clock ? fixedClock(pack.manifest.demo_clock) : services.clock),
-    [pack, services.clock],
+    () => ((pack?.manifest.fixture || settings.demo) && pack?.manifest.demo_clock ? fixedClock(pack.manifest.demo_clock) : services.clock),
+    [pack, services.clock, settings.demo],
   );
 
   const chooseLanguage = useCallback(
@@ -145,6 +154,35 @@ export function AppProvider({ services, children }: { services: Services; childr
     },
     [index, packs, settings.district],
   );
+
+  const startDemoMode = useCallback(async () => {
+    if (!index) return { ok: false, problems: [], reason: 'not_on_phone' } satisfies DemoStart;
+    vault.current = null;
+    current.current = null;
+    setSession(null);
+    voice.stop();
+    const result = await startDemo({
+      packs,
+      storage,
+      index,
+      settings,
+      now: pack?.manifest.demo_clock ?? services.clock.now(),
+    });
+    if (result.ok) {
+      setSettings({ ...settings, demo: true });
+      setProfiles(await storage.listProfiles());
+    }
+    return result;
+  }, [index, pack, packs, services.clock, settings, storage, voice]);
+
+  const leaveDemoMode = useCallback(async () => {
+    vault.current = null;
+    current.current = null;
+    setSession(null);
+    await endDemo(storage, settings);
+    setSettings({ ...settings, demo: false });
+    setProfiles(await storage.listProfiles());
+  }, [settings, storage]);
 
   const chooseDistrict = useCallback(
     async (district: string) => {
@@ -239,6 +277,8 @@ export function AppProvider({ services, children }: { services: Services; childr
     chooseLanguage,
     chooseDistrict,
     loadFamilyBundle,
+    startDemoMode,
+    leaveDemoMode,
     profiles,
     session,
     createProfile,

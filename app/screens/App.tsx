@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
 import { RouterProvider, useRouter } from './router';
 import { AppProvider, useApp, type Services } from './state/AppContext';
+import { DemoScreen } from './student/DemoScreen';
 import { ClassScreen } from './student/ClassScreen';
 import { FamilyScreen } from './student/FamilyScreen';
 import { HomeScreen } from './student/HomeScreen';
@@ -54,6 +55,7 @@ function StudentRoutes() {
   if (boot !== 'ready') return <BootScreen failed={boot === 'failed'} />;
   if (!settings.language || path === '/language') return <LanguageScreen />;
   if (!settings.district) return <RegionScreen />;
+  if (path === '/demo') return <DemoScreen />;
   if (!session) return path === '/profiles/new' ? <CreateProfileScreen /> : <ProfilesScreen />;
 
   const opportunity = /^\/opportunity\/([a-z0-9_]+)(\/why)?$/.exec(path);

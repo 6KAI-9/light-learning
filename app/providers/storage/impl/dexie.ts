@@ -41,10 +41,15 @@ export function createDexieStorage(): AppStorage {
     },
     readSettings: async () => {
       const row = await db.settings.get('device');
-      return { language: row?.language ?? null, district: row?.district ?? null };
+      return { language: row?.language ?? null, district: row?.district ?? null, demo: row?.demo ?? false };
     },
     saveSettings: async (settings) => {
       await db.settings.put({ id: 'device', ...settings });
     },
+    clearProfiles: () =>
+      db.transaction('rw', db.profiles, db.vaults, async () => {
+        await db.profiles.clear();
+        await db.vaults.clear();
+      }),
   };
 }
