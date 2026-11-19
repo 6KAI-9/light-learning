@@ -236,6 +236,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - **Last green task:** "test: e2e for class code, Ask, demo mode and preflight screens".
 - [x] P4 specs for rows 12 and 13 (already passing; fault-injected): `e495107`. Note `docs/reviews/p4-family-and-consent.md`.
 - **RED, uncommitted (waits for app):** `tests/e2e/name-clip.spec.ts`, row 38 (PRO-3), 4 tests. Nothing built yet. Proposed hooks: `record-name`, `name-clip` (data-state, data-ms), `play-name-clip`, `delete-name-clip` on the family screen.
+- [x] P7 stress specs (cut-off write, clear storage, full phone, deploy then offline; rows 25, 28, 34, 1): `d5bc7c6`. Note `docs/reviews/p7-stress-storage-and-updates.md`.
+- **RED, uncommitted:** `tests/e2e/error-log.spec.ts` (row 28, DEM-3): a start-up failure is shown but never written to the local error log. App fault. Also `tests/e2e/name-clip.spec.ts` (row 38), held.
 - **Next action:** when app fixes the prefetch, run `language-offline.spec.ts` and commit it. Row 32 spec (SHOULD) not started. P4 (12, 13, 38) next.
 - **Not proven by any e2e yet:** rows 12, 13, 29, 38 (consent, family voice summary), sync and teacher (P5), real packs.
 - **Open blockers:** none of mine.
