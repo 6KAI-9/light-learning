@@ -15,6 +15,8 @@ function deviceHasVoice(prefix: string): boolean {
   return 'speechSynthesis' in window && window.speechSynthesis.getVoices().some((voice) => voice.lang.toLowerCase().startsWith(prefix));
 }
 
+declare const __APP_VERSION__: string | undefined;
+
 export function PreflightScreen() {
   const app = useApp();
   const { services, index, settings, pack, packsComplete, now } = app;
@@ -41,6 +43,11 @@ export function PreflightScreen() {
       },
       offlineReloadReady: () => services.shell.getStatus().state === 'ready',
       askReady: async () => false,
+      appVersions: async () => ({
+        // Injected at build time as __APP_VERSION__ (vite `define`, lead-owned); unknown until then.
+        running: typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null,
+        release: (await services.packs.readRelease().catch(() => null))?.app_version ?? null,
+      }),
       battery: async () => {
         const getBattery = (navigator as Navigator & { getBattery?: () => Promise<BatteryManager> }).getBattery;
         if (!getBattery) return null;

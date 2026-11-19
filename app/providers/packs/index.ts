@@ -77,6 +77,8 @@ export interface PackStore {
 }
 
 export interface ReleaseRecord {
+  /** The app version this release was built for. Missing in older or fixture releases. */
+  app_version?: string;
   data_pack: { pack_id: string; content_hash: string };
   language_packs: { pack_id: string; content_hash: string }[];
   fixture?: boolean;

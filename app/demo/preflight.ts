@@ -23,6 +23,8 @@ export interface PreflightProbes {
   offlineReloadReady(): boolean;
   askReady(): Promise<boolean>;
   battery(): Promise<{ level: number; charging: boolean } | null>;
+  /** The running app's version and the one release.json names. Either can be unknown (null). */
+  appVersions(): Promise<{ running: string | null; release: string | null }>;
 }
 
 export interface PreflightCheck {
@@ -87,6 +89,12 @@ export async function runPreflight(probes: PreflightProbes): Promise<PreflightCh
     guarded('ask', 'Ask answers, or its saved answer is ready', async () => {
       const ok = await probes.askReady();
       return tick('ask', 'Ask answers, or its saved answer is ready', ok, ok ? 'Ready.' : 'Ask is not ready.');
+    }),
+    guarded('app_version', 'The app is the version the release was built for', async () => {
+      const label = 'The app is the version the release was built for';
+      const { running, release } = await probes.appVersions();
+      if (!running || !release) return tick('app_version', label, false, 'Version unknown.');
+      return tick('app_version', label, running === release, running === release ? `Version ${running}.` : `App ${running}, release ${release}.`);
     }),
     guarded('battery', 'Battery is above 80% and charging', async () => {
       const battery = await probes.battery();

@@ -13,6 +13,7 @@ const green: PreflightProbes = {
   offlineReloadReady: () => true,
   askReady: async () => true,
   battery: async () => ({ level: 0.95, charging: true }),
+  appVersions: async () => ({ running: '0.0.0', release: '0.0.0' }),
 };
 
 const failing: Record<string, Partial<PreflightProbes>> = {
@@ -26,13 +27,20 @@ const failing: Record<string, Partial<PreflightProbes>> = {
   api_speed: { server: async () => ({ ms: 1500, is_clean: true, seeded_stuck_present: true }) },
   ask: { askReady: async () => false },
   battery: { battery: async () => ({ level: 0.5, charging: true }) },
+  app_version: { appVersions: async () => ({ running: '0.0.0', release: '0.0.1' }) },
 };
+
 
 describe('preflight (DEM-2)', () => {
   test('[row 27] every check is green when everything is right', async () => {
     const checks = await runPreflight(green);
-    expect(checks).toHaveLength(10);
+    expect(checks).toHaveLength(11);
     expect(checks.every((check) => check.ok)).toBe(true);
+  });
+
+  test('[row 27] a missing release version is red, not a crash', async () => {
+    const checks = await runPreflight({ ...green, appVersions: async () => ({ running: '0.0.0', release: null }) });
+    expect(checks.filter((check) => !check.ok).map((check) => check.id)).toEqual(['app_version']);
   });
 
   test.each(Object.keys(failing))('[row 27] forcing %s to fail turns that check, and only that check, red', async (id) => {
