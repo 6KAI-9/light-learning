@@ -1,0 +1,1059 @@
+{
+  "questions": [
+    {
+      "question_id": "q_stage",
+      "field_id": "f_education_stage",
+      "value_type": "enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_stage",
+      "prompt_en": "What are you studying now?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 1,
+      "picture_id": "pic_school",
+      "options": [
+        {
+          "option_id": "opt_stage_class_9",
+          "option_order": 1,
+          "label_key": "option.opt_stage_class_9",
+          "label_en": "Class 9",
+          "picture_id": "pic_school",
+          "value": "class_9",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_class_10",
+          "option_order": 2,
+          "label_key": "option.opt_stage_class_10",
+          "label_en": "Class 10",
+          "picture_id": "pic_school",
+          "value": "class_10",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_class_11",
+          "option_order": 3,
+          "label_key": "option.opt_stage_class_11",
+          "label_en": "Class 11",
+          "picture_id": "pic_book",
+          "value": "class_11",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_class_12",
+          "option_order": 4,
+          "label_key": "option.opt_stage_class_12",
+          "label_en": "Class 12",
+          "picture_id": "pic_book",
+          "value": "class_12",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_iti",
+          "option_order": 5,
+          "label_key": "option.opt_stage_iti",
+          "label_en": "ITI",
+          "picture_id": "pic_tools",
+          "value": "iti",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_polytechnic",
+          "option_order": 6,
+          "label_key": "option.opt_stage_polytechnic",
+          "label_en": "Polytechnic",
+          "picture_id": "pic_gear",
+          "value": "polytechnic",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_degree",
+          "option_order": 7,
+          "label_key": "option.opt_stage_degree",
+          "label_en": "Degree",
+          "picture_id": "pic_degree",
+          "value": "degree",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_stage_not_studying",
+          "option_order": 8,
+          "label_key": "option.opt_stage_not_studying",
+          "label_en": "Not studying now",
+          "picture_id": "pic_home",
+          "value": "not_studying",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_gender",
+      "field_id": "f_gender",
+      "value_type": "enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_gender",
+      "prompt_en": "Are you a girl or a boy?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 3,
+      "picture_id": "pic_people",
+      "options": [
+        {
+          "option_id": "opt_gender_female",
+          "option_order": 1,
+          "label_key": "option.opt_gender_female",
+          "label_en": "Girl",
+          "picture_id": "pic_girl",
+          "value": "female",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_gender_male",
+          "option_order": 2,
+          "label_key": "option.opt_gender_male",
+          "label_en": "Boy",
+          "picture_id": "pic_boy",
+          "value": "male",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_gender_other",
+          "option_order": 3,
+          "label_key": "option.opt_gender_other",
+          "label_en": "Other",
+          "picture_id": "pic_person",
+          "value": "other",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_college_aicte",
+      "field_id": "f_college_aicte_approved",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_college_aicte",
+      "prompt_en": "Is your college approved by AICTE?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 5,
+      "picture_id": "pic_school",
+      "options": [
+        {
+          "option_id": "opt_aicte_yes",
+          "option_order": 1,
+          "label_key": "option.opt_aicte_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_aicte_no",
+          "option_order": 2,
+          "label_key": "option.opt_aicte_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_gap_two_years",
+      "field_id": "f_gap_within_two_years",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_gap_two_years",
+      "prompt_en": "Did you join your course within two years of passing your last exam?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 5,
+      "picture_id": "pic_calendar",
+      "options": [
+        {
+          "option_id": "opt_gap_yes",
+          "option_order": 1,
+          "label_key": "option.opt_gap_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_gap_no",
+          "option_order": 2,
+          "label_key": "option.opt_gap_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_college_recognised",
+      "field_id": "f_college_recognised",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_college_recognised",
+      "prompt_en": "Is your college recognised by AICTE or another regulator?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 5,
+      "picture_id": "pic_school",
+      "options": [
+        {
+          "option_id": "opt_recog_yes",
+          "option_order": 1,
+          "label_key": "option.opt_recog_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_recog_no",
+          "option_order": 2,
+          "label_key": "option.opt_recog_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_course_regular",
+      "field_id": "f_course_regular_mode",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_course_regular",
+      "prompt_en": "Is your course a regular course, not distance or correspondence?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 5,
+      "picture_id": "pic_book",
+      "options": [
+        {
+          "option_id": "opt_regular_yes",
+          "option_order": 1,
+          "label_key": "option.opt_regular_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_regular_no",
+          "option_order": 2,
+          "label_key": "option.opt_regular_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_class12_mpc",
+      "field_id": "f_class12_stream_mpc",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_class12_mpc",
+      "prompt_en": "Are you studying Maths, Physics and Chemistry in Intermediate?",
+      "depends_on_field": "f_education_stage",
+      "depends_on_values": [
+        "class_11",
+        "class_12"
+      ],
+      "priority": 6,
+      "picture_id": "pic_exam",
+      "options": [
+        {
+          "option_id": "opt_mpc_yes",
+          "option_order": 1,
+          "label_key": "option.opt_mpc_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_mpc_no",
+          "option_order": 2,
+          "label_key": "option.opt_mpc_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_inter_marks",
+      "field_id": "f_inter_marks_percent",
+      "value_type": "number_range",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_inter_marks",
+      "prompt_en": "What percentage did you get in Maths, Physics and Chemistry together in Intermediate?",
+      "depends_on_field": "f_education_stage",
+      "depends_on_values": [
+        "class_12"
+      ],
+      "priority": 6,
+      "picture_id": "pic_marks",
+      "options": [
+        {
+          "option_id": "opt_inter_low",
+          "option_order": 1,
+          "label_key": "option.opt_inter_low",
+          "label_en": "Below 40 percent",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 0,
+          "range_max": 39,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_inter_mid",
+          "option_order": 2,
+          "label_key": "option.opt_inter_mid",
+          "label_en": "40 to 44 percent",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 40,
+          "range_max": 44,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_inter_high",
+          "option_order": 3,
+          "label_key": "option.opt_inter_high",
+          "label_en": "45 percent or more",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 45,
+          "range_max": 100,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_class12_percentile",
+      "field_id": "f_class12_above_80th_percentile",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_class12_percentile",
+      "prompt_en": "Did your Class 12 result come in the top fifth of your board and stream?",
+      "depends_on_field": "f_education_stage",
+      "depends_on_values": [
+        "degree"
+      ],
+      "priority": 7,
+      "picture_id": "pic_marks",
+      "options": [
+        {
+          "option_id": "opt_pct_yes",
+          "option_order": 1,
+          "label_key": "option.opt_pct_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_pct_no",
+          "option_order": 2,
+          "label_key": "option.opt_pct_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_other_benefit",
+      "field_id": "f_gets_other_benefit",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_other_benefit",
+      "prompt_en": "Do you get any other scholarship, fee waiver or fee reimbursement?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 8,
+      "picture_id": "pic_money",
+      "options": [
+        {
+          "option_id": "opt_other_yes",
+          "option_order": 1,
+          "label_key": "option.opt_other_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_other_no",
+          "option_order": 2,
+          "label_key": "option.opt_other_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_income",
+      "field_id": "f_family_income_thousand",
+      "value_type": "number_range",
+      "tier": 3,
+      "sensitive_class": "income",
+      "prompt_key": "prompt.q_income",
+      "prompt_en": "Which band is your family income in each year?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 30,
+      "picture_id": "pic_money",
+      "options": [
+        {
+          "option_id": "opt_income_a",
+          "option_order": 1,
+          "label_key": "option.opt_income_a",
+          "label_en": "Up to Rs 2.5 lakh a year",
+          "picture_id": "pic_money",
+          "value": null,
+          "range_min": 0,
+          "range_max": 250,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_income_b",
+          "option_order": 2,
+          "label_key": "option.opt_income_b",
+          "label_en": "More than Rs 2.5 lakh, up to Rs 3.5 lakh a year",
+          "picture_id": "pic_money",
+          "value": null,
+          "range_min": 251,
+          "range_max": 350,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_income_c",
+          "option_order": 3,
+          "label_key": "option.opt_income_c",
+          "label_en": "More than Rs 3.5 lakh, up to Rs 4.5 lakh a year",
+          "picture_id": "pic_money",
+          "value": null,
+          "range_min": 351,
+          "range_max": 450,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_income_d",
+          "option_order": 4,
+          "label_key": "option.opt_income_d",
+          "label_en": "More than Rs 4.5 lakh, up to Rs 8 lakh a year",
+          "picture_id": "pic_money",
+          "value": null,
+          "range_min": 451,
+          "range_max": 800,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_income_e",
+          "option_order": 5,
+          "label_key": "option.opt_income_e",
+          "label_en": "More than Rs 8 lakh a year",
+          "picture_id": "pic_money",
+          "value": null,
+          "range_min": 801,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_pragati_girls",
+      "field_id": "f_pragati_girls_in_family",
+      "value_type": "number_range",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_pragati_girls",
+      "prompt_en": "Including you, how many girls from your family get or apply for this scholarship?",
+      "depends_on_field": "f_gender",
+      "depends_on_values": [
+        "female"
+      ],
+      "priority": 9,
+      "picture_id": "pic_girl",
+      "options": [
+        {
+          "option_id": "opt_girls_1",
+          "option_order": 1,
+          "label_key": "option.opt_girls_1",
+          "label_en": "Only me",
+          "picture_id": "pic_girl",
+          "value": null,
+          "range_min": 1,
+          "range_max": 1,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_girls_2",
+          "option_order": 2,
+          "label_key": "option.opt_girls_2",
+          "label_en": "Me and one more girl",
+          "picture_id": "pic_girl",
+          "value": null,
+          "range_min": 2,
+          "range_max": 2,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_girls_3",
+          "option_order": 3,
+          "label_key": "option.opt_girls_3",
+          "label_en": "Me and two or more other girls",
+          "picture_id": "pic_girl",
+          "value": null,
+          "range_min": 3,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_belongs_ap",
+      "field_id": "f_belongs_to_ap",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_belongs_ap",
+      "prompt_en": "Do you belong to the State of Andhra Pradesh?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 4,
+      "picture_id": "pic_home",
+      "options": [
+        {
+          "option_id": "opt_belongs_yes",
+          "option_order": 1,
+          "label_key": "option.opt_belongs_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_belongs_no",
+          "option_order": 2,
+          "label_key": "option.opt_belongs_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_ap_local",
+      "field_id": "f_ap_local_status_ok",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_ap_local",
+      "prompt_en": "Do you meet the Andhra Pradesh local or non-local status rule for admission?",
+      "depends_on_field": "f_belongs_to_ap",
+      "depends_on_values": [
+        "true"
+      ],
+      "priority": 4,
+      "picture_id": "pic_school",
+      "options": [
+        {
+          "option_id": "opt_local_yes",
+          "option_order": 1,
+          "label_key": "option.opt_local_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_local_no",
+          "option_order": 2,
+          "label_key": "option.opt_local_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_social_category",
+      "field_id": "f_social_category",
+      "value_type": "enum",
+      "tier": 3,
+      "sensitive_class": "caste",
+      "prompt_key": "prompt.q_social_category",
+      "prompt_en": "Which group are you in?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 31,
+      "picture_id": "pic_people",
+      "options": [
+        {
+          "option_id": "opt_social_sc",
+          "option_order": 1,
+          "label_key": "option.opt_social_sc",
+          "label_en": "SC",
+          "picture_id": "pic_people",
+          "value": "sc",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_social_st",
+          "option_order": 2,
+          "label_key": "option.opt_social_st",
+          "label_en": "ST",
+          "picture_id": "pic_people",
+          "value": "st",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_social_bc",
+          "option_order": 3,
+          "label_key": "option.opt_social_bc",
+          "label_en": "BC",
+          "picture_id": "pic_people",
+          "value": "bc",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_social_other",
+          "option_order": 4,
+          "label_key": "option.opt_social_other",
+          "label_en": "None of these",
+          "picture_id": "pic_person",
+          "value": "other",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_disabled_children",
+      "field_id": "f_disabled_children_in_family",
+      "value_type": "number_range",
+      "tier": 3,
+      "sensitive_class": "disability",
+      "prompt_key": "prompt.q_disabled_children",
+      "prompt_en": "Including you, how many children with disabilities of your parents get or apply for this scholarship? Count twins as one.",
+      "depends_on_field": "f_disability_40_percent",
+      "depends_on_values": [
+        "true"
+      ],
+      "priority": 33,
+      "picture_id": "pic_support",
+      "options": [
+        {
+          "option_id": "opt_kids_1",
+          "option_order": 1,
+          "label_key": "option.opt_kids_1",
+          "label_en": "Only me",
+          "picture_id": "pic_support",
+          "value": null,
+          "range_min": 1,
+          "range_max": 1,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_kids_2",
+          "option_order": 2,
+          "label_key": "option.opt_kids_2",
+          "label_en": "Me and one more child",
+          "picture_id": "pic_support",
+          "value": null,
+          "range_min": 2,
+          "range_max": 2,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_kids_3",
+          "option_order": 3,
+          "label_key": "option.opt_kids_3",
+          "label_en": "Me and two or more other children",
+          "picture_id": "pic_support",
+          "value": null,
+          "range_min": 3,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_disability_40",
+      "field_id": "f_disability_40_percent",
+      "value_type": "boolean",
+      "tier": 3,
+      "sensitive_class": "disability",
+      "prompt_key": "prompt.q_disability_40",
+      "prompt_en": "Do you have a disability of 40 percent or more?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 32,
+      "picture_id": "pic_support",
+      "options": [
+        {
+          "option_id": "opt_dis_yes",
+          "option_order": 1,
+          "label_key": "option.opt_dis_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_dis_no",
+          "option_order": 2,
+          "label_key": "option.opt_dis_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_doc_disability_certificate",
+      "field_id": "doc_disability_certificate",
+      "value_type": "document",
+      "tier": 3,
+      "sensitive_class": "documents_held",
+      "prompt_key": "prompt.q_doc_disability_certificate",
+      "prompt_en": "Do you have a disability certificate?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 34,
+      "picture_id": "pic_document",
+      "options": [
+        {
+          "option_id": "opt_doc_have",
+          "option_order": 1,
+          "label_key": "option.opt_doc_have",
+          "label_en": "I have it",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_doc_missing",
+          "option_order": 2,
+          "label_key": "option.opt_doc_missing",
+          "label_en": "I do not have it",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_gets_other_scholarship",
+      "field_id": "f_gets_other_scholarship",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_gets_other_scholarship",
+      "prompt_en": "Do you get any other scholarship or stipend?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 8,
+      "picture_id": "pic_money",
+      "options": [
+        {
+          "option_id": "opt_oth_yes",
+          "option_order": 1,
+          "label_key": "option.opt_oth_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_oth_no",
+          "option_order": 2,
+          "label_key": "option.opt_oth_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_school_govt_aided",
+      "field_id": "f_school_govt_aided",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_school_govt_aided",
+      "prompt_en": "Is your school a government, government-aided or local body school?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 5,
+      "picture_id": "pic_school",
+      "options": [
+        {
+          "option_id": "opt_gov_yes",
+          "option_order": 1,
+          "label_key": "option.opt_gov_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_gov_no",
+          "option_order": 2,
+          "label_key": "option.opt_gov_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_class7_marks",
+      "field_id": "f_class7_marks_percent",
+      "value_type": "number_range",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_class7_marks",
+      "prompt_en": "What percentage did you get in Class 7?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 6,
+      "picture_id": "pic_marks",
+      "options": [
+        {
+          "option_id": "opt_c7_1",
+          "option_order": 1,
+          "label_key": "option.opt_c7_1",
+          "label_en": "Below 50 percent",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 0,
+          "range_max": 49,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_c7_2",
+          "option_order": 2,
+          "label_key": "option.opt_c7_2",
+          "label_en": "50 to 54 percent",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 50,
+          "range_max": 54,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_c7_3",
+          "option_order": 3,
+          "label_key": "option.opt_c7_3",
+          "label_en": "55 percent or more",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 55,
+          "range_max": 100,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_nmmss_test",
+      "field_id": "f_nmmss_test_passed",
+      "value_type": "boolean",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_nmmss_test",
+      "prompt_en": "Did you pass your state NMMSS selection test?",
+      "depends_on_field": "f_school_govt_aided",
+      "depends_on_values": [
+        "true"
+      ],
+      "priority": 6,
+      "picture_id": "pic_exam",
+      "options": [
+        {
+          "option_id": "opt_nm_yes",
+          "option_order": 1,
+          "label_key": "option.opt_nm_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_nm_no",
+          "option_order": 2,
+          "label_key": "option.opt_nm_no",
+          "label_en": "No",
+          "picture_id": "pic_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_diploma_marks",
+      "field_id": "f_diploma_marks_percent",
+      "value_type": "number_range",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_diploma_marks",
+      "prompt_en": "What percentage did you get in your diploma?",
+      "depends_on_field": "f_education_stage",
+      "depends_on_values": [
+        "polytechnic"
+      ],
+      "priority": 6,
+      "picture_id": "pic_marks",
+      "options": [
+        {
+          "option_id": "opt_dm_1",
+          "option_order": 1,
+          "label_key": "option.opt_dm_1",
+          "label_en": "Below 40 percent",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 0,
+          "range_max": 39,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_dm_2",
+          "option_order": 2,
+          "label_key": "option.opt_dm_2",
+          "label_en": "40 to 44 percent",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 40,
+          "range_max": 44,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_dm_3",
+          "option_order": 3,
+          "label_key": "option.opt_dm_3",
+          "label_en": "45 percent or more",
+          "picture_id": "pic_marks",
+          "value": null,
+          "range_min": 45,
+          "range_max": 100,
+          "interest_tags": []
+        }
+      ]
+    }
+  ]
+}

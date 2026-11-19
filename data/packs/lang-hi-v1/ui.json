@@ -1,0 +1,4028 @@
+{
+  "items": [
+    {
+      "key": "ask.about",
+      "category": "ask",
+      "text": "आपका सवाल इस बारे में है:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपका सवाल इस बारे में है:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fc73ad330e9fe5c000e775cfa4719a934e325d2fc171a3b39fb5aed2c6facfd7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.cited",
+      "category": "ask",
+      "text": "स्रोत:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "स्रोत:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc45d36f35e84e07f49bc9d0477f690df21bc59254c4c3f74185dbc588e6dd3e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.engine_wins",
+      "category": "ask",
+      "text": "इस फ़ोन पर आपका नतीजा ही सही है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस फ़ोन पर आपका नतीजा ही सही है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6f587506f900ffcb11face33bb55ccaa80e310cc39f0a3fa392928b2539a1771"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic",
+      "category": "ask",
+      "text": "अपना सवाल बोलिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपना सवाल बोलिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3701e28787a3c22556f9a588b34c63ae07a8b024c6a1141eff8f258aec8e15ee"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_denied",
+      "category": "ask",
+      "text": "माइक्रोफ़ोन की अनुमति नहीं है। इसकी जगह अपना सवाल लिखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "माइक्रोफ़ोन की अनुमति नहीं है। इसकी जगह अपना सवाल लिखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "23edc478c3e9e34aa899a0da5d3ffdbbbfc7c162b2a46e047277d3fa103c0ffc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_disclosure",
+      "category": "ask",
+      "text": "आपकी आवाज़ शब्दों में बदलने के लिए एक स्पीच सेवा को भेजी जाती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपकी आवाज़ शब्दों में बदलने के लिए एक स्पीच सेवा को भेजी जाती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ac07f655d38d02b88d5da777c6333eb7e26fd534bea2f2733dac409f93ff2aad"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_failed",
+      "category": "ask",
+      "text": "हम आपको सुन नहीं पाए। फिर कोशिश कीजिए या लिखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हम आपको सुन नहीं पाए। फिर कोशिश कीजिए या लिखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "962f2e8895b909827b4898fa5fed949f34474f99b3083c1bc840dc672868a78c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_listening",
+      "category": "ask",
+      "text": "सुन रहे हैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सुन रहे हैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "49c4605816cfbf30455bf95871bcd0ff7c634d728b9d34a85d1ec9f75235d1d4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.no_personal",
+      "category": "ask",
+      "text": "अपना नाम या दूसरी निजी जानकारी मत लिखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपना नाम या दूसरी निजी जानकारी मत लिखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "17e0391abdd703f289917f17fc4bc2c3fc5ad90f457d40bf832b5d3b12a7fa54"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.prompt",
+      "category": "ask",
+      "text": "किसी अवसर के बारे में पूछिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "किसी अवसर के बारे में पूछिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dba1e5bdae658e4920f5be82ffb531d09c839d5a0bc42f51cf7ba873f8c1671c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.saved_answer",
+      "category": "ask",
+      "text": "इस बारे में हमें पहले से यह पता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस बारे में हमें पहले से यह पता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "57694307bc9e66c0f83781de9dd01b8bd1581db38b101aa80fdad3917d66b7be"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.saved_pathway",
+      "category": "ask",
+      "text": "कदम देखिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कदम देखिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5a2c70045f8033b60eaf5b9e4924306b0859e70d2191ae0c9249bea3d3973a9c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.send",
+      "category": "ask",
+      "text": "पूछिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पूछिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b8c209cdead61a095ec097b7a13c4fc9264c04b3e3bd0fca42ec8dbaeebeeafe"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.thinking",
+      "category": "ask",
+      "text": "जवाब ढूँढ रहे हैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जवाब ढूँढ रहे हैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2f1ee0a43cf07b91101b35c6441f3a262bc6e3de3e5e6b1bdf46c40d3c98b15b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "common.dont_know",
+      "category": "ui",
+      "text": "मुझे नहीं पता",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मुझे नहीं पता",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fe9868c119de5acc77f8623dd2cd0212869655c131d634d9e428a369ffa1ed74"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "common.prefer_not_to_say",
+      "category": "ui",
+      "text": "मैं बताना नहीं चाहता",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मैं बताना नहीं चाहता",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3605563caedcbfbf23a6ed40c9dca270045c8001574af63989996790ac31a201"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "consent.basic.notice",
+      "category": "consent",
+      "text": "शिक्षक को आपके मिलान और कमियाँ दिखती हैं, पर निजी जानकारी नहीं दिखती।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "शिक्षक को आपके मिलान और कमियाँ दिखती हैं, पर निजी जानकारी नहीं दिखती।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc75b1278b76ec089cf28deda47be576367188286cc7432affe08751a09fcf73"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "consent.full.notice",
+      "category": "consent",
+      "text": "शिक्षक को ऐसे मिलान भी दिखेंगे जिनसे आपकी श्रेणी या आमदनी का पता चल सकता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "शिक्षक को ऐसे मिलान भी दिखेंगे जिनसे आपकी श्रेणी या आमदनी का पता चल सकता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "681d5b65069a703c6165f05ab29e9cd899f0e8f75feabf791ded69d124887195"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "consent.none.notice",
+      "category": "consent",
+      "text": "मिलान के बारे में शिक्षक को कुछ भी नहीं भेजा जाता।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मिलान के बारे में शिक्षक को कुछ भी नहीं भेजा जाता।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4a1ec5902d00a8e04fdc7f272aeef41a1aaf0e822143fd6e5608817bd9dc5a8d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "district.guntur.name",
+      "category": "ui",
+      "text": "गुंटूर",
+      "slots": [],
+      "speech": {
+        "spoken_text": "गुंटूर",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "990c1b0eeecafff1a32f4085d495311b336aeafc470eb76a33a64f1944ca9026"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_aicte_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_aicte_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_belongs_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_belongs_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_c7_1",
+      "category": "option",
+      "text": "50 प्रतिशत से कम",
+      "slots": [],
+      "speech": {
+        "spoken_text": "50 प्रतिशत से कम",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8bba64a542167f0e08cd13185b65d86239be6b4db25f283ce2b290fa72548487"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_c7_2",
+      "category": "option",
+      "text": "50 से 54 प्रतिशत",
+      "slots": [],
+      "speech": {
+        "spoken_text": "50 से 54 प्रतिशत",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1485e38f99f52e98abe35baa8a45448c22e19bf33b55794aa59b41d4a77e856e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_c7_3",
+      "category": "option",
+      "text": "55 प्रतिशत या उससे ज़्यादा",
+      "slots": [],
+      "speech": {
+        "spoken_text": "55 प्रतिशत या उससे ज़्यादा",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ea222a0ee37cde441bbc5dce717ed6dc9e7d572135311c5682a79be01866ace8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_dis_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_dis_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_dm_1",
+      "category": "option",
+      "text": "40 प्रतिशत से कम",
+      "slots": [],
+      "speech": {
+        "spoken_text": "40 प्रतिशत से कम",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7713573e2df1babf271bd3bf0abd67987760986c113d0af79376e727190c038b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_dm_2",
+      "category": "option",
+      "text": "40 से 44 प्रतिशत",
+      "slots": [],
+      "speech": {
+        "spoken_text": "40 से 44 प्रतिशत",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6cf76cec4cef2eb4bbe997d386d11cf345da30f12da1efa5f2572ce6ad4012b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_dm_3",
+      "category": "option",
+      "text": "45 प्रतिशत या उससे ज़्यादा",
+      "slots": [],
+      "speech": {
+        "spoken_text": "45 प्रतिशत या उससे ज़्यादा",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "801dc00c70b8c3fd20ce07569841aa802d7460ed425792b57eb147034e537195"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_doc_have",
+      "category": "option",
+      "text": "मेरे पास है",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरे पास है",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5fd94c6856f79da20a874d70bb63a838d08b71dcca530fd43154b0dbaaa7d969"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_doc_missing",
+      "category": "option",
+      "text": "मेरे पास नहीं है",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरे पास नहीं है",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "96b81576a607037caccb498dd277b74dd66c643caff7a8cde6944e5856279f6d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gap_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gap_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gender_female",
+      "category": "option",
+      "text": "लड़की",
+      "slots": [],
+      "speech": {
+        "spoken_text": "लड़की",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1499a166709402ecf2f32ccfabd7d7797a0168a3ee00828aba8ec39f6aa0f14d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gender_male",
+      "category": "option",
+      "text": "लड़का",
+      "slots": [],
+      "speech": {
+        "spoken_text": "लड़का",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "96c58bfd568d486eaacd65f9d3de362f27b78f5f4033972e4ddde3b21ad904b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gender_other",
+      "category": "option",
+      "text": "दूसरा",
+      "slots": [],
+      "speech": {
+        "spoken_text": "दूसरा",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f97e9da0e3b879f0a9df979ae260a5f7e1371edb127c1862d4f861981166cdc1"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_girls_1",
+      "category": "option",
+      "text": "सिर्फ़ मैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सिर्फ़ मैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bdc0857b99a9bdc9b110cfcd4f97b3b14a3b288d0eb8a304e6018df4c23014c3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_girls_2",
+      "category": "option",
+      "text": "मैं और एक और लड़की",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मैं और एक और लड़की",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4cc220f7361e8395f8b2abb672f4c63882aef21d4ebe8d2078c48a573094077b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_girls_3",
+      "category": "option",
+      "text": "मैं और दो या ज़्यादा दूसरी लड़कियाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मैं और दो या ज़्यादा दूसरी लड़कियाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eeb0824172cd3a55fb231010570df6da5c41ffb96bac8860c22149a00cc04894"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gov_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_gov_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_income_a",
+      "category": "option",
+      "text": "साल में 2.5 लाख रुपये तक",
+      "slots": [],
+      "speech": {
+        "spoken_text": "साल में 2.5 लाख रुपये तक",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "edd820d8cd80d332b199ddf3503fd09ef298b683cc201e8d3f92cd509882a91c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_income_b",
+      "category": "option",
+      "text": "2.5 लाख रुपये से ज़्यादा, साल में 3.5 लाख रुपये तक",
+      "slots": [],
+      "speech": {
+        "spoken_text": "2.5 लाख रुपये से ज़्यादा, साल में 3.5 लाख रुपये तक",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "657751a5f92ba45ebd08bbf250799c7f5450e6c699ae3702939ed96a28805960"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_income_c",
+      "category": "option",
+      "text": "3.5 लाख रुपये से ज़्यादा, साल में 4.5 लाख रुपये तक",
+      "slots": [],
+      "speech": {
+        "spoken_text": "3.5 लाख रुपये से ज़्यादा, साल में 4.5 लाख रुपये तक",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8ff0e672da4ced46253bd09a0cebf75f4df436d2c270fea763f160471b1be046"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_income_d",
+      "category": "option",
+      "text": "4.5 लाख रुपये से ज़्यादा, साल में 8 लाख रुपये तक",
+      "slots": [],
+      "speech": {
+        "spoken_text": "4.5 लाख रुपये से ज़्यादा, साल में 8 लाख रुपये तक",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d53da0135e6ca10a7dacde251b65926ea8303f58c9ee3b17e752b7a18be9c49c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_income_e",
+      "category": "option",
+      "text": "साल में 8 लाख रुपये से ज़्यादा",
+      "slots": [],
+      "speech": {
+        "spoken_text": "साल में 8 लाख रुपये से ज़्यादा",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c14dd5f53662455455f8efe50419d8d3b2c53f6834ac2b1996ead2ff659d1781"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_inter_high",
+      "category": "option",
+      "text": "45 प्रतिशत या उससे ज़्यादा",
+      "slots": [],
+      "speech": {
+        "spoken_text": "45 प्रतिशत या उससे ज़्यादा",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "801dc00c70b8c3fd20ce07569841aa802d7460ed425792b57eb147034e537195"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_inter_low",
+      "category": "option",
+      "text": "40 प्रतिशत से कम",
+      "slots": [],
+      "speech": {
+        "spoken_text": "40 प्रतिशत से कम",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7713573e2df1babf271bd3bf0abd67987760986c113d0af79376e727190c038b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_inter_mid",
+      "category": "option",
+      "text": "40 से 44 प्रतिशत",
+      "slots": [],
+      "speech": {
+        "spoken_text": "40 से 44 प्रतिशत",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6cf76cec4cef2eb4bbe997d386d11cf345da30f12da1efa5f2572ce6ad4012b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_kids_1",
+      "category": "option",
+      "text": "सिर्फ़ मैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सिर्फ़ मैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bdc0857b99a9bdc9b110cfcd4f97b3b14a3b288d0eb8a304e6018df4c23014c3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_kids_2",
+      "category": "option",
+      "text": "मैं और एक और बच्चा",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मैं और एक और बच्चा",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "99ca99785291e2bc34a72bfcf26a92ba5181e6394eae20b96b31903ee869f653"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_kids_3",
+      "category": "option",
+      "text": "मैं और दो या ज़्यादा दूसरे बच्चे",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मैं और दो या ज़्यादा दूसरे बच्चे",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d018c29bc84281d9deeffef2dc3511393756071416154a8b6e625cf254eb5ae4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_local_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_local_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_mpc_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_mpc_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_nm_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_nm_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_oth_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_oth_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_other_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_other_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_pct_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_pct_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_recog_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_recog_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_regular_no",
+      "category": "option",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_regular_yes",
+      "category": "option",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_social_bc",
+      "category": "option",
+      "text": "BC",
+      "slots": [],
+      "speech": {
+        "spoken_text": "BC",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_social_other",
+      "category": "option",
+      "text": "इनमें से कोई नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इनमें से कोई नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "161f67caacbea0e80387a8a2af8b750ebcfe8ca5b61abe07f1732f9bf5d0ac94"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_social_sc",
+      "category": "option",
+      "text": "SC",
+      "slots": [],
+      "speech": {
+        "spoken_text": "SC",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "32da6721804f1dd3226c0551970304ebf1059ec19a27451426541027861c9388"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_social_st",
+      "category": "option",
+      "text": "ST",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ST",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bb1e6c76c178daba37fbc45d1bd4baff4d47be80c22ed2715c539d36e33cc65f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_class_10",
+      "category": "option",
+      "text": "कक्षा 10",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 10",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5e3976a2c0e3875a6aad487e010459b29d70e9f0f9a8ff6c5b031abfa0302349"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_class_11",
+      "category": "option",
+      "text": "कक्षा 11",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 11",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ff64b29599e13f45f1faa29c42d230a8d41cfb0267a05bb3af0d52871e3940e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_class_12",
+      "category": "option",
+      "text": "कक्षा 12",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 12",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e73f8bf09a2f8b1ef718ec60122f54ddd497aa6f280b4b15c3b183387b1851f5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_class_9",
+      "category": "option",
+      "text": "कक्षा 9",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 9",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f8e4c272efdf2ad3b4cf5a89a2358a8a14a7fab43aece4a21daec92916e02bf7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_degree",
+      "category": "option",
+      "text": "डिग्री",
+      "slots": [],
+      "speech": {
+        "spoken_text": "डिग्री",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_iti",
+      "category": "option",
+      "text": "ITI",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ITI",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a37c23153c7dc6b45ae0e300b5ce2a86641efb31dca333927ff7d7c3307ddbd2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_not_studying",
+      "category": "option",
+      "text": "अभी पढ़ाई नहीं कर रहे",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अभी पढ़ाई नहीं कर रहे",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fc881c261c63ab3721da8cd46a4489ec67b7d9bb5bd48fbbbeafebb358fc7f83"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "option.opt_stage_polytechnic",
+      "category": "option",
+      "text": "पॉलिटेक्निक",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पॉलिटेक्निक",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "365c398920e28d7d54da272c47a99d67bd8e6a9c291aeb4d4c112dd261843a9b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_ap_local",
+      "category": "prompt",
+      "text": "क्या आप दाख़िले के लिए आंध्र प्रदेश के स्थानीय या गैर-स्थानीय दर्जे का नियम पूरा करते हैं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आप दाख़िले के लिए आंध्र प्रदेश के स्थानीय या गैर-स्थानीय दर्जे का नियम पूरा करते हैं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "67eeafd8409680ecb03665763fbd089e991038b759bdabc2474089d4b193593b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_belongs_ap",
+      "category": "prompt",
+      "text": "क्या आप आंध्र प्रदेश राज्य के निवासी हैं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आप आंध्र प्रदेश राज्य के निवासी हैं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d53c549972e88bb99e5315e7abf2f4713de32e59fec07515890a781a7e5d5d59"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_class12_mpc",
+      "category": "prompt",
+      "text": "क्या आप इंटरमीडिएट में गणित, भौतिकी और रसायन विज्ञान पढ़ रहे हैं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आप इंटरमीडिएट में गणित, भौतिकी और रसायन विज्ञान पढ़ रहे हैं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "90f6a6a65b2f53487ca0b856245135c5a141aef1856cef77911e90a013fa041b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_class12_percentile",
+      "category": "prompt",
+      "text": "क्या आपका कक्षा 12 का नतीजा आपके बोर्ड और स्ट्रीम के सबसे ऊपर के पाँचवें हिस्से में आया?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपका कक्षा 12 का नतीजा आपके बोर्ड और स्ट्रीम के सबसे ऊपर के पाँचवें हिस्से में आया?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e37efa4b3c64ac95786aa36801c18e768770c3414e331b672cc2d1a21cf6302d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_class7_marks",
+      "category": "prompt",
+      "text": "कक्षा 7 में आपको कितने प्रतिशत अंक मिले?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 7 में आपको कितने प्रतिशत अंक मिले?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "04e9a04175823363ba10dd1f85383d90eb99fbddb4fc53cd4644c13042d59e12"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_college_aicte",
+      "category": "prompt",
+      "text": "क्या आपका कॉलेज AICTE से मान्यता प्राप्त है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपका कॉलेज AICTE से मान्यता प्राप्त है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "37e3eef4441cfa3ec44c0cbddfd68cbd28e5cc9681e4df837bd3272f52f628c3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_college_recognised",
+      "category": "prompt",
+      "text": "क्या आपका कॉलेज AICTE या किसी और नियामक संस्था से मान्यता प्राप्त है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपका कॉलेज AICTE या किसी और नियामक संस्था से मान्यता प्राप्त है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "66e0fdb16e9014e12155a63b8a2ff436e3e9144e387d6c3127aab62f00eedd4b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_course_regular",
+      "category": "prompt",
+      "text": "क्या आपका कोर्स नियमित कोर्स है, दूरस्थ या पत्राचार वाला नहीं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपका कोर्स नियमित कोर्स है, दूरस्थ या पत्राचार वाला नहीं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b5c5490322bc9900fc308462fe33ead1446405ffa2d30121b839a8c9a9bb332c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_diploma_marks",
+      "category": "prompt",
+      "text": "आपके डिप्लोमा में आपको कितने प्रतिशत अंक मिले?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके डिप्लोमा में आपको कितने प्रतिशत अंक मिले?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7806050f81a5cdcf411cf349caa62bdfeeffed896c25cbba5b78ef8989b41eba"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_disability_40",
+      "category": "prompt",
+      "text": "क्या आपकी विकलांगता 40 प्रतिशत या उससे ज़्यादा है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपकी विकलांगता 40 प्रतिशत या उससे ज़्यादा है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6a8795cd792d3bffd5378d3d8ce46f5fbb3248fa1262f31e20af928da482aa69"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_disabled_children",
+      "category": "prompt",
+      "text": "आपको मिलाकर, आपके माता-पिता के कितने विकलांग बच्चों को यह छात्रवृत्ति मिलती है या वे इसके लिए आवेदन करते हैं? जुड़वाँ को एक गिनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपको मिलाकर, आपके माता-पिता के कितने विकलांग बच्चों को यह छात्रवृत्ति मिलती है या वे इसके लिए आवेदन करते हैं? जुड़वाँ को एक गिनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d2a47ec0299df9d27e343a1b5ce9f47a53bd362649dc6eb4200d08a6ea155ae8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_doc_disability_certificate",
+      "category": "prompt",
+      "text": "क्या आपके पास विकलांगता प्रमाणपत्र है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपके पास विकलांगता प्रमाणपत्र है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a0d49a3d51990b272f4ae3ddc4f9e2b3a257090099e3828a8e1ad8f46a0b193f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_gap_two_years",
+      "category": "prompt",
+      "text": "क्या आपने पिछली परीक्षा पास करने के दो साल के अंदर कोर्स में दाख़िला लिया?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपने पिछली परीक्षा पास करने के दो साल के अंदर कोर्स में दाख़िला लिया?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d767ba4efa8a3c103f89361a42635e0c6d8c57a5673ead5d528625fa58546cc1"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_gender",
+      "category": "prompt",
+      "text": "क्या आप लड़की हैं या लड़का?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आप लड़की हैं या लड़का?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "23c99a11c239a306cf52b84ccb4c719684f0d29c068564cf2c6f9e9d0406a98b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_gets_other_scholarship",
+      "category": "prompt",
+      "text": "क्या आपको कोई और छात्रवृत्ति या वज़ीफ़ा मिलता है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपको कोई और छात्रवृत्ति या वज़ीफ़ा मिलता है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5b717bde2a8bb344705f9f2d28d9532e8056938e7d242250895a1e5b588a0b87"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_income",
+      "category": "prompt",
+      "text": "आपके परिवार की सालाना आमदनी किस दायरे में आती है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके परिवार की सालाना आमदनी किस दायरे में आती है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d8fbd774d1be6a3f132db36d253fd53a0bd2582ede3280e37ec01eb0c0b952cc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_inter_marks",
+      "category": "prompt",
+      "text": "इंटरमीडिएट में गणित, भौतिकी और रसायन विज्ञान को मिलाकर आपको कितने प्रतिशत अंक मिले?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इंटरमीडिएट में गणित, भौतिकी और रसायन विज्ञान को मिलाकर आपको कितने प्रतिशत अंक मिले?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9e40d830bb896fef780cae30134dd4a0c9e69ade103fc1819267c9834ada72e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_nmmss_test",
+      "category": "prompt",
+      "text": "क्या आपने अपने राज्य की NMMSS चयन परीक्षा पास की है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपने अपने राज्य की NMMSS चयन परीक्षा पास की है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c68148ad795623fb53370ac760a3a02075399c495877f23bd71315a725eed68f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_other_benefit",
+      "category": "prompt",
+      "text": "क्या आपको कोई और छात्रवृत्ति, फ़ीस माफ़ी या फ़ीस वापसी मिलती है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपको कोई और छात्रवृत्ति, फ़ीस माफ़ी या फ़ीस वापसी मिलती है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c9c4e5473a410eca87dedf2225ca64c7a6e79e8be8345624d86dc11d4e215b8a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_pragati_girls",
+      "category": "prompt",
+      "text": "आपको मिलाकर, आपके परिवार की कितनी लड़कियों को यह छात्रवृत्ति मिलती है या वे इसके लिए आवेदन करती हैं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपको मिलाकर, आपके परिवार की कितनी लड़कियों को यह छात्रवृत्ति मिलती है या वे इसके लिए आवेदन करती हैं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9d2b661e86f362dada1b43c99a0b0e75afafe9fd880651d77492fb9ec9c5b79e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_school_govt_aided",
+      "category": "prompt",
+      "text": "क्या आपका स्कूल सरकारी, सरकारी सहायता प्राप्त या स्थानीय निकाय का स्कूल है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपका स्कूल सरकारी, सरकारी सहायता प्राप्त या स्थानीय निकाय का स्कूल है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fa131c227e26e3a075827a006f6b48694095f47e37628bcca6ef1c0a55788cd8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_social_category",
+      "category": "prompt",
+      "text": "आप किस वर्ग में आते हैं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आप किस वर्ग में आते हैं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "97324d9d4dafb9fed85af0a60ac60f728e303894f68edd40ed601eb4fe259d29"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "prompt.q_stage",
+      "category": "prompt",
+      "text": "आप अभी क्या पढ़ रहे हैं?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आप अभी क्या पढ़ रहे हैं?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3e141269a531b09f53b0ead635acb44f12043c3801efd5c60bebad1898ff32c7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "summary.closing",
+      "category": "summary_sentence",
+      "text": "कृपया {name} की इस कदम में मदद कीजिए।",
+      "slots": [
+        {
+          "name": "name",
+          "kind": "name"
+        }
+      ],
+      "speech": {
+        "spoken_text": "कृपया {name} की इस कदम में मदद कीजिए।",
+        "no_number_text": "कृपया अपने बच्चे की इस कदम में मदद कीजिए।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f0bda0fd9fb78ffa3e4dc5a6e33cbce5b25f81151232a5965231328272136221"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "summary.due",
+      "category": "summary_sentence",
+      "text": "इसकी आख़िरी तारीख़ {date} है।",
+      "slots": [
+        {
+          "name": "date",
+          "kind": "date"
+        }
+      ],
+      "speech": {
+        "spoken_text": "इसकी आख़िरी तारीख़ {date} है।",
+        "no_number_text": "तारीख़ स्क्रीन पर दिखाई गई है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2009b5f8e882659a130f99301d096cb609b58f285bd2a617425510e0b896f32d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "summary.next_step",
+      "category": "summary_sentence",
+      "text": "अगला कदम दस्तावेज़ इकट्ठे करना है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगला कदम दस्तावेज़ इकट्ठे करना है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5d8c3d24667cd4e72858105ffd167c56d4649dfbb243b4d0780e98bb7926ea12"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "summary.opening",
+      "category": "summary_sentence",
+      "text": "{name} ने देखा है कि वे आगे क्या कर सकते हैं।",
+      "slots": [
+        {
+          "name": "name",
+          "kind": "name"
+        }
+      ],
+      "speech": {
+        "spoken_text": "{name} ने देखा है कि वे आगे क्या कर सकते हैं।",
+        "no_number_text": "आपके बच्चे ने देखा है कि वे आगे क्या कर सकते हैं।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2a04e3dbb9b8cc0f49996d0321fffe1d7f3f3b6ffa147b7377e32c537042bf2c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "summary.top_match",
+      "category": "summary_sentence",
+      "text": "सबसे अच्छा मिलान {opportunity} है।",
+      "slots": [
+        {
+          "name": "opportunity",
+          "kind": "name"
+        }
+      ],
+      "speech": {
+        "spoken_text": "सबसे अच्छा मिलान {opportunity} है।",
+        "no_number_text": "सबसे अच्छा मिलान स्क्रीन पर दिखाया गया है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cdf0b32b6f7c2afab0ac090219766896b035a569089967b8bc8e14eb67e5bfa9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "timing.closed_this_cycle",
+      "category": "timing",
+      "text": "इस बार के लिए बंद है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस बार के लिए बंद है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cfe021692d0124185e278cc8c1a6952ce242ab733243ebdaa3f27ab283b4aa09"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "timing.closing_soon",
+      "category": "timing",
+      "text": "जल्दी बंद हो रहा है, {date} को।",
+      "slots": [
+        {
+          "name": "date",
+          "kind": "date"
+        }
+      ],
+      "speech": {
+        "spoken_text": "जल्दी बंद हो रहा है, {date} को।",
+        "no_number_text": "यह जल्दी बंद हो रहा है। तारीख़ स्क्रीन पर दिखाई गई है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a0f6261c80adf190cce652f68fa8e686c189d82b8a00b25e0f6d64f1b4ff7d51"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "timing.last_cycle",
+      "category": "timing",
+      "text": "पिछली बार यह {month} में खुला था। यह पिछली बार की बात है, इस साल की नहीं।",
+      "slots": [
+        {
+          "name": "month",
+          "kind": "month"
+        }
+      ],
+      "speech": {
+        "spoken_text": "पिछली बार यह {month} में खुला था। यह पिछली बार की बात है, इस साल की नहीं।",
+        "no_number_text": "पिछली बार यह कब खुला था, यह स्क्रीन पर दिखाया गया है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "757ea6312953c8b59c69aa9e493575ddd29cea75dfb34af83087c146a250d0da"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "timing.open_now",
+      "category": "timing",
+      "text": "अभी खुला है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अभी खुला है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee2f1465370bb77b6f8ca532b6db3d12aba14c97bc3d8bcc0407b83126a92c95"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "timing.opens_later",
+      "category": "timing",
+      "text": "यह {date} को खुलेगा।",
+      "slots": [
+        {
+          "name": "date",
+          "kind": "date"
+        }
+      ],
+      "speech": {
+        "spoken_text": "यह {date} को खुलेगा।",
+        "no_number_text": "यह बाद में खुलेगा। तारीख़ स्क्रीन पर दिखाई गई है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cef557e956b2f77216f850d2ffed7ae1ca1c649a3992a2ce8cb1e6762e01b2b8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "timing.rolling",
+      "category": "timing",
+      "text": "आप कभी भी आवेदन कर सकते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आप कभी भी आवेदन कर सकते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bd782b27fb5b13fe58e39ea4cdca4298c803a4d5dd522d2b96051863c8670902"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.app_name",
+      "category": "ui",
+      "text": "लाइट लर्निंग",
+      "slots": [],
+      "speech": {
+        "spoken_text": "लाइट लर्निंग",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5d1cacdfa436ee883ccea1ee4e62c06bd57f952750d5147dfa0e77773139cdce"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.applied_count",
+      "category": "ui",
+      "text": "आपने {count} आवेदन भेजे हैं।",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "आपने {count} आवेदन भेजे हैं।",
+        "no_number_text": "आपके आवेदनों की गिनती यहाँ दिखती है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ae9a9abd57156a0f95ac91987828eba349bfa12b93ac9cb3e8ee74c3f1c226bc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.ask",
+      "category": "ui",
+      "text": "सवाल पूछिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सवाल पूछिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3a533d7ef80f45c6b573b9823f11d30159bafd95dcc419b7ca57ff9175f73806"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.back",
+      "category": "ui",
+      "text": "पीछे",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पीछे",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.choose_language",
+      "category": "ui",
+      "text": "अपनी भाषा चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपनी भाषा चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9b6c7794a3f0be9b4ccae71477a7518859e56c65635ce6b117bc419d34fa9868"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.choose_picture",
+      "category": "ui",
+      "text": "एक तस्वीर चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "एक तस्वीर चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a323f2548442771d5dfe409027e6171a13c318a59f5d99d9530ae90b2b096867"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.choose_region",
+      "category": "ui",
+      "text": "अपना ज़िला चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपना ज़िला चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0bfbd7f9e183e1ac5d11beebe126afea41e1454823d6e6f91d0dba053ce8cfd8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_code_current",
+      "category": "ui",
+      "text": "आपका क्लास कोड:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपका क्लास कोड:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "91c7744105abc87ff03c98d254945b37f6789f65517c97fe3365967e79712db5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_code_invalid",
+      "category": "ui",
+      "text": "यह कोड 6 अंकों का नहीं है। कृपया जाँच लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "यह कोड 6 अंकों का नहीं है। कृपया जाँच लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb8c9e0538fcb3c970bccabc8b61e20286572badef4b169a8b21a53cc4ee2116"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_code_prompt",
+      "category": "ui",
+      "text": "शिक्षक ने जो 6 अंक दिए हैं, वे डालिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "शिक्षक ने जो 6 अंक दिए हैं, वे डालिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "87aa147b8acc6e661b5134416b7fae92b0dbec84aece9f6cf45d45d8041e7e65"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_saved",
+      "category": "ui",
+      "text": "सेव हो गया। ऑनलाइन होने पर आपके शिक्षक आपको देख पाएँगे।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सेव हो गया। ऑनलाइन होने पर आपके शिक्षक आपको देख पाएँगे।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "70d51e49143841fb1bb348c33c54cf9282e5b766dfe9950bda3464ad12d4b128"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.consent_parent_confirm",
+      "category": "ui",
+      "text": "मेरी ओर से माता-पिता या अभिभावक चुन रहे हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरी ओर से माता-पिता या अभिभावक चुन रहे हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e2a17f809806361a79de4557e9e70ed42f47973bebce1c5111e64b84e6b0a2ca"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.create_profile",
+      "category": "ui",
+      "text": "अपनी प्रोफ़ाइल बनाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपनी प्रोफ़ाइल बनाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ad8a2d3158442918012706aa0f9544ce626e0801c4eb728725db6b4fd7b770c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.date_checked",
+      "category": "ui",
+      "text": "{date} को जाँचा गया।",
+      "slots": [
+        {
+          "name": "date",
+          "kind": "date"
+        }
+      ],
+      "speech": {
+        "spoken_text": "{date} को जाँचा गया।",
+        "no_number_text": "यह कब जाँचा गया, यह स्क्रीन पर दिखाया गया है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f90a00d2f155ccf756ecb31d037f00bfd2edef8e8dcdfede45aaf66fc160cbe2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.documents",
+      "category": "ui",
+      "text": "दस्तावेज़",
+      "slots": [],
+      "speech": {
+        "spoken_text": "दस्तावेज़",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b4e929d8bcfe04189801a8ed61496d177d9e30d1b2826f4c9c4d00b3e705fa8b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.enter_pin",
+      "category": "ui",
+      "text": "अपने चार अंक डालिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने चार अंक डालिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c103c6c2eb733c6810020674629a3d65160b2ec5e73611249ee09325149d035d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.error_retry",
+      "category": "ui",
+      "text": "फिर कोशिश कीजिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "फिर कोशिश कीजिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d8b8392e2c542950ca64867168e4ef87d4ad606882d5898f826b51c6d553988f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.error_title",
+      "category": "ui",
+      "text": "कुछ गड़बड़ हो गई। फिर कोशिश कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कुछ गड़बड़ हो गई। फिर कोशिश कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4def98c892406e31099ba18e5d6a60db12420dd723a27a5ab77235d20adb0beb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.family_language",
+      "category": "ui",
+      "text": "आपके परिवार को कौन सी भाषा पसंद है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके परिवार को कौन सी भाषा पसंद है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cf8920c0bf46f7c5ee29390800628cf761252fd883be4be2f9c566c4a6ec005b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.family_language_missing",
+      "category": "ui",
+      "text": "यह भाषा अभी फ़ोन में नहीं है। इसे पाने के लिए एक बार इंटरनेट से जुड़िए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "यह भाषा अभी फ़ोन में नहीं है। इसे पाने के लिए एक बार इंटरनेट से जुड़िए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "af12baccc4a8384ef79ff450bb3c257619fe1809a4dce496dc2d87db9e992a57"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.family_summary",
+      "category": "ui",
+      "text": "मेरे परिवार को बताइए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरे परिवार को बताइए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "314eeb7f2f7b2564617722a44e9be2d39323fd750b474b1c46b94609671d9e95"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.first_name",
+      "category": "ui",
+      "text": "आपका पहला नाम क्या है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपका पहला नाम क्या है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2b16eb1a2294efdb227992a2b387c99c4223beaff4c266437c520839d90fb7fb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_action",
+      "category": "ui",
+      "text": "यह कदम उठाइए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "यह कदम उठाइए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3f36d3454d9de59645d98d038a85cced52b33d7a075e11b42ef8632b1d6213d0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_document",
+      "category": "ui",
+      "text": "दस्तावेज़ बनवाइए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "दस्तावेज़ बनवाइए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cebb2118c9bcd3044785c31a5d517fdcfd88c5d61b9f7609a6bdc24fed856e3a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_exam",
+      "category": "ui",
+      "text": "परीक्षा दीजिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "परीक्षा दीजिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b6a4a87cb44db6590fe04306deafdcca956a771d972ab408fb7ba5e37c2c68b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.fix_wait",
+      "category": "ui",
+      "text": "इंतज़ार कीजिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इंतज़ार कीजिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "26b83994dca8b4b483edc45464ba07a5bde05cb7e6c5c61bb2e66da9d1e15fc7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_no",
+      "category": "ui",
+      "text": "नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_of_this",
+      "category": "ui",
+      "text": "क्या आपने इसके बारे में पहले सुना है?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या आपने इसके बारे में पहले सुना है?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cef1da34e2d6b751556094194f679f3e8a20b9da945985d4db79ba7e91aae91a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_tally",
+      "category": "ui",
+      "text": "आपने जिन मिलानों के बारे में जवाब दिया, उनमें से {count} आपके लिए नए थे।",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "आपने जिन मिलानों के बारे में जवाब दिया, उनमें से {count} आपके लिए नए थे।",
+        "no_number_text": "इनमें से कुछ मिलान आपके लिए नए थे। गिनती स्क्रीन पर दिखाई गई है।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0fd917134de67557fa80bb8749d10570cb65530412fa26c7a2bf6ad1f52b012e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_yes",
+      "category": "ui",
+      "text": "हाँ",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हाँ",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.home",
+      "category": "ui",
+      "text": "होम",
+      "slots": [],
+      "speech": {
+        "spoken_text": "होम",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.i_applied",
+      "category": "ui",
+      "text": "मैंने आवेदन किया",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मैंने आवेदन किया",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9714b42fc00cd3d6debbf4b85568da0f7fa862261f882fd1f54fcbeb5bb919fd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.join_class",
+      "category": "ui",
+      "text": "मेरे शिक्षक की क्लास से जुड़िए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरे शिक्षक की क्लास से जुड़िए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "64842ae145822a38440adb137dcbf64526473465840c4d4b73237dd866d5ee5b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.language_name",
+      "category": "ui",
+      "text": "हिन्दी",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हिन्दी",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.matches",
+      "category": "ui",
+      "text": "मेरे मिलान देखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरे मिलान देखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "80da2507ba74af60af0badef765e95bcb5a3e5263ec1cc823bf73e8d9878c170"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.matches_so_far",
+      "category": "ui",
+      "text": "अब तक आपके {count} मिलान हैं।",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "अब तक आपके {count} मिलान हैं।",
+        "no_number_text": "अब तक के आपके मिलान स्क्रीन पर दिखाए गए हैं।",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5b99391a00b2eefd0c2bc24c8f824912c365419131e08d859ccd8940b379517f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.next",
+      "category": "ui",
+      "text": "आगे",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आगे",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ff57a29d7c9d11bdf61c1b80f2b289b44c1ea844824d4b94a0d52b6ba5fc858"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.not_reviewed",
+      "category": "ui",
+      "text": "मशीन से अनुवादित, अभी जाँचा नहीं गया",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मशीन से अनुवादित, अभी जाँचा नहीं गया",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cc836142229f1c0106906c0d075b836dda6994afc3a7d03d67290a2cba08d738"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.official_source",
+      "category": "ui",
+      "text": "आधिकारिक स्रोत",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आधिकारिक स्रोत",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a0d02d2dcf947271927e9ea50ff377c343394f9db792f3265d6cbd975c556212"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.open_portal",
+      "category": "ui",
+      "text": "आधिकारिक वेबसाइट खोलिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आधिकारिक वेबसाइट खोलिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "aba07d38863499f81378f7d7dc0737d116bcaabc1c5182428a93cd98bdd1e97a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.outcome_fail",
+      "category": "ui",
+      "text": "आप अभी इसे पूरा नहीं करते",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आप अभी इसे पूरा नहीं करते",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d17b3dff769c4cf1eba0cb15b050f96deb8c091f4b895ba4b6670300ed38cec0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.outcome_pass",
+      "category": "ui",
+      "text": "आप इसे पूरा करते हैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आप इसे पूरा करते हैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "da9ecc04e7c79ea3932be2bae5c1511fc17f6188af03d24fd48d90b1895daf6a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.outcome_unknown",
+      "category": "ui",
+      "text": "हमें अभी पता नहीं है",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हमें अभी पता नहीं है",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "21b4f792392e29499c8f531d45c8dd12045b5bc377391270dfec5113fe3a075c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.play_summary",
+      "category": "ui",
+      "text": "सारांश सुनिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सारांश सुनिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "64a79ece390c18c6751203b19deeddfcd6559f144fd763ba7fe66ff65041ab9f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.prepare_now",
+      "category": "ui",
+      "text": "अभी तैयारी कीजिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अभी तैयारी कीजिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b3804576c674e08064173467fe22f11db0722084cd731c65d9cc3f6267699ac3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.ready_offline",
+      "category": "ui",
+      "text": "ऑफ़लाइन तैयार",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑफ़लाइन तैयार",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a78eb4e6c8d18da6b738ee63e7adb56c5fc8ca0f07ccec637bf1dfeb6eb677f3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.replay",
+      "category": "ui",
+      "text": "फिर से सुनिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "फिर से सुनिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5ef30d27f8bc261c9af7c5220ebca9e22ad51e60ff89bbdccceeb7102e21a32f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.see_all",
+      "category": "ui",
+      "text": "सब देखिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सब देखिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d7a8c446069a058592e224c0ef5fe3d33e5c46e3395160baa24580a7de4965c2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.share_with_teacher",
+      "category": "ui",
+      "text": "क्या मेरे मिलान मेरे शिक्षक को दिखाएँ?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या मेरे मिलान मेरे शिक्षक को दिखाएँ?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f33d129b183f43967eb8ddb87bd3610d130ecab853ee781ae0f3db9b2f0db400"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.show_teacher",
+      "category": "ui",
+      "text": "यह अपने शिक्षक को दिखाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "यह अपने शिक्षक को दिखाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e7c6eeabe0b919a7ab7b35639f561c1f51f33865e467ab6d830d283052f70016"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.start_interview",
+      "category": "ui",
+      "text": "सवाल शुरू कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सवाल शुरू कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b5305cefe9d3c3ab6041e16d942347abdd54fcfdde2498b68e6d5b868a113e95"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.status_eligible",
+      "category": "ui",
+      "text": "आप आवेदन कर सकते हैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आप आवेदन कर सकते हैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c2ec18d6e0a26678305c617d477f5e31b626ff5de751b6353bf5c38c79112c10"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.status_near",
+      "category": "ui",
+      "text": "लगभग पहुँच गए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "लगभग पहुँच गए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "750a358a4affcdd22d5a3a8fa8dae764132b73e8a95ff2be408fe71907aefb8b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.status_need_info",
+      "category": "ui",
+      "text": "हमें और जानना है",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हमें और जानना है",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a8fd6eb48de08a6121dcdb086fae196e514ac4beed82e6a8a2903db1acb9d288"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.status_not_eligible",
+      "category": "ui",
+      "text": "अभी आपके लिए नहीं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अभी आपके लिए नहीं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7a063f5000903a5760f423358979392df68ab50e9113a09bdd81467379525de5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.steps",
+      "category": "ui",
+      "text": "कदम",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कदम",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1de3df70ddf4faab9d799e3c45ea53c465aae9fccacd7ac77d8e85435828e6dc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.switch_student",
+      "category": "ui",
+      "text": "छात्र बदलिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "छात्र बदलिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a01c2598329523ffcf1a455335f61ec370406169c16f8e4eedb0517656fcdac8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_check_code",
+      "category": "ui",
+      "text": "शिक्षक का कोड नहीं मिला। कोड जाँचिए और फिर से डालिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "शिक्षक का कोड नहीं मिला। कोड जाँचिए और फिर से डालिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3226f1465bc6e2c5a2c64bb8671fe8feaac2bd4040a50f3f7dc5acf946e207f2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_done",
+      "category": "ui",
+      "text": "भेज दिया। आपके शिक्षक आपकी प्रगति देख सकते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "भेज दिया। आपके शिक्षक आपकी प्रगति देख सकते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "deb5a74d766b275817d00fca960b5da41fb991b805be3dd6a4b0e62046e0071d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_failed",
+      "category": "ui",
+      "text": "भेजा नहीं जा सका। बाद में फिर कोशिश कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "भेजा नहीं जा सका। बाद में फिर कोशिश कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a60975b40eb9f847633f2470c4229f5bb5123bf6fab4d829693df975f069a98f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_nothing",
+      "category": "ui",
+      "text": "भेजने के लिए कुछ नया नहीं है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "भेजने के लिए कुछ नया नहीं है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "99c365270a1207cd31214094474b669f84a8ac5ccc99fc1350a6386307fcd41b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_now",
+      "category": "ui",
+      "text": "मेरे शिक्षक को भेजिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "मेरे शिक्षक को भेजिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a0eeda255cd84712a06991f45f49220f6c10926d0d39d6155140fd028954a5f8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_offline",
+      "category": "ui",
+      "text": "इंटरनेट नहीं है। ऑनलाइन होने पर यह भेज दिया जाएगा।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इंटरनेट नहीं है। ऑनलाइन होने पर यह भेज दिया जाएगा।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ce910d14db74dccf4cae66f4d8b2e7101611581d43dacf8c023da47ff554fd98"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.unofficial_translation",
+      "category": "ui",
+      "text": "अनौपचारिक अनुवाद",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अनौपचारिक अनुवाद",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "462482c881144b1a474dbfe65d15c80b754421c30cf4ebae773957a119044be0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.update_now",
+      "category": "ui",
+      "text": "अभी अपडेट कीजिए",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अभी अपडेट कीजिए",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "63bf045213cebbafc438a7a79e633015cbd047b8864eb2f9dffc45b641607048"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.update_ready",
+      "category": "ui",
+      "text": "नया संस्करण तैयार है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नया संस्करण तैयार है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b9d4487cad049dd7a72a9cc649d7c795eadf701b1bb560fedf58e972aa65cc7d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.what_is_missing",
+      "category": "ui",
+      "text": "क्या कमी है",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्या कमी है",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a191bc26fd44ae5e82b275762d02f2afaf4c2859c3ba2b91c4441b816973591d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.when",
+      "category": "ui",
+      "text": "कब",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कब",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cf9c7aa24a26aac4f0ec4b6395cbfdcc055677c3dac87bd6af898bccd66d4e17"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.where_to_go",
+      "category": "ui",
+      "text": "कहाँ जाना है",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कहाँ जाना है",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "29b4cebb3351903a61a83e2075694925185df75188939c5ec084cfe05ab7b719"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.why",
+      "category": "ui",
+      "text": "क्यों?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "क्यों?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5d8a995a6fa7cf7c577cc9d49ca9e00d4aee4d0bcd5e2ad5caff27e2a8097276"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.why_we_ask",
+      "category": "ui",
+      "text": "हम यह इसलिए पूछते हैं ताकि और मिलान ढूँढ सकें। आपका जवाब इसी फ़ोन में रहता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "हम यह इसलिए पूछते हैं ताकि और मिलान ढूँढ सकें। आपका जवाब इसी फ़ोन में रहता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "db837c11b8cc083b785d6f96bcaaa1450d6ebecf35c1676af84075e48436ef6f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.wrong_pin",
+      "category": "ui",
+      "text": "ये अंक सही नहीं हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ये अंक सही नहीं हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b5fd85f3ab950eb0f3dd15bb07eb2bea465e0ed44433bb2e526528fa5f0b12a9"
+      },
+      "placeholder": false
+    }
+  ]
+}

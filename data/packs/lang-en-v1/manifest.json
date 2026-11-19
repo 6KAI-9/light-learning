@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "pack_id": "lang-en-v1",
+  "language": "en",
+  "version": 1,
+  "native_name": "English",
+  "name_item": "ui.language_name",
+  "speech_lang": "en-IN",
+  "bundled": true,
+  "review_status": "reviewed",
+  "data_packs": [
+    "guntur-v1"
+  ],
+  "completeness": {
+    "total": 283,
+    "with_text": 283,
+    "with_voice_route": 283,
+    "reviewed": 283
+  },
+  "has_placeholders": false,
+  "placeholder_items": [],
+  "fixture": false,
+  "content_hash": "0c05467ba595351dfc6f25b38bc9758b2343bfd542acfae6107b1560e2e7a02a",
+  "files": [
+    {
+      "path": "district-guntur.json",
+      "bytes": 62037,
+      "sha256": "12e5a9baff93f03f32dc77d04179b37950a71b878014ae2627c6537ba8674093"
+    },
+    {
+      "path": "ui.json",
+      "bytes": 107541,
+      "sha256": "cdcf77e930d1a801feb6144ff9e2c4e8670152ef1d75a60740e8159e6bde7d57"
+    }
+  ]
+}

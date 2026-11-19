@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "app_version": "0.0.0",
+  "data_pack": {
+    "pack_id": "guntur-v1",
+    "content_hash": "53bc699fd910d6b7af8598380776355a0981a4f03b2c00d4d864460c1bff556e"
+  },
+  "language_packs": [
+    {
+      "pack_id": "lang-en-v1",
+      "content_hash": "0c05467ba595351dfc6f25b38bc9758b2343bfd542acfae6107b1560e2e7a02a"
+    },
+    {
+      "pack_id": "lang-hi-v1",
+      "content_hash": "dc05f3ae000986bb8b1fa7fb4acd6bbea3ba7851c6c7f7f9d8bb7a7536cc37de"
+    }
+  ],
+  "fixture": false
+}

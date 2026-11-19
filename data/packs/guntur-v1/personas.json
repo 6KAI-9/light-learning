@@ -1,0 +1,546 @@
+{
+  "personas": [
+    {
+      "persona_id": "per_lakshmi",
+      "first_name": "Lakshmi",
+      "is_demo": true,
+      "description": "Fictional demo student (PRD 3.1). 16, girl, Class 10 at a government school in Guntur, shares her mother's phone, cannot relocate, uses English. BC. Has not passed the NMMSS test.",
+      "answers": {
+        "f_education_stage": {
+          "state": "answered",
+          "value": "class_10"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "female"
+        },
+        "f_family_income_thousand": {
+          "state": "answered",
+          "value": {
+            "min": 0,
+            "max": 250
+          }
+        },
+        "f_social_category": {
+          "state": "answered",
+          "value": "bc"
+        },
+        "f_belongs_to_ap": {
+          "state": "answered",
+          "value": true
+        },
+        "f_disability_40_percent": {
+          "state": "answered",
+          "value": false
+        },
+        "f_gets_other_scholarship": {
+          "state": "answered",
+          "value": false
+        },
+        "f_school_govt_aided": {
+          "state": "answered",
+          "value": true
+        },
+        "f_class7_marks_percent": {
+          "state": "answered",
+          "value": {
+            "min": 55,
+            "max": 100
+          }
+        },
+        "f_nmmss_test_passed": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_pragati_diploma",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_pragati_diploma_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage class_10 not polytechnic: one fixable (action) failed group. Gender, income pass; AICTE, family, gap unanswered = unknown."
+        },
+        {
+          "opportunity_id": "opp_pragati_degree",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_pragati_degree_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage not degree: one fixable failed group; rest pass or unknown."
+        },
+        {
+          "opportunity_id": "opp_pm_usp_csss",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_csss_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage not degree (action). Income 0-250 <= 450 passes; percentile, other benefit, recognised, regular unknown."
+        },
+        {
+          "opportunity_id": "opp_ap_eapcet_engineering",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_eapcet_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage not class_12 (wait, fixable). Marks unknown; marks_general passes on BC; belongs to AP passes; local, MPC unknown. Last-cycle row only."
+        },
+        {
+          "opportunity_id": "opp_saksham_diploma",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails a cannot_change group."
+        },
+        {
+          "opportunity_id": "opp_saksham_degree",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails a cannot_change group."
+        },
+        {
+          "opportunity_id": "opp_pre_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage passes; disability false fails cannot_change. Window closed 31 Oct."
+        },
+        {
+          "opportunity_id": "opp_post_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_nmmss",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_nmmss_test"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Govt school, income 0-250 <= 350, marks 55-100 pass both mark groups; test not passed is one exam gap. Window closed 15 Nov."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_ravi",
+      "first_name": "Ravi",
+      "is_demo": true,
+      "description": "Fictional demo student (PRD 3.1). 19, boy, ITI electrician; family moved to Guntur from Bihar, speaks Hindi at home. Does not belong to AP. Prefers not to say his category.",
+      "answers": {
+        "f_education_stage": {
+          "state": "answered",
+          "value": "iti"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "male"
+        },
+        "f_family_income_thousand": {
+          "state": "answered",
+          "value": {
+            "min": 251,
+            "max": 350
+          }
+        },
+        "f_social_category": {
+          "state": "prefer_not_to_say"
+        },
+        "f_belongs_to_ap": {
+          "state": "answered",
+          "value": false
+        },
+        "f_disability_40_percent": {
+          "state": "answered",
+          "value": false
+        },
+        "f_gets_other_scholarship": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_pragati_diploma",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Gender male fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_pragati_degree",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Gender male fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_pm_usp_csss",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_csss_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage iti not degree (action). Income 251-350 <= 450 passes; other groups unanswered = unknown."
+        },
+        {
+          "opportunity_id": "opp_ap_eapcet_engineering",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Does not belong to AP: cannot_change failure. Category prefer_not_to_say stays unknown, never a fail."
+        },
+        {
+          "opportunity_id": "opp_saksham_diploma",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_saksham_degree",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_pre_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage iti not class 9-10: cannot_change."
+        },
+        {
+          "opportunity_id": "opp_post_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage iti passes; disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_nmmss",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Income 251-350 <= 350 passes; school, marks, test unanswered and category prefer_not_to_say = unknown. No failed group. (NMMSS stage is not modelled: CHECK_FIRST item 8.)"
+        }
+      ]
+    },
+    {
+      "persona_id": "per_sravani",
+      "first_name": "Sravani",
+      "is_demo": false,
+      "description": "Fictional. 18, girl, first-year diploma at an AICTE-approved polytechnic, one sister, BC, belongs to AP.",
+      "answers": {
+        "f_education_stage": {
+          "state": "answered",
+          "value": "polytechnic"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "female"
+        },
+        "f_family_income_thousand": {
+          "state": "answered",
+          "value": {
+            "min": 451,
+            "max": 800
+          }
+        },
+        "f_college_aicte_approved": {
+          "state": "answered",
+          "value": true
+        },
+        "f_pragati_girls_in_family": {
+          "state": "answered",
+          "value": {
+            "min": 2,
+            "max": 2
+          }
+        },
+        "f_gap_within_two_years": {
+          "state": "answered",
+          "value": true
+        },
+        "f_social_category": {
+          "state": "answered",
+          "value": "bc"
+        },
+        "f_belongs_to_ap": {
+          "state": "answered",
+          "value": true
+        },
+        "f_disability_40_percent": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_pragati_diploma",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Polytechnic, female, income 451-800 <= 800, AICTE yes, two girls <= 2, gap within two years: every group passes."
+        },
+        {
+          "opportunity_id": "opp_pragati_degree",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_pragati_degree_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Only the stage (degree, action) fails."
+        },
+        {
+          "opportunity_id": "opp_pm_usp_csss",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Income 451-800: lowest value 451 > 450 fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_ap_eapcet_engineering",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_eapcet_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage not class_12 (wait). marks_general passes on BC; AP passes; marks, local, MPC unknown."
+        },
+        {
+          "opportunity_id": "opp_saksham_diploma",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_saksham_degree",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_pre_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage polytechnic not class 9-10: cannot_change."
+        },
+        {
+          "opportunity_id": "opp_post_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Disability false fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_nmmss",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Income 451-800 > 350 fails cannot_change."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_prakash",
+      "first_name": "Prakash",
+      "is_demo": false,
+      "description": "Fictional. 20, boy, degree student with a 40% or more disability but no disability certificate yet, SC, belongs to AP.",
+      "answers": {
+        "f_education_stage": {
+          "state": "answered",
+          "value": "degree"
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "male"
+        },
+        "f_family_income_thousand": {
+          "state": "answered",
+          "value": {
+            "min": 0,
+            "max": 250
+          }
+        },
+        "f_college_aicte_approved": {
+          "state": "answered",
+          "value": true
+        },
+        "f_gap_within_two_years": {
+          "state": "answered",
+          "value": true
+        },
+        "f_disability_40_percent": {
+          "state": "answered",
+          "value": true
+        },
+        "doc_disability_certificate": {
+          "state": "answered",
+          "value": false
+        },
+        "f_disabled_children_in_family": {
+          "state": "answered",
+          "value": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        "f_gets_other_scholarship": {
+          "state": "answered",
+          "value": false
+        },
+        "f_gets_other_benefit": {
+          "state": "answered",
+          "value": false
+        },
+        "f_college_recognised": {
+          "state": "answered",
+          "value": true
+        },
+        "f_course_regular_mode": {
+          "state": "answered",
+          "value": true
+        },
+        "f_class12_above_80th_percentile": {
+          "state": "answered",
+          "value": false
+        },
+        "f_social_category": {
+          "state": "answered",
+          "value": "sc"
+        },
+        "f_belongs_to_ap": {
+          "state": "answered",
+          "value": true
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_pragati_diploma",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Gender male fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_pragati_degree",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Gender male fails cannot_change."
+        },
+        {
+          "opportunity_id": "opp_pm_usp_csss",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Class 12 above 80th percentile is false: cannot_change."
+        },
+        {
+          "opportunity_id": "opp_ap_eapcet_engineering",
+          "expected_status": "near",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [
+            "cond_eapcet_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage degree not class_12 (wait). marks_general passes on SC; AP passes; marks, local, MPC unknown."
+        },
+        {
+          "opportunity_id": "opp_saksham_diploma",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_saksham_diploma_stage"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Only stage (polytechnic, action) fails; AICTE, disability, income, gap pass."
+        },
+        {
+          "opportunity_id": "opp_saksham_degree",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Degree, AICTE, disability, income 0-250 <= 800, gap: every group passes."
+        },
+        {
+          "opportunity_id": "opp_pre_matric_disability",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage degree not class 9-10: cannot_change."
+        },
+        {
+          "opportunity_id": "opp_post_matric_disability",
+          "expected_status": "near",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [
+            "cond_post_matric_certificate"
+          ],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Stage, disability, income <= 250, one disabled child, no other scholarship pass; no certificate is one document gap."
+        },
+        {
+          "opportunity_id": "opp_nmmss",
+          "expected_status": "need_info",
+          "expected_timing_state": "closed_this_cycle",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "agent-adr0028",
+          "working_note": "Income passes; marks_general passes on SC; school, class 7 marks, test unanswered = unknown. No failed group. (NMMSS stage not modelled.)"
+        }
+      ]
+    }
+  ]
+}

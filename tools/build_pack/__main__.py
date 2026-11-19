@@ -1,6 +1,7 @@
 """Command line: `uv run --locked python -m tools.build_pack`. Prints for the data team."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -24,6 +25,11 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     )
     parser.add_argument("--fixture", action="store_true", help="mark the pack as test content")
     return parser.parse_args(argv)
+
+
+def _app_version() -> str:
+    """The app version the release is frozen for, from package.json (preflight compares it)."""
+    return json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
 
 
 def _codes(text: str) -> tuple[str, ...]:
@@ -69,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         fixture=args.fixture,
         languages=_codes(args.languages),
         drafts_dir=args.drafts,
+        app_version=_app_version(),
     )
     try:
         result = build_pack(settings)

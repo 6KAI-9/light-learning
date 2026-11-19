@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "data_packs": [
+    {
+      "pack_id": "guntur-v1",
+      "district": "guntur",
+      "version": 1,
+      "content_hash": "53bc699fd910d6b7af8598380776355a0981a4f03b2c00d4d864460c1bff556e",
+      "fixture": false
+    }
+  ],
+  "language_packs": [
+    {
+      "pack_id": "lang-en-v1",
+      "language": "en",
+      "version": 1,
+      "native_name": "English",
+      "speech_lang": "en-IN",
+      "name_spoken": "English",
+      "bundled": true,
+      "review_status": "reviewed",
+      "data_packs": [
+        "guntur-v1"
+      ],
+      "content_hash": "0c05467ba595351dfc6f25b38bc9758b2343bfd542acfae6107b1560e2e7a02a",
+      "fixture": false
+    },
+    {
+      "pack_id": "lang-hi-v1",
+      "language": "hi",
+      "version": 1,
+      "native_name": "हिन्दी",
+      "speech_lang": "hi-IN",
+      "name_spoken": "हिन्दी",
+      "bundled": true,
+      "review_status": "machine_translated",
+      "data_packs": [
+        "guntur-v1"
+      ],
+      "content_hash": "dc05f3ae000986bb8b1fa7fb4acd6bbea3ba7851c6c7f7f9d8bb7a7536cc37de",
+      "fixture": false
+    }
+  ]
+}

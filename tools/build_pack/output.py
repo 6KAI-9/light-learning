@@ -96,3 +96,24 @@ def write_index(out_dir: Path) -> None:
             )
     index = {"schema_version": 1, "data_packs": data_packs, "language_packs": language_packs}
     (out_dir / "index.json").write_text(to_json(index), encoding="utf-8")
+
+
+def write_release(
+    out_dir: Path, data_pack: str, language_packs: list[str], app_version: str, fixture: bool
+) -> None:
+    """Freezes what this build made (row 21, DEM-1). Demo mode and release_check compare to it."""
+
+    def frozen(pack_id: str) -> dict:
+        return {
+            "pack_id": pack_id,
+            "content_hash": _load(out_dir / pack_id / "manifest.json")["content_hash"],
+        }
+
+    release = {
+        "schema_version": 1,
+        "app_version": app_version,
+        "data_pack": frozen(data_pack),
+        "language_packs": [frozen(pack_id) for pack_id in language_packs],
+        "fixture": fixture,
+    }
+    (out_dir / "release.json").write_text(to_json(release), encoding="utf-8")

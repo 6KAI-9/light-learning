@@ -1,0 +1,2346 @@
+{
+  "opportunities": [
+    {
+      "opportunity_id": "opp_pragati_diploma",
+      "name_en": "AICTE Pragati scholarship for girls (Diploma)",
+      "name_key": "opp.opp_pragati_diploma.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "AICTE",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic"
+      ],
+      "benefit_text": "Rs 50,000 a year for up to 3 years.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+      "benefit_quote": "Rs. 50,000/- per annum for every year of study i.e. maximum 3 years for first year admitted students and maximum 2 years for second year admitted students through lateral entry",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "The girl candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year. 2) Maximum two girls child per family are eligible. 3) Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State/ UT Government need to be enclosed.",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+        "quote": "Scheme being implemented by AICTE aimed at providing assistance for advancement of Girls pursuing technical education.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_pragati_diploma_stage",
+          "group_id": "grp_pragati_diploma_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "polytechnic"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Get admitted to a first-year or lateral-entry diploma course at an AICTE-approved institution first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_pragati_diploma_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "The girl candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_diploma_gender",
+          "group_id": "grp_pragati_diploma_gender",
+          "field_id": "f_gender",
+          "condition_type": "choice",
+          "operator": "eq",
+          "value": "female",
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "The girl candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_diploma_income",
+          "group_id": "grp_pragati_diploma_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 800,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State/ UT Government need to be enclosed.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_diploma_aicte",
+          "group_id": "grp_pragati_diploma_aicte",
+          "field_id": "f_college_aicte_approved",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "The girl candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_diploma_family",
+          "group_id": "grp_pragati_diploma_family",
+          "field_id": "f_pragati_girls_in_family",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 2,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "Maximum two girls child per family are eligible.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_diploma_gap",
+          "group_id": "grp_pragati_diploma_gap",
+          "field_id": "f_gap_within_two_years",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "The gap period between the year of passing the qualifying examination and the session of admission in diploma course should not be more than two years.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Issued by the State or Union Territory Government.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate.name",
+          "where_key": "doc.doc_income_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "A valid income certificate issued by State/ UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_class10_marksheet",
+          "name_en": "Class 10 mark sheet",
+          "where_to_get_en": "From your school or exam board.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_class10_marksheet.name",
+          "where_key": "doc.doc_class10_marksheet.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "on the basis of percentage of marks obtained in the 10th / equivalent examination",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_pragati_diploma_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+          "text_key": "step.step_pragati_diploma_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "A valid income certificate issued by State/ UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_diploma_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal after the application process opens.",
+          "text_key": "step.step_pragati_diploma_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "The candidate fulfilling the eligibility conditions is required to apply online on National Scholarship Portal (NSP) after initiation of application process and notice to be published on AICTE website.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_diploma_3",
+          "step_order": 3,
+          "step_phase": "apply",
+          "text_en": "Apply for only one merit-based scholarship, and add welfare-based scholarships if you qualify.",
+          "text_key": "step.step_pragati_diploma_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/officer-announcements",
+            "quote": "Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_diploma_4",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "Your college must verify your online application.",
+          "text_key": "step.step_pragati_diploma_4.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "The host institution where the candidate is studying , required to verify the online application.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_diploma_5",
+          "step_order": 5,
+          "step_phase": "after_apply",
+          "text_en": "If you are selected, the scholarship is paid into your bank account.",
+          "text_key": "step.step_pragati_diploma_5.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "quote": "After selection, the awardee will be paid scholarship through DBT mode on annual basis.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_pragati_diploma_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "AICTE - Pragati Scholarship Scheme For Girl Students ( Technical Diploma) (Merit Based Scheme) Scheme Open from : 01-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_pragati_diploma.explanation"
+    },
+    {
+      "opportunity_id": "opp_pragati_degree",
+      "name_en": "AICTE Pragati scholarship for girls (Degree)",
+      "name_key": "opp.opp_pragati_degree.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "AICTE",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "degree"
+      ],
+      "benefit_text": "Rs 50,000 a year for up to 4 years.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+      "benefit_quote": "Rs. 50,000/- per annum for every year of study i.e. maximum 4 years for first year admitted students and maximum 3 years for second year admitted students through lateral entry",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "The girl candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year. 2) Maximum two girl child per family are eligible. 3) Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State/ UT Government need to be enclosed.",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+        "quote": "Scheme being implemented by AICTE aimed at providing assistance for advancement of Girls pursuing technical education.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_pragati_degree_stage",
+          "group_id": "grp_pragati_degree_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "degree"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Get admitted to a first-year or lateral-entry degree course at an AICTE-approved institution first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_pragati_degree_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "The girl candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_degree_gender",
+          "group_id": "grp_pragati_degree_gender",
+          "field_id": "f_gender",
+          "condition_type": "choice",
+          "operator": "eq",
+          "value": "female",
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "The girl candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_degree_income",
+          "group_id": "grp_pragati_degree_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 800,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State/ UT Government need to be enclosed.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_degree_aicte",
+          "group_id": "grp_pragati_degree_aicte",
+          "field_id": "f_college_aicte_approved",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "The girl candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_degree_family",
+          "group_id": "grp_pragati_degree_family",
+          "field_id": "f_pragati_girls_in_family",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 2,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "Maximum two girl child per family are eligible.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pragati_degree_gap",
+          "group_id": "grp_pragati_degree_gap",
+          "field_id": "f_gap_within_two_years",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "The gap period between the year of passing the qualifying examination and the session of admission in degree course should not be more than two years.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Issued by the State or Union Territory Government.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate.name",
+          "where_key": "doc.doc_income_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "A valid income certificate issued by State/ UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_class12_marksheet",
+          "name_en": "Class 12 mark sheet",
+          "where_to_get_en": "From your college or exam board.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_class12_marksheet.name",
+          "where_key": "doc.doc_class12_marksheet.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "on the basis of percentage of marks obtained in the 10+2/ equivalent examination",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_pragati_degree_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+          "text_key": "step.step_pragati_degree_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "A valid income certificate issued by State/ UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_degree_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal after the application process opens.",
+          "text_key": "step.step_pragati_degree_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "The candidate fulfilling the eligibility conditions is required to apply online on National Scholarship Portal (NSP) after initiation of application process and notice to be published on AICTE website.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_degree_3",
+          "step_order": 3,
+          "step_phase": "apply",
+          "text_en": "Apply for only one merit-based scholarship, and add welfare-based scholarships if you qualify.",
+          "text_key": "step.step_pragati_degree_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/officer-announcements",
+            "quote": "Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_degree_4",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "Your college must verify your online application.",
+          "text_key": "step.step_pragati_degree_4.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "The host institution where the candidate is studying , required to verify the online application.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pragati_degree_5",
+          "step_order": 5,
+          "step_phase": "after_apply",
+          "text_en": "If you are selected, the scholarship is paid into your bank account.",
+          "text_key": "step.step_pragati_degree_5.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "quote": "After selection, the awardee will be paid scholarship through DBT mode on annual basis.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_pragati_degree_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "AICTE - Pragati Scholarship Scheme For Girl Students ( Technical Degree) (Merit Based Scheme) Scheme Open from : 01-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_pragati_degree.explanation"
+    },
+    {
+      "opportunity_id": "opp_pm_usp_csss",
+      "name_en": "PM-USP Central Sector Scholarship for college students (CSSS)",
+      "name_key": "opp.opp_pm_usp_csss.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "Ministry of Education",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "degree"
+      ],
+      "benefit_text": "Rs 12,000 a year for the first three years of a degree.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+      "benefit_quote": "The rate of scholarship is ₹12,000/-per annum at Graduation level for first three years of College and University courses and ₹20,000/-per annum at Post-Graduation level.",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "Students who are above 80 th percentile of successful candidates in the relevant stream from the respective Board of Examination in Class XII of 10+2 pattern or equivalent; ii. Pursuing regular degree courses and not correspondence or distance mode or pursuing Diploma courses;",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+        "quote": "To provide financial assistance to meritorious students from poor families to meet a part of their day-to-day expenses while pursuing higher studies.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_csss_stage",
+          "group_id": "grp_csss_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "degree"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Get admitted to a regular degree course at a recognised college first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_csss_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Pursuing regular degree courses and not correspondence or distance mode or pursuing Diploma courses;",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_csss_income",
+          "group_id": "grp_csss_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 450,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Students with gross parental/family income upto ₹ 4.5 lakh per annum are eligible for scholarship under the scheme.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_csss_percentile",
+          "group_id": "grp_csss_percentile",
+          "field_id": "f_class12_above_80th_percentile",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Students who are above 80 th percentile of successful candidates in the relevant stream from the respective Board of Examination in Class XII of 10+2 pattern or equivalent;",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_csss_no_other_benefit",
+          "group_id": "grp_csss_no_other_benefit",
+          "field_id": "f_gets_other_benefit",
+          "condition_type": "flag",
+          "operator": "is_false",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Choose between this scholarship and your other scholarship, fee waiver or fee reimbursement.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_csss_no_other_benefit.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Not availing benefit of any other merit scholarship schemes, State run scholarship schemes, fee waiver, reimbursement scheme.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_csss_recognised",
+          "group_id": "grp_csss_recognised",
+          "field_id": "f_college_recognised",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Pursuing courses at colleges/institutions recognized by All India Council for Technical Education and respective Regulatory Bodies concerned;",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_csss_regular",
+          "group_id": "grp_csss_regular",
+          "field_id": "f_course_regular_mode",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Pursuing regular degree courses and not correspondence or distance mode or pursuing Diploma courses;",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Issued by the State or Union Territory Government.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate.name",
+          "where_key": "doc.doc_income_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Income certificate will be required only for the fresh applicants;",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_class12_marksheet",
+          "name_en": "Class 12 mark sheet",
+          "where_to_get_en": "From your college or exam board.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_class12_marksheet.name",
+          "where_key": "doc.doc_class12_marksheet.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "The scholarships are awarded by Ministry of Education, Government of India on the basis of results of Higher Secondary / Class XII Board Examination.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_bank_account",
+          "name_en": "Bank account in your own name",
+          "where_to_get_en": "From your bank.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_bank_account.name",
+          "where_key": "doc.doc_bank_account.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Students are required to have the bank accounts opened, especially, in their name for availing the benefits under the scheme.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_csss_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Open a savings bank account in your own name.",
+          "text_key": "step.step_csss_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Students are required to have the bank accounts opened, especially, in their name for availing the benefits under the scheme.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_csss_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal.",
+          "text_key": "step.step_csss_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Beneficiaries/ Applicants under the scheme must apply online in the National Scholarships Portal (www.scholarships.gov.in) for the fresh/ renewal scholarships.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_csss_3",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Your college checks your application first, then the state higher education department checks it.",
+          "text_key": "step.step_csss_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "Online applications will be verified at two levels i.e by the Institute, where the student is studying and thereafter by the concerned State Higher Education Department",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_csss_4",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "If you are selected, the scholarship is paid directly into your savings bank account.",
+          "text_key": "step.step_csss_4.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "quote": "The scholarship will be disbursed directly into the savings bank accounts of the beneficiaries through Direct Benefit Transfer (DBT) mode.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_csss_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-02",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme) Scheme Open from : 02-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_pm_usp_csss.explanation"
+    },
+    {
+      "opportunity_id": "opp_ap_eapcet_engineering",
+      "name_en": "AP EAPCET (Engineering)",
+      "name_key": "opp.opp_ap_eapcet_engineering.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "entrance_exam",
+      "provider": "APSCHE, conducted by JNT University Kakinada",
+      "geographic_scope": "state",
+      "district": null,
+      "state": "Andhra Pradesh",
+      "needs_relocation": false,
+      "stages": [
+        "class_11_12"
+      ],
+      "benefit_text": "none",
+      "benefit_source_url": null,
+      "benefit_quote": null,
+      "where_type": "portal",
+      "where_text_en": "Apply online on the AP EAPCET website. You sit the exam at an online test centre.",
+      "official_url": "https://cets.apsche.ap.gov.in",
+      "trade_tags": [],
+      "official_text": "Candidates should belong to the State of Andhra Pradesh.",
+      "source": {
+        "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+        "quote": "Candidates satisfying the following requirements shall be eligible to appear for AP EAPCET-2026:",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "caste",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_eapcet_stage",
+          "group_id": "grp_eapcet_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "class_12"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "wait",
+          "fix_step_en": "Apply in your final year of Intermediate, when the next AP EAPCET opens.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_eapcet_stage.step",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "However, the candidates who have appeared for the Final Year Intermediate Examination (10+2 Pattern) and who are awaiting their results may also apply for APEAPCET 2026",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_eapcet_marks_floor",
+          "group_id": "grp_eapcet_marks_floor",
+          "field_id": "f_inter_marks_percent",
+          "condition_type": "number",
+          "operator": "gte",
+          "value": 40,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidate should have obtained at least 45% marks (40% in case of candidate belonging to reserved category) in the subjects specified taken together in the qualifying examination.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_eapcet_marks_45",
+          "group_id": "grp_eapcet_marks_general",
+          "field_id": "f_inter_marks_percent",
+          "condition_type": "number",
+          "operator": "gte",
+          "value": 45,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidate should have obtained at least 45% marks (40% in case of candidate belonging to reserved category) in the subjects specified taken together in the qualifying examination.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_eapcet_reserved",
+          "group_id": "grp_eapcet_marks_general",
+          "field_id": "f_social_category",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "sc",
+            "st",
+            "bc"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidate should have obtained at least 45% marks (40% in case of candidate belonging to reserved category) in the subjects specified taken together in the qualifying examination.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_eapcet_ap",
+          "group_id": "grp_eapcet_ap",
+          "field_id": "f_belongs_to_ap",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidates should belong to the State of Andhra Pradesh. The candidates should satisfy Local / Non -Local Status requirements as per the Government of Andhra Pradesh Orders for 2026-27.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_eapcet_local",
+          "group_id": "grp_eapcet_local",
+          "field_id": "f_ap_local_status_ok",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidates should belong to the State of Andhra Pradesh. The candidates should satisfy Local / Non -Local Status requirements as per the Government of Andhra Pradesh Orders for 2026-27.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_eapcet_mpc",
+          "group_id": "grp_eapcet_mpc",
+          "field_id": "f_class12_stream_mpc",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidates should have passed Intermediate Examination (10+2 pattern) with Mathematics, Physics, and Chemistry as options",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_qualifying_hall_ticket",
+          "name_en": "Hall ticket number of your qualifying exam",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_qualifying_hall_ticket.name",
+          "where_key": "doc.doc_qualifying_hall_ticket.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "a. Hall ticket Number of Qualifying Examination",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_class10_hall_ticket",
+          "name_en": "Hall ticket number of your Class 10 exam",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_class10_hall_ticket.name",
+          "where_key": "doc.doc_class10_hall_ticket.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "b. Hall ticket Number of S.S.C. or equivalent",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_aadhaar",
+          "name_en": "Aadhaar number",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_aadhaar.name",
+          "where_key": "doc.doc_aadhaar.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "e. Aadhar Number",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_caste_certificate",
+          "name_en": "Caste certificate, if you are SC, ST or BC",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": false,
+          "reveals_sensitive": "caste",
+          "name_key": "doc.doc_caste_certificate.name",
+          "where_key": "doc.doc_caste_certificate.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "d. Caste Certificate in case of SC/ST/BC candidates",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_income_certificate_eapcet",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Keep it ready before you open the online form.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate_eapcet.name",
+          "where_key": "doc.doc_income_certificate_eapcet.where",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "g. Income Certificate (Up to One Lakh or Up to Two Lakhs or More than Two Lakhs (Rupees))",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_eapcet_0",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Check that you are an Indian national, a Person of Indian Origin or an Overseas Citizen of India card holder.",
+          "text_key": "step.step_eapcet_0.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Candidates should be of Indian Nationality or Persons of Indian Origin (PIO) / Overseas Citizen of India (OCI) Card Holders.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_eapcet_1",
+          "step_order": 2,
+          "step_phase": "prepare",
+          "text_en": "Keep your exam hall ticket numbers, Aadhaar number and certificates ready before you open the online form.",
+          "text_key": "step.step_eapcet_1.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "The following information must be kept ready for filling the details during Online submission:",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_eapcet_2",
+          "step_order": 3,
+          "step_phase": "apply",
+          "text_en": "Apply online on the AP EAPCET website and pay the registration fee online.",
+          "text_key": "step.step_eapcet_2.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Applications should be submitted through Online mode only.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_eapcet_3",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "Take a printout of your filled-in application form and give it to the invigilator during the exam.",
+          "text_key": "step.step_eapcet_3.text",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "The candidate is required to take a printout of the Filled -in Online Application Form and it is to be submitted to the Invigilator during the examination",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_eapcet_last_cycle",
+          "timing_kind": "last_cycle",
+          "opens_on": "2026-02-04",
+          "closes_on": "2026-03-24",
+          "source": {
+            "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+            "quote": "Commencement of submission of Online Applications 04-02-2026 (Wednesday) 3 Last date for submission of Online Applications without Late Fee 24-03-2026 (Tuesday)",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_ap_eapcet_engineering.explanation"
+    },
+    {
+      "opportunity_id": "opp_saksham_diploma",
+      "name_en": "AICTE Saksham scholarship for students with disabilities (Diploma)",
+      "name_key": "opp.opp_saksham_diploma.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "AICTE",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic"
+      ],
+      "benefit_text": "Rs 50,000 a year for up to 3 years.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+      "benefit_quote": "Rs. 50,000/- per annum for every year of study i.e. maximum 3 years for first year admitted students and maximum 2 years second year admitted students through lateral entry",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "The candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year. 2) Specially-abled student, having disability of not less than 40%. 3) Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State /UT Government need to be enclosed.",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+        "quote": "Saksham is a MHRD Scheme being implemented by AICTE aimed at providing encouragement and support to specially -abled children to pursue technical education.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "disability",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_saksham_diploma_stage",
+          "group_id": "grp_saksham_diploma_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "polytechnic"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Get admitted to a first-year or lateral-entry diploma course at an AICTE-approved institution first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_saksham_diploma_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "The candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_diploma_aicte",
+          "group_id": "grp_saksham_diploma_aicte",
+          "field_id": "f_college_aicte_approved",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "The candidate should be admitted to First year of Diploma level course OR Second year of Diploma level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_diploma_disability",
+          "group_id": "grp_saksham_diploma_disability",
+          "field_id": "f_disability_40_percent",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "Specially-abled student, having disability of not less than 40%.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_diploma_income",
+          "group_id": "grp_saksham_diploma_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 800,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State /UT Government need to be enclosed.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_diploma_gap",
+          "group_id": "grp_saksham_diploma_gap",
+          "field_id": "f_gap_within_two_years",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "The gap period between the year of passing the qualifying examination and the session of admission in diploma course should not be more than two years.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Issued by the State or Union Territory Government.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate.name",
+          "where_key": "doc.doc_income_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "A valid income certificate issued by State /UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_saksham_diploma_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+          "text_key": "step.step_saksham_diploma_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "A valid income certificate issued by State /UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_saksham_diploma_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal after the application process opens.",
+          "text_key": "step.step_saksham_diploma_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "The candidate fulfilling the eligibility conditions is required to apply online on National Scholarship Portal (NSP) after initiation of application process and notice to be published on AICTE website.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_saksham_diploma_3",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Your college must verify your online application.",
+          "text_key": "step.step_saksham_diploma_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "The host institution where the candidate is studying, required to verify the online application.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_saksham_diploma_4",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "If you are selected, the scholarship is paid into your bank account.",
+          "text_key": "step.step_saksham_diploma_4.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "quote": "After selection, the awardee will be paid scholarship through DBT mode on annual basis.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_saksham_diploma_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "AICTE - Saksham Scholarship Scheme For Specially Abled Student ( Technical Diploma) (Welfare Based Scheme) Scheme Open from : 01-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_saksham_diploma.explanation"
+    },
+    {
+      "opportunity_id": "opp_saksham_degree",
+      "name_en": "AICTE Saksham scholarship for students with disabilities (Degree)",
+      "name_key": "opp.opp_saksham_degree.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "AICTE",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "degree"
+      ],
+      "benefit_text": "Rs 50,000 a year for up to 4 years.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+      "benefit_quote": "Rs. 50,000/- per annum for every year of study i.e. maximum 4 years for first year admitted students and maximum 3 years for second year admitted students through lateral entry",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "The candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year. 2) Specially-abled student, having disability of not less than 40%. 3) Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State /UT Government need to be enclosed.",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+        "quote": "Saksham is a MHRD Scheme being implemented by AICTE aimed at providing encouragement and support to specially -abled children to pursue technical education.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "disability",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_saksham_degree_stage",
+          "group_id": "grp_saksham_degree_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "degree"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Get admitted to a first-year or lateral-entry degree course at an AICTE-approved institution first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_saksham_degree_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "The candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_degree_aicte",
+          "group_id": "grp_saksham_degree_aicte",
+          "field_id": "f_college_aicte_approved",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "The candidate should be admitted to First year of Degree level course OR Second year of Degree level course through lateral entry in any of the AICTE approved Institution of respective year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_degree_disability",
+          "group_id": "grp_saksham_degree_disability",
+          "field_id": "f_disability_40_percent",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "Specially-abled student, having disability of not less than 40%.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_degree_income",
+          "group_id": "grp_saksham_degree_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 800,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "Family income from all sources should not be more than Rs. 8 lakh per annum during the current financial year. A valid income certificate issued by State /UT Government need to be enclosed.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_saksham_degree_gap",
+          "group_id": "grp_saksham_degree_gap",
+          "field_id": "f_gap_within_two_years",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "The gap period between the year of passing the qualifying examination and the session of admission in degree course should not be more than two years.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate",
+          "name_en": "Income certificate",
+          "where_to_get_en": "Issued by the State or Union Territory Government.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate.name",
+          "where_key": "doc.doc_income_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "A valid income certificate issued by State /UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_saksham_degree_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Get a valid income certificate issued by the State or Union Territory Government before you apply.",
+          "text_key": "step.step_saksham_degree_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "A valid income certificate issued by State /UT Government need to be enclosed.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_saksham_degree_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal after the application process opens.",
+          "text_key": "step.step_saksham_degree_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "The candidate fulfilling the eligibility conditions is required to apply online on National Scholarship Portal (NSP) after initiation of application process and notice to be published on AICTE website.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_saksham_degree_3",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Your college must verify your online application.",
+          "text_key": "step.step_saksham_degree_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "The host institution where the candidate is studying, required to verify the online application.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_saksham_degree_4",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "If you are selected, the scholarship is paid into your bank account.",
+          "text_key": "step.step_saksham_degree_4.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "quote": "After selection, the awardee will be paid scholarship through DBT mode on annual basis.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_saksham_degree_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "AICTE - Saksham Scholarship Scheme For Specially Abled Student ( Technical Degree) (Welfare Based Scheme) Scheme Open from : 01-06-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_saksham_degree.explanation"
+    },
+    {
+      "opportunity_id": "opp_pre_matric_disability",
+      "name_en": "Pre-matric scholarship for students with disabilities",
+      "name_key": "opp.opp_pre_matric_disability.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "Ministry of Social Justice and Empowerment",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_9_10"
+      ],
+      "benefit_text": "Rs 500 a month for day scholars or Rs 800 a month for hostel students, plus allowances.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+      "benefit_quote": "Maintenance Allowance Rs.800/- per month for hostellers, Rs. 500/ - per month for day-scholars",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "The candidate should be a regular, full time student studying in classes IX or X in a Government school or in a school recognized by the Govt. or by a Central/State Board of Secondary Education.",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+        "quote": "All the components of scholarships are open to students with benchmark disability i.e. 40% or more disability",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "disability",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_pre_matric_stage",
+          "group_id": "grp_pre_matric_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "class_9",
+            "class_10"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "The candidate should be a regular, full time student studying in classes IX or X in a Government school or in a school recognized by the Govt. or by a Central/State Board of Secondary Education.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pre_matric_disability",
+          "group_id": "grp_pre_matric_disability",
+          "field_id": "f_disability_40_percent",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "All the components of scholarships are open to students with benchmark disability i.e. 40% or more disability",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pre_matric_certificate",
+          "group_id": "grp_pre_matric_certificate",
+          "field_id": "doc_disability_certificate",
+          "condition_type": "document",
+          "operator": "has_document",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "document",
+          "fix_step_en": "Get a disability certificate from the competent authority.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_pre_matric_certificate.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "A valid certificate of disability issued by the competent authority",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pre_matric_income",
+          "group_id": "grp_pre_matric_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 250,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Pre-Matric IX and X 25,000 (including renewal cases) Rs. 2.5 lakh 50%",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pre_matric_children",
+          "group_id": "grp_pre_matric_children",
+          "field_id": "f_disabled_children_in_family",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 2,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Not more than two children with disabilities of the same parents will be entitled to receive benefits of the scheme.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_pre_matric_no_other",
+          "group_id": "grp_pre_matric_no_other",
+          "field_id": "f_gets_other_scholarship",
+          "condition_type": "flag",
+          "operator": "is_false",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Choose between this scholarship and your other scholarship or stipend.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_pre_matric_no_other.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "A scholarship holder under this scheme will not avail any other scholarship/stipend.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_disability_certificate",
+          "name_en": "Disability certificate",
+          "where_to_get_en": "Issued by the competent authority.",
+          "required": true,
+          "reveals_sensitive": "disability",
+          "name_key": "doc.doc_disability_certificate.name",
+          "where_key": "doc.doc_disability_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "A valid certificate of disability issued by the competent authority",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_income_certificate_parent",
+          "name_en": "Income certificate of your parent",
+          "where_to_get_en": "Issued by the revenue officer in your state.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate_parent.name",
+          "where_key": "doc.doc_income_certificate_parent.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "income certificate of the parent",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_pre_matric_disability_nationality",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Check that you are an Indian national before you apply.",
+          "text_key": "step.step_pre_matric_disability_nationality.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "The scholarships are open only to Indian nationals.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pre_matric_1",
+          "step_order": 2,
+          "step_phase": "prepare",
+          "text_en": "Get your disability certificate and your parent's income certificate ready to upload.",
+          "text_key": "step.step_pre_matric_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "All requisite documents like photograph, proof of age, disability certificate, income certificate of the parent, tuition fees receipt, last academic qualification certificate, etc.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pre_matric_2",
+          "step_order": 3,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal before the last date.",
+          "text_key": "step.step_pre_matric_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Applications will be called for through National Scholarship Portal (www.scholarships.gov.in).",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_pre_matric_3",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "Your institution checks the details you filled in.",
+          "text_key": "step.step_pre_matric_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "The institutions in which the candidate is studying shall also register themselves on the portal and verify the details provided by the candidates.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_pre_matric_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-07-25",
+          "closes_on": "2026-10-31",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "Pre Matric Scholarship For Students With Disabilities (Welfare Based Scheme) Scheme Open from : 25-07-2026 Student Application Closed on : 31-10-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_pre_matric_disability.explanation"
+    },
+    {
+      "opportunity_id": "opp_post_matric_disability",
+      "name_en": "Post-matric scholarship for students with disabilities",
+      "name_key": "opp.opp_post_matric_disability.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "Ministry of Social Justice and Empowerment",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_11_12",
+        "iti_polytechnic",
+        "degree"
+      ],
+      "benefit_text": "Rs 650 a month for day scholars or Rs 1,200 a month for hostel students, plus fee reimbursement and allowances.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+      "benefit_quote": "Maintenance Allowance Rs.1,200/- per month for hostellers",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "Post- Matric Scholarship will be given for study of all recognized post-matriculation or post-secondary courses (upto Master degree level) pursued in recognized institutions/Universities with the following exceptions:",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+        "quote": "All the components of scholarships are open to students with benchmark disability i.e. 40% or more disability",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "disability",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_post_matric_stage",
+          "group_id": "grp_post_matric_stage",
+          "field_id": "f_education_stage",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "class_11",
+            "class_12",
+            "iti",
+            "polytechnic",
+            "degree"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "wait",
+          "fix_step_en": "Apply once you are studying in Class Eleven or a post-school course.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_post_matric_stage.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Post-matric Scholarship (For Class XI to Post-Graduate Degree/Diploma)",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_post_matric_disability",
+          "group_id": "grp_post_matric_disability",
+          "field_id": "f_disability_40_percent",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "All the components of scholarships are open to students with benchmark disability i.e. 40% or more disability",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_post_matric_certificate",
+          "group_id": "grp_post_matric_certificate",
+          "field_id": "doc_disability_certificate",
+          "condition_type": "document",
+          "operator": "has_document",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "document",
+          "fix_step_en": "Get a disability certificate from the competent authority.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_post_matric_certificate.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "A valid certificate of disability issued by the competent authority",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_post_matric_income",
+          "group_id": "grp_post_matric_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 250,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Post- Matric XI, XII, Post- matriculation Diploma/ Certificates, Bachelor’s Degree or Diploma in India, Master’s Degree/ Diploma from any University recognized by UGC/AICTE. 17,000 (including renewal cases) Rs. 2.5 lakh 50%",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_post_matric_children",
+          "group_id": "grp_post_matric_children",
+          "field_id": "f_disabled_children_in_family",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 2,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Not more than two children with disabilities of the same parents will be entitled to receive benefits of the scheme.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_post_matric_no_other",
+          "group_id": "grp_post_matric_no_other",
+          "field_id": "f_gets_other_scholarship",
+          "condition_type": "flag",
+          "operator": "is_false",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Choose between this scholarship and your other scholarship or stipend.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_post_matric_no_other.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "A scholarship holder under this scheme will not avail any other scholarship/stipend.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_disability_certificate",
+          "name_en": "Disability certificate",
+          "where_to_get_en": "Issued by the competent authority.",
+          "required": true,
+          "reveals_sensitive": "disability",
+          "name_key": "doc.doc_disability_certificate.name",
+          "where_key": "doc.doc_disability_certificate.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "A valid certificate of disability issued by the competent authority",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_income_certificate_parent",
+          "name_en": "Income certificate of your parent",
+          "where_to_get_en": "Issued by the revenue officer in your state.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate_parent.name",
+          "where_key": "doc.doc_income_certificate_parent.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "income certificate of the parent",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_post_matric_disability_nationality",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Check that you are an Indian national before you apply.",
+          "text_key": "step.step_post_matric_disability_nationality.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "The scholarships are open only to Indian nationals.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_post_matric_1",
+          "step_order": 2,
+          "step_phase": "prepare",
+          "text_en": "Get your disability certificate and your parent's income certificate ready to upload.",
+          "text_key": "step.step_post_matric_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "All requisite documents like photograph, proof of age, disability certificate, income certificate of the parent, tuition fees receipt, last academic qualification certificate, etc.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_post_matric_2",
+          "step_order": 3,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal before the last date.",
+          "text_key": "step.step_post_matric_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "Applications will be called for through National Scholarship Portal (www.scholarships.gov.in).",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_post_matric_3",
+          "step_order": 4,
+          "step_phase": "after_apply",
+          "text_en": "Your institution checks the details you filled in.",
+          "text_key": "step.step_post_matric_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "quote": "The institutions in which the candidate is studying shall also register themselves on the portal and verify the details provided by the candidates.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_post_matric_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-07-25",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "Post Matric Scholarship For Students With Disabilities (Welfare Based Scheme) Scheme Open from : 25-07-2026 Student Application Open till : 30-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_post_matric_disability.explanation"
+    },
+    {
+      "opportunity_id": "opp_nmmss",
+      "name_en": "National Means-cum-Merit Scholarship (NMMSS)",
+      "name_key": "opp.opp_nmmss.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "Ministry of Education",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_9_10"
+      ],
+      "benefit_text": "A scholarship paid into your Aadhaar-linked bank account.",
+      "benefit_source_url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+      "benefit_quote": "Applicants/Students who have entered Aadhaar in their online application correctly and if their Aadhaar is linked to any of their bank account, in such cases the amount of Scholarship will be credited to that Aadhaar linked bank account only",
+      "where_type": "portal",
+      "where_text_en": "Apply online on the National Scholarship Portal. Your college then verifies the application.",
+      "official_url": "https://scholarships.gov.in",
+      "trade_tags": [],
+      "official_text": "Students belonging to any community studying in Government, Government - aided or local body schools and fulfilling the Scheme guidelines are eligible to apply for the scholarship.",
+      "source": {
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+        "quote": "Students belonging to any community studying in Government, Government - aided or local body schools and fulfilling the Scheme guidelines are eligible to apply for the scholarship.",
+        "date_checked": "2026-11-18"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "caste",
+        "income"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_nmmss_school",
+          "group_id": "grp_nmmss_school",
+          "field_id": "f_school_govt_aided",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "Students belonging to any community studying in Government, Government - aided or local body schools and fulfilling the Scheme guidelines are eligible to apply for the scholarship.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_nmmss_income",
+          "group_id": "grp_nmmss_income",
+          "field_id": "f_family_income_thousand",
+          "condition_type": "number",
+          "operator": "lte",
+          "value": 350,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "Students whose parental income from all sources is not more than Rs. 3,50,000/ - per annum are eligible to avail the scholarship.",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_nmmss_marks_floor",
+          "group_id": "grp_nmmss_marks_floor",
+          "field_id": "f_class7_marks_percent",
+          "condition_type": "number",
+          "operator": "gte",
+          "value": 50,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "The students must have scored minimum of 55 % marks or equivalent grade in Class V II examination for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_nmmss_marks_55",
+          "group_id": "grp_nmmss_marks_general",
+          "field_id": "f_class7_marks_percent",
+          "condition_type": "number",
+          "operator": "gte",
+          "value": 55,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "The students must have scored minimum of 55 % marks or equivalent grade in Class V II examination for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_nmmss_sc_st",
+          "group_id": "grp_nmmss_marks_general",
+          "field_id": "f_social_category",
+          "condition_type": "choice",
+          "operator": "in",
+          "value": [
+            "sc",
+            "st"
+          ],
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "The students must have scored minimum of 55 % marks or equivalent grade in Class V II examination for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "condition_id": "cond_nmmss_test",
+          "group_id": "grp_nmmss_test",
+          "field_id": "f_nmmss_test_passed",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "exam",
+          "fix_step_en": "Pass your state NMMSS selection test.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_nmmss_test.step",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "The students must have scored minimum of 55 % marks or equivalent grade in Class V II examination for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).",
+            "quote_language": "en",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_income_certificate_parent_guardian",
+          "name_en": "Income certificate of your parent or guardian",
+          "where_to_get_en": "Issued by the competent authority in your state.",
+          "required": true,
+          "reveals_sensitive": "income",
+          "name_key": "doc.doc_income_certificate_parent_guardian.name",
+          "where_key": "doc.doc_income_certificate_parent_guardian.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "Income Certificate of Parent/Guardian issued by the Competent Authority in the State/UT.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "document_id": "doc_caste_certificate_nmmss",
+          "name_en": "Caste certificate",
+          "where_to_get_en": "Keep it ready for your school to check.",
+          "required": true,
+          "reveals_sensitive": "caste",
+          "name_key": "doc.doc_caste_certificate_nmmss.name",
+          "where_key": "doc.doc_caste_certificate_nmmss.where",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "ii . Cast e Certificate",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_nmmss_1",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Keep your parent's income certificate and your caste certificate ready for your school to check.",
+          "text_key": "step.step_nmmss_1.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "The list of documents to be submitted by the applicant for Fresh Scholarship, under NMMSS , for verification of her/his online application by the Institute/School/College is as under:",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_nmmss_2",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Apply online on the National Scholarship Portal.",
+          "text_key": "step.step_nmmss_2.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "National Means - cum - Merit Scholarship Scheme (NMMSS) Scheme is online and one can apply for fresh or renewal Scholarship under the Scheme on the National Scholarship Portal (NSP) at www.scholarships.gov.in.",
+            "date_checked": "2026-11-18"
+          }
+        },
+        {
+          "step_id": "step_nmmss_3",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Your school and then your district check your application.",
+          "text_key": "step.step_nmmss_3.text",
+          "source": {
+            "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSS_FAQ.pdf",
+            "quote": "Your application must be verified at School/Institute level and then at domicile district level.",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_nmmss_window",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-06-01",
+          "closes_on": "2026-11-15",
+          "source": {
+            "url": "https://scholarships.gov.in/All-Scholarships",
+            "quote": "National Means Cum Merit Scholarship (Merit Based Scheme) Scheme Open from : 01-06-2026 Student Application Closed on : 15-11-2026",
+            "date_checked": "2026-11-18"
+          }
+        }
+      ],
+      "verified_by": [
+        "auto-vq",
+        "kc-adr0028"
+      ],
+      "explanation_key": "opp.opp_nmmss.explanation"
+    }
+  ]
+}

@@ -1,0 +1,1978 @@
+{
+  "items": [
+    {
+      "key": "cond.cond_csss_no_other_benefit.step",
+      "category": "gap_step",
+      "text": "इस छात्रवृत्ति और अपनी दूसरी छात्रवृत्ति, फ़ीस माफ़ी या फ़ीस वापसी में से एक चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस छात्रवृत्ति और अपनी दूसरी छात्रवृत्ति, फ़ीस माफ़ी या फ़ीस वापसी में से एक चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e288918e5363496f9e710e35abfdbec5737d4d730207354561620f59ca1c72f3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_csss_stage.step",
+      "category": "gap_step",
+      "text": "पहले किसी मान्यता प्राप्त कॉलेज में नियमित डिग्री कोर्स में दाख़िला लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले किसी मान्यता प्राप्त कॉलेज में नियमित डिग्री कोर्स में दाख़िला लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0fdccfaec09dabb8868f3304884f3e5e70905c94859c830b02fafe14e4c47ad9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_eapcet_stage.step",
+      "category": "gap_step",
+      "text": "जब अगली AP EAPCET खुले, तब इंटरमीडिएट के आख़िरी साल में आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जब अगली AP EAPCET खुले, तब इंटरमीडिएट के आख़िरी साल में आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "03f989ba8e2bca409d78c9965e77471af706441c181c64b20414d9a60a3bba6a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_nmmss_test.step",
+      "category": "gap_step",
+      "text": "अपने राज्य की NMMSS चयन परीक्षा पास कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने राज्य की NMMSS चयन परीक्षा पास कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2c2385988a90f0691b70cb43b6b4ed849dbd3bbf2fea57982206f5641e38908b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_post_matric_certificate.step",
+      "category": "gap_step",
+      "text": "सक्षम अधिकारी से विकलांगता प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सक्षम अधिकारी से विकलांगता प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "757627045bcfd6d7c32feaf49560af5f5901ee2989791bad16d1f37d643352f7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_post_matric_no_other.step",
+      "category": "gap_step",
+      "text": "इस छात्रवृत्ति और अपनी दूसरी छात्रवृत्ति या वज़ीफ़े में से एक चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस छात्रवृत्ति और अपनी दूसरी छात्रवृत्ति या वज़ीफ़े में से एक चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "89ad04abe8388e49bf24fc862c0877ab0515a0fa0a7f280a0f6ddf4e520af648"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_post_matric_stage.step",
+      "category": "gap_step",
+      "text": "जब आप कक्षा ग्यारह या स्कूल के बाद के किसी कोर्स में पढ़ रहे हों, तब आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जब आप कक्षा ग्यारह या स्कूल के बाद के किसी कोर्स में पढ़ रहे हों, तब आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5fa8899e1dca5abca73d79651ca827bbe200d66c46d5754ed6c5a70f70e2cd47"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_pragati_degree_stage.step",
+      "category": "gap_step",
+      "text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिग्री के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिग्री के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e3d8ad90303ee276cf47bdaa4038efb2b12ae25968b2a57fee36256a58936b75"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_pragati_diploma_stage.step",
+      "category": "gap_step",
+      "text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिप्लोमा के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिप्लोमा के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5ec97d63d508f38a90ddba33d65fc7d3d455e58642c8e7c40a98a1f9370bbcf0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_pre_matric_certificate.step",
+      "category": "gap_step",
+      "text": "सक्षम अधिकारी से विकलांगता प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सक्षम अधिकारी से विकलांगता प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "757627045bcfd6d7c32feaf49560af5f5901ee2989791bad16d1f37d643352f7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_pre_matric_no_other.step",
+      "category": "gap_step",
+      "text": "इस छात्रवृत्ति और अपनी दूसरी छात्रवृत्ति या वज़ीफ़े में से एक चुनिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इस छात्रवृत्ति और अपनी दूसरी छात्रवृत्ति या वज़ीफ़े में से एक चुनिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "89ad04abe8388e49bf24fc862c0877ab0515a0fa0a7f280a0f6ddf4e520af648"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_saksham_degree_stage.step",
+      "category": "gap_step",
+      "text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिग्री के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिग्री के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e3d8ad90303ee276cf47bdaa4038efb2b12ae25968b2a57fee36256a58936b75"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "cond.cond_saksham_diploma_stage.step",
+      "category": "gap_step",
+      "text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिप्लोमा के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले AICTE से मान्यता प्राप्त संस्थान में डिप्लोमा के पहले साल या सीधे दूसरे साल में दाख़िला लीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5ec97d63d508f38a90ddba33d65fc7d3d455e58642c8e7c40a98a1f9370bbcf0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_aadhaar.name",
+      "category": "document",
+      "text": "आधार नंबर",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आधार नंबर",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5f9bd23fd1f02a245f80f61278f8012339990269f775b1960ab52a6f6de88ec6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_aadhaar.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_bank_account.name",
+      "category": "document",
+      "text": "आपके अपने नाम का बैंक खाता",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके अपने नाम का बैंक खाता",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3664b974c09501c4bf420cceb23e14271f880bd709e55694c5bf8ea6cdaf314e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_bank_account.where",
+      "category": "document",
+      "text": "अपने बैंक से।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने बैंक से।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f03f6ae698c05017e588fb06f766a77b77b8ea41d4cfa56d6db7f26dea0af5fc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate.name",
+      "category": "document",
+      "text": "जाति प्रमाणपत्र, अगर आप SC, ST या BC हैं",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जाति प्रमाणपत्र, अगर आप SC, ST या BC हैं",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c82f5512b39b374ecd9af8a053f6481b38ec201bb7c5554b396d1eb0db46b7d5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate_nmmss.name",
+      "category": "document",
+      "text": "जाति प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जाति प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9f7acf694ddbc7060c847d56b9748f6e406840eb084507713d9fc60d17751c64"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_caste_certificate_nmmss.where",
+      "category": "document",
+      "text": "इसे अपने स्कूल की जाँच के लिए तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "इसे अपने स्कूल की जाँच के लिए तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "43853091d66975a6a4b0cebedc7486587fa87b85c544a9da705adc4113ceaa0d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_class10_hall_ticket.name",
+      "category": "document",
+      "text": "कक्षा 10 की परीक्षा का हॉल टिकट नंबर",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 10 की परीक्षा का हॉल टिकट नंबर",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9eba052af0d1b9590760fd46b027240cd12f4d219d73433596f23c52408a8b47"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_class10_hall_ticket.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_class10_marksheet.name",
+      "category": "document",
+      "text": "कक्षा 10 की अंकतालिका",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 10 की अंकतालिका",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "085b818501f01354adcc6d86d2d6b6c8de0d5ee499c36302b361ee164dc79117"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_class10_marksheet.where",
+      "category": "document",
+      "text": "अपने स्कूल या परीक्षा बोर्ड से।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने स्कूल या परीक्षा बोर्ड से।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e6705bee81aff78951cba9ff04ed476de226301818ca289e30a6405f18f0ac3a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_class12_marksheet.name",
+      "category": "document",
+      "text": "कक्षा 12 की अंकतालिका",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कक्षा 12 की अंकतालिका",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fc2350f0808bd181f10a441dc3dd8f439de2790750c6001af7113938eda685ff"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_class12_marksheet.where",
+      "category": "document",
+      "text": "अपने कॉलेज या परीक्षा बोर्ड से।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने कॉलेज या परीक्षा बोर्ड से।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6875c1da4625e51e06add86c687d928230ab89c84157024d3e5f7970182d7a6f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_disability_certificate.name",
+      "category": "document",
+      "text": "विकलांगता प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "विकलांगता प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8a55a2a5d384589e8875c7dea52c8f01d35b0a130e153b48074528cafd6d2064"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_disability_certificate.where",
+      "category": "document",
+      "text": "सक्षम अधिकारी जारी करते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सक्षम अधिकारी जारी करते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5c0269efe64d614abae74f1a7fd55894a7946a38c7f4b76adf2011e8e32ddaf7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate.name",
+      "category": "document",
+      "text": "आय प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आय प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1fc6d0512186753328dd539d40c484eaa1c737f2fc2734637e827078c9d12bdd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate.where",
+      "category": "document",
+      "text": "राज्य या केंद्र शासित प्रदेश की सरकार जारी करती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "राज्य या केंद्र शासित प्रदेश की सरकार जारी करती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ca0ba1f54a798fddc0d92c636bfaba89f7f86e6a2c3c79fed0ec96705be112dc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_eapcet.name",
+      "category": "document",
+      "text": "आय प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आय प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1fc6d0512186753328dd539d40c484eaa1c737f2fc2734637e827078c9d12bdd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_eapcet.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_parent.name",
+      "category": "document",
+      "text": "आपके माता या पिता का आय प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके माता या पिता का आय प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9e8b27f8d4701a554b6612e0ce767a89ba035ed2ff55addf0d25972236d44500"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_parent.where",
+      "category": "document",
+      "text": "आपके राज्य के राजस्व अधिकारी जारी करते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके राज्य के राजस्व अधिकारी जारी करते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3be0852c469c9125e33798baafe052143506bae080152413cd08cfc58f5acaad"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_parent_guardian.name",
+      "category": "document",
+      "text": "आपके माता-पिता या अभिभावक का आय प्रमाणपत्र",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके माता-पिता या अभिभावक का आय प्रमाणपत्र",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "59b2c82111339b6da5ff0ef6ba51f96483b8693414860fe9a4d955ad1077a497"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_income_certificate_parent_guardian.where",
+      "category": "document",
+      "text": "आपके राज्य के सक्षम अधिकारी जारी करते हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके राज्य के सक्षम अधिकारी जारी करते हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2783a2ce2fe314983b4f935baf866176943db354d8ac5fd86d4a64eba9af75bb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_qualifying_hall_ticket.name",
+      "category": "document",
+      "text": "आपकी क्वालिफ़ाइंग परीक्षा का हॉल टिकट नंबर",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपकी क्वालिफ़ाइंग परीक्षा का हॉल टिकट नंबर",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "16002eae140c248479edd1aa221c7d10a62a81888530d4aaf1dc6bc1a3c961a1"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "doc.doc_qualifying_hall_ticket.where",
+      "category": "document",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले इसे तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ab89d52a6318e69c2a3daaa3bac16a911f77c8f95166adadc9c7a082951a7e4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_ap_eapcet_engineering.name",
+      "category": "explanation",
+      "text": "AP EAPCET (इंजीनियरिंग)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "AP EAPCET (इंजीनियरिंग)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "59ee74f6e95b1000f35c651db67252429c4e3862def54393424d31376bf29871"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_ap_eapcet_engineering.where",
+      "category": "pathway_step",
+      "text": "AP EAPCET की वेबसाइट पर ऑनलाइन आवेदन कीजिए। आप परीक्षा ऑनलाइन परीक्षा केंद्र पर देंगे।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "AP EAPCET की वेबसाइट पर ऑनलाइन आवेदन कीजिए। आप परीक्षा ऑनलाइन परीक्षा केंद्र पर देंगे।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "505cc57df5d13ff2def04b63ff348df03cc36fda8a0c0e4320d4264b043ca636"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_nmmss.name",
+      "category": "explanation",
+      "text": "राष्ट्रीय साधन-सह-मेधा छात्रवृत्ति (NMMSS)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "राष्ट्रीय साधन-सह-मेधा छात्रवृत्ति (NMMSS)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5b2bed31a5c63d398aefdd413c641dc99f3b1f2cd2225611091462a4f16421ce"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_nmmss.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pm_usp_csss.name",
+      "category": "explanation",
+      "text": "कॉलेज के छात्रों के लिए पीएम-यूएसपी केंद्रीय क्षेत्र छात्रवृत्ति (CSSS)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "कॉलेज के छात्रों के लिए पीएम-यूएसपी केंद्रीय क्षेत्र छात्रवृत्ति (CSSS)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ffe2b0f74265189c8e085f26224dc86e24567aedc76a66a4eb0604929996dba1"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pm_usp_csss.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_post_matric_disability.name",
+      "category": "explanation",
+      "text": "विकलांग छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+      "slots": [],
+      "speech": {
+        "spoken_text": "विकलांग छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7fef2a303311732ae052b3d81d9a3cfb3c069f29b198943da4353d79de7009f7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_post_matric_disability.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pragati_degree.name",
+      "category": "explanation",
+      "text": "लड़कियों के लिए AICTE प्रगति छात्रवृत्ति (डिग्री)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "लड़कियों के लिए AICTE प्रगति छात्रवृत्ति (डिग्री)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "509599f35cb0a8668f9a202f806fa2eaece73457e4006e44082266ce2b1d4baf"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pragati_degree.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pragati_diploma.name",
+      "category": "explanation",
+      "text": "लड़कियों के लिए AICTE प्रगति छात्रवृत्ति (डिप्लोमा)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "लड़कियों के लिए AICTE प्रगति छात्रवृत्ति (डिप्लोमा)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5d9944bd8e1134427a727cb3f9e8cf904cabce50eb9e7e3f0522f1e3126dd2d7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pragati_diploma.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pre_matric_disability.name",
+      "category": "explanation",
+      "text": "विकलांग छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति",
+      "slots": [],
+      "speech": {
+        "spoken_text": "विकलांग छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b6ec3d46fe6ebda6ea08f4a186072960a4b1aba7d92ecb265f408f0b01c1c6c7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_pre_matric_disability.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_saksham_degree.name",
+      "category": "explanation",
+      "text": "विकलांग छात्रों के लिए AICTE सक्षम छात्रवृत्ति (डिग्री)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "विकलांग छात्रों के लिए AICTE सक्षम छात्रवृत्ति (डिग्री)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d3c3a0f653d30777c631a5c1151c9429c3c1a42e276a4a93917a56b89fd7d588"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_saksham_degree.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_saksham_diploma.name",
+      "category": "explanation",
+      "text": "विकलांग छात्रों के लिए AICTE सक्षम छात्रवृत्ति (डिप्लोमा)",
+      "slots": [],
+      "speech": {
+        "spoken_text": "विकलांग छात्रों के लिए AICTE सक्षम छात्रवृत्ति (डिप्लोमा)",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8c2de1088f2d0ea8bcb19f82de035bb64ec49d6968979e970f1ed5e261cf08f2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "opp.opp_saksham_diploma.where",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए। फिर आपका कॉलेज आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc7089168de7b579d5cc69561348e187626f3f8df56d308bdcc2e391b017f4b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_csss_1.text",
+      "category": "pathway_step",
+      "text": "अपने नाम से बचत बैंक खाता खुलवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने नाम से बचत बैंक खाता खुलवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f96e0ef0e34bbddec86caad2d651ef2985f09d657a76aff73c5f4d3c616dfd14"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_csss_2.text",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9b89ddb2b5dc0344c6f1eddf4343975fce2dca7f24731afac88a3c72fd426cb7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_csss_3.text",
+      "category": "pathway_step",
+      "text": "पहले आपका कॉलेज आपके आवेदन की जाँच करता है, फिर राज्य का उच्च शिक्षा विभाग जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "पहले आपका कॉलेज आपके आवेदन की जाँच करता है, फिर राज्य का उच्च शिक्षा विभाग जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b506c54a1cf19620f8c376576a4553d6cd1e652d0b7c7fed3dda883aa690d6f3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_csss_4.text",
+      "category": "pathway_step",
+      "text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति सीधे आपके बचत बैंक खाते में आती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति सीधे आपके बचत बैंक खाते में आती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "386861a8273ea42dd0d2c4d77a2ff9aae8bc39ca8bd5b8285595ca0d3d498ee3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_eapcet_0.text",
+      "category": "pathway_step",
+      "text": "जाँच लीजिए कि आप भारतीय नागरिक हैं, भारतीय मूल के व्यक्ति हैं या ओवरसीज़ सिटिज़न ऑफ़ इंडिया कार्ड धारक हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "जाँच लीजिए कि आप भारतीय नागरिक हैं, भारतीय मूल के व्यक्ति हैं या ओवरसीज़ सिटिज़न ऑफ़ इंडिया कार्ड धारक हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1e586f5ed78bbbc40bef18f5e2b7e24a0c4c36ba24e5fcfc1b87a3cf675f5997"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_eapcet_1.text",
+      "category": "pathway_step",
+      "text": "ऑनलाइन फ़ॉर्म खोलने से पहले अपनी परीक्षाओं के हॉल टिकट नंबर, आधार नंबर और प्रमाणपत्र तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "ऑनलाइन फ़ॉर्म खोलने से पहले अपनी परीक्षाओं के हॉल टिकट नंबर, आधार नंबर और प्रमाणपत्र तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fcfd919781ca0bf85c1b84ea23247cf4d364e3f37186531e434e6afcf43beb7f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_eapcet_2.text",
+      "category": "pathway_step",
+      "text": "AP EAPCET की वेबसाइट पर ऑनलाइन आवेदन कीजिए और रजिस्ट्रेशन फ़ीस ऑनलाइन भरिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "AP EAPCET की वेबसाइट पर ऑनलाइन आवेदन कीजिए और रजिस्ट्रेशन फ़ीस ऑनलाइन भरिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "40feaf9cac41b09fae2990151e7d97bb3f5c5ae47e72962d053abd8ae3f24213"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_eapcet_3.text",
+      "category": "pathway_step",
+      "text": "भरे हुए आवेदन फ़ॉर्म का प्रिंटआउट निकालिए और परीक्षा के दिन निरीक्षक को दीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "भरे हुए आवेदन फ़ॉर्म का प्रिंटआउट निकालिए और परीक्षा के दिन निरीक्षक को दीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3dc75f29bbb3736b9f68bb750cb2abeabf62ae162a48d36275a767bb3935dd3b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_nmmss_1.text",
+      "category": "pathway_step",
+      "text": "अपने माता या पिता का आय प्रमाणपत्र और अपना जाति प्रमाणपत्र स्कूल की जाँच के लिए तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपने माता या पिता का आय प्रमाणपत्र और अपना जाति प्रमाणपत्र स्कूल की जाँच के लिए तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e1735b6016540632065f3f213a086849c183de878baa8325e4a679e83bd3b875"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_nmmss_2.text",
+      "category": "pathway_step",
+      "text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9b89ddb2b5dc0344c6f1eddf4343975fce2dca7f24731afac88a3c72fd426cb7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_nmmss_3.text",
+      "category": "pathway_step",
+      "text": "आपका स्कूल और फिर आपका ज़िला आपके आवेदन की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपका स्कूल और फिर आपका ज़िला आपके आवेदन की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "27eb632cd3bc8f8273586fbc8d96e180c17cc77f2cf7e5b93432355bccf9fd13"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_post_matric_1.text",
+      "category": "pathway_step",
+      "text": "अपना विकलांगता प्रमाणपत्र और अपने माता या पिता का आय प्रमाणपत्र अपलोड करने के लिए तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपना विकलांगता प्रमाणपत्र और अपने माता या पिता का आय प्रमाणपत्र अपलोड करने के लिए तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ae06058efa2e691d0a9a87e7ce5c30b486d0ec30e5526d7eee507502ce9ad054"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_post_matric_2.text",
+      "category": "pathway_step",
+      "text": "आख़िरी तारीख़ से पहले नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आख़िरी तारीख़ से पहले नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c7871144222278125bdd1e269f55a7ad929d5730bd39ffbcd57da1b2d4878e7a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_post_matric_3.text",
+      "category": "pathway_step",
+      "text": "आपका संस्थान आपके भरे हुए ब्यौरे की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपका संस्थान आपके भरे हुए ब्यौरे की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "88615cb23bee95f5701dac4f726a0a2e80366d4dc4e457e6090a789da6e1e7d8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_post_matric_disability_nationality.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले जाँच लीजिए कि आप भारतीय नागरिक हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले जाँच लीजिए कि आप भारतीय नागरिक हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a6ddd2324a799e7ed4a256bcae8865b111c61e8e0395366de0e731d9fb201f52"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_degree_1.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_degree_2.text",
+      "category": "pathway_step",
+      "text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_degree_3.text",
+      "category": "pathway_step",
+      "text": "सिर्फ़ एक योग्यता-आधारित छात्रवृत्ति के लिए आवेदन कीजिए, और पात्र हों तो कल्याण-आधारित छात्रवृत्तियाँ जोड़िए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सिर्फ़ एक योग्यता-आधारित छात्रवृत्ति के लिए आवेदन कीजिए, और पात्र हों तो कल्याण-आधारित छात्रवृत्तियाँ जोड़िए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8f02a1d9e82692ce086ebb3bf366719cee7c355946024ee182eed861796fd0db"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_degree_4.text",
+      "category": "pathway_step",
+      "text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_degree_5.text",
+      "category": "pathway_step",
+      "text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_diploma_1.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_diploma_2.text",
+      "category": "pathway_step",
+      "text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_diploma_3.text",
+      "category": "pathway_step",
+      "text": "सिर्फ़ एक योग्यता-आधारित छात्रवृत्ति के लिए आवेदन कीजिए, और पात्र हों तो कल्याण-आधारित छात्रवृत्तियाँ जोड़िए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "सिर्फ़ एक योग्यता-आधारित छात्रवृत्ति के लिए आवेदन कीजिए, और पात्र हों तो कल्याण-आधारित छात्रवृत्तियाँ जोड़िए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8f02a1d9e82692ce086ebb3bf366719cee7c355946024ee182eed861796fd0db"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_diploma_4.text",
+      "category": "pathway_step",
+      "text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pragati_diploma_5.text",
+      "category": "pathway_step",
+      "text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pre_matric_1.text",
+      "category": "pathway_step",
+      "text": "अपना विकलांगता प्रमाणपत्र और अपने माता या पिता का आय प्रमाणपत्र अपलोड करने के लिए तैयार रखिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अपना विकलांगता प्रमाणपत्र और अपने माता या पिता का आय प्रमाणपत्र अपलोड करने के लिए तैयार रखिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ae06058efa2e691d0a9a87e7ce5c30b486d0ec30e5526d7eee507502ce9ad054"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pre_matric_2.text",
+      "category": "pathway_step",
+      "text": "आख़िरी तारीख़ से पहले नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आख़िरी तारीख़ से पहले नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c7871144222278125bdd1e269f55a7ad929d5730bd39ffbcd57da1b2d4878e7a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pre_matric_3.text",
+      "category": "pathway_step",
+      "text": "आपका संस्थान आपके भरे हुए ब्यौरे की जाँच करता है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपका संस्थान आपके भरे हुए ब्यौरे की जाँच करता है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "88615cb23bee95f5701dac4f726a0a2e80366d4dc4e457e6090a789da6e1e7d8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_pre_matric_disability_nationality.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले जाँच लीजिए कि आप भारतीय नागरिक हैं।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले जाँच लीजिए कि आप भारतीय नागरिक हैं।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a6ddd2324a799e7ed4a256bcae8865b111c61e8e0395366de0e731d9fb201f52"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_degree_1.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_degree_2.text",
+      "category": "pathway_step",
+      "text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_degree_3.text",
+      "category": "pathway_step",
+      "text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_degree_4.text",
+      "category": "pathway_step",
+      "text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_diploma_1.text",
+      "category": "pathway_step",
+      "text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन से पहले राज्य या केंद्र शासित प्रदेश की सरकार से जारी वैध आय प्रमाणपत्र बनवाइए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c34d55de704fad5052aa935b4fe644accab552d15d1323f5a21dde955ab5bdea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_diploma_2.text",
+      "category": "pathway_step",
+      "text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आवेदन प्रक्रिया खुलने के बाद नेशनल स्कॉलरशिप पोर्टल पर ऑनलाइन आवेदन कीजिए।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0d030348f42cac2238c0d079c62c9ff719958876cb7c3d60138ad0a87ceeb950"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_diploma_3.text",
+      "category": "pathway_step",
+      "text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "आपके कॉलेज को आपके ऑनलाइन आवेदन की जाँच करनी होगी।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee582de13194dd6e1035c67c4055a8b020e31fd327d08f2b8e46ceb5e9c6e75d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "step.step_saksham_diploma_4.text",
+      "category": "pathway_step",
+      "text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+      "slots": [],
+      "speech": {
+        "spoken_text": "अगर आप चुने जाते हैं, तो छात्रवृत्ति आपके बैंक खाते में आती है।",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "26fa9fe65576a19fbb52ce820edcebc5cd9d811d3ad36dcbb66c9e054a1dcd94"
+      },
+      "placeholder": false
+    }
+  ]
+}
