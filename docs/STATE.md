@@ -129,6 +129,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] Lead review applied.
 - [x] Committed and pushed to `integration` through `scripts/commit-green.sh`: `e5b03a0`.
 - **Last green task:** Ask and the kill switch (`4cd59e3`). 243 API tests pass.
+- [x] P5 e2e against the real API (embedded Postgres) for rows 14, 15, 17, 33, fault-injected: `4954a03`. Note `docs/reviews/p5-sync-and-teacher.md`.
 - **Next action:** none; waiting for the lead to shut this teammate down.
 - **Open blockers:** none. `docs/CONTRACTS.md` §8.3 lists the defaults that stand until Kaustav says otherwise; item 1 (the demo's step 5 sync) affects the demo script.
 
