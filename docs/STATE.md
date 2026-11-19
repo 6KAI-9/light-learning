@@ -204,6 +204,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] P3 (Thu 19 Nov evening): row 19 hooks `330f01c` (`voice-status` probe with data-key/phase/route; `data-voice-route` on speaker buttons; chain already unit-proved). Row 26 app half needs no code: pickers are built from `index.json`, switching language loads only the bundle. Row 32 app side: the picker downloads any listed language on tap and labels unreviewed packs (`language-<code>-unreviewed`); not proved by e2e. Preflight `app_version` check (11th) `c46c83a`; lead defined `__APP_VERSION__` (`21396c3`). `make e2e` not re-run since `2581dc6`.
 - **Open blockers:** none.
 
+- [x] Thu 19 Nov evening, two P2 fixes from `docs/reviews/p2-student-flow.md`: [INT-3] multi_enum `next` enabled with nothing picked, records `[]` (`e4d89eb`); [ENG-3] already fixed by the `prepare-` test-ID prefix, `app-gaps.spec.ts` passes 2/2 locally (spec still uncommitted by the reviewer). Open: an explicit "None of these" label would need `common.none_of_these` in the sheet and fixtures.
+
 ## server — P5 sync green (`1748bb1`), Ask green (`4cd59e3`)
 
 - **Phase:** P0 Foundation (hard stop Wed 21:00). P5 and P6 follow.
