@@ -4,80 +4,80 @@
     {
       "pack_id": "lang-en-v1",
       "language": "en",
-      "review_status": "machine_translated",
+      "review_status": "reviewed",
       "fixture": false,
       "totals": {
         "total": 283,
         "with_text": 283,
         "with_voice_route": 283,
-        "reviewed": 0
+        "reviewed": 283
       },
       "by_category": {
         "ask": {
           "total": 14,
           "with_text": 14,
           "with_voice_route": 14,
-          "reviewed": 0
+          "reviewed": 14
         },
         "consent": {
           "total": 3,
           "with_text": 3,
           "with_voice_route": 3,
-          "reviewed": 0
+          "reviewed": 3
         },
         "document": {
           "total": 26,
           "with_text": 26,
           "with_voice_route": 26,
-          "reviewed": 0
+          "reviewed": 26
         },
         "explanation": {
           "total": 9,
           "with_text": 9,
           "with_voice_route": 9,
-          "reviewed": 0
+          "reviewed": 9
         },
         "gap_step": {
           "total": 13,
           "with_text": 13,
           "with_voice_route": 13,
-          "reviewed": 0
+          "reviewed": 13
         },
         "option": {
           "total": 63,
           "with_text": 63,
           "with_voice_route": 63,
-          "reviewed": 0
+          "reviewed": 63
         },
         "pathway_step": {
           "total": 46,
           "with_text": 46,
           "with_voice_route": 46,
-          "reviewed": 0
+          "reviewed": 46
         },
         "prompt": {
           "total": 23,
           "with_text": 23,
           "with_voice_route": 23,
-          "reviewed": 0
+          "reviewed": 23
         },
         "summary_sentence": {
           "total": 5,
           "with_text": 5,
           "with_voice_route": 5,
-          "reviewed": 0
+          "reviewed": 5
         },
         "timing": {
           "total": 6,
           "with_text": 6,
           "with_voice_route": 6,
-          "reviewed": 0
+          "reviewed": 6
         },
         "ui": {
           "total": 75,
           "with_text": 75,
           "with_voice_route": 75,
-          "reviewed": 0
+          "reviewed": 75
         }
       },
       "text_only_keys": [],
@@ -88,7 +88,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_nmmss.name",
@@ -96,7 +96,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_pm_usp_csss.name",
@@ -104,7 +104,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_post_matric_disability.name",
@@ -112,7 +112,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_pragati_degree.name",
@@ -120,7 +120,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_pragati_diploma.name",
@@ -128,7 +128,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_pre_matric_disability.name",
@@ -136,7 +136,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_saksham_degree.name",
@@ -144,7 +144,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "opp.opp_saksham_diploma.name",
@@ -152,7 +152,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_ap_local",
@@ -160,7 +160,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_belongs_ap",
@@ -168,7 +168,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_class12_mpc",
@@ -176,7 +176,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_class12_percentile",
@@ -184,7 +184,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_class7_marks",
@@ -192,7 +192,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_college_aicte",
@@ -200,7 +200,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_college_recognised",
@@ -208,7 +208,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_course_regular",
@@ -216,7 +216,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_diploma_marks",
@@ -224,7 +224,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_disability_40",
@@ -232,7 +232,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_disabled_children",
@@ -240,7 +240,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_doc_disability_certificate",
@@ -248,7 +248,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_gap_two_years",
@@ -256,7 +256,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_gender",
@@ -264,7 +264,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_gets_other_scholarship",
@@ -272,7 +272,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_income",
@@ -280,7 +280,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_inter_marks",
@@ -288,7 +288,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_nmmss_test",
@@ -296,7 +296,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_other_benefit",
@@ -304,7 +304,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_pragati_girls",
@@ -312,7 +312,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_school_govt_aided",
@@ -320,7 +320,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_social_category",
@@ -328,7 +328,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "prompt.q_stage",
@@ -336,7 +336,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "summary.closing",
@@ -344,7 +344,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "summary.due",
@@ -352,7 +352,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "summary.next_step",
@@ -360,7 +360,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "summary.opening",
@@ -368,7 +368,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         },
         {
           "key": "summary.top_match",
@@ -376,7 +376,7 @@
           "routes": [
             "device"
           ],
-          "review_status": "machine_translated"
+          "review_status": "reviewed"
         }
       ],
       "problems": []
