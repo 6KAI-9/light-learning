@@ -212,6 +212,16 @@
   gap: 8px;
 }
 
+.ll-standing__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ll-standing__row > .ll-action {
+  flex: 1;
+}
+
 .ll-action {
   display: flex;
   align-items: center;
