@@ -158,6 +158,11 @@ export const VARIANTS = [
     for (const tab of ['opportunities', 'conditions', 'documents', 'pathway_steps', 'timing', 'learning_links', 'persona_expected']) {
       tabs[tab] = tabs[tab].filter((row) => keep.has(row.opportunity_id));
     }
+    // Interest tags must name a trade some opportunity lists or an opportunity type (ADR-0031).
+    // The two trades below leave with the dropped opportunities, so those cards point at a type.
+    for (const row of tabs.question_options) {
+      if (['Electrician', 'Computer Operator'].includes(row.interest_tags)) row.interest_tags = 'scholarship';
+    }
   }, { result: 'warning', rule: 'fewer than 10 opportunities and uncovered stages warn only (DAT-4)', opportunity_count: 3, uncovered_stages: ['class_9_10', 'iti_polytechnic', 'degree'] }],
 ];
 

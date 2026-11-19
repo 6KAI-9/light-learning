@@ -286,6 +286,7 @@
         "pathway_steps",
         "timing",
         "learning_links",
+        "question_options",
         "persona_expected"
       ],
       "expect": {
