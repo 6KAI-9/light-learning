@@ -118,4 +118,14 @@ describe('demo mode start and reset (DEM-1, DEM-3)', () => {
     expect(store.profiles.size).toBe(0);
     expect(store.settings.demo).toBe(false);
   }, 30000);
+
+  test('[DEM-1] a successful start returns the release pack entry, so the screens load it and not a newer one', async () => {
+    const store = memoryStorage();
+    const newer: PackIndex = {
+      ...index,
+      data_packs: [{ pack_id: 'guntur-v2', district: 'guntur', version: 2, content_hash: 'ccc' }, ...index.data_packs],
+    };
+    const result = await startDemo({ packs: fakePacks(), storage: store.storage, index: newer, settings: store.settings, now: '2026-11-23T11:00:00+05:30', newId: () => 'id' });
+    expect(result.ok && result.entry.pack_id).toBe('guntur-v1');
+  }, 30000);
 });

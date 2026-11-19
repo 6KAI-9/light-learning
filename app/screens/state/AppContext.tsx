@@ -211,11 +211,13 @@ export function AppProvider({
       now: pack?.manifest.demo_clock ?? services.clock.now(),
     });
     if (result.ok) {
+      // Demo runs on the release pack only, never a newer unverified one (DEM-1).
+      setPack(await loadDataPack(packs, result.entry, track));
       setSettings({ ...settings, demo: true });
       setProfiles(await storage.listProfiles());
     }
     return result;
-  }, [index, pack, packs, services.clock, settings, storage, voice]);
+  }, [index, pack, packs, services.clock, settings, storage, track, voice]);
 
   const leaveDemoMode = useCallback(async () => {
     vault.current = null;

@@ -1,12 +1,12 @@
 // Starting and resetting demo mode (DEM-1, DEM-3, CONTRACTS §6.7): check the packs against the frozen
 // release, replace every profile with the two demo students under new IDs, and turn the flag on.
 import { createProfileVault, type PickerData } from '../core';
-import type { PackIndex, PackStore } from '../providers/packs';
+import type { DataPackEntry, PackIndex, PackStore } from '../providers/packs';
 import type { AppStorage, DeviceSettings } from '../providers/storage';
 import { checkDemoStart, type DemoProblem, type PackFacts } from './demo-check';
 import { DEMO_PIN, demoStudents, type PackPersona } from './personas';
 
-export type DemoStart = { ok: true; profiles: PickerData[] } | { ok: false; problems: DemoProblem[]; reason?: 'no_demo_students' | 'not_on_phone' };
+export type DemoStart = { ok: true; profiles: PickerData[]; entry: DataPackEntry } | { ok: false; problems: DemoProblem[]; reason?: 'no_demo_students' | 'not_on_phone' };
 
 interface PackManifestFacts {
   content_hash: string;
@@ -71,7 +71,7 @@ export async function startDemo(args: {
     profiles.push(plain);
   }
   await storage.saveSettings({ ...settings, demo: true });
-  return { ok: true, profiles };
+  return { ok: true, profiles, entry: checked.entry };
 }
 
 /** Leaves demo mode and removes the demo students. */

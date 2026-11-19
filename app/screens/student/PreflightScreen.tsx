@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { checkDemo } from '../../demo/demo-session';
 import { personaMismatches, runPreflight, type PreflightCheck, type PreflightPersona, type PreflightProbes } from '../../demo/preflight';
 import { useApp } from '../state/AppContext';
-import { newestPackFor } from '../state/newest-pack';
+import { loadDataPack } from '../state/content';
 import { Frame } from './common';
 
 interface BatteryManager {
@@ -20,7 +20,7 @@ declare const __APP_VERSION__: string | undefined;
 
 export function PreflightScreen() {
   const app = useApp();
-  const { services, index, settings, pack, packsComplete, now } = app;
+  const { services, index, settings, packsComplete, now } = app;
   const [checks, setChecks] = useState<PreflightCheck[] | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -37,10 +37,12 @@ export function PreflightScreen() {
         return status ? { ms: performance.now() - started, is_clean: status.is_clean, seeded_stuck_present: status.seeded_stuck_present } : null;
       },
       personaMismatches: async () => {
-        const entry = index && settings.district ? newestPackFor(index.data_packs, settings.district) : undefined;
-        if (!entry || !pack) return ['no data pack loaded'];
+        // The release pack is what the demo runs, so that is the pack the personas are checked against (DEM-1).
+        const entry = index && settings.district ? (await checkDemo(services.packs, index, settings.district)).entry : undefined;
+        if (!entry) return ['no release pack on this phone'];
+        const releasePack = await loadDataPack(services.packs, entry, () => undefined);
         const { personas } = await services.packs.readJson<{ personas: PreflightPersona[] }>(entry.pack_id, 'personas.json');
-        return personaMismatches(personas, pack, now());
+        return personaMismatches(personas, releasePack, now());
       },
       offlineReloadReady: () => services.shell.getStatus().state === 'ready',
       askReady: async () => false,
@@ -57,7 +59,7 @@ export function PreflightScreen() {
       },
     };
     setChecks(await runPreflight(probes));
-  }, [index, now, pack, packsComplete, services, settings.district]);
+  }, [index, now, packsComplete, services, settings.district]);
 
   useEffect(() => {
     void run();
