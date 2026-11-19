@@ -14,6 +14,7 @@ const readJson = <T>(...parts: string[]): T =>
 
 interface Option {
   option_id: string;
+  label_en: string;
   value: unknown;
   range_min: number | null;
   range_max: number | null;
@@ -180,7 +181,8 @@ export async function setUpAsha(page: Page): Promise<void> {
 
 export const match = (letter: string) => `match-opp_fixture_${letter}`;
 
-export async function openMatch(page: Page, letter: string): Promise<void> {
+/** `shown` maps the English source name to what the chosen language shows (default: unchanged). */
+export async function openMatch(page: Page, letter: string, shown: (english: string) => string = (english) => english): Promise<void> {
   await page.getByTestId(match(letter)).click();
-  await expect(page.getByTestId('opportunity-name')).toHaveText(opportunity(letter).name_en);
+  await expect(page.getByTestId('opportunity-name')).toHaveText(shown(opportunity(letter).name_en));
 }
