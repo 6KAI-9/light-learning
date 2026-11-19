@@ -30,6 +30,8 @@ export interface SpokenLine {
   deviceText: string | null;
   /** The pre-rendered clip of a complete sentence, if this item has one. */
   clipUrl: string | null;
+  /** The spoken sentence has slots (a number, name or date), so the phone's voice should say the values (ADR-0032). */
+  slotted?: boolean;
 }
 
 export interface LanguageBundle {
@@ -99,7 +101,7 @@ export function createLanguageBundle(input: LanguageBundleInput): LanguageBundle
         : null;
       const clipUrl =
         speech.routes.includes('prerendered') && speech.audio ? `/packs/${found.packId}/${speech.audio}` : null;
-      return { key, lang: found.lang, deviceText, clipUrl };
+      return { key, lang: found.lang, deviceText, clipUrl, slotted: new RegExp(SLOT.source).test(speech.spoken_text) };
     },
   };
 }

@@ -76,8 +76,9 @@ export function createVoiceChain(options: VoiceChainOptions): VoiceOut {
     };
     const deviceTier: [VoiceRoute, VoicePlayer, boolean] = ['device', options.device, line.deviceText !== null];
     const clipTier: [VoiceRoute, VoicePlayer, boolean] = ['clip', options.clip, line.clipUrl !== null];
-    // ADR-0032: an item that has a clip plays it first; an item without one starts with the phone's voice.
-    const tiers = line.clipUrl !== null ? [clipTier, deviceTier] : [deviceTier, clipTier];
+    // ADR-0032: an item with a clip and no slots plays its clip first. A slotted item starts with the phone's
+    // voice so the values are heard; its no-number clip is the fallback. No clip: the phone's voice first.
+    const tiers = line.clipUrl !== null && !line.slotted ? [clipTier, deviceTier] : [deviceTier, clipTier];
     for (const [route, player, available] of tiers) {
       if (!available) continue;
       const started = await attempt(player, line, onEnd);

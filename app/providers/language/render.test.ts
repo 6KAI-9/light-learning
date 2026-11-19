@@ -54,6 +54,7 @@ describe('spoken (VOI-1, VOI-3)', () => {
       lang: 'en-IN',
       deviceText: 'You turn 18 in 7 months.',
       clipUrl: '/packs/lang-en-v1/audio/abc.mp3',
+      slotted: true,
     });
   });
 

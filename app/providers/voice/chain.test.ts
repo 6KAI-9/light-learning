@@ -43,6 +43,27 @@ describe('voice chain (VOI-1, row 19)', () => {
     expect(device.started).toEqual([]);
   });
 
+  const slotted: SpokenLine = { ...line, slotted: true };
+
+  test('[row 19] a slotted item with a clip and a working device voice speaks by device first, no clip', async () => {
+    const device = player('starts');
+    const clip = player('starts');
+    const voice = createVoiceChain({ device: device.fake, clip: clip.fake });
+    voice.say(slotted);
+    await settled(voice, ['speaking']);
+    expect(voice.getStatus().route).toBe('device');
+    expect(clip.started).toEqual([]);
+  });
+
+  test('[row 19] a slotted item whose device voice fails falls to its no-number clip within budget', async () => {
+    const clip = player('starts');
+    const voice = createVoiceChain({ device: player('fails').fake, clip: clip.fake });
+    voice.say(slotted);
+    await settled(voice, ['speaking']);
+    expect(voice.getStatus().route).toBe('clip');
+    expect(clip.started).toEqual([line.key]);
+  });
+
   test('[row 19] a clip that fails falls to the phone voice at once', async () => {
     const device = player('starts');
     const voice = createVoiceChain({ device: device.fake, clip: player('fails').fake });
