@@ -114,6 +114,58 @@ describe('[row 31] interest cards reorder matches but never change a status (INT
   });
 });
 
+describe('[row 31] interest cards also match the opportunity type (ADR-0031)', () => {
+  const typeCard = (tags: string[]): PackQuestion => ({
+    question_id: 'q_interest',
+    field_id: 'f_interest',
+    value_type: 'multi_enum',
+    tier: 2,
+    sensitive_class: 'none',
+    priority: 1,
+    options: [{ option_id: 'opt_card_money', value: 'money', interest_tags: tags }],
+  });
+  const packWithTypes = (tags: string[]): DataPack => {
+    const pack = fixturePack();
+    pack.questions = [...pack.questions, typeCard(tags)];
+    for (const opp of pack.opportunities) {
+      if (opp.opportunity_id === 'opp_fixture_n') opp.type = 'scholarship';
+      if (opp.opportunity_id === 'opp_fixture_a') opp.type = 'entrance_exam';
+    }
+    return pack;
+  };
+  const profile = { ...ashaProfile(), interest_cards: ['opt_card_money'] };
+  const fit = (tags: string[], letter: string) =>
+    evaluateOpportunities(profile, packWithTypes(tags), DEMO_NOW).results.find(
+      (r) => r.opportunity_id === `opp_fixture_${letter}`,
+    )?.interest_fit;
+
+  test('a card tagged with a type counts for opportunities of that type only', () => {
+    expect(fit(['scholarship'], 'n')).toBe(1);
+    expect(fit(['scholarship'], 'a')).toBe(0);
+  });
+
+  test('a card tagged scholarship lifts a scholarship above an otherwise equal exam', () => {
+    const result = evaluateOpportunities(profile, packWithTypes(['scholarship']), DEMO_NOW);
+    expect(result.shown.indexOf('opp_fixture_n')).toBeLessThan(result.shown.indexOf('opp_fixture_a'));
+  });
+
+  test('a card matching both a trade tag and the type counts once', () => {
+    const pack = packWithTypes(['scholarship', 'FIXTURE Electrician']);
+    pack.opportunities.find((o) => o.opportunity_id === 'opp_fixture_n')!.trade_tags = ['FIXTURE Electrician'];
+    const row = evaluateOpportunities(profile, pack, DEMO_NOW).results.find((r) => r.opportunity_id === 'opp_fixture_n');
+    expect(row?.interest_fit).toBe(1);
+  });
+
+  test('the card never changes any status or visibility', () => {
+    const pick = (p: typeof profile) =>
+      evaluateOpportunities(p, packWithTypes(['scholarship']), DEMO_NOW).results.map((r) => ({
+        ...r,
+        interest_fit: 0,
+      }));
+    expect(pick(profile)).toEqual(pick({ ...profile, interest_cards: [] }));
+  });
+});
+
 describe('[row 37] a student who cannot move sees nothing that needs relocation (ENG-6)', () => {
   const stay = () => {
     const profile = ashaProfile();

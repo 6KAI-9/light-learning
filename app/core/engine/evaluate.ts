@@ -99,7 +99,7 @@ export function evaluateOpportunities(profile: ProfileInput, pack: DataPack, now
       timing,
       prepare_now: buildPrepareNow(opportunity, assessment, timing, profile),
       visible: !(cannotMove && readBoolean(opportunity.needs_relocation)),
-      interest_fit: cards.filter((tags) => tags.some((tag) => tradeTags.includes(tag))).length,
+      interest_fit: cards.filter((tags) => tags.some((tag) => tradeTags.includes(tag) || tag === opportunity.type)).length,
     };
   });
 

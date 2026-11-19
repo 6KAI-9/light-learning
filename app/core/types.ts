@@ -76,6 +76,7 @@ export interface PackOpportunity {
   opportunity_id: string;
   sensitive: boolean;
   needs_relocation: boolean;
+  type?: string;
   trade_tags?: string[] | null;
   conditions: PackCondition[];
   documents: PackDocument[];
