@@ -111,7 +111,7 @@ def _reviewed(
     """A translated sentence with slots is reviewed only if its no-number sentence is too."""
     if not translated.reviewed:
         return False
-    return language == "en" or not slots or not plain or plain.reviewed
+    return language == "en" or not slots or (plain is not None and plain.reviewed)
 
 
 def _item(

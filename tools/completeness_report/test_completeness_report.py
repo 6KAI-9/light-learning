@@ -80,7 +80,7 @@ def test_row_20_a_stitched_sentence_is_a_problem(packs):
 
 
 def test_row_20_a_missing_clip_is_a_problem(packs):
-    for clip in (packs / "lang-hi-v1" / "audio").glob("*.wav"):
+    for clip in (packs / "lang-hi-v1" / "audio").glob("*.mp3"):
         clip.unlink()
     kinds = {p["kind"] for p in _language(build_report(packs), "hi")["problems"]}
     assert "missing_clip" in kinds

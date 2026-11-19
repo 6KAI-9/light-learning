@@ -314,3 +314,16 @@ def test_audio_and_the_prerendered_route_always_come_together(tmp_path):
             assert has_route == bool(item["speech"]["audio"]), (stage, item["key"])
         _render(settings)
         build_pack(settings)
+
+
+def test_a_translated_slotted_item_with_no_no_number_row_is_not_reviewed(tmp_path):
+    strings = [(k, c, t, s, "" if k == "ui.applied_count" else p) for k, c, t, s, p in STRINGS]
+    settings = _settings(tmp_path, strings)
+    row = ["ui.applied_count", source_hash(COUNT), COUNT, "", "आपने {count} आवेदन भेजे।"]
+    _write(settings.sheets_dir / "review_hi.csv", HEADER, [[*row, "AB", "2026-11-20"]])
+    settings = replace(settings, languages=("hi",))
+    build_pack(settings)
+    folder = settings.out_dir / "lang-hi-v1"
+    ui = json.loads((folder / "ui.json").read_text(encoding="utf-8"))["items"]
+    item = next(i for i in ui if i["key"] == "ui.applied_count")
+    assert item["review"]["status"] == "machine_translated"
