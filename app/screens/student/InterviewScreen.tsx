@@ -157,6 +157,12 @@ function QuestionView({ step }: { step: QuestionStep }) {
           {t('ui.next')}
         </button>
       )}
+      {valueType === 'multi_enum' && t('common.none_of_these') !== '' && (
+        <button type="button" className="ll-action ll-action--quiet" disabled={saving} data-testid="answer-none-of-these" onClick={() => choose([])}>
+          <span aria-hidden="true">∅ </span>
+          {t('common.none_of_these')}
+        </button>
+      )}
       <StandingAnswers step={step} disabled={saving} onAnswer={answer} />
     </>
   );

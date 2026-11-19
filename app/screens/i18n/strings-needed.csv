@@ -46,6 +46,7 @@ ui.not_reviewed,ui,"Machine translated, not yet reviewed",,
 ui.error_title,ui,Something went wrong. Try again.,,
 common.dont_know,ui,I do not know,,
 common.prefer_not_to_say,ui,I prefer not to say,,
+common.none_of_these,ui,None of these,,
 timing.open_now,timing,Open now.,,
 timing.closing_soon,timing,"Closing soon, on {date}.",date:date,This closes soon. The date is on the screen.
 timing.rolling,timing,You can apply at any time.,,
