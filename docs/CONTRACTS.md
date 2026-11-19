@@ -91,7 +91,7 @@ Most fields are defined by the data sheet (`questions` tab), so a new field need
 | `month` | `YYYY-MM` |
 | `document` | True or false. A checklist tick (PTH-2) writes the same answer, so a tick can resolve a gap |
 
-**Sensitive classes** are a closed set: `caste`, `income`, `disability`, `religion_minority`, `documents_held` (PRD §4). A question with any class other than `none` is tier 3, offers "Prefer not to say" and is tap-only (INT-3, INT-6, VIN-1).
+**Sensitive classes** are a closed set: `caste`, `income`, `disability`, `religion_minority`, `family_circumstance` (ADR-0031), `documents_held` (PRD §4). A question with any class other than `none` is tier 3, offers "Prefer not to say" and is tap-only (INT-3, INT-6, VIN-1).
 
 ### 1.4 Conditions and three-valued logic
 
@@ -206,7 +206,7 @@ If several windows qualify at one step, use the earliest closing date at steps 3
 
 **Relocation filter.** If the opportunity has `needs_relocation` true and `f_can_relocate` is answered false, it is hidden everywhere, including "See all", and left out of `counts`. If the answer is true or unknown, it is shown.
 
-**Interest fit** is the number of selected cards whose `interest_tags` share at least one value with the opportunity's `trade_tags`. It affects order only, never status (row 31).
+**Interest fit** is the number of selected cards whose `interest_tags` share at least one value with the opportunity's `trade_tags`, or include the opportunity's `type` (ADR-0031). It affects order only, never status (row 31).
 
 **Sort keys, in order:**
 
@@ -276,8 +276,8 @@ One Google Sheet, one CSV per tab, exported to `data/sheets/<tab>.csv`. `researc
 | `where_type` | `office`, `portal`, `both` |
 | `condition_type`, `operator` | §1.4. The operator must belong to the type |
 | `fix_type` | `document`, `action`, `wait`, `exam`, `cannot_change` |
-| `reveals_sensitive` | `none`, `caste`, `income`, `disability`, `religion_minority` |
-| `sensitive_class` | `none`, `caste`, `income`, `disability`, `religion_minority`, `documents_held` |
+| `reveals_sensitive` | `none`, `caste`, `income`, `disability`, `religion_minority`, `family_circumstance` (ADR-0031) |
+| `sensitive_class` | `none`, `caste`, `income`, `disability`, `religion_minority`, `family_circumstance` (ADR-0031), `documents_held` |
 | `timing_kind` | `announced_window`, `rolling`, `listed_open`, `last_cycle` |
 | `step_phase` | `prepare`, `apply`, `after_apply` |
 | `value_type` | §1.3 |
@@ -388,7 +388,7 @@ Columns: `link_id`, `opportunity_id`, `step_id`, `title_en`, `url`, `provider`, 
 | `label_en`, `picture_id` | Required |
 | `value` | Required for `enum`, `multi_enum`, `boolean`, `document` |
 | `range_min`, `range_max` | For `number_range`. At least one |
-| `interest_tags` | For the interest question only. Official trade or branch names |
+| `interest_tags` | For the interest question only. Official trade or branch names, or values of the `type` list (§2.1, ADR-0031) |
 
 **Pictures (ADR-0022).** `picture_id` names an SVG at `app/public/pictures/<picture_id>.svg`, owned by app and cached with the shell. Pictures are simple drawings, never photos of real children. `tools/build_pack` fails on an ID with no such file. The picture folder is a build setting that defaults to `app/public/pictures/`; fixture builds point it at `tests/fixtures/pictures/`, so the check stays on for them too. If a picture is still missing at run time, the app shows a neutral picture and keeps the written and spoken label.
 
@@ -453,6 +453,8 @@ Machine drafts are written by `tools/draft_translations` to `tools/draft_transla
 
 `name_spoken` is the full `spoken_text` of the pack's `name_item`, so the picker can speak a language's name before that pack is downloaded (LNG-3).
 
+**Several packs for one district (ADR-0031).** The app uses the data pack with the highest `version` for the chosen district. `index.json` is fetched with no profile data, so a newer pack reaches the phone the next time it is online. Demo mode still uses only the pack in `release.json`.
+
 ### 3.1 Manifest
 
 | Field | Meaning |
@@ -497,7 +499,7 @@ Fields carry over from §2.2.1, plus the following.
 | `source` on conditions, documents, pathway steps, learning links and timing rows | `url`, `quote`, `quote_language` where the tab has it, `date_checked` |
 
 **Sensitive flag (DAT-2, PRD §4).** True if and only if either holds:
-1. A condition's field has sensitive class `caste`, `income`, `disability` or `religion_minority`.
+1. A condition's field has sensitive class `caste`, `income`, `disability`, `religion_minority` or `family_circumstance` (ADR-0031).
 2. Any listed document has `reveals_sensitive` other than `none`.
 
 Ordinary documents do not set it, and a `has_document` condition on an ordinary document does not set it. The build reports the count and share flagged.
@@ -554,7 +556,7 @@ Ordinary documents do not set it, and a `has_document` condition on an ordinary 
 |---|---|
 | `spoken_text` | One or more complete sentences for device speech. May contain slots, filled before speaking. It is always spoken as one utterance |
 | `no_number_text` | Required if there are slots: a complete sentence with no number, name or date |
-| `audio` | Path of a pre-rendered clip of `spoken_text` when there are no slots, or of `no_number_text` when there are. Otherwise empty |
+| `audio` | Path of a pre-rendered clip of `spoken_text` when there are no slots, or of `no_number_text` when there are. Otherwise empty. Clips are mono MP3, rendered at build time from reviewed text only (ADR-0030) |
 | `routes` | Any of `device`, `prerendered`. Empty means text and pictures only |
 
 At run time the chain tries device speech, then the clip, then text and pictures, and never blocks more than 1.5 s. If the clip of `no_number_text` plays, the number stays on screen. Clips are never joined together. A sentence is never built from word or phrase items.
