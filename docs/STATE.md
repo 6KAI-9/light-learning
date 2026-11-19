@@ -114,7 +114,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] `docs/CONTRACTS.md` drafted: all seven sections, plus §8 Decisions and open items.
 - [x] Lead review applied.
 - [x] Committed and pushed to `integration` through `scripts/commit-green.sh`: `e5b03a0`.
-- **Last green task:** "docs: add interface contracts" (`Verify: docs docs/CONTRACTS.md` passed).
+- **Last green task:** Ask and the kill switch (`4cd59e3`). 243 API tests pass.
 - **Next action:** none; waiting for the lead to shut this teammate down.
 - **Open blockers:** none. `docs/CONTRACTS.md` §8.3 lists the defaults that stand until Kaustav says otherwise; item 1 (the demo's step 5 sync) affects the demo script.
 
@@ -141,6 +141,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 ## core-tools — P1 tooling built, waiting on the reviewer's fixture row (Wed 18 Nov)
 
 - **Phase:** P1.
+- [x] Hindi drafts (Thu 19 Nov), `1c1fe0e`: 281 sentences written by Claude into `tools/draft_translations/drafts/hi/review_hi.csv`, all `machine_translated`, reviewer fields blank, no quotes translated. `make completeness` exits 0. The named Hindi reviewer signs off by Fri 12:00.
 - [x] `tools/build_pack`, `9479cc6`. Reads the optional `strings.csv` (`spoken_without_numbers_en` from the `cond.<id>.step` row): `27eb765`.
 - [x] `tools/completeness_report`, `6dc576a`. Reads `data/packs/lang-*`, writes `metrics/languages.json`, exits 1 on any row 20 problem (number with no plain sentence, stitched speech, missing clip, review with no person).
 - [x] `tools/release_check`, `c88a3db`. Fails on placeholders, a changed file, a pack that differs from `data/packs/release.json`, or a test pack (`--allow-fixture` is for tests only). Warns on fewer than 10 opportunities or an uncovered stage.
@@ -176,21 +177,28 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 - [x] Teacher route `/teacher` (sign-in, class view stuck-first, matches by consent level with names from the pack, follow-up toggle), API provider `app/providers/teacher`: `836e352`. Needs `VITE_API_URL` at build time (empty means same origin); no e2e yet (reviewer). Gap text shows the fix type only, because the step sentences need slot values the teacher view does not have.
 - [x] Preflight screen `/preflight` (ten checks from ROADMAP §19.7, each forced-red in unit tests) and a joint phone and server reset using `GET /v1/demo/status` and `POST /v1/demo/reset`: `11aa786`. Gaps: no app-version check (release.json has no app version field); Ask check is permanently red until P6; the voices check looks at device voices only; the reset needs the demo teacher password typed in. Built against CONTRACTS §6.7, not run against the server yet.
 - **Rows 31 and 36 are not app tasks:** TEST_PLAN assigns 31 to core-engine (ranking) and 36 to core-tools (pack data); nothing for app to build.
-- **Last green task:** `11aa786`. `make e2e`: 33 passed, 5 failed, all the Hindi spec faults above.
+- [x] Sync now: `f33e699`. `app/screens/state/sync.ts` (`prepareOutbox` builds one progress snapshot, replacing unsent ones, and at basic or full consent the changed `opportunity_result`, `_cleared` and `_applied` events through `queueEvent`; `applySyncResults` per CONTRACTS §5.7, final refusals to `sync_errors`), `app/providers/sync` (POST /v1/sync, one profile per request, 100 events max), `syncNow` and `syncAndLock` in AppContext, send on `online`, a Sync now button on Home. 24 unit tests tagged rows 14 and 15; not yet run against the live server. Gaps: a final `unknown_class_code` refusal is logged but the screen does not yet ask the student to check the code; sending while locked is impossible by design (§5.7), so the teacher only sees unlocked profiles' data after a sync with each. New keys `ui.sync_*` need sheet rows.
+- [x] Row 28 recoverable error state (`ErrorBoundary` per route, retry and home buttons, local capped log in localStorage key `ll-error-log` with time, place without IDs and a short message; also logs window errors and unhandled rejections): `dcdfc82`. Unit-proved (no DOM environment for a rendered test); e2e is the reviewer's.
+- [x] Row 34 update prompt (`watchForUpdate`, `OfflineShell.updateWaiting` and `applyUpdate`, banner with Update now; the page reloads only after the student accepts; the service worker already had no skipWaiting): `2581dc6`.
+- [x] Row 35: `make size` reports app code 139.2 kB gzip of the 200 kB budget at `2581dc6`.
+- **E2E result at `2581dc6` (Thu 19 Nov, before the 18:00 stop):** `make e2e` 33 passed, 5 failed. The 5 are the Hindi spec faults above (`hindi.spec.ts:38, :51, :63, :75, :85`); no other failure.
+- [x] unknown_class_code follow-up: Home now says `ui.sync_check_code` when the server refuses the class code: `9deaf50` (new key needs a sheet row). `make e2e` was last run at `2581dc6` (33 passed, 5 Hindi spec faults); this commit touches only HomeScreen text and a unit test.
+- [x] P6 Ask: `/ask` and `/ask/<opportunity>` (`AskScreen`, `app/providers/ask` POST /v1/ask with only the question and at most one opportunity ID, credentials omitted, 4 s wait, 503 or network error show the saved answer; `runAsk` applies core's `reconcileAskAnswer`, so the engine wins) and the mic (`app/providers/speech`, browser recognition; shown only online, when supported and not for a sensitive-flagged opportunity; disclosure text; transcript lands in the box to edit before sending). Committed after `9deaf50` (see the message to the lead for the sha). Unit-proved; not run against the live server; no e2e (reviewer). The mic uses the browser's recogniser, which needs the P0 device check to confirm it on the test phone (ADR-0004/0008 decide the tier); if that fails, a server transcribe endpoint (CONTRACTS §6.9) is needed. New keys `ask.*` (11) and `ui.ask` need sheet rows (`ask.saved_answer` and `ask.engine_wins` already exist).
+- **Last green task:** Ask commit (after `9deaf50`). `make e2e`: 33 passed, 5 failed, all the Hindi spec faults above.
 - **CI note:** the row 1 failure at `d2bfba8` (30 s locator timeout) matches the cause fixed in `f0f7639`: `shell-status` was `hidden`, so `waitForOfflineShell` never saw it as visible. `make e2e` passed locally with the fix, but I have not seen a CI run at `f0f7639`.
-- **Next action:** Sync now (outbox send via POST /v1/sync with core's sync-payload rule), then error states with a local log (row 28), the update prompt (row 34), the size budget (row 35). Before that and the teacher route once server endpoints are live. Fixture packs lack the newer keys (`ui.heard_*`, `ui.fix_*`, ...), so e2e shows `[key]` for them until the packs include them.
+- **Next action:** P6 Ask screen and mic (rows 23, 24; server's `/v1/ask` is live at 4cd59e3), the recorded-name clip and alumni slot (SHOULD), unknown_class_code message. Earlier note: and the teacher route once server endpoints are live. Fixture packs lack the newer keys (`ui.heard_*`, `ui.fix_*`, ...), so e2e shows `[key]` for them until the packs include them.
 - **Open blockers:** none.
 
-## server — P5 sync green (`1748bb1`), sign-in and class view green (`7dc52d5`)
+## server — P5 sync green (`1748bb1`), Ask green (`4cd59e3`)
 
 - **Phase:** P0 Foundation (hard stop Wed 21:00). P5 and P6 follow.
 - [x] `GET /health` with the §6.2 error shape and CORS from `ALLOWED_ORIGINS`: `35b004c`. `Verify: pytest tests/api/test_health.py` passes (11 tests).
 - [ ] `/health` deployed on Render with keep-alive: needs the lead's deploy config and Kaustav's account.
 - [x] P5 sync (rows 14, 15, join side of 17): `1748bb1`. `uv run --locked pytest tests/api` gives 149 passed. The student counts use `count_real_students` (excludes demo class 000000).
-- [ ] P5 still to build: teacher sign-in, class view, `followed_up` PATCH, demo status and reset routes, `server/openapi_check.py` (rows 17, 18, server side of 27; SHOULD 16, 33).
-- [ ] P6: Ask and kill switch (rows 22, 23).
+- [x] P5 rest: sign-in, class view, PATCH (`7dc52d5`), demo status and reset (`1108de8`), `server/openapi_check.py` (`1075772`).
+- [x] P6: Ask and kill switch (rows 22, 23): `4cd59e3`, env names fixed to CONTRACTS §6.10 in the next commit (`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`; the old ANTHROPIC_API_KEY and ASK_MODEL are ignored). **LIVE ANTHROPIC CALL IS UNVERIFIED:** the request shape (`output_config` effort low + `format` json_schema, no temperature) was tested only against a faked HTTP transport. It needs one real call once Kaustav sets `LLM_API_KEY` on Render. Fallback if the API returns 400 on `output_config.format`: drop it from `AnthropicProvider._request_body` (the structure check in `ask_logic.ground` still protects the output).
 - **Last green task:** teacher sign-in, class view, `followed_up` PATCH (`7dc52d5`; rows 17, 33, 16 tests in `tests/api/test_teacher.py`).
-- **Next action:** demo status and reset routes (row 27), then `server/openapi_check.py` (row 18), then P6 Ask. Note: PyJWT's `iat` check is off because it reads the system clock.
+- **Next action:** none queued. Speech-to-text (§6.9) waits for the ADR-0004 device check; Render deploy and the live Ask check wait for Kaustav's key.
 - **Now committed:** real-PostgreSQL test fixtures (embedded, `TEST_DATABASE_URL` overrides), lazy database start so `/health` never depends on it, `0001_init.sql`, account and class helpers (`accounts.py`), demo class and Kiran seed (`demo.py`), pack reader that checks file hashes, body-size limit and in-memory rate limiter.
 - **Choices the contract leaves open, made in that code; tell the lead when committing:** sync refuses events for Kiran's fixed profile ID (`invalid_event`). `first_name` allows letters, marks, spaces and `.'-` only, so no ID can travel in it. Before the first snapshot, `last_active_at` is the `class_joined` time. The seeded student's `last_sync_at` equals their `last_active_at`. `opportunities.json` may be a list or `{"opportunities": [...]}` until core-tools fixes the shape. `sync_events` stores no payload.
 - **Plan for sign-in:** HS256 through `pyjwt`, expiry checked against the injected clock (not PyJWT's own), 503 if `TOKEN_SIGNING_KEY` is unset, `verify_password` already equalises unknown usernames.

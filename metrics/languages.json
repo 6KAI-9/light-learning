@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "pack_id": "lang-en-v1",
+      "language": "en",
+      "review_status": "machine_translated",
+      "fixture": false,
+      "totals": {
+        "total": 283,
+        "with_text": 283,
+        "with_voice_route": 283,
+        "reviewed": 0
+      },
+      "by_category": {
+        "ask": {
+          "total": 14,
+          "with_text": 14,
+          "with_voice_route": 14,
+          "reviewed": 0
+        },
+        "consent": {
+          "total": 3,
+          "with_text": 3,
+          "with_voice_route": 3,
+          "reviewed": 0
+        },
+        "document": {
+          "total": 26,
+          "with_text": 26,
+          "with_voice_route": 26,
+          "reviewed": 0
+        },
+        "explanation": {
+          "total": 9,
+          "with_text": 9,
+          "with_voice_route": 9,
+          "reviewed": 0
+        },
+        "gap_step": {
+          "total": 13,
+          "with_text": 13,
+          "with_voice_route": 13,
+          "reviewed": 0
+        },
+        "option": {
+          "total": 63,
+          "with_text": 63,
+          "with_voice_route": 63,
+          "reviewed": 0
+        },
+        "pathway_step": {
+          "total": 46,
+          "with_text": 46,
+          "with_voice_route": 46,
+          "reviewed": 0
+        },
+        "prompt": {
+          "total": 23,
+          "with_text": 23,
+          "with_voice_route": 23,
+          "reviewed": 0
+        },
+        "summary_sentence": {
+          "total": 5,
+          "with_text": 5,
+          "with_voice_route": 5,
+          "reviewed": 0
+        },
+        "timing": {
+          "total": 6,
+          "with_text": 6,
+          "with_voice_route": 6,
+          "reviewed": 0
+        },
+        "ui": {
+          "total": 75,
+          "with_text": 75,
+          "with_voice_route": 75,
+          "reviewed": 0
+        }
+      },
+      "text_only_keys": [],
+      "sentences": [
+        {
+          "key": "opp.opp_ap_eapcet_engineering.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_nmmss.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pm_usp_csss.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_post_matric_disability.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pragati_degree.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pragati_diploma.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pre_matric_disability.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_saksham_degree.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_saksham_diploma.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_ap_local",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_belongs_ap",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_class12_mpc",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_class12_percentile",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_class7_marks",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_college_aicte",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_college_recognised",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_course_regular",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_diploma_marks",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_disability_40",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_disabled_children",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_doc_disability_certificate",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_gap_two_years",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_gender",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_gets_other_scholarship",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_income",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_inter_marks",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_nmmss_test",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_other_benefit",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_pragati_girls",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_school_govt_aided",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_social_category",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_stage",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.closing",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.due",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.next_step",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.opening",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.top_match",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "pack_id": "lang-hi-v1",
+      "language": "hi",
+      "review_status": "machine_translated",
+      "fixture": false,
+      "totals": {
+        "total": 283,
+        "with_text": 283,
+        "with_voice_route": 283,
+        "reviewed": 0
+      },
+      "by_category": {
+        "ask": {
+          "total": 14,
+          "with_text": 14,
+          "with_voice_route": 14,
+          "reviewed": 0
+        },
+        "consent": {
+          "total": 3,
+          "with_text": 3,
+          "with_voice_route": 3,
+          "reviewed": 0
+        },
+        "document": {
+          "total": 26,
+          "with_text": 26,
+          "with_voice_route": 26,
+          "reviewed": 0
+        },
+        "explanation": {
+          "total": 9,
+          "with_text": 9,
+          "with_voice_route": 9,
+          "reviewed": 0
+        },
+        "gap_step": {
+          "total": 13,
+          "with_text": 13,
+          "with_voice_route": 13,
+          "reviewed": 0
+        },
+        "option": {
+          "total": 63,
+          "with_text": 63,
+          "with_voice_route": 63,
+          "reviewed": 0
+        },
+        "pathway_step": {
+          "total": 46,
+          "with_text": 46,
+          "with_voice_route": 46,
+          "reviewed": 0
+        },
+        "prompt": {
+          "total": 23,
+          "with_text": 23,
+          "with_voice_route": 23,
+          "reviewed": 0
+        },
+        "summary_sentence": {
+          "total": 5,
+          "with_text": 5,
+          "with_voice_route": 5,
+          "reviewed": 0
+        },
+        "timing": {
+          "total": 6,
+          "with_text": 6,
+          "with_voice_route": 6,
+          "reviewed": 0
+        },
+        "ui": {
+          "total": 75,
+          "with_text": 75,
+          "with_voice_route": 75,
+          "reviewed": 0
+        }
+      },
+      "text_only_keys": [],
+      "sentences": [
+        {
+          "key": "opp.opp_ap_eapcet_engineering.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_nmmss.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pm_usp_csss.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_post_matric_disability.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pragati_degree.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pragati_diploma.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_pre_matric_disability.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_saksham_degree.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "opp.opp_saksham_diploma.name",
+          "category": "explanation",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_ap_local",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_belongs_ap",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_class12_mpc",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_class12_percentile",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_class7_marks",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_college_aicte",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_college_recognised",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_course_regular",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_diploma_marks",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_disability_40",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_disabled_children",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_doc_disability_certificate",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_gap_two_years",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_gender",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_gets_other_scholarship",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_income",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_inter_marks",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_nmmss_test",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_other_benefit",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_pragati_girls",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_school_govt_aided",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_social_category",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "prompt.q_stage",
+          "category": "prompt",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.closing",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.due",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.next_step",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.opening",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        },
+        {
+          "key": "summary.top_match",
+          "category": "summary_sentence",
+          "routes": [
+            "device"
+          ],
+          "review_status": "machine_translated"
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

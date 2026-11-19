@@ -1,16 +1,32 @@
 {
   "app_size": {
-    "gzip_bytes": 67953,
+    "gzip_bytes": 139238,
     "budget_bytes": 200000,
     "within_budget": true,
     "files": [
       {
-        "file": "dist/assets/index-A7B3xV00.js",
-        "gzip_bytes": 67718
+        "file": "dist/assets/DeviceCheck-Cy8u7h13.js",
+        "gzip_bytes": 6209
+      },
+      {
+        "file": "dist/assets/DeviceCheck-tHgpaPCU.css",
+        "gzip_bytes": 353
+      },
+      {
+        "file": "dist/assets/index-D2w5XRbF.css",
+        "gzip_bytes": 2304
+      },
+      {
+        "file": "dist/assets/index-fHSjVP2T.js",
+        "gzip_bytes": 127584
       },
       {
         "file": "dist/index.html",
-        "gzip_bytes": 235
+        "gzip_bytes": 482
+      },
+      {
+        "file": "dist/sw.js",
+        "gzip_bytes": 2306
       }
     ],
     "source": "scripts/size-budget.mjs"
