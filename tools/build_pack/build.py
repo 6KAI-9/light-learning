@@ -5,6 +5,7 @@ from pathlib import Path
 
 from tools.build_pack.assemble import Selection, opportunity_record, select_opportunities
 from tools.build_pack.check_conditions import check_conditions
+from tools.build_pack.check_interest import check_interest_tags
 from tools.build_pack.check_opportunities import (
     check_documents,
     check_links,
@@ -88,6 +89,7 @@ def _validate(sheets: Sheets, settings: Settings, report: Report):
     check_personas(sheets, fields, report)
     selection = select_opportunities(sheets, report)
     check_expected_coverage(sheets, selection.included_ids, report)
+    check_interest_tags(sheets, report)
     report.stop_if_failed()
     return fields, selection
 

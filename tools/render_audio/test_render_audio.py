@@ -285,7 +285,8 @@ def test_a_dry_run_needs_no_key_and_writes_nothing(tmp_path, monkeypatch, capsys
     monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
     clips = tmp_path / "c"
     code = main(["en", "--packs", str(settings.out_dir), "--clips", str(clips), "--dry-run"])
-    assert code == 0 and "Would render 3" in capsys.readouterr().out
+    printed = capsys.readouterr().out
+    assert code == 0 and "Would render 3 clips (" in printed and "characters)" in printed
     assert not clips.exists()
 
 
@@ -327,3 +328,11 @@ def test_a_translated_slotted_item_with_no_no_number_row_is_not_reviewed(tmp_pat
     ui = json.loads((folder / "ui.json").read_text(encoding="utf-8"))["items"]
     item = next(i for i in ui if i["key"] == "ui.applied_count")
     assert item["review"]["status"] == "machine_translated"
+
+
+def test_the_character_count_is_the_text_sent_and_the_unreviewed_text_held_back(tmp_path):
+    settings = _settings(tmp_path)
+    build_pack(settings)
+    provider, result = _render(settings)
+    assert result.characters == sum(len(text) for text in provider.spoken)
+    assert result.unreviewed_characters >= len("Not yet reviewed.")

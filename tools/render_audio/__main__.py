@@ -67,8 +67,9 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
         return 1
     verb = "Would render" if args.dry_run else "Rendered"
     print(
-        f"{verb} {len(result.rendered)} clips, kept {len(result.kept)}, "
-        f"left {len(result.skipped_unreviewed)} unreviewed items unspoken."
+        f"{verb} {len(result.rendered)} clips ({result.characters:,} characters), "
+        f"kept {len(result.kept)}, left {len(result.skipped_unreviewed)} unreviewed items "
+        f"unspoken ({result.unreviewed_characters:,} characters once reviewed)."
     )
     if result.rendered and not args.dry_run:
         print("Now run make pack so the clips are copied into the language pack.")

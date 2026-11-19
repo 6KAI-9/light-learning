@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,13 +19,28 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--pictures", type=Path, default=ROOT / "app" / "public" / "pictures")
     parser.add_argument("--district", default="guntur")
-    parser.add_argument("--version", type=int, default=1)
+    parser.add_argument(
+        "--version",
+        type=int,
+        default=None,
+        help="pack version; default is the newest already in --out (rebuilt in place), else 1",
+    )
     parser.add_argument("--languages", default="en,hi", help="language codes to build, or none")
     parser.add_argument(
         "--drafts", type=Path, default=ROOT / "tools" / "draft_translations" / "drafts"
     )
     parser.add_argument("--fixture", action="store_true", help="mark the pack as test content")
     return parser.parse_args(argv)
+
+
+def newest_version(out_dir: Path, district: str) -> int:
+    """The highest `<district>-v<n>` already built in out_dir, or 1 when there is none."""
+    found = [
+        int(match.group(1))
+        for folder in out_dir.glob(f"{district}-v*")
+        if (match := re.fullmatch(rf"{re.escape(district)}-v(\d+)", folder.name))
+    ]
+    return max(found, default=1)
 
 
 def _app_version() -> str:
@@ -71,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         out_dir=args.out,
         pictures_dir=args.pictures,
         district=args.district,
-        version=args.version,
+        version=args.version or newest_version(args.out, args.district),
         fixture=args.fixture,
         languages=_codes(args.languages),
         drafts_dir=args.drafts,

@@ -21,6 +21,11 @@ def clip_text(item: dict) -> str | None:
     """
     if item["review"]["status"] != "reviewed" or item.get("placeholder"):
         return None
+    return speech_text(item)
+
+
+def speech_text(item: dict) -> str | None:
+    """The sentence that would be spoken, whatever the review status (for budgeting only)."""
     speech = item["speech"]
     text = speech["no_number_text"] if item["slots"] else speech["spoken_text"]
     return text.strip() if text and text.strip() else None

@@ -211,9 +211,7 @@ def test_row_8_a_fix_step_is_required_unless_it_cannot_change(tmp_path):
 
 
 def test_row_8_a_number_in_a_fix_step_must_be_a_slot(tmp_path):
-    found = problems_after(
-        tmp_path, ("conditions", COND_DOC, "fix_step_en", "Wait for 7 months.")
-    )
+    found = problems_after(tmp_path, ("conditions", COND_DOC, "fix_step_en", "Wait for 7 months."))
     assert ("conditions", "fix_step_en", COND_DOC) in found
     folder = tmp_path / "slot"
     folder.mkdir()
