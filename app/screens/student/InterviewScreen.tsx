@@ -153,7 +153,7 @@ function QuestionView({ step }: { step: QuestionStep }) {
         </div>
       )}
       {valueType === 'multi_enum' && (
-        <button type="button" className="ll-action" disabled={saving} data-testid="next" onClick={submitMany}>
+        <button type="button" className="ll-action" disabled={saving || picked.length === 0} data-testid="next" onClick={submitMany}>
           {t('ui.next')}
         </button>
       )}
