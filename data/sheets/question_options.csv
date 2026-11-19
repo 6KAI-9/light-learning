@@ -62,3 +62,6 @@ opt_dm_3,q_diploma_marks,3,45 percent or more,pic_marks,,45,100,
 opt_kids_1,q_disabled_children,1,Only me,pic_support,,1,1,
 opt_kids_2,q_disabled_children,2,Me and one more child,pic_support,,2,2,
 opt_kids_3,q_disabled_children,3,Me and two or more other children,pic_support,,3,,
+opt_goal_money,q_goal,1,Money for my studies,pic_money,money,,,scholarship
+opt_goal_course,q_goal,2,A place in a course or college,pic_degree,course,,,entrance_exam|iti_seat|polytechnic_seat
+opt_goal_training,q_goal,3,Training or a job,pic_tools,training,,,apprenticeship|internship

@@ -292,3 +292,7 @@ ui.play_name,af7688c251d3a0d94c7004053748013da197b91f562832bc41cf3e9e35648001,He
 ui.delete_name,e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8,Delete,,,KC,2026-11-19
 ui.record_name_denied,85e72e3b03cbca393470c6ea769378144576d7e2d4843979b3f9ed2fd8535c1b,The microphone is not allowed. You can skip this. The voice will say your name.,,,KC,2026-11-19
 ui.record_name_failed,3ba39270b901dded98a23b4e1c4cc17daff1d26cd5816467307da23b2e3e2951,The recording did not work. You can skip this or try again.,,,KC,2026-11-19
+prompt.q_goal,026bf62b3e7ad4326b085d1395f285a3854b9aecd1221c54560f56de556af508,What are you looking for now?,,,,
+option.opt_goal_money,4f10fce5fe57ba39fbca8ac68a1d40033312d8a5d8ca4e1bb0dfdd8e417f3153,Money for my studies,,,,
+option.opt_goal_course,aa284f6cd963681ca517cba885dee11735681f087fe949c7fe3330001264e328,A place in a course or college,,,,
+option.opt_goal_training,ae96b5227567dea4af0d83f224e5a53c4667ad0e37ff9b3574550c4f4f4229dc,Training or a job,,,,
