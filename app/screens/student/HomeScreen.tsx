@@ -49,6 +49,9 @@ export function HomeScreen() {
           {t('ui.family_summary')}
         </button>
       )}
+      <button type="button" className="ll-action ll-action--quiet" data-testid="open-ask" onClick={() => router.go('/ask')}>
+        {t('ui.ask')}
+      </button>
       <button
         type="button"
         className="ll-action ll-action--quiet"

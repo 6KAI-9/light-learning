@@ -6,6 +6,7 @@ import { RouterProvider, useRouter } from './router';
 import { AppProvider, useApp, type Services } from './state/AppContext';
 import { DemoScreen } from './student/DemoScreen';
 import { PreflightScreen } from './student/PreflightScreen';
+import { AskScreen } from './student/AskScreen';
 import { ClassScreen } from './student/ClassScreen';
 import { FamilyScreen } from './student/FamilyScreen';
 import { HomeScreen } from './student/HomeScreen';
@@ -67,6 +68,8 @@ function StudentRoutes() {
   if (opportunity?.[1]) {
     return opportunity[2] ? <WhyScreen opportunityId={opportunity[1]} /> : <OpportunityScreen opportunityId={opportunity[1]} />;
   }
+  const ask = /^\/ask(?:\/([a-z0-9_]+))?$/.exec(path);
+  if (ask) return <AskScreen opportunityId={ask[1] ?? null} />;
   if (path === '/interview') return <InterviewScreen />;
   if (path === '/matches') return <MatchesScreen />;
   if (path === '/class') return <ClassScreen />;

@@ -15,6 +15,8 @@ import type { LanguageBundle, SlotValues } from '../../providers/language';
 import type { OfflineShell } from '../../providers/offline';
 import type { PackIndex, PackStore } from '../../providers/packs';
 import type { AppStorage, DeviceSettings } from '../../providers/storage';
+import type { AskTransport } from '../../providers/ask';
+import type { SpeechIn } from '../../providers/speech';
 import type { TeacherApi } from '../../providers/teacher';
 import { MAX_EVENTS_PER_REQUEST, SyncError, type SyncTransport } from '../../providers/sync';
 import type { VoiceOut } from '../../providers/voice';
@@ -32,6 +34,8 @@ export interface Services {
   clock: Clock;
   teacher: TeacherApi;
   sync: SyncTransport;
+  ask: AskTransport;
+  speech: SpeechIn;
 }
 
 export type SyncOutcome =

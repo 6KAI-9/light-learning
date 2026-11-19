@@ -197,6 +197,10 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
         {t('ui.why')}
       </button>
 
+      <button type="button" className="ll-action ll-action--quiet" data-testid="ask-about" onClick={() => router.go(`/ask/${opportunityId}`)}>
+        {t('ui.ask')}
+      </button>
+
       {result.gaps.length > 0 && (
         <section className="ll-section" data-testid="gaps">
           <h2>{t('ui.what_is_missing')}</h2>
