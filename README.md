@@ -41,6 +41,8 @@ Built by Team Vibe Clauders (VIT-AP University) for the Citi India Hackathon 202
 These figures are copied from the generated files in `metrics/`:
 
 - **App code downloaded to the phone:** 142,835 bytes gzipped, against a 200,000-byte budget (`metrics/perf.json`).
+- **Cold open with no network:** 226 ms against a 3,000 ms limit. Measured in Chromium with the CPU slowed 4x on the test machine, not on a phone (`metrics/perf.json`).
+- **Rules engine, slowest persona:** 1.34 ms against a 100 ms budget. Measured in Node on the test machine, not on a phone (`metrics/perf.json`).
 - **Languages:** English 335 of 335 items reviewed; Hindi 335 of 335 items reviewed, both by the team (`metrics/languages.json`).
 - **Behaviour matrix:** MUST 27 of 27 rows green; SHOULD 9 of 11 rows green, with 2 not yet built (`metrics/tests.json`).
 
