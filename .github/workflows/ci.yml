@@ -46,6 +46,14 @@ jobs:
       - name: make ci
         run: make ci
 
+      # `make ci` rebuilds the packs from data/sheets/ in place. The committed packs must be exactly
+      # what the sheets build, so a hand edit or a stale rebuild fails here (ADR-0029 follow-up).
+      - name: Committed packs match a rebuild from the sheets
+        run: |
+          git status --porcelain -- data/packs
+          git diff --exit-code --stat -- data/packs
+          test -z "$(git status --porcelain --untracked-files=all -- data/packs)"
+
       - name: Phase gate (manual runs only)
         if: github.event_name == 'workflow_dispatch' && inputs.gate != ''
         env:
