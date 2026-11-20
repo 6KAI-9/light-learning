@@ -420,3 +420,77 @@ The main one: **applications sent** (PTH-6), per student and per teacher. Then: 
 | Q13 | Will Citi confirm a slot after 13:30 on Mon 23 (Kaustav's exam runs 10:00–13:00)? May a team member other than the team lead present? | Kaustav (same follow-up as Q1) | Non-lead presenter: Thu 19, 12:00. Slot: Sun 22, 12:00 | The backup presenter takes any slot before 13:30 or any unconfirmed slot (ROADMAP §19.4) |
 | Q14 | Where is the 30 Nov finale? The schedule says only "In Person"; the email's subject line ends "Chennai". | Kaustav (same follow-up) | Mon 23, 20:00, if we advance | Ask Citi and the college that evening; book no travel until it is confirmed |
 | Q15 | Does the workbook's evaluation matrix (`BRIEF.md` §6) apply unchanged to Round 2? | Kaustav (same follow-up) | Thu 19, 12:00 | Build the deck against those weights |
+
+---
+
+## 12. v3 FEATURES (UI overhaul and portal features)
+
+> **Added Fri 20 Nov 2026** at Kaustav's instruction, from `docs/FEATURES_V3.md` (the full specification: what to build, data, privacy and offline rules, acceptance criteria). **ADR-0034** records the addition. This section adds requirements; it loosens none. Every rule in §4, §5 and §7 still holds: offline core, privacy (SYN-2, FAM-2, PRO-2), honesty (no invented data, ENG-5, TIM-2), and the engine decides (ADR-0002). Where a v3 item conflicts with an earlier section, the earlier section wins and the conflict is listed in `docs/BLOCKERS.md` (B-011).
+
+**Tiers.** **R2-MUST** = shown in Monday's presentation; freeze Sun 22 Nov, 18:00. **R2-SHOULD** = built only after every R2-MUST in phases A–D is green, in the SHOULD pass (phase S); not green by Sun 17:00 → R3. **R3** = Round 3 prototype week (24–29 Nov), only if we advance. **(cuttable)** = the first R2-MUST to cut if behind.
+
+**Order.** All R2-MUSTs across phases A–D first, then the SHOULD pass in this order (Kaustav, Fri 20 Nov): **VOX-2, DOCS-1**, AUTH-4, TRACK-1, DOCS-2, NAV-4, RIGHTS-1, TRACK-2, RES-2. The SHOULD pass is cut from the bottom of that list upwards, then RES-1.
+
+**Rows** refer to the v3 rows of the behavioural matrix (ROADMAP §14.2, `docs/TEST_PLAN.md`, rows 39–68). They are proved by `make gate-v3` (all R2-MUST rows) and the per-phase gates `make gate-v3a` … `gate-v3d`; the existing `gate-p0` … `gate-p10` do not change.
+
+### 12.1 UI and A11Y — look, shell and accessibility (phase A)
+
+| ID | Tier | Requirement | Acceptance criteria | Row |
+|---|---|---|---|---|
+| UI-1 | R2-MUST | Design tokens in `app/styles/tokens.css` (colour, spacing, radius, shadow, type, motion); light, dark and high-contrast token sets; sun/moon toggle that follows the device by default, is saved, and applies before first paint. | Every token text/background pair meets WCAG 2.1 AA in all three sets; no hex colour outside `tokens.css`; switching changes every screen without a reload and survives a restart offline. | 39, 40 |
+| UI-2 | R2-MUST | Landing page: header, notice strip from the pack's nearest deadline, hero, hero image, auth card, category bar, "How it works", Useful Links, FAQ preview, footer. Own brand; layout only inspired by a bank sign-on page. | No `\bciti(bank\|group)?\b` or "sign on" in the built app; at 360 px no horizontal scroll, tap targets ≥ 48 px, auth card within two screen-heights; works offline after the badge. | 41, 42 |
+| UI-3 | R2-MUST | One open-licence icon set imported icon by icon; 12–16 diverse illustrated avatars; licensed or AI-generated hero and section images (WebP ≤ 120 KB); no real children's photos; `docs/ASSETS.md` licence register. | Every file in `app/public/img/` has an `ASSETS.md` row; landing images ≤ 400 KB in total; every image has `alt` (empty only if decorative). | 43 |
+| UI-4 | R2-MUST | App shell: header (logo, language, bell with unread count, theme, accessibility, avatar), student nav (≤ 5 tabs), teacher nav, footer with offline status, offline chip. | Every header control has an accessible name; the offline chip shows when offline; footer shows "Ready offline ✓" or the download count. | 44 |
+| A11Y-1 | R2-MUST | Accessibility panel: text size 100–200%, high contrast, reduce motion, simple language (pack `simple` variant), read everything aloud; captions always on. Stored per profile (in the vault for students). | Each setting applies instantly, persists offline and is announced; at 200% no element overflows on any R2 screen. | 45 |
+| A11Y-2 | R2-MUST | Keyboard, screen-reader and switch access on every screen: reading-order focus with a token focus ring, named icon buttons, visible labels, `aria-live` errors. | axe-core reports zero serious or critical issues on every R2 screen in both themes. | 46 |
+
+### 12.2 AUTH, PROF, VOX — identity and voice (phase B)
+
+| ID | Tier | Requirement | Acceptance criteria | Row |
+|---|---|---|---|---|
+| AUTH-1 | R2-MUST | Auth card with Student and Teacher tabs, Log in and Sign up modes, a "Need help?" link to the FAQ; remembers the last tab. Wording "Log in" / "Sign up". | Tabs and modes reachable by role and name; the last tab is restored; no "Sign On" text. | 47 |
+| AUTH-2 | R2-MUST | Student sign-up and log-in on the phone (extends PRO-1, PRO-2, PRO-4): language, first name, avatar or photo, birth month and year, class or stage, district, 4-digit PIN, optional class code (TCH-0), family step for under-18s (FAM-2), then the interview. | Both work in airplane mode; B can't open A (row 2 stays green); the picker shows only avatar and first name, never a photo. | 48 |
+| AUTH-3 | R2-MUST | Teacher sign-up and log-in on the server (extends TCH-1, ADR-0010): Argon2id (or bcrypt) hashes, 5 log-in attempts per 10 minutes per email, 12-hour tokens; the last class view cached on the teacher's own device. | API tests: sign-up, log-in, wrong password, rate limit, token expiry; a teacher sees only classes they own. | 49 |
+| AUTH-4 | R2-SHOULD | Teacher verification: OTP to an allowlisted institutional domain ("Verified: email at [domain]"), or a single-use invite code ("Verified: invited by [name]"). Never "Verified teacher". Unverified teachers can't send nudges. | OTP happy path, expiry, wrong code ×3, non-allowlisted → unverified, invite single-use; badge on profile and class page. | 62 |
+| AUTH-5 | R3 | Restore a student profile on a new phone (online; only what was synced). | — | — |
+| PROF-1 | R2-MUST | Student profile with data minimisation; an optional photo stored only in the vault as its own record, never synced, never on the picker. | The photo is unreadable without the PIN; the picker shows the avatar even when a photo is set; editing a detail re-runs matching. | 50 |
+| PROF-2 | R2-MUST (display) | Teacher profile: name, designation, institution, type, district, badge, classes with codes, optional office hours. Students see only name, designation, institution and badge. | The student-facing view shows only those four fields. | 51 |
+| VOX-1 | R2-MUST | Voice state machine in `app/providers/voice/` picks the prompt from the state (no profiles; profiles, none unlocked; unlocked with interview incomplete; complete; back after 7+ days). 2–3 variants rotated, fixed in demo mode; once per screen visit; mute per profile. Slotted sentences follow ADR-0032. | A unit test drives every state; an e2e test logs in an existing profile and the onboarding prompt is never requested. | 52 |
+| VOX-2 | R2-SHOULD (**first in the SHOULD pass**) | Pre-rendered ElevenLabs clips for every fixed English and Hindi prompt (extends VOI-1, ADR-0030, ADR-0032; tool is `tools/render_audio`): build time only, key in `.env`, budget check before rendering, hash cache. | Completeness report lists a route for every prompt; offline playback in airplane mode; ≤ 6 MB of audio per language; the render stops with a BLOCKERS entry if the plan's limit doesn't fit. | 60 |
+
+### 12.3 DISC and NAV-1 — discovery (phase C)
+
+| ID | Tier | Requirement | Acceptance criteria | Row |
+|---|---|---|---|---|
+| DISC-1 | R2-MUST | The opportunity `type` field (§6.2) is extended to seven categories: Scholarships, Govt Exams, Admissions, Free Courses, Certifications, Apprenticeships, Internships. Tabs on Discover and tiles on the landing page, each with counts by status. | Every pack opportunity has exactly one category; the build fails on a missing or unknown one; an empty tab says "Nothing verified here yet"; switching tabs never changes a status. | 53 |
+| DISC-2 | R2-MUST | Region (state → district, no GPS) and stream filters, plus Open now, Closing in 14 days, Prepare now, Girls only, For students with disabilities, No exam needed; offline text search in the current language. | Filters combine with AND, never change a status, and update offline in under 200 ms on the test phone. | 54 |
+| DISC-3 | R2-MUST | Official PwD opportunities (`pwd_relevant`), the UDID card and disability certificate as document types with sourced "where to get it"; a "yes" disability answer (tier 3, tap-only, "Prefer not to say") turns the PwD filter on by default. | ≥ 2 verified PwD opportunities in the pack; UDID appears in the checklist where a condition needs it; the disability answer never leaves the phone without consent (row 15 stays green). | 55 |
+| NAV-1 | R2-MUST | Notifications from the pack and the app clock (deadline alerts for matched or Interested opportunities, the teacher-message slot, pack updates); unread count; offline. Dates obey TIM-2. | With the demo clock fixed, the demo persona sees the expected alerts; marking read persists offline. | 56 |
+
+### 12.4 NAV and RES — portal (phase D)
+
+| ID | Tier | Requirement | Acceptance criteria | Row |
+|---|---|---|---|---|
+| NAV-2 | R2-MUST | Useful Links (DigiLocker, NSP, SWAYAM, NPTEL, Skill India Digital Hub, NAPS, UDID, AP scholarship and ITI portals, MeeSeva for AP, CSC), each with a one-line en/hi description and date checked. | Every link is HTTPS on the official-domain allowlist; region-specific links show only for that region. | 57 |
+| NAV-3 | R2-MUST | FAQ: 15–20 questions in English and Hindi in seven groups, read aloud on tap, honest answers (including "Is this app official?"). | Both languages present for every question; each answer plays offline. | 58 |
+| RES-1 | R2-MUST *(cuttable)* | Resources by stream (SWAYAM, NPTEL, Skill India Digital Hub, official YouTube channels), with a Download button only where the licence allows. | No Download button without `download_allowed: true`; every item links to an official or channel-owner URL with source and date checked. | 59 |
+
+### 12.5 SHOULD pass (phase S, after VOX-2)
+
+| ID | Tier | Requirement | Acceptance criteria | Row |
+|---|---|---|---|---|
+| DOCS-1 | R2-SHOULD (**second in the SHOULD pass**) | Document wallet ("My Documents") with Have it / Don't have it, how many opportunities need each document, sourced "where to get it", and a "biggest unlock" card from the engine's existing gap output. Document status is sensitive: vault only. | The "biggest unlock" count equals a fresh engine run with that document set to "have" (property test across personas); document status never syncs without consent. | 61 |
+| TRACK-1 | R2-SHOULD | Application tracker: Interested → Preparing documents → Applied → Result awaited → Selected / Not selected (extends PTH-6). | Status changes persist offline and sync only as counts by default (SYN-2). | 63 |
+| DOCS-2 | R2-SHOULD | "What if I…?" simulator on a copy of the profile. | Never mutates the stored profile; results equal a fresh engine run on the modified profile. | 64 |
+| NAV-4 | R2-SHOULD | "How we decide": sources, verification, Near and Need info, what the AI does and doesn't do, what stays on the phone, with one real rule, quote and link from the pack. | The example quote is verbatim from the pack and its source link is the pack's; the page works offline. | 65 |
+| RIGHTS-1 | R2-SHOULD | Download my data (PIN again, unencrypted-file warning) and Delete my profile (PIN, warning, server erase event when synced). | After deletion no trace of the profile remains in IndexedDB; the server erases on the delete event. | 66 |
+| TRACK-2 | R2-SHOULD | Printable "take to the office" checklist through the browser's print dialog. | No sensitive field appears unless "include my details" is ticked. | 67 |
+| RES-2 | R2-SHOULD | Faculty directory of officially published contacts or consented listings only. | Every entry has a source URL or a consent reference; a test fails on any entry without one. | 68 |
+
+### 12.6 Round 3 (not in Round 2)
+
+TEACH-1 (stuck list, nudges, class report), LIVE-1 ("New from official sites: not yet verified" lane; never an eligibility verdict; DAT-1 still applies before anything enters the verified pack), HELP-1 (nearby help offices from official directories), PREP-1 (exam prep from the conducting body's site), SHARE-1 (Web Share summary with no sensitive field), AUTH-5 (restore). No matrix rows until Round 3.
+
+### 12.7 Data pack additions (§6.2 extended)
+
+Per opportunity: `type` (one of the seven DISC-1 categories), `stream` (list or `any`), `region` (`national`, a state code or a district code), `pwd_relevant` (true/false); per explanation and language, an optional `simple` variant. New content: Useful Links, FAQ, resources and (SHOULD) faculty entries, each with source URL and date checked; UDID card and disability certificate document types. All of it enters through the data sheets (`data/sheets/`) and `tools/build_pack`, never by hand into `data/packs/` (CONTRACTS; B-011).

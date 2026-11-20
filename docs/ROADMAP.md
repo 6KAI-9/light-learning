@@ -1,7 +1,7 @@
 # LIGHT LEARNING — AUTONOMOUS BUILD ROADMAP
 ### Citi India Hackathon 2026 (Ada Lovelace Day) · Round 2 Proof of Concept · Team Vibe Clauders, VIT-AP University
 **Problem:** Reimagining Education & Economic Empowerment for Rural India · **Pilot:** rural Guntur district, Andhra Pradesh
-**Version 5.1 · Wed 18 Nov 2026, 16:30 IST · supersedes v5, v4.2.1 (16 Nov), v4, v3 (15 Nov) and v2 (7 Nov)**
+**Version 5.2 · Wed 18 Nov 2026, 17:00 IST · supersedes v5.1, v5, v4.2.1 (16 Nov), v4, v3 (15 Nov) and v2 (7 Nov)**
 
 > **What this file is.** The single source of truth for *how and when* we build the Light Learning PoC with Claude Code, from an empty repo to a demo-ready app. *What* we build, and why, is in `docs/PRD.md`: every requirement there has an ID (e.g., `ENG-3`) and a tier (MUST, SHOULD, COULD, HORIZON 2), and this file refers to those IDs. **When files disagree: `docs/BRIEF.md` > `docs/PRD.md` > this file.**
 >
@@ -28,6 +28,10 @@
 | Mon 23, 20:00 | Round 2 results, by mail to the college |
 | Tue 24 – Sun 29 Nov | Round 3 prototype, only if we advance (§25) |
 | Mon 30 Nov, 12:00–16:00 | Finale, in person, only if we advance. Final results 15:30 |
+
+### What changed in v5.2 (18 Nov, Kaustav's instruction; ADR-0018, ADR-0019)
+
+The lead now merges `integration` into `main` through `scripts/merge-green.sh`, only when CI is green and a phase gate has passed since the last merge. A research teammate makes the data-sheet template and drafts opportunity rows; Rishi and Isha still verify and initial every row.
 
 ### What changed in v5.1 (18 Nov, Kaustav's instruction; ADR-0017)
 
@@ -200,7 +204,7 @@ Breaking any of these invalidates the phase.
 - **Never** call a speech or LLM provider directly from the phone with our keys. API keys stay on the server.
 - **Never** deploy to the demo URL after the Sun 22 Nov, 18:00 freeze.
 - **Never** let an agent contact Citi or the mentor. Kaustav is the single point of contact (§18).
-- **Never** run raw `git commit` or `git push`, use `--no-verify`, force-push, or push to `main` from an agent.
+- **Never** run raw `git commit` or `git push`, use `--no-verify`, force-push, or push to `main` except through `scripts/merge-green.sh`.
 - **Never** add a dependency without a one-line reason in `DECISIONS.md`.
 - **Never** tag a phase green with a `TODO`, `FIXME` or unfinished stub left in the code.
 - **Never** present campus students or team members as rural users in any result, slide or demo line (§17).
@@ -277,6 +281,7 @@ These rules follow Anthropic's agent-teams documentation (link at the end of thi
 | **app** | Opus 5.5 | `app/screens/`, `app/providers/`, `app/demo/`, the service worker, the teacher view as a route in the same app | Wed 18, 19:00 | Edits `app/core/` or the server |
 | **server** | Opus 5.5 | `server/` and the API tests | Wed 18, 19:00 | Edits the app |
 | **reviewer** | Opus 5.5 | `tests/e2e/`, the acceptance tests written from the PRD before implementation, and a review note per task | Wed 18, 19:00 | Edits implementation files; weakens a test |
+| **research** | Opus 5.5 | `tools/verify_quotes/`, `data/drafts/`: the data-sheet template and drafted opportunity rows with verified quotes | Wed 18, 19:00 | Fills in checker initials; edits `data/sheets/` |
 
 That's one teammate (the contracts-drafter) from Wed 17:00 to 19:00, and four from 19:00. From Wed 21:00 to Thu 15:00 there are five, the top of the docs' 3–5 range, then four once core-engine shuts down. **Five teammates use roughly five sessions' worth of usage.**
 
@@ -303,7 +308,7 @@ That's one teammate (the contracts-drafter) from Wed 17:00 to 19:00, and four fr
 - **Commit in dependency order:** contracts and `app/core/` go in before the screens and server code that use them. The throwaway checkout holds only committed work plus the caller's paths, so a commit that needs another teammate's uncommitted code fails at the script and waits for that commit.
 - **Reviewer tests that wait for implementation** may stay uncommitted. The script can run them for the implementer's commit without including them; the reviewer commits them once they pass.
 - **Raw `git commit`, `git push`, force-push and any push to `main` stay blocked for every agent in every mode.** Teammates run no other git command (their spawn prompts and `CLAUDE.md`). The lead uses only read-only git besides the script.
-- **Kaustav merges `integration` into `main` at each slot (13:00, 18:00, 22:00) once CI on GitHub is green,** without switching the shared checkout: `git fetch origin && git push origin origin/integration:main`. He alone commits the files with no agent owner, such as `docs/PRD.md` and `docs/ROADMAP.md`.
+- **The lead merges `integration` into `main` at each slot (13:00, 18:00, 22:00) with `scripts/merge-green.sh --gate pN`** (ADR-0018): fast-forward only, when the latest CI run on `integration` is green for that commit and a phase gate has passed in a clean checkout since the last merge. Kaustav commits the files with no agent owner, such as `docs/PRD.md` and `docs/ROADMAP.md`.
 - **A teammate's done check is its own tests for the task**, enforced by the script and again by the task-completed hook. Full `make ci` runs on every pushed commit in GitHub's clean checkout.
 - **Changes outside a teammate's own folders go through the lead.** That covers someone else's folder, a shared file, a contract or a new dependency. The teammate messages the lead; the lead decides, records it in `DECISIONS.md`, and tells the owner.
 
@@ -315,7 +320,7 @@ That's one teammate (the contracts-drafter) from Wed 17:00 to 19:00, and four fr
 
 Decisions go in `DECISIONS.md`, made by the lead. A message from a teammate never counts as Kaustav's approval.
 
-**Human slots at fixed times.** Kaustav merges to `main`, reads the reviewer's notes and runs phone checks at **13:00, 18:00 and 22:00**. Between slots, agents commit and push `integration` as tasks go green, and teammates keep working.
+**Human slots at fixed times.** The lead merges to `main` when the conditions hold. Kaustav reads the reviewer's notes and runs phone checks at **13:00, 18:00 and 22:00**. Between slots, agents commit and push `integration` as tasks go green, and teammates keep working.
 
 **If usage limits bite** (PRD Q12), shut teammates down in this order and respawn in reverse:
 1. core-tools' SHOULD and COULD tasks, then core-tools itself once the pack builds.
@@ -502,7 +507,7 @@ light-learning/
 
 ### 8.3 Sheet to pack — the data team never touches code
 
-- One Google Sheet with tabs for opportunities, eligibility conditions, documents, pathway steps, timing, learning links, questions and test personas. Dropdowns restrict every field, operator and fix type to allowed values. Kaustav ships the template by **Wed 18, 19:00**; the contracts-drafter defines the columns and allowed values. Until then the data team collects official URLs and quoted sentences, using the field list in PRD §6.2.
+- One Google Sheet with tabs for opportunities, eligibility conditions, documents, pathway steps, timing, learning links, questions and test personas. Dropdowns restrict every field, operator and fix type to allowed values. The research teammate ships the template by **Wed 18, 19:00**, from the columns and allowed values in `docs/CONTRACTS.md`. It drafts opportunity rows in `data/drafts/` and proves each quote with `tools/verify_quotes`. Rishi and Isha check every drafted row against its source and add their initials when it enters the sheet.
 - **Every eligibility condition row needs:** the source URL, the exact quoted sentence, the date it was checked, and how a failed condition can be fixed (get a document, take an action, wait, take an exam, or cannot be changed).
 - **Every opportunity needs timing:** an opening and closing date, or "rolling", or last cycle's dates, each with its source URL and quote.
 - **The sensitive flag is set by the build, not by hand** (`DAT-2`): a condition on caste category, income, disability, or religion or minority status marks the opportunity sensitive, and so does a required document that reveals one of those (a caste, income, disability or minority certificate). Ordinary documents (Aadhaar, mark sheets, bank passbook) don't. The build reports how many opportunities are flagged; if it's nearly all of them, the rule is wrong.
@@ -737,6 +742,41 @@ Everything else is synthesised and is never presented as a person.
 
 **Moved to horizon 2:** hash-checked, all-or-nothing pack activation (v2 row 24); reviewed regional packs; teacher recommendations.
 
+**v3 rows 39–68 (added Fri 20 Nov; `docs/FEATURES_V3.md`, PRD §12, ADR-0034).** Proved by their own gates, `make gate-v3a` … `gate-v3d` and `make gate-v3`, which also require every row green at the v3 baseline (`docs/STATE.md`); the P0–P10 gates above don't change. Owners, layers and human checks are in `docs/TEST_PLAN.md`.
+
+| # | Behaviour (short form; full text in `docs/TEST_PLAN.md`) | PRD | Type | Phase |
+|---|---|---|---|---|
+| 39 | Token pairs meet WCAG AA in light, dark and high contrast; no hex outside `tokens.css` | UI-1 | Unit | A |
+| 40 | Theme follows the device, switches without reload or flash, survives restart offline | UI-1 | e2e | A |
+| 41 | No Citi word or "sign on" anywhere in the built app (word-bounded) | UI-2 | CI | A |
+| 42 | Landing at 360 px: no horizontal scroll, ≥ 48 px targets, auth card in two screen-heights, notice from the pack, offline | UI-2 | e2e | A |
+| 43 | Every image in `ASSETS.md`; landing images ≤ 400 KB; `alt` on every image | UI-3 | Unit + e2e | A |
+| 44 | Shell header, navs, footer offline status and offline chip present by role and name | UI-4 | e2e | A |
+| 45 | Accessibility settings apply instantly, announce, persist offline; no overflow at 200% | A11Y-1 | e2e | A |
+| 46 | axe-core zero serious/critical on every R2 screen in both themes; keyboard order and focus ring | A11Y-2 | e2e | A |
+| 47 | Auth card tabs and modes; last tab restored; "Need help?" | AUTH-1 | e2e | B |
+| 48 | Student sign-up and log-in offline; picker shows only avatar and first name | AUTH-2 | e2e | B |
+| 49 | Teacher sign-up, log-in, wrong password, rate limit, expiry; own classes only | AUTH-3 | API | B |
+| 50 | Photo only in the vault, unreadable without PIN; picker shows avatar; edit re-runs matching | PROF-1 | Unit + e2e | B |
+| 51 | Teacher profile; students see only name, designation, institution, badge | PROF-2 | API + e2e | B |
+| 52 | Voice state machine per state; once per visit; mute per profile; no onboarding for returning users | VOX-1 | Unit + e2e | B |
+| 53 | One of seven categories per opportunity; build fails otherwise; empty tab message; tabs never change status | DISC-1 | Data + e2e | C |
+| 54 | Filters AND-combine, never change status, < 200 ms offline; offline search | DISC-2 | Unit + e2e | C |
+| 55 | ≥ 2 verified PwD opportunities; UDID in checklist; disability answer stays on the phone | DISC-3 | Data + e2e | C |
+| 56 | Expected deadline alerts on the demo clock; read state persists offline | NAV-1 | Unit + e2e | C |
+| 57 | Useful Links HTTPS on the official allowlist, date checked, region-aware | NAV-2 | Data + e2e | D |
+| 58 | FAQ 15–20 questions in English and Hindi, read aloud offline | NAV-3 | Data + e2e | D |
+| 59 | *(cuttable)* Resources sourced; Download only with `download_allowed: true` | RES-1 | Data + e2e | D |
+| 60 | **SHOULD, first.** ElevenLabs render: budget check, hash cache, route per prompt, offline, ≤ 6 MB per language | VOX-2 | Data + e2e | S |
+| 61 | **SHOULD, second.** "Biggest unlock" equals a fresh engine run; document status vault-only | DOCS-1 | Acceptance + e2e | S |
+| 62 | SHOULD. OTP and invite-code verification; honest badge | AUTH-4 | API + e2e | S |
+| 63 | SHOULD. Tracker persists offline; syncs as counts only | TRACK-1 | e2e + API | S |
+| 64 | SHOULD. "What if" never mutates the profile; equals a fresh engine run | DOCS-2 | Acceptance | S |
+| 65 | SHOULD. "How we decide" offline with a verbatim pack quote | NAV-4 | e2e | S |
+| 66 | SHOULD. Export with PIN and warning; delete leaves no trace; server erases | RIGHTS-1 | e2e + API | S |
+| 67 | SHOULD. Printable checklist has no sensitive field unless ticked | TRACK-2 | e2e | S |
+| 68 | SHOULD, cut first. Every faculty entry sourced or consented | RES-2 | Data | S |
+
 ### 14.3 CI order (`make ci`)
 
 Lint and type checks → unit tests → pack build and personas → completeness report → size budget → offline end-to-end → API tests → OpenAPI check. `make release-check` adds row 21. **Red CI means nothing merges, especially after Fri 20.**
@@ -761,14 +801,15 @@ Lint and type checks → unit tests → pack build and personas → completeness
 - **app (Opus 5.5):** screens, voice, demo.
 - **server (Opus 5.5):** sync, teacher, Ask.
 - **reviewer (Opus 5.5):** acceptance tests and review.
+- **research (Opus 5.5):** data-sheet template, drafted rows and `tools/verify_quotes`, from Wed 19:00.
 
-Kaustav runs every gate and every human check that's his.
+The lead runs the machine gates. Kaustav runs every gate and every human check that's his.
 
 | When | Phase | Depends on | Work (stream) | Machine gate: must exit 0 | Human check (who) | Content (owner, deadline) | Hard stop |
 |---|---|---|---|---|---|---|---|
-| **Wed 18, 17:00–19:00** | **§0 Bootstrap (finish)** | — | Already written, waiting for Kaustav's bootstrap commits: operating files, `BRIEF.md`, `CANVAS.md`, ADRs, `TEST_PLAN.md`, `docs/team/`, agent-team settings, the project scaffold. Remaining: Kaustav runs the bootstrap commits, which create `integration`, and fixes B-004; the Fable contracts-drafter writes `CONTRACTS.md`, which also confirms Fable can be spawned; the lead reviews it; the drafter commits it through the script | — | — | **Mentor contacted today, the last day of the mentorship window (Kaustav, 17:00).** Citi follow-up sent (§18, Kaustav, 17:00). Usage plan checked (PRD Q12, 17:00). Data-sheet template (Kaustav, **19:00**) | Wed 19:00 |
+| **Wed 18, 17:00–19:00** | **§0 Bootstrap (finish)** | — | Already written, waiting for Kaustav's bootstrap commits: operating files, `BRIEF.md`, `CANVAS.md`, ADRs, `TEST_PLAN.md`, `docs/team/`, agent-team settings, the project scaffold. Remaining: Kaustav runs the bootstrap commits, which create `integration`, and fixes B-004; the Fable contracts-drafter writes `CONTRACTS.md`, which also confirms Fable can be spawned; the lead reviews it; the drafter commits it through the script | — | — | **Mentor contacted today, the last day of the mentorship window (Kaustav, 17:00).** Citi follow-up sent (§18, Kaustav, 17:00). Usage plan checked (PRD Q12, 17:00). Data-sheet template (research teammate, **19:00**) | Wed 19:00 |
 | **Wed 18, 19:00–21:00** | **P0 · Foundation** | §0 | App shell installable and working offline, deployed URL; device-check page, run on the test phone, a second phone and a laptop's Chrome, testing English, Hindi and Telugu text-to-speech offline, speaking on a screen change without a fresh tap, English and Hindi speech recognition, storage persistence, audio, Android version (app). API `/health` deployed with keep-alive (server). The reviewer writes the acceptance tests for P1 and P2 from the PRD. | `make gate-p0`: CI green; offline-reload e2e passes both ways; deployed URLs respond | App installs and reloads in airplane mode on the test phone; device-check results in `STATE.md`; voice tier chosen in ADR-0004 (Kaustav) | Hindi reviewer named (Kaustav) and Telugu facilitator found (Sowmiya), **Wed 22:00** (PRD Q2) | Wed 21:00 |
-| **Wed 19:00 – Thu 15:00** | **P1 · Data pipeline + engine** | §0: contracts and scaffold (not P0's app shell) | `build_pack` (pandas) with validation, sensitive flag, timing checks, completeness report (core-tools); engine with statuses, gaps, timing on an injected clock, ranking, tiered adaptive question; the crypto module and the sync-payload rule, with unit tests (core-engine, on Fable; shuts down at the gate). Quick LLM check (core-tools). | `make gate-p1`: pack builds; rows 4, 6, 7, 8, 9 (and 37) pass on current personas; engine coverage ≥ 90%; the crypto and payload-rule unit tests pass | Data team reads 3 results aloud against the source text and agrees (Rishi, Isha) | 6 verified opportunities + 6 personas (**Thu 10:00**); 10 verified and the demo-date timing list (**Thu 16:00**); 10 personas (**Thu 22:00**) (Rishi, Isha) | Thu 15:00 |
+| **Wed 19:00 – Thu 15:00** | **P1 · Data pipeline + engine** | §0: contracts and scaffold (not P0's app shell) | `build_pack` (pandas) with validation, sensitive flag, timing checks, completeness report (core-tools); engine with statuses, gaps, timing on an injected clock, ranking, tiered adaptive question; the crypto module and the sync-payload rule, with unit tests (core-engine, on Fable; shuts down at the gate). Quick LLM check (core-tools). | `make gate-p1`: pack builds; rows 4, 6, 7, 8, 9 (and 37) pass on current personas; engine coverage ≥ 90%; the crypto and payload-rule unit tests pass | Data team reads 3 results aloud against the source text and agrees (Rishi, Isha) | Rows drafted by the research teammate, then verified by Rishi and Isha: 6 verified opportunities + 6 personas (**Thu 10:00**); 10 verified and the demo-date timing list (**Thu 16:00**); 10 personas (**Thu 22:00**, Isha) | Thu 15:00 |
 | **Wed 21:00 – Thu 18:00** | **P2 · Student flow, offline** | P0; contracts (fixture pack until P1 is green) | Language and region picker; profiles with picture and PIN, stored through core's crypto module; class code entry; tiered interview; matches; "Why?"; opportunity detail; pathway, checklist, Prepare now, "I applied", hand-off; "heard of this?"; interest cards (app) | `make gate-p2`: rows 1, 2, 3, 5, 10, 11, 25 pass with the network off (29, 31, 36 if built); accessibility review run (`design:accessibility-review`) | A persona's full journey on the test phone in airplane mode, by someone who didn't build it (Sowmiya, Thu evening) | English prompt list frozen (Kaustav, **Thu 16:00**) | Thu 18:00 |
 | **Wed 21:00 – Fri 13:00** | **P5 · Sync + backend + teacher** | P0; event list in contracts | Outbox sync, API, database, OAuth2 password-flow login (ADR-0010), class codes, teacher view as a route in the app, OpenAPI, demo class with the seeded stuck student and a server reset (server) | `make gate-p5`: rows 14, 15, 17, 18 (and 16, 33) | A change made offline on the phone appears for the teacher after reconnecting (Kaustav) | — | Fri 13:00 |
 | **Thu 15:00 – Fri 17:00** | **P6 · AI layer (thin)** | P1 pack; P0 server | Ask, the voice assistant, with guardrails, saved answers, kill switch and spoken replies (server); mic button through the voice-in provider (app) | `make gate-p6`: rows 22, 23, 24 | Ask 5 real questions in English and 5 in Hindi; answers are correct and cite the right opportunity (a human team member, Fri evening) | — | Fri 17:00 |
@@ -818,7 +859,7 @@ Each descope updates §20.
 
 | Person | Owns | Hours this week | Proves it with |
 |---|---|---|---|
-| **Kaustav Chakraborty** (developer, team lead, orchestrator) | Every technical decision; the agent team, every merge to `main` and every gate; `BRIEF.md`, `CANVAS.md`, `PRD.md`, `CONTRACTS.md`; the data-sheet template; the English prompt list; **all contact with Citi and the mentor**; video narration; deck sign-off; all tier decisions. **Unavailable Mon 23, 10:00–13:00 (exam)** | 6+ a day, Wed 18 to Sun 22 | Every gate, P0–P10 |
+| **Kaustav Chakraborty** (developer, team lead, orchestrator) | Every technical decision; the agent team and the human gate checks; `BRIEF.md`, `CANVAS.md`, `PRD.md`, `CONTRACTS.md`; the English prompt list; **all contact with Citi and the mentor**; video narration; deck sign-off; all tier decisions. **Unavailable Mon 23, 10:00–13:00 (exam)** | 6+ a day, Wed 18 to Sun 22 | Every gate, P0–P10 |
 | **Rishi Vivek Choudhary** (data, deck) | Scholarships: entry, sources, timing, pathways; checks Isha's entries; demo-date list; **deck draft with Isha, sections 4, 5 and 7**; rules questions in Q&A; second backup presenter | Evenings, plus Thu | P1 data gate; persona results; track D |
 | **Isha Ukey** (data, deck, backup presenter) | NAPS establishments, ITI and POLYCET data, test personas; checks Rishi's entries; **deck draft with Rishi, sections 1, 2, 3, 6 and 8**, including the unit-economics table from real prices; the one-page Q&A sheet; **backup presenter** (§19.4; Kaustav confirms) | Evenings, plus Thu, plus Sun evening | P1 data gate; 10 personas by Thu 22:00; track D |
 | **GV Sowmiya** (users and field) | The Telugu-speaking facilitator, the optional Telugu review, the alumni voice note, consent forms, discovery and field sessions, `metrics/discovery.json` and `metrics/field-test.json`; records the demo video; field questions in Q&A; keeps everyone updated on every decision | Evenings, plus Sat and Sun mornings | P4 and P8 human checks |
