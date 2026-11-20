@@ -9,6 +9,7 @@ from typing import Any
 
 import httpx
 
+from server.app.ask_material import material_json
 from server.app.ask_provider import (
     ANSWER_SCHEMA,
     MAX_ANSWER_TOKENS,
@@ -35,7 +36,7 @@ class GeminiProvider:
         self._transport = transport
 
     def _request_body(self, question: str, records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-        material = json.dumps({"question": question, "records": list(records)}, ensure_ascii=False)
+        material = material_json(question, records)
         return {
             "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": material}]}],

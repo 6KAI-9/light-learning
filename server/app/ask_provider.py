@@ -9,6 +9,8 @@ from typing import Any, Protocol
 
 import httpx
 
+from server.app.ask_material import material_json
+
 ANTHROPIC_VERSION = "2023-06-01"
 MAX_ANSWER_TOKENS = 1024
 
@@ -80,7 +82,7 @@ class AnthropicProvider:
         self._transport = transport
 
     def _request_body(self, question: str, records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-        material = json.dumps({"question": question, "records": list(records)}, ensure_ascii=False)
+        material = material_json(question, records)
         return {
             "model": self._model,
             "max_tokens": MAX_ANSWER_TOKENS,
