@@ -1027,6 +1027,120 @@
       "placeholder": false
     },
     {
+      "key": "ui.nav_home",
+      "category": "ui",
+      "text": "[qaa] ui.nav_home",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1007e8dd04e87cf8bafb32e2c7db11e0244586e7f9f546f9842ff1ee83f5b72d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_matches",
+      "category": "ui",
+      "text": "[qaa] ui.nav_matches",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7bdb465c1ce3f24c045fd51792e3395166785d9d1af9693263f7ae7781964037"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_ask",
+      "category": "ui",
+      "text": "[qaa] ui.nav_ask",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8b7d655b54b9ec7185e7c159a24d7b6f7776c38ff4bb45627200055987cb0d3a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_cta_primary",
+      "category": "ui",
+      "text": "[qaa] ui.hero_cta_primary",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cfdd2282bf98dad6e6ed6fa4b86583d44eda9193ee8f3ce187bd1683fabf02f8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.who_is_using",
+      "category": "ui",
+      "text": "[qaa] ui.who_is_using",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e80ae57c7fb9f70bdf9e4a43787feaa9f54e82c9d5cc1f5e3fe4411e59ee515b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_count",
+      "category": "ui",
+      "text": "[qaa] ui.cat_count",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f9105c42e2d401b52923e03034d8226f95dea32c5a8eb51e66b941983d28e954"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.join_class",
       "category": "ui",
       "text": "[qaa] ui.join_class",

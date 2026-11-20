@@ -1150,6 +1150,137 @@
       "placeholder": false
     },
     {
+      "key": "ui.nav_home",
+      "category": "ui",
+      "text": "Home",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Home",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_matches",
+      "category": "ui",
+      "text": "Matches",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Matches",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "98abff28a940537c2cffbaa0625b3d647c1d0bc1a261fa6d098d267fe4f1a163"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_ask",
+      "category": "ui",
+      "text": "Ask",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b8c209cdead61a095ec097b7a13c4fc9264c04b3e3bd0fca42ec8dbaeebeeafe"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_cta_primary",
+      "category": "ui",
+      "text": "Find what I can apply for",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Find what I can apply for",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ba6957d3235fb1adcd2522f3e5481c18e3c253e432936a1432d1adc6f14939db"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.who_is_using",
+      "category": "ui",
+      "text": "Who is using this phone?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Who is using this phone?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8fc29b7a198b58b6e53e877d483b00a6c21360d4aef25f6f1caeff41ef307e2e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_count",
+      "category": "ui",
+      "text": "{count} verified",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "{count} verified",
+        "no_number_text": "Some are verified.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9767d41cc7ca31a0ecfa0b2804638ffb40fe7042153b2e97d82103a5a78fee26"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.join_class",
       "category": "ui",
       "text": "Join my teacher's class",

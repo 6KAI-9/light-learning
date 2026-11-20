@@ -53,6 +53,12 @@ ui.outcome_pass,ui,You meet this,,
 ui.outcome_fail,ui,You do not meet this yet,,
 ui.outcome_unknown,ui,We do not know yet,,
 ui.date_checked,ui,Checked on {date}.,date:date,The date this was checked is on the screen.
+ui.nav_home,ui,Home,,
+ui.nav_matches,ui,Matches,,
+ui.nav_ask,ui,Ask,,
+ui.hero_cta_primary,ui,Find what I can apply for,,
+ui.who_is_using,ui,Who is using this phone?,,
+ui.cat_count,ui,{count} verified,count:number,Some are verified.
 ui.join_class,ui,Join my teacher's class,,
 ui.class_code_prompt,ui,Enter the 6 numbers your teacher gave you.,,
 ui.class_code_invalid,ui,That code is not 6 numbers. Please check it.,,
