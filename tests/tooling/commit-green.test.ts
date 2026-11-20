@@ -311,6 +311,14 @@ describe('ownership comes from the CLAUDE.md table', () => {
     ['.claude/hooks/guard-bash.mjs', 'lead'],
     ['scripts/ci.sh', 'lead'],
     ['tests/tooling/hooks.test.ts', 'lead'],
+    // v3 overhaul paths (docs/FEATURES_V3.md, ADR-0034)
+    ['app/styles/tokens.css', 'app'],
+    ['app/public/img/hero.webp', 'app'],
+    ['docs/ASSETS.md', 'app'],
+    ['docs/screens/landing-light-360.png', 'app'],
+    ['docs/screens/landing-dark-360.png', 'reviewer'],
+    ['server/config/verified_domains.txt', 'server'],
+    ['tools/render_audio/render.py', 'core-tools'],
   ])('%s belongs to %s', (file, role) => {
     expect(rolesFor(file, rows)).toContain(role);
   });
@@ -324,6 +332,10 @@ describe('ownership comes from the CLAUDE.md table', () => {
     ['app/nested/vite.config.ts', 'lead'],
     ['tools/verify_quotes/__main__.py', 'core-tools'],
     ['data/sheets/opportunities.csv', 'research'],
+    ['docs/ASSETS.md', 'lead'],
+    ['docs/screens/landing-light-360.png', 'lead'],
+    ['app/public/img/hero.webp', 'reviewer'],
+    ['server/config/verified_domains.txt', 'app'],
   ])('%s does not belong to %s', (file, role) => {
     expect(rolesFor(file, rows)).not.toContain(role);
   });

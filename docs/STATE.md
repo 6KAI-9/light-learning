@@ -2,7 +2,7 @@
 
 **Rules** (ROADMAP §0.2, §1.2, §1.6): one section per teammate, **written only by its owner**. Humans write only phone-check lines. Update after **every green task and every gate**. If this file doesn't fully say where things stand, it's wrong. Agents commit green tasks through `scripts/commit-green.sh`, and the lead merges to `main` through `scripts/merge-green.sh` (ADR-0017, ADR-0018).
 
-**Now:** Thu 19 Nov 2026, 19:05 IST · **Plan:** ROADMAP v5.2, PRD v2.3 · **Phase:** P2 past its 18:00 hard stop (gate and merge pending, off-slot, Kaustav approved), P3 to Fri 10:00 · **Last merge to `main`:** `77c7362` (Thu ~19:20, gate p2) · **Branch:** `integration`
+**Now:** Fri 20 Nov 2026, 18:00 IST · **Plan:** ROADMAP v5.2, PRD v2.3 + §12 (v3, ADR-0034), `docs/FEATURES_V3.md` · **Phase:** v3 overhaul, phase A (foundation) starting; RC1 (P7) green · **Last merge to `main`:** `0175bbf` (Fri ~14:30, gate p7) · **Branch:** `integration`
 
 ---
 
@@ -69,6 +69,50 @@
 - **Rishi and Isha:** verify drafted rows in `data/drafts/` and add initials as they enter `data/sheets/`.
 
 **Open blockers:** B-001 (launch deck missing), B-002 (no branch protection), B-003 (personal details in `docs/source/`), B-006 (who presents on Mon 23).
+
+### v3 overhaul (`docs/FEATURES_V3.md`), Fri 20 Nov from ~17:40 IST
+
+**Kaustav's answer to FEATURES_V3 step 2 (Fri 20 Nov, ~17:40):** **Phase A starts right after the baseline is locked**, ahead of any other open ROADMAP gate work. In the SHOULD pass, **VOX-2 first, then DOCS-1**, then AUTH-4, TRACK-1, DOCS-2, NAV-4, RIGHTS-1, TRACK-2, RES-2 (ADR-0034).
+
+**v3 baseline (locked Fri 20 Nov, ~17:50 IST).** `make ci` at `HEAD` `8006e9d` (working tree differed only in docs and `metrics/`): **PASS, exit 0, no SKIP.** No row that is green here may go red; `scripts/rows-lib.mjs` `V3_BASELINE_ROWS` makes every v3 gate require them.
+
+| Stage | Result |
+|---|---|
+| lint (eslint, tsc, ruff) | pass |
+| unit | Vitest 1171 of 1171 (51 files); pytest 187 of 187 |
+| pack | guntur-v3, 11 verified opportunities (11 of 11 sensitive, the DAT-2 warning); data Vitest 168 of 168, pytest 114 of 114 |
+| completeness | lang-en-v3 and lang-hi-v3: 335 of 335 items with a voice route, all reviewed |
+| size | 143.0 kB gzip of 200 kB |
+| e2e | 103 of 103 passed (5.3 min) |
+| API | 275 of 275 passed (one Starlette deprecation warning); **no sync test fails**, so FEATURES_V3's "failing sync tests" example is out of date |
+| OpenAPI | matches the running API |
+| perf | engine 1.39 ms slowest persona; cold open 228 ms |
+| rows | **MUST 27/27 green; SHOULD 10/11 green.** Only row 30 (alumni recording, human-only) has no test |
+
+**Baseline rows (must stay green):** 1–29 and 31–38. **Red at baseline:** none; row 30 has no test.
+
+**Setup done (lead, Fri 20 Nov, uncommitted until the lead's commit below):**
+- [x] Baseline recorded (above)
+- [x] Kaustav's order recorded (above, ADR-0034)
+- [x] IDs in `docs/PRD.md` §12 (Kaustav commits PRD.md and ROADMAP.md; no agent may)
+- [x] Rows 39–68 in `docs/TEST_PLAN.md` and ROADMAP §14.2: R2-MUST 39–59 (21), R2-SHOULD 60–68 (9)
+- [x] `make gate-v3a` … `gate-v3d`, `make gate-v3`: `scripts/rows-lib.mjs` (+ 11 tests in `tests/tooling/rows-lib.test.ts`), `Makefile`, `scripts/rows.mjs`, `scripts/ci.sh`; `metrics/tests.json` gains tiers `R2-MUST` and `R2-SHOULD`
+- [x] Repo reconciliation: 10 mismatches and 4 PRD/ROADMAP conflicts in **B-011**, with 4 decisions for Kaustav
+- [x] Ownership: `docs/ASSETS.md` (app) and `docs/screens/` (app, reviewer) added to the `CLAUDE.md` table that `scripts/ownership.mjs` parses; the other v3 paths were already owned by prefix (+ 11 tests in `tests/tooling/commit-green.test.ts`)
+- [x] ADR-0034 (v3 rows, gates, order); ADR-0035 follows for phase A
+- [ ] **Kaustav:** two lines the auto-mode classifier blocked the lead from writing in `.claude/` (an agent may not edit its own hook or permissions): in `.claude/hooks/task-completed.mjs` add `'gate-v3', 'gate-v3a', 'gate-v3b', 'gate-v3c', 'gate-v3d',` to `MAKE_TARGETS`; in `.claude/settings.json` allow `"Bash(make gate-v3*)"`. Until then a task can't use `Verify: make gate-v3*`; tasks verify with their own `vitest`/`playwright`/`pytest` lines instead
+- [ ] **Kaustav:** answer B-011's four decisions (field-test build; DISC-1 `type` values and `guntur-v4`; tracker counts in the default sync; faculty data in the public repo)
+
+**v3 phase plan (FEATURES_V3 §3)**
+
+| Phase | Rows | Gate | Target | Status |
+|---|---|---|---|---|
+| A Foundation: UI-1, UI-2, UI-3, UI-4, A11Y-1, A11Y-2 | 39–46 | `gate-v3a` | Fri night | **starting** |
+| B Identity: AUTH-1, AUTH-2, AUTH-3, PROF-1, PROF-2, VOX-1 | 47–52 | `gate-v3b` | Sat morning | not started |
+| C Discovery: DISC-1, DISC-2, DISC-3, NAV-1 | 53–56 | `gate-v3c` | Sat afternoon | not started; DISC-1's data half waits on B-011 decision 2 |
+| D Portal: NAV-2, NAV-3, RES-1 *(cuttable)* | 57–59 | `gate-v3d` | Sat evening; **all R2-MUST green by Sat 23:00** | not started |
+| S SHOULD pass: VOX-2, DOCS-1, AUTH-4, TRACK-1, DOCS-2, NAV-4, RIGHTS-1, TRACK-2, RES-2 | 60–68 | `gate-v3` (optional rows) | Sun until 17:00 | not started; VOX-2 needs Kaustav's ElevenLabs key and plan limit |
+| Freeze | — | `make ci`, `gate-v3` | Sun 17:00–18:00 | — |
 
 ### Commits and merges (ADR-0017, ADR-0018)
 
@@ -309,6 +353,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 | P8 Field sessions + fixes | Sun 17:00 | `make gate-p8` | not started | — | — |
 | P9 Citi's Round 2 window | Citi's deadline; if none, Sun 18:00 | `make gate-p9` | running | — | — |
 | P10 Rehearsal (deploy freeze **Sun 18:00**) | Sun 22:00 | `make gate-p10` | not started | — | — |
+| v3 A–D (FEATURES_V3, ADR-0034) | all R2-MUST green Sat 23:00; freeze Sun 18:00 | `make gate-v3a` … `gate-v3d`, `make gate-v3` | baseline locked Fri ~17:50 (MUST 27/27, SHOULD 10/11); phase A starting | — | — |
 
 ## Human phone checks (humans only)
 

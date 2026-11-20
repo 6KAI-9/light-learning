@@ -16,6 +16,7 @@ Permanent instructions for **every** Claude Code session in this repo: the lead 
 | `make ci` | Full regression in the §14.3 order: lint + typecheck → unit → pack + personas → completeness → size → offline e2e → API → OpenAPI → rows report. A stage whose entry point isn't built yet prints `SKIP` and names the gate that needs it |
 | `make lint` · `make typecheck` · `make test-unit` · `make pack` · `make completeness` · `make size` · `make e2e` · `make test-api` · `make openapi-check` | One stage |
 | `make gate-p0` … `make gate-p10` | A phase's machine gate (§15): runs every suite, then fails unless every row the phase requires has tests and all of them pass. `gate-p0` also needs `APP_URL=… API_URL=…` |
+| `make gate-v3a` … `make gate-v3d` · `make gate-v3` | The v3 overhaul's gates (`docs/FEATURES_V3.md`, ADR-0034): one per phase A–D, then all R2-MUST rows 39–59 with SHOULD rows 60–68 optional. Every v3 gate also requires the rows green at the v3 baseline |
 | `make release-check` | `make ci` + row 21 + `tools/release_check` |
 | `scripts/commit-green.sh --role <role> -m "<type>: <summary>" --verify "<runner> <tests>" -- <explicit paths>` | The only way an agent commits (see Git below) |
 | `scripts/merge-green.sh --gate pN` | **Lead only.** The only route to `main` (see Git below) |
@@ -35,11 +36,13 @@ Two teammates editing one file overwrite each other (§1.6). **Shared files have
 | `docs/CONTRACTS.md` | contracts-drafter drafts it once; afterwards the lead only, with an ADR |
 | `docs/STATE.md` | each teammate edits **only its own section**; humans add phone-check lines; the lead commits it |
 | `docs/reviews/` | reviewer |
+| `docs/ASSETS.md` (image licence register, UI-3; `docs/FEATURES_V3.md`) | app |
+| `docs/screens/` (v3 screenshots, light and dark, 360 px) | app, reviewer |
 | `package.json`, `package-lock.json`, `pyproject.toml`, `uv.lock`, `Makefile`, `*.config.*`, `tsconfig.json`, `.github/`, `.claude/`, `scripts/`, `tests/tooling/`, `.gitignore`, `.nvmrc`, `.python-version`, `LICENSE`, `vercel.json`, `netlify.toml`, `render.yaml` | lead |
 | `app/core/` (engine, timing, ranking, clock, crypto, sync-payload rule, their unit tests), `tests/data/personas/` | core-engine (core-tools after core-engine shuts down) |
-| `app/screens/`, `app/providers/`, `app/demo/`, `app/main.tsx`, `app/index.html`, `app/public/`, `app/sw.ts` (the service worker), `app/styles/` | app |
-| `server/`, `tests/api/` | server |
-| `tools/`, `tests/data/pack/`, `data/packs/` (written only by `tools/build_pack`, never by hand) | core-tools |
+| `app/screens/`, `app/providers/`, `app/demo/`, `app/main.tsx`, `app/index.html`, `app/public/`, `app/sw.ts` (the service worker), `app/styles/`, `app/public/img/` (v3 images, each with a row in `docs/ASSETS.md`) | app |
+| `server/`, `server/config/`, `tests/api/` | server |
+| `tools/`, `tools/render_audio/`, `tests/data/pack/`, `data/packs/` (written only by `tools/build_pack`, never by hand) | core-tools |
 | `tools/verify_quotes/`, `data/drafts/` (draft rows, checker initials always blank) | research |
 | `tests/e2e/`, `tests/acceptance/`, `tests/fixtures/` (fixture packs, clearly fake, never shipped) | reviewer |
 | `data/sheets/` (CSV exports of the data sheet) | humans only (the data team) |
@@ -130,7 +133,7 @@ Verify: make gate-p1
 Verify: docs docs/CONTRACTS.md
 ```
 
-Runners: `vitest`, `pytest`, `playwright` (repo-relative paths that exist; pytest node IDs and `file:line` allowed), `make <target>` (ci, lint, typecheck, test-unit, pack, completeness, test-api, openapi-check, release-check, gate-p0…gate-p10), and `docs <files>` (each file exists, isn't empty and has no TODO, FIXME or TBD). Arguments may not start with `-` or contain shell characters. A run with no tests counts as a failure.
+Runners: `vitest`, `pytest`, `playwright` (repo-relative paths that exist; pytest node IDs and `file:line` allowed), `make <target>` (ci, lint, typecheck, test-unit, pack, completeness, test-api, openapi-check, release-check, gate-p0…gate-p10, gate-v3, gate-v3a…gate-v3d), and `docs <files>` (each file exists, isn't empty and has no TODO, FIXME or TBD). Arguments may not start with `-` or contain shell characters. A run with no tests counts as a failure.
 
 ## Tests
 

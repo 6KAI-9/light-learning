@@ -8,6 +8,15 @@ export const MUST_ROWS = [...range(1, 15), ...range(17, 28)];
 export const SHOULD_ROWS = [16, ...range(29, 38)];
 export const DEMO_PATH_ROWS = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 14, 15, 17, 19, 21, 22, 24, 27];
 
+// v3 overhaul rows (docs/FEATURES_V3.md, PRD §12, ADR-0034). Kept apart from MUST_ROWS and
+// SHOULD_ROWS so `allMust` and every gate-pN mean exactly what they meant before v3.
+export const V3_MUST_ROWS = range(39, 59);
+export const V3_SHOULD_ROWS = range(60, 68);
+// Rows green in the v3 baseline `make ci` (Fri 20 Nov 2026, HEAD 8006e9d; docs/STATE.md, Lead,
+// "v3 baseline"): every row except 30, which is human-only. Every v3 gate requires them, so no
+// row green at baseline can go red. Lead edits this only with a DECISIONS.md entry.
+export const V3_BASELINE_ROWS = [...range(1, 29), ...range(31, 38)];
+
 // MUST rows descoped by ADR (ROADMAP §1.5) and SHOULD rows cut (§15). Lead edits these
 // only together with the matching DECISIONS.md entry: { <row>: 'ADR-00xx' }.
 export const DESCOPED = {};
@@ -36,7 +45,17 @@ export const PHASES = {
   p9: { citi: true },
   p10: { allMust: true, stages: ['release-check'] },
   release: { rows: [req(21)], stages: ['release-check'] },
+  // v3 gates (ADR-0034): one per phase A–D, then all R2-MUST rows with the SHOULD pass optional.
+  v3a: v3Gate(range(39, 46)),
+  v3b: v3Gate(range(47, 52)),
+  v3c: v3Gate(range(53, 56)),
+  v3d: v3Gate(range(57, 59)),
+  v3: { ...v3Gate(V3_MUST_ROWS), optional: V3_SHOULD_ROWS },
 };
+
+function v3Gate(rows) {
+  return { rows: [...V3_BASELINE_ROWS, ...rows].map((row) => req(row)) };
+}
 
 const TS_ROW = /\[row (\d+)\]/g;
 const PY_ROW = /(?:^|[^A-Za-z0-9])row_(\d+)(?=[^0-9]|$)/g;
@@ -126,14 +145,17 @@ export function rowStatus(results, row, runners) {
 }
 
 function tierOf(row) {
-  return MUST_ROWS.includes(row) ? 'MUST' : 'SHOULD';
+  if (MUST_ROWS.includes(row)) return 'MUST';
+  if (V3_MUST_ROWS.includes(row)) return 'R2-MUST';
+  if (V3_SHOULD_ROWS.includes(row)) return 'R2-SHOULD';
+  return 'SHOULD';
 }
 
-// metrics/tests.json: matrix rows passed, by tier (PRD §8.1).
+// metrics/tests.json: matrix rows passed, by tier (PRD §8.1). v3 rows get their own tiers.
 export function report(results) {
   const rows = {};
   const byTier = {};
-  for (const row of [...MUST_ROWS, ...SHOULD_ROWS].sort((a, b) => a - b)) {
+  for (const row of [...MUST_ROWS, ...SHOULD_ROWS, ...V3_MUST_ROWS, ...V3_SHOULD_ROWS].sort((a, b) => a - b)) {
     const tier = tierOf(row);
     const s = rowStatus(results, row);
     const status = DESCOPED[row] ? 'descoped' : CUT[row] ? 'cut' : s.status;

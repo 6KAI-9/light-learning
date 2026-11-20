@@ -80,6 +80,64 @@ Lint and type checks → unit tests → pack build and personas → completeness
 
 ---
 
+## v3 rows (39–68): UI overhaul and portal features (`docs/FEATURES_V3.md`, PRD §12, ADR-0034)
+
+Added Fri 20 Nov 2026. **These rows have their own gates** (`make gate-v3a` … `gate-v3d` per phase, `make gate-v3` for all of them), so `gate-p0` … `gate-p10`, `MUST_ROWS` and `SHOULD_ROWS` don't change. Every v3 gate also requires the **baseline rows**: every row that was green in the baseline run recorded in `docs/STATE.md` (Lead, "v3 baseline"), so no row that was green at baseline can go red. **End-to-end tests find elements by role and accessible name, never by CSS class or layout** (FEATURES_V3 §0.7). Phase **S** is the SHOULD pass, built in the order of its cut column reversed (VOX-2 first, RES-2 last).
+
+### R2-MUST (rows 39–59; 21 rows)
+
+| # | Behaviour | PRD | Type | Phase | Builds | Proves (tests) | Human |
+|---|---|---|---|---|---|---|---|
+| 39 | Every token text/background pair in the light, dark and high-contrast sets meets WCAG 2.1 AA (4.5:1 body; 3:1 large text and icons); no hex colour appears in `app/` outside `app/styles/tokens.css` | UI-1 | Unit | A | app | reviewer: `tests/acceptance/` (contrast computed from `tokens.css`; hex scan) | — |
+| 40 | The theme follows the device setting by default; the toggle switches every screen without a reload, with no flash on first paint; the choice survives a restart in airplane mode | UI-1 | e2e | A | app | reviewer: `tests/e2e/` | — |
+| 41 | The built app (`dist/`, not `docs/`) contains no whole word `citi`, `citibank` or `citigroup` and no phrase "sign on", case-insensitive and word-bounded (`\bciti(bank\|group)?\b`), so "citizen" and "cities" pass | UI-2 | CI | A | app | reviewer: `tests/e2e/` (reads the production build) | — |
+| 42 | Landing page at 360 px: no horizontal page scroll, every tap target ≥ 48 px, the auth card visible within the first two screen-heights; the notice strip's text comes from the pack's nearest deadline and its dismissal is remembered for that notice only; the page works offline after the badge | UI-2 | e2e | A | app | reviewer: `tests/e2e/` | Kaustav (looks right on the test phone) |
+| 43 | Every file in `app/public/img/` has a row in `docs/ASSETS.md` (source, licence, attribution); the landing page's images total ≤ 400 KB; every image has non-empty `alt`, or `alt=""` only when decorative | UI-3 | Unit + e2e | A | app | reviewer: `tests/acceptance/` (register), `tests/e2e/` (weight, alt) | Kaustav (approves hero image and avatar set) |
+| 44 | The shell's header (logo, language, bell with unread count, theme, accessibility, avatar once logged in), student nav (≤ 5 tabs), teacher nav and footer are present by role and name; the footer shows "Ready offline ✓" or the download count; the offline chip shows when the network is off | UI-4 | e2e | A | app | reviewer: `tests/e2e/` | — |
+| 45 | Each accessibility setting (text size 100–200%, high contrast, reduce motion, simple language, read aloud) applies instantly, is announced to screen readers and persists offline; at 200% text no element overflows on any R2 screen | A11Y-1 | e2e | A | app | reviewer: `tests/e2e/` | — |
+| 46 | axe-core finds zero serious or critical issues on every R2 screen in both themes; every interactive element is reachable by Tab in reading order with a visible focus ring | A11Y-2 | e2e | A, then every phase | app | reviewer: `tests/e2e/` (axe-core) | — |
+| 47 | The auth card has Student and Teacher tabs, each with Log in and Sign up, the "New here? / Already have a profile?" links and "Need help?" to the FAQ; the last tab used is restored on this device | AUTH-1 | e2e | B | app | reviewer: `tests/e2e/` | — |
+| 48 | Student sign-up and log-in both work in airplane mode; the picker shows only avatar and first name (never a photo or another field); a wrong PIN can't open another student's profile | AUTH-2 | e2e | B | app | reviewer: `tests/e2e/` | — |
+| 49 | Teacher sign-up, log-in, wrong password, rate limit (5 per 10 minutes per email) and token expiry (12 h) behave as specified; passwords are stored only as Argon2id or bcrypt hashes; a teacher sees only classes they own | AUTH-3 | API | B | server | server: `tests/api/` | — |
+| 50 | A student photo is stored only inside the vault as its own record and is unreadable in storage without the PIN; the picker shows the avatar even when a photo is set; editing a profile detail re-runs matching | PROF-1 | Unit + e2e | B | app (core-engine if the vault needs a new record kind, by contract change) | core-engine: `app/core/` unit; reviewer: `tests/e2e/` | — |
+| 51 | The teacher profile shows name, designation, institution, type, district, badge and classes with codes; the student-facing view shows only name, designation, institution and badge | PROF-2 | API + e2e | B | server; app | server: `tests/api/`; reviewer: `tests/e2e/` | — |
+| 52 | The voice state machine chooses the specified prompt in each state (no profiles; profiles, none unlocked; unlocked and incomplete; complete; back after 7+ days); variants rotate but are fixed in demo mode; a prompt plays once per screen visit and never over another; mute is remembered per profile; logging in an existing profile never requests an onboarding prompt | VOX-1 | Unit + e2e | B | app | app: `app/providers/voice/` unit; reviewer: `tests/e2e/` | — |
+| 53 | Every pack opportunity has exactly one of the seven categories and the pack build fails on a missing or unknown one; a tab with no verified opportunity says "Nothing verified here yet"; switching tabs never changes a status | DISC-1 | Data + e2e | C | core-tools (build check, by contract change); app | core-tools: `tests/data/pack/`; reviewer: `tests/e2e/` | Rishi, Isha (category per opportunity in the sheet) |
+| 54 | Region, stream and the other filters combine with AND and never change a status; results and offline text search in the current language update in under 200 ms on the test phone; no GPS or location lookup | DISC-2 | Unit + e2e | C | app | app: unit; reviewer: `tests/e2e/` | Kaustav (speed on the test phone) |
+| 55 | The pack holds ≥ 2 verified PwD opportunities (`pwd_relevant`); the UDID card appears in the pathway checklist wherever a condition needs it; a "yes" disability answer turns the PwD filter on by default; the disability answer never leaves the phone without consent (row 15 stays green) | DISC-3 | Data + e2e | C | research (drafts); core-tools; app | core-tools: `tests/data/pack/`; reviewer: `tests/e2e/` | Rishi, Isha (verify the PwD rows and UDID text) |
+| 56 | With the demo clock fixed, the demo persona's bell lists exactly the expected deadline alerts (only matched or Interested opportunities, dates per TIM-2), with an unread count; marking read persists offline | NAV-1 | Unit + e2e | C | app | app: unit; reviewer: `tests/e2e/` (expected alerts worked by hand from the pack's timing rows) | — |
+| 57 | Every Useful Link is HTTPS, on the official-domain allowlist, with a date checked and en/hi descriptions; AP-only links (MeeSeva, AP portals) show only for an AP region | NAV-2 | Data + e2e | D | core-tools; app | core-tools: `tests/data/pack/`; reviewer: `tests/e2e/` | Rishi, Isha (verify each URL) |
+| 58 | The FAQ has 15–20 questions in seven groups, every one in English and Hindi, including the five required questions; each answer is read aloud on tap, offline | NAV-3 | Data + e2e | D | core-tools; app | core-tools: `tests/data/pack/`; reviewer: `tests/e2e/` | Hindi reviewer (initials per item) |
+| 59 | *(cuttable)* Every resource has a source URL on an official or channel-owner domain, a licence note and a date checked; no Download button appears without `download_allowed: true`; downloaded files are listed under "My downloads" offline | RES-1 | Data + e2e | D | core-tools; app | core-tools: `tests/data/pack/`; reviewer: `tests/e2e/` | — |
+
+### R2-SHOULD (rows 60–68; 9 rows), the SHOULD pass, cut from the top of the cut order
+
+| # | Behaviour | PRD | Type | Phase | Builds | Proves (tests) | Human | Cut order |
+|---|---|---|---|---|---|---|---|---|
+| 60 | **First in the SHOULD pass.** `tools/render_audio` counts the characters to render and stops (with a BLOCKERS entry) if they exceed the plan's limit; re-rendering renders only changed strings; the completeness report lists a route for every English and Hindi prompt; clips play in airplane mode; ≤ 6 MB of audio per language | VOX-2 | Data + e2e | S | core-tools | core-tools: `tools/render_audio/` + `tests/data/pack/`; reviewer: `tests/e2e/` | Kaustav (ElevenLabs key, voice choice, plan limit) | 9 (cut last) |
+| 61 | **Second in the SHOULD pass.** The "biggest unlock" count equals what a fresh engine run returns with that document set to "have", across every persona; document status lives only in the vault and never syncs without consent | DOCS-1 | Acceptance + e2e | S | app | reviewer: `tests/acceptance/` (property test), `tests/e2e/` | — | 8 |
+| 62 | OTP happy path, expiry (10 min), wrong code ×3, non-allowlisted domain → unverified, invite code single-use; the badge says exactly what was proved and shows on the profile and class page | AUTH-4 | API + e2e | S | server; app | server: `tests/api/`; reviewer: `tests/e2e/` | Kaustav (email API key) | 7 |
+| 63 | Tracker status changes persist offline and sync only as counts by status by default | TRACK-1 | e2e + API | S | app; core-engine (payload rule, by contract change) | core-engine: unit; reviewer: `tests/e2e/`; server: `tests/api/` | — | 6 |
+| 64 | The "What if" simulator never mutates the stored profile, and its results equal a fresh engine run on the modified profile | DOCS-2 | Acceptance | S | app | reviewer: `tests/acceptance/` | — | 5 |
+| 65 | "How we decide" works offline and its example rule shows a quote verbatim from the pack with the pack's source link | NAV-4 | e2e | S | app | reviewer: `tests/e2e/` | — | 4 |
+| 66 | Export asks for the PIN and warns that the file isn't protected; after deletion no trace of the profile remains in IndexedDB; the server erases the pseudonymous profile's records on the delete event | RIGHTS-1 | e2e + API | S | app; server | reviewer: `tests/e2e/`; server: `tests/api/` | — | 3 |
+| 67 | The printable checklist contains no sensitive field unless "include my details" is ticked | TRACK-2 | e2e | S | app | reviewer: `tests/e2e/` | — | 2 |
+| 68 | Every faculty entry has a source URL or a consent reference; the build fails on any without one | RES-2 | Data | S | core-tools | core-tools: `tests/data/pack/` | Kaustav, Sowmiya (official pages or consent) | 1 (cut first) |
+
+**R3 (no rows until Round 3):** AUTH-5, TEACH-1, LIVE-1, HELP-1, PREP-1, SHARE-1.
+
+### v3 gates (`scripts/rows-lib.mjs`)
+
+| Gate | Required rows | Optional | Human check (who) |
+|---|---|---|---|
+| `gate-v3a` | 39–46 + the baseline rows | — | Screenshots of each new screen, light and dark, 360 px, in `docs/screens/` (app) |
+| `gate-v3b` | 47–52 + the baseline rows | — | Same |
+| `gate-v3c` | 53–56 + the baseline rows | — | Same; PwD rows verified (Rishi, Isha) |
+| `gate-v3d` | 57–59 + the baseline rows | — | Same; links verified (Rishi, Isha) |
+| `gate-v3` | 39–59 + the baseline rows | 60–68 | Every R2-MUST screenshotted; Kaustav's sign-off at the Sun 17:00 freeze |
+
+---
+
 ## What each machine gate requires (`make gate-pN`, mirrored in `scripts/rows.mjs`)
 
 A **required** row must be green. An **optional** row ("and N" in §15) fails the gate only if it has tests and any of them fails. A row descoped by ADR is skipped, with the ADR shown. "Runners" narrows which suite's tests count, where a row's other half belongs to a later phase.

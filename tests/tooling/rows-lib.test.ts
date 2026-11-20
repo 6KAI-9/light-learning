@@ -144,3 +144,64 @@ describe('crashed suites never give a false PASS', () => {
     expect(lib.evaluateGate('p1', p1Green(), ctx(stages)).ok).toBe(true);
   });
 });
+
+// v3 overhaul rows 39–68 have their own gates and tiers, and every v3 gate also requires the
+// rows green at the v3 baseline (ADR-0034, docs/FEATURES_V3.md "Before you write code").
+describe('v3 rows and gates (ADR-0034)', () => {
+  const green = (rows: number[]) => rows.map((n) => r('vitest', `[row ${n}] ok`));
+  const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+  test('21 R2-MUST rows (39–59) and 9 R2-SHOULD rows (60–68), apart from the original matrix', () => {
+    expect(lib.V3_MUST_ROWS).toEqual(range(39, 59));
+    expect(lib.V3_SHOULD_ROWS).toEqual(range(60, 68));
+    for (const row of [...lib.V3_MUST_ROWS, ...lib.V3_SHOULD_ROWS]) {
+      expect(lib.MUST_ROWS).not.toContain(row);
+      expect(lib.SHOULD_ROWS).not.toContain(row);
+    }
+  });
+
+  test('the baseline holds only original rows, and every original MUST row', () => {
+    for (const row of lib.V3_BASELINE_ROWS) expect(row).toBeLessThan(39);
+    for (const row of lib.MUST_ROWS) expect(lib.V3_BASELINE_ROWS).toContain(row);
+  });
+
+  test.each([
+    ['v3a', range(39, 46)],
+    ['v3b', range(47, 52)],
+    ['v3c', range(53, 56)],
+    ['v3d', range(57, 59)],
+    ['v3', range(39, 59)],
+  ])('gate-%s passes with its rows and the baseline green, and fails without any one of them', (gate, rows) => {
+    const all = green([...lib.V3_BASELINE_ROWS, ...(rows as number[])]);
+    expect(lib.evaluateGate(gate, all, ctx()).ok).toBe(true);
+    expect(lib.evaluateGate(gate, green(rows as number[]), ctx()).ok).toBe(false);
+    expect(lib.evaluateGate(gate, green(lib.V3_BASELINE_ROWS), ctx()).ok).toBe(false);
+  });
+
+  test('a baseline row that goes red fails a v3 gate even when the new rows are green', () => {
+    const results = [...green([...lib.V3_BASELINE_ROWS, ...range(39, 46)]), r('playwright', '[row 2] B cannot open A', 'failed')];
+    const out = lib.evaluateGate('v3a', results, ctx());
+    expect(out.ok).toBe(false);
+    expect(out.lines.join('\n')).toMatch(/RED\s+row 2\b/);
+  });
+
+  test('gate-v3 treats the SHOULD rows as optional: missing passes, failing fails', () => {
+    const all = green([...lib.V3_BASELINE_ROWS, ...lib.V3_MUST_ROWS]);
+    expect(lib.evaluateGate('v3', all, ctx()).ok).toBe(true);
+    expect(lib.evaluateGate('v3', [...all, r('vitest', '[row 61] biggest unlock', 'failed')], ctx()).ok).toBe(false);
+  });
+
+  test('the P gates do not change: gate-p7 passes on the 27 original MUST rows alone', () => {
+    const stages = { passed: new Set(['release-check', 'size-budget-enforced']), failed: new Set<string>(), skipped: new Set<string>() };
+    expect(lib.evaluateGate('p7', green(lib.MUST_ROWS), ctx(stages)).ok).toBe(true);
+  });
+
+  test('the report puts v3 rows under their own tiers and leaves MUST and SHOULD totals alone', () => {
+    const out = lib.report(green([4, 31, 39, 60]));
+    expect(out.by_tier.MUST.total).toBe(27);
+    expect(out.by_tier.SHOULD.total).toBe(11);
+    expect(out.by_tier['R2-MUST']).toMatchObject({ total: 21, green: 1, none: 20 });
+    expect(out.by_tier['R2-SHOULD']).toMatchObject({ total: 9, green: 1, none: 8 });
+    expect(out.rows[39].tier).toBe('R2-MUST');
+  });
+});

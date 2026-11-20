@@ -156,7 +156,7 @@ case "${1:-}" in
     mkdir -p "$RAW"; shift; stage_e2e "$@"
     ;;
   gate)
-    [ -n "${2:-}" ] || { echo "usage: scripts/ci.sh gate <p0..p10>"; exit 2; }
+    [ -n "${2:-}" ] || { echo "usage: scripts/ci.sh gate <p0..p10|v3a..v3d|v3>"; exit 2; }
     gate "$2"
     ;;
   release)
@@ -165,7 +165,7 @@ case "${1:-}" in
     node scripts/rows.mjs gate release
     ;;
   *)
-    echo "usage: scripts/ci.sh ci | lint | unit | pack | completeness | size | e2e [args] | api | openapi | report | gate <pN> | release"
+    echo "usage: scripts/ci.sh ci | lint | unit | pack | completeness | size | e2e [args] | api | openapi | report | gate <pN|v3x> | release"
     exit 2
     ;;
 esac

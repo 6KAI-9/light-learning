@@ -8,17 +8,19 @@ SHELL := /bin/bash
 
 CI := scripts/ci.sh
 GATES := $(addprefix gate-p,0 1 2 3 4 5 6 7 8 9 10)
+V3_GATES := gate-v3 $(addprefix gate-v3,a b c d)
 ARGS ?=
 APP_URL ?=
 API_URL ?=
 export APP_URL API_URL
 
 .PHONY: help install ci lint typecheck test-unit pack completeness size e2e test-api \
-	openapi-check rows-report release-check smoke-live build preview clean $(GATES)
+	openapi-check rows-report release-check smoke-live build preview clean $(GATES) $(V3_GATES)
 
 help: ## List targets
 	@grep -E '^[a-z0-9%-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 18
 	@printf '%-18s%s\n' 'gate-p0..gate-p10' 'Phase machine gate (ROADMAP §15), e.g. make gate-p1'
+	@printf '%-18s%s\n' 'gate-v3a..d, v3' 'v3 overhaul gates (ADR-0034): one per phase A-D; gate-v3 = all R2-MUST rows'
 
 install: ## npm ci, uv sync, Playwright Chromium
 	npm ci
@@ -67,6 +69,9 @@ release-check: ## make ci + tools/release_check + row 21
 
 $(GATES): gate-p%:
 	@$(CI) gate p$*
+
+$(V3_GATES): gate-%:
+	@$(CI) gate $*
 
 build: ## Production build into dist/
 	npm run build

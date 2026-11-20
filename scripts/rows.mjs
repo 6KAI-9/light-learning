@@ -3,6 +3,7 @@
 //   node scripts/rows.mjs report        write metrics/tests.json from metrics/.raw/*
 //   node scripts/rows.mjs gate <pN>     exit 0 only if gate pN's rows, stages and files are green
 //   node scripts/rows.mjs gate release  row 21 + the release-check stage
+//   node scripts/rows.mjs gate <v3a..v3d|v3>  v3 overhaul gates (ADR-0034)
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { evaluateGate, parseJUnit, parsePlaywright, parseVitest, report } from './rows-lib.mjs';
@@ -44,7 +45,7 @@ if (cmd === 'report') {
   writeFileSync(path.join(ROOT, 'metrics', 'tests.json'), JSON.stringify(out, null, 2) + '\n');
   const t = out.by_tier;
   const line = (k) => (t[k] ? `${k} ${t[k].green}/${t[k].total} green` : `${k} 0`);
-  console.log(`rows report: ${line('MUST')}, ${line('SHOULD')} (${results.length} tests seen) -> metrics/tests.json`);
+  console.log(`rows report: ${line('MUST')}, ${line('SHOULD')}; v3 ${line('R2-MUST')}, ${line('R2-SHOULD')} (${results.length} tests seen) -> metrics/tests.json`);
 } else if (cmd === 'gate' && arg) {
   const ctx = {
     stages: { passed: stageSet('passed-stages.txt'), failed: stageSet('failed-stages.txt'), skipped: stageSet('skipped-stages.txt') },
@@ -56,6 +57,6 @@ if (cmd === 'report') {
   console.log(ok ? `gate-${arg}: PASS` : `gate-${arg}: FAIL`);
   process.exit(ok ? 0 : 1);
 } else {
-  console.error('usage: node scripts/rows.mjs report | gate <p0..p10|release>');
+  console.error('usage: node scripts/rows.mjs report | gate <p0..p10|v3a..v3d|v3|release>');
   process.exit(2);
 }

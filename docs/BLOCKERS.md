@@ -8,6 +8,36 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 
 ## Open
 
+### B-011 · 2026-11-20 · lead · open: `docs/FEATURES_V3.md` reconciled with the repo; four decisions for Kaustav
+
+FEATURES_V3 step 4 says: where the repo differs, follow the repo and list the mismatch here. Where a v3 item conflicts with a PRD rule, the PRD wins and the conflict is listed here too.
+
+**Mismatches (the repo is followed; nothing for a human unless marked):**
+1. **`tools/render-audio` is `tools/render_audio`**, a Python module that already exists (ADR-0030, ADR-0032): one clip per reviewed item, a hash cache, no real ElevenLabs call yet. VOX-2 extends it with the budget check, the real render and the ≤ 6 MB check; it isn't a new tool.
+2. **The ownership map isn't in `scripts/ownership.mjs`.** The script parses the table in `CLAUDE.md`, so the v3 paths were added there, with tests in `tests/tooling/commit-green.test.ts`. `app/styles/`, `app/public/`, `server/` and `tools/` were already owned by prefix; the new rows are `docs/ASSETS.md` (app) and `docs/screens/` (app, reviewer).
+3. **`links.json`, `faq.json`, `resources.json`, `faculty.json` aren't written by hand.** `data/packs/` is written only by `tools/build_pack` from `data/sheets/*.csv` (humans only), drafted by research in `data/drafts/`. So each becomes a new sheet tab and a new pack file, a pack-contract change in `docs/CONTRACTS.md` (lead, with an ADR) before core-tools builds it.
+4. **The `type` enum is snake_case and already has six values:** `scholarship`, `apprenticeship`, `entrance_exam`, `iti_seat`, `polytechnic_seat`, `internship` (`tools/build_pack/schema.py`). The sheets use only `scholarship` and `entrance_exam`. DISC-1's seven categories map onto it as: Scholarships = `scholarship`; Govt Exams = `entrance_exam` (plus a new `recruitment_exam` only if a verified one is added); Admissions = `iti_seat` + `polytechnic_seat`; Apprenticeships = `apprenticeship`; Internships = `internship`; **new values `free_course` and `certification`**. ADR-0031's goal question (`q_goal`) and row 31's interest fit already match on `type`, so new values must be added to both.
+5. **Any new pack column means a new pack version.** The live pack is `guntur-v3`, frozen in `release.json` (ADR-0029), and Render's `PACK_DIR` points at it. `stream`, `region`, `pwd_relevant` and DISC-1's values need `guntur-v4` and a re-frozen `release.json`. **Kaustav moves Render's `PACK_DIR`** when that lands.
+6. **Teacher sign-up doesn't exist.** The server has sign-in only (`POST /v1/auth/token`, ADR-0010); accounts are seeded. AUTH-3 adds a sign-up endpoint, so `server/openapi.json` must be regenerated in the same commit or row 18 goes red.
+7. **PRO-4 (growing delay after 5 wrong PINs) is a COULD and isn't built.** AUTH-2 cites it as if it existed. It becomes part of AUTH-2's work.
+8. **Avatars already exist** as six abstract pictures in `app/public/pictures/` (`avatar_bird.svg` … `avatar_tree.svg`, indexed by `pictures/index.json`, ADR-0022). UI-3's 12–16 illustrated avatars go in `app/public/img/`; the old picture IDs must still resolve, or existing profiles lose their picture.
+9. **Sign-up asks for class or stage, which the interview already asks (`q_stage`).** To keep INT-2 ("never asks a question whose answer can't change any result"), sign-up answers pre-fill the interview's questions; they aren't asked twice.
+10. **Dependencies.** A11Y-2's axe-core check needs `@axe-core/playwright` (dev only), and UI-3 an icon source. Each gets a dependency-log line before it's added (lead, Phase A ADR).
+
+**Conflicts with the PRD or ROADMAP (the higher file wins until Kaustav decides):**
+- **ROADMAP §15: "Sat 21 and Sun 22 go to field testing and the deck. The only code on those days is the top 3 problems found in the field."** FEATURES_V3 builds phases B, C, D and S on Sat and Sun. FEATURES_V3 says it ranks above the ROADMAP, so the lead follows it, but P8's field sessions would then test a UI that changes under them.
+- **SYN-2's default sync list is exact.** TRACK-1 ("sync as counts by default") adds counts by tracker status, a new default-synced field. RIGHTS-1 adds a delete event. Both change the sync payload rule in `app/core/` (core-engine) and the API, so both need a contract change and an ADR.
+- **PRO-2 stores a voice clip as its own vault record; PROF-1's photo is a second record kind** in `app/core/` (core-engine). Contract change, no rule change.
+- **RES-2 lists named people's emails in a repo that goes public** (ADR-0001), even if each is published on an official page. Same concern as B-003.
+
+**Human must decide (Kaustav):**
+1. **Field sessions (P8, Sat–Sun):** test the RC1 build that's on the demo URL now (`main` at `0175bbf`), with v3 merged to `main` only after `make gate-v3` passes; or test v3 as it lands. **Lead's recommendation:** test RC1; merge v3 to `main` once per green phase gate, never in the middle of a session.
+2. **DISC-1 values and the pack bump:** approve `free_course` and `certification` as new `type` values and the move to `guntur-v4` (you then move Render's `PACK_DIR`).
+3. **TRACK-1 counts in the default sync (amends SYN-2):** yes or no. If no, the tracker stays on the phone and TRACK-1's sync half is cut.
+4. **RES-2:** allow official faculty names and emails in the public repo, or keep `faculty` entries out of git (consent references only) and let RES-2 move to R3.
+
+- **Reply:**
+
 ### B-001 · 2026-11-16 · lead · open, narrowed 18 Nov: Citi's launch deck still isn't in the repo
 
 - **What changed on 18 Nov:** `docs/BRIEF.md` §1–§6 are now Citi's own words, from the Round 2 email and the workbook, and the provisional banner is gone.
