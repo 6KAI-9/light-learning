@@ -19,9 +19,9 @@ interface Tab {
 }
 
 const STUDENT_TABS: Tab[] = [
-  { to: '/home', match: (p) => p === '/home' || p === '/', icon: House, name: (l) => l('ui.home', 'Home') },
-  { to: '/matches', match: (p) => p === '/matches' || p.startsWith('/opportunity/'), icon: Compass, name: (l) => l('ui.matches', 'Matches') },
-  { to: '/ask', match: (p) => p.startsWith('/ask'), icon: MessageCircleQuestionMark, name: (l) => l('ui.ask', 'Ask') },
+  { to: '/home', match: (p) => p === '/home' || p === '/', icon: House, name: (l) => l('ui.nav_home', 'Home') },
+  { to: '/matches', match: (p) => p === '/matches' || p.startsWith('/opportunity/'), icon: Compass, name: (l) => l('ui.nav_matches', 'Matches') },
+  { to: '/ask', match: (p) => p.startsWith('/ask'), icon: MessageCircleQuestionMark, name: (l) => l('ui.nav_ask', 'Ask') },
   { to: '/family', match: (p) => p === '/family', icon: Users, name: (l) => l('ui.nav_family', 'Family') },
   { to: '/class', match: (p) => p === '/class', icon: School, name: (l) => l('ui.nav_class', 'Class') },
 ];

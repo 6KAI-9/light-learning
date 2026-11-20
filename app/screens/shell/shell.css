@@ -333,7 +333,7 @@
 }
 
 .ll-nav__link span {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 56rem) {
@@ -478,4 +478,14 @@ html {
 :root[data-text-size="150"] .ll-app--nav .ll-footer,
 :root[data-text-size="200"] .ll-app--nav .ll-footer {
   padding-bottom: var(--space-4);
+}
+
+:root[data-text-size="150"] .ll-nav__list,
+:root[data-text-size="200"] .ll-nav__list {
+  flex-wrap: wrap;
+}
+
+:root[data-text-size="150"] .ll-nav__list > li,
+:root[data-text-size="200"] .ll-nav__list > li {
+  flex: 1 1 6rem;
 }

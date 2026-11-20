@@ -177,3 +177,6 @@ ui.privacy_5,ui,"We never ask for an Aadhaar number, a bank account number or yo
 ui.privacy_title,ui,How we look after your information,,
 ui.footer_privacy,ui,Privacy,,
 ui.language_short,ui,Language,,
+ui.nav_home,ui,Home,,
+ui.nav_matches,ui,Matches,,
+ui.nav_ask,ui,Ask,,
