@@ -226,6 +226,8 @@ describe('task-completed: a task closes only when its Verify lines pass', () => 
     'Verify: vitest ../outside.test.ts',
     'Verify: vitest --run',
     'Verify: make deploy',
+    'Verify: make gate-v4',
+    'Verify: make gate-v3z',
     'Verify: bash -c true',
   ])('rejects an unsafe or unknown Verify line: %s', (line) => {
     expect(task(line).code).toBe(2);

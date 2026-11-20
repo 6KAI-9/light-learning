@@ -270,6 +270,12 @@ Status: Accepted · Date: 2026-11-20 · Source: `docs/FEATURES_V3.md` UI-1–UI-
 
 **Consequences.** About 57 kB of the 200 kB budget remains for all v3 UI (143.0 kB at baseline). `make size` runs in every gate, and the app teammate checks it after each task. SVG illustrations look simpler than a stock photo; if Kaustav wants a photographic hero, it's a licensed or AI-generated WebP with an `ASSETS.md` row and no change to code.
 
+## ADR-0036 — Kaustav's v3 rulings on B-011: field-test build, `type` values and `guntur-v4`, tracker counts in the default sync, faculty contacts
+
+Status: Accepted · Date: 2026-11-20 · Source: Kaustav's reply to B-011, Fri 20 Nov ~18:15 IST; PRD §12, SYN-2, ADR-0029, ADR-0034
+
+(1) **Field sessions (P8, Sat–Sun) test the current stable release build** on the demo URL. v3 work stays on `integration` and reaches `main` only after a v3 phase gate passes, never during a session. (2) **`type` gains `free_course` and `certification`**, so the seven DISC-1 categories map as in B-011 item 4. This is a pack-contract change (`docs/CONTRACTS.md`, lead) and ships in **`guntur-v4`** with a re-frozen `release.json` (ADR-0029); `q_goal` (ADR-0031) and the interest fit (row 31) must accept the new values. Kaustav moves Render's `PACK_DIR` when `guntur-v4` lands. (3) **SYN-2 is amended:** the default identified payload may also carry **aggregated counts per tracker status** (Interested, Preparing documents, Applied, Result awaited, Selected, Not selected), still with no opportunity ID. Per-opportunity tracker detail syncs only with consent, and only at the level SYN-2 already allows (never a sensitive-flagged opportunity below full consent). This changes the sync-payload rule in `app/core/` (core-engine) and the sync contract, with row 15 kept green and row 63 added. (4) **RES-2:** only contacts published in an institution's official directory, each with source URL and date checked, may be committed. Personal emails and private consent records never enter the repo; a consented listing that isn't officially published stays out of git, and RES-2 shows only what is published.
+
 ## Dependency log
 
 One line per dependency: why it's here, and the ADR it serves. Exact versions live in `package-lock.json` and `uv.lock`. Add the line **before** adding the dependency (§1.1).

@@ -8,7 +8,7 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 
 ## Open
 
-### B-011 · 2026-11-20 · lead · open: `docs/FEATURES_V3.md` reconciled with the repo; four decisions for Kaustav
+### B-011 · 2026-11-20 · lead · open (decisions answered; the two `.claude/` lines remain): `docs/FEATURES_V3.md` reconciled with the repo
 
 FEATURES_V3 step 4 says: where the repo differs, follow the repo and list the mismatch here. Where a v3 item conflicts with a PRD rule, the PRD wins and the conflict is listed here too.
 
@@ -36,7 +36,7 @@ FEATURES_V3 step 4 says: where the repo differs, follow the repo and list the mi
 3. **TRACK-1 counts in the default sync (amends SYN-2):** yes or no. If no, the tracker stays on the phone and TRACK-1's sync half is cut.
 4. **RES-2:** allow official faculty names and emails in the public repo, or keep `faculty` entries out of git (consent references only) and let RES-2 move to R3.
 
-- **Reply:**
+- **Reply:** Kaustav, Fri 20 Nov ~18:15 (ADR-0036): (1) field sessions test the current stable release build; v3 churn stays off it. (2) Approved: `type` extended to the seven DISC-1 categories (new values `free_course`, `certification`), shipped in `guntur-v4`. (3) Yes: aggregated counts per tracker status sync by default; per-opportunity tracker detail only with consent (TRACK-1, SYN-2). (4) Only officially published institutional directory contacts, each with source URL and date checked, may be in the repo; never personal emails or private consent records. **Still open:** the two `.claude/` lines for `gate-v3*` (STATE.md, Lead), which the auto-mode classifier won't let an agent write.
 
 ### B-001 · 2026-11-16 · lead · open, narrowed 18 Nov: Citi's launch deck still isn't in the repo
 

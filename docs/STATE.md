@@ -101,15 +101,17 @@
 - [x] Ownership: `docs/ASSETS.md` (app) and `docs/screens/` (app, reviewer) added to the `CLAUDE.md` table that `scripts/ownership.mjs` parses; the other v3 paths were already owned by prefix (+ 11 tests in `tests/tooling/commit-green.test.ts`)
 - [x] ADR-0034 (v3 rows, gates, order); ADR-0035 follows for phase A
 - [ ] **Kaustav:** two lines the auto-mode classifier blocked the lead from writing in `.claude/` (an agent may not edit its own hook or permissions): in `.claude/hooks/task-completed.mjs` add `'gate-v3', 'gate-v3a', 'gate-v3b', 'gate-v3c', 'gate-v3d',` to `MAKE_TARGETS`; in `.claude/settings.json` allow `"Bash(make gate-v3*)"`. Until then a task can't use `Verify: make gate-v3*`; tasks verify with their own `vitest`/`playwright`/`pytest` lines instead
-- [ ] **Kaustav:** answer B-011's four decisions (field-test build; DISC-1 `type` values and `guntur-v4`; tracker counts in the default sync; faculty data in the public repo)
+- [x] Kaustav answered B-011 (~18:15, ADR-0036): field sessions on the stable release build; `type` + `free_course`, `certification` in `guntur-v4`; tracker counts per status in the default sync (detail only with consent); only officially published faculty contacts in the repo. Kaustav committed PRD §12 and ROADMAP (`4da89eb`)
+- [x] Hook tests reject `make gate-v4` and `make gate-v3z` (`tests/tooling/hooks.test.ts`)
+- [ ] **Phase A team (spawned ~18:20):** app (rows 39–46 implementation) and reviewer (rows 39–46 tests first)
 
 **v3 phase plan (FEATURES_V3 §3)**
 
 | Phase | Rows | Gate | Target | Status |
 |---|---|---|---|---|
-| A Foundation: UI-1, UI-2, UI-3, UI-4, A11Y-1, A11Y-2 | 39–46 | `gate-v3a` | Fri night | **starting** |
+| A Foundation: UI-1, UI-2, UI-3, UI-4, A11Y-1, A11Y-2 | 39–46 | `gate-v3a` | Fri night | **running**: app + reviewer spawned ~18:20 |
 | B Identity: AUTH-1, AUTH-2, AUTH-3, PROF-1, PROF-2, VOX-1 | 47–52 | `gate-v3b` | Sat morning | not started |
-| C Discovery: DISC-1, DISC-2, DISC-3, NAV-1 | 53–56 | `gate-v3c` | Sat afternoon | not started; DISC-1's data half waits on B-011 decision 2 |
+| C Discovery: DISC-1, DISC-2, DISC-3, NAV-1 | 53–56 | `gate-v3c` | Sat afternoon | not started; DISC-1 values approved (ADR-0036) |
 | D Portal: NAV-2, NAV-3, RES-1 *(cuttable)* | 57–59 | `gate-v3d` | Sat evening; **all R2-MUST green by Sat 23:00** | not started |
 | S SHOULD pass: VOX-2, DOCS-1, AUTH-4, TRACK-1, DOCS-2, NAV-4, RIGHTS-1, TRACK-2, RES-2 | 60–68 | `gate-v3` (optional rows) | Sun until 17:00 | not started; VOX-2 needs Kaustav's ElevenLabs key and plan limit |
 | Freeze | — | `make ci`, `gate-v3` | Sun 17:00–18:00 | — |
