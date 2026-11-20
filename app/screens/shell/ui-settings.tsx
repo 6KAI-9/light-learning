@@ -1,4 +1,4 @@
-// Theme and accessibility settings (UI-1, A11Y-1). They apply to <html> at once, so nothing
+// Theme and accessibility settings (UI-1, A11Y-1). The app opens in light mode whatever the device says (ADR-0037). They apply to <html> at once, so nothing
 // needs a reload, and are announced through one polite live region. Logged out they live in
 // localStorage; while a student is unlocked they are kept in that student's vault instead.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -56,14 +56,6 @@ function readDeviceA11y(): A11ySettings {
   }
 }
 
-function systemTheme(): Theme {
-  try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-}
-
 function applyToDocument(theme: Theme, a11y: A11ySettings): void {
   const root = document.documentElement;
   root.setAttribute('data-theme', a11y.contrast ? 'contrast' : theme);
@@ -96,7 +88,7 @@ export function useUiSettings(): UiSettings {
 }
 
 export function UiSettingsProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => readTheme() ?? systemTheme());
+  const [theme, setThemeState] = useState<Theme>(() => readTheme() ?? 'light');
   const [a11y, setA11yState] = useState<A11ySettings>(readDeviceA11y);
   const [message, setMessage] = useState('');
   const binding = useRef<SessionBinding | null>(null);
@@ -105,21 +97,6 @@ export function UiSettingsProvider({ children }: { children: ReactNode }) {
   themeRef.current = theme;
 
   useEffect(() => applyToDocument(theme, a11y), [theme, a11y]);
-
-  // With no saved choice the theme follows the device, live.
-  useEffect(() => {
-    let query: MediaQueryList;
-    try {
-      query = window.matchMedia('(prefers-color-scheme: dark)');
-    } catch {
-      return;
-    }
-    const follow = () => {
-      if (!saved.current) setThemeState(query.matches ? 'dark' : 'light');
-    };
-    query.addEventListener('change', follow);
-    return () => query.removeEventListener('change', follow);
-  }, []);
 
   const announce = useCallback((text: string) => {
     // A changed string is what a screen reader notices, so a repeat gets a trailing space.

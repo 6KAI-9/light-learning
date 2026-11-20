@@ -24,7 +24,7 @@
           try { theme = localStorage.getItem('ll.theme'); } catch (e) {}
           try { a11y = JSON.parse(localStorage.getItem('ll.a11y') || '{}') || {}; } catch (e) {}
           if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            theme = 'light';
           }
           root.setAttribute('data-theme', a11y.contrast === true ? 'contrast' : theme);
           var sizes = [100, 125, 150, 200];
