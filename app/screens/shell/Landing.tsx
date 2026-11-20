@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Award, BookOpen, Compass, GraduationCap, Info, Landmark, ListChecks, Library, MessageCircleQuestionMark, Wrench, X, type LucideIcon } from 'lucide-react';
 import { useApp } from '../state/AppContext';
-import { findNotice, type Notice } from '../state/notice';
+import { findNotice, isDismissed, type Notice } from '../state/notice';
 import { CreateProfileScreen, ProfilesScreen } from '../student/ProfileScreens';
 import { LanguageScreen, RegionScreen } from '../student/SetupScreens';
 import { EmbeddedContext, formatDate } from '../student/common';
@@ -40,7 +40,7 @@ function NoticeStrip() {
     };
   }, [index, settings.district, settings.demo, pack, services.packs, services.clock]);
 
-  if (!notice || notice.id === dismissed) return null;
+  if (!notice || isDismissed(notice, dismissed)) return null;
   const name = bundle?.has(notice.opportunity.name_key) ? t(notice.opportunity.name_key) : notice.opportunity.name_en;
   const date = formatDate(notice.closesOn, bundle?.speechLang ?? 'en-IN');
   const dismiss = () => {

@@ -489,3 +489,16 @@ html {
 :root[data-text-size="200"] .ll-nav__list > li {
   flex: 1 1 6rem;
 }
+
+/* The stand-in picture shown when a picture file is missing. */
+.ll-picture__bg {
+  fill: var(--color-info-bg);
+}
+
+.ll-picture__mark {
+  fill: var(--color-primary);
+}
+
+.ll-picture__core {
+  fill: var(--color-accent);
+}

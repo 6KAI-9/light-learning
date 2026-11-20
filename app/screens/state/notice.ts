@@ -75,3 +75,8 @@ export async function findNotice(
     return null;
   }
 }
+
+/** A notice is hidden only when it is the very one that was dismissed (same opportunity and closing date). */
+export function isDismissed(notice: Pick<Notice, 'id'>, dismissedId: string | null): boolean {
+  return dismissedId !== null && notice.id === dismissedId;
+}

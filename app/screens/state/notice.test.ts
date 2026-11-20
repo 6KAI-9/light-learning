@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { nearestDeadline } from './notice';
+import { isDismissed, nearestDeadline } from './notice';
 import type { LoadedPack, OpportunityRecord } from './content';
 
 function opportunity(id: string, rows: { kind: string; opens?: string; closes?: string }[]): OpportunityRecord {
@@ -46,5 +46,15 @@ describe('nearestDeadline (UI-2)', () => {
 
   test('[row 42] no dated open window means no notice', () => {
     expect(nearestDeadline(pack([items[2] as OpportunityRecord, items[4] as OpportunityRecord]), '2026-11-20T10:00:00+05:30')).toBeNull();
+  });
+});
+
+describe('dismissal (UI-2)', () => {
+  test('[row 42] a dismissed notice stays hidden while a different notice still shows', () => {
+    const dismissed = 'opp_a@2026-11-23';
+    expect(isDismissed({ id: 'opp_a@2026-11-23' }, dismissed)).toBe(true);
+    expect(isDismissed({ id: 'opp_b@2026-11-28' }, dismissed)).toBe(false);
+    expect(isDismissed({ id: 'opp_a@2026-12-01' }, dismissed)).toBe(false);
+    expect(isDismissed({ id: 'opp_a@2026-11-23' }, null)).toBe(false);
   });
 });

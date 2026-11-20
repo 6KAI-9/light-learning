@@ -5,7 +5,7 @@ import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const SCREENS = [path.join(ROOT, 'student'), path.join(ROOT, 'state')];
+const SCREENS = [path.join(ROOT, 'student'), path.join(ROOT, 'state'), path.join(ROOT, 'shell')];
 
 function parseRow(line: string): string[] {
   const cells: string[] = [];
