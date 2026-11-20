@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Direction A · Portal</title>
+<!-- Draft only: fonts from Google Fonts. Production self-hosts Inter + Noto Sans Devanagari subsets. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f4f6f8; --line: #e3e7ec; --text: #1a1f27; --muted: #525b67;
+    --primary: #0b4ea2; --primary-hover: #083d80; --on-primary: #ffffff; --tint: #eaf1fb; --ok: #1f7a4d;
+    --r: 12px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16px/1.5 Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--primary); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  /* header */
+  header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header .wrap { display: flex; align-items: center; height: 60px; gap: 4px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: #fff; display: grid; place-items: center; }
+  .ib { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); display: grid; place-items: center; position: relative; }
+  .ib:hover { background: var(--surface); color: var(--text); }
+  .lang { width: auto; padding: 0 10px; gap: 6px; display: flex; align-items: center; font: 500 14px Inter; }
+  @media (max-width: 400px) { .lang .code { display: none; } .lang { width: 44px; padding: 0; justify-content: center; } }
+  /* notice */
+  .notice { background: var(--tint); border-bottom: 1px solid #d6e3f5; }
+  .notice .wrap { display: flex; gap: 10px; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+  .notice .t { flex: 1; color: #12325c; }
+  .notice b { font-weight: 600; }
+  .notice a { font-weight: 600; white-space: nowrap; }
+  .notice .ib { width: 32px; height: 32px; margin: -6px -6px 0 0; color: #12325c; }
+  /* hero */
+  .hero { padding: 28px 0 0; }
+  .grid { display: grid; gap: 24px; }
+  h1 { font-size: 30px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 12px; max-width: 13ch; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 16px; margin: 0 0 20px; max-width: 42ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--primary); color: var(--on-primary); font: 600 16px Inter; border: 0; text-decoration: none; }
+  .btn:hover { background: var(--primary-hover); }
+  .link { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 2px; min-height: 48px; }
+  .photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--surface); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; }
+  /* auth card */
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 20px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-radius: 10px; padding: 4px; margin-bottom: 18px; }
+  .seg button { min-height: 40px; border: 0; border-radius: 8px; background: none; font: 600 15px Inter; color: var(--muted); }
+  .seg .on { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(16,24,40,.1); }
+  .card h2 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .card p.s { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .who { display: grid; gap: 8px; margin-bottom: 14px; }
+  .who button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 500 16px Inter; color: var(--text); text-align: left; }
+  .who button:hover { border-color: #b9c6d8; background: #fbfcfd; }
+  .who img { width: 44px; height: 44px; border-radius: 50%; background: #e8eef7; }
+  .who span { flex: 1; }
+  .who svg { color: var(--muted); }
+  .btn.ghost { background: #fff; color: var(--primary); border: 1px solid #c7d6ec; width: 100%; }
+  .help { display: block; text-align: center; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  /* category bar */
+  .cats { margin: 28px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); display: flex; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg,#000 82%,transparent); mask-image: linear-gradient(90deg,#000 82%,transparent); }
+  .cats a { flex: 1 0 auto; min-width: 116px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px 14px; text-decoration: none; color: var(--text); font: 600 14px Inter; border-right: 1px solid var(--line); }
+  .cats a:last-child { border-right: 0; }
+  .cats a:hover { background: var(--surface); }
+  .cats .ic { color: var(--primary); }
+  .cats small { font: 500 12px Inter; color: var(--muted); }
+  /* how it works */
+  .how { padding: 40px 0 8px; }
+  .how h2 { font-size: 22px; letter-spacing: -0.015em; margin: 0 0 20px; }
+  .steps { display: grid; gap: 20px; counter-reset: s; }
+  .step { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+  .step::before { counter-increment: s; content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--primary); font-weight: 700; display: grid; place-items: center; }
+  .step h3 { margin: 4px 0 2px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  footer { margin-top: 40px; background: var(--surface); border-top: 1px solid var(--line); }
+  footer .wrap { padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 14px; }
+  .ok { color: var(--ok); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; margin-right: auto; }
+  footer a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  @media (min-width: 1024px) {
+    header .wrap { height: 68px; padding: 0 32px; }
+    .wrap { padding: 0 32px; }
+    .hero { padding-top: 48px; }
+    .grid { grid-template-columns: 1.15fr 0.95fr 0.9fr; gap: 32px; align-items: center; }
+    h1 { font-size: 44px; }
+    .lead { font-size: 18px; }
+    .photo { aspect-ratio: 4 / 5; }
+    .cats { margin-top: 40px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .cats a { padding: 20px 12px; font-size: 15px; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><span class="mark"><i data-i="lamp" data-s="18" data-w="2"></i></span>Light Learning</a>
+  <button class="ib lang" aria-label="Language: English"><i data-i="globe"></i><span class="code">EN</span></button>
+  <button class="ib" aria-label="Notifications, 0 unread"><i data-i="bell"></i></button>
+  <button class="ib" aria-label="Switch to dark theme"><i data-i="moon"></i></button>
+  <button class="ib" aria-label="Accessibility settings"><i data-i="access"></i></button>
+</div></header>
+
+<div class="notice" role="status"><div class="wrap">
+  <i data-i="info" data-s="18" style="color:#0b4ea2;margin-top:2px"></i>
+  <span class="t"><b>AICTE Pragati scholarship for girls (Diploma)</b> closes on 30 November 2026. <a href="#">See what's open</a></span>
+  <button class="ib" aria-label="Dismiss notice"><i data-i="x" data-s="18"></i></button>
+</div></div>
+
+<main class="wrap">
+  <section class="hero grid">
+    <div>
+      <h1>Scholarships and exams you can actually apply for.</h1>
+      <p class="lead">Answer a few questions. We check real opportunities in Guntur and tell you what is missing, and when to apply. It works without internet.</p>
+      <div class="cta">
+        <a class="btn" href="#">Find what I can apply for</a>
+        <a class="link" href="#how">See how it works <i data-i="chevron" data-s="18"></i></a>
+      </div>
+    </div>
+    <div class="photo"><img src="assets/hero-tall.webp" alt="A student reading a book between library shelves" /></div>
+    <div class="card" role="region" aria-label="Log in or sign up">
+      <div class="seg" role="tablist"><button class="on" role="tab" aria-selected="true">Student</button><button role="tab" aria-selected="false">Teacher</button></div>
+      <h2>Who is using this phone?</h2>
+      <p class="s">Tap your picture, then enter your PIN.</p>
+      <div class="who">
+        <button><img src="assets/avatar-asha.svg" alt="" /><span>Asha</span><i data-i="chevron" data-s="18"></i></button>
+        <button><img src="assets/avatar-ravi.svg" alt="" /><span>Ravi</span><i data-i="chevron" data-s="18"></i></button>
+      </div>
+      <a class="btn ghost" href="#">Sign up as a new student</a>
+      <a class="help" href="#">Need help?</a>
+    </div>
+  </section>
+
+  <nav class="cats" aria-label="Browse by category">
+    <a href="#"><span class="ic" data-i="cap" data-s="24"></span>Scholarships<small>9 verified</small></a>
+    <a href="#"><span class="ic" data-i="landmark" data-s="24"></span>Govt exams<small>2 verified</small></a>
+    <a href="#"><span class="ic" data-i="school" data-s="24"></span>Admissions<small>&nbsp;</small></a>
+    <a href="#"><span class="ic" data-i="book" data-s="24"></span>Free courses<small>&nbsp;</small></a>
+    <a href="#"><span class="ic" data-i="award" data-s="24"></span>Certifications<small>&nbsp;</small></a>
+    <a href="#"><span class="ic" data-i="wrench" data-s="24"></span>Apprenticeships<small>&nbsp;</small></a>
+  </nav>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div><h3>Answer a few questions</h3><p>Tap pictures or listen. "I don't know" is always fine.</p></div></div>
+      <div class="step"><div><h3>See what fits</h3><p>Every result shows the official rule it comes from.</p></div></div>
+      <div class="step"><div><h3>Follow the steps</h3><p>Collect the papers, ask your teacher, and mark "I applied".</p></div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span class="ok"><i data-i="check" data-s="16" data-w="2.5"></i>Ready offline</span>
+  <a href="#">For teachers</a><a href="#">Privacy</a><a href="#">Check this device</a>
+</div></footer>
+<script src="assets/icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Direction C · Bilingual utility</title>
+<!-- Draft only: fonts from Google Fonts. Production self-hosts IBM Plex Sans + IBM Plex Sans Devanagari subsets (one family for both scripts). -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f4f6f8; --line: #dfe4ea; --text: #161b22; --muted: #4d5663;
+    --primary: #0b4ea2; --primary-hover: #083d80; --tint: #edf3fb; --ok: #1f7a4d; --warn: #8a5300; --warn-bg: #fff4e0;
+    --f: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16px/1.5 var(--f); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--primary); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  header { border-bottom: 1px solid var(--line); background: #fff; }
+  header .wrap { display: flex; align-items: center; height: 60px; gap: 2px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; margin-right: auto; }
+  .brand .mark { width: 28px; height: 28px; border: 2px solid var(--primary); border-radius: 50%; color: var(--primary); display: grid; place-items: center; }
+  .ib { width: 44px; height: 44px; border: 0; background: none; border-radius: 8px; color: var(--muted); display: grid; place-items: center; }
+  .ib:hover { background: var(--surface); color: var(--text); }
+  .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 14px 0 0; }
+  .langs button { border: 0; background: none; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 600 15px var(--f); color: var(--muted); }
+  .langs .on { background: var(--primary); color: #fff; }
+  .notice { border-bottom: 1px solid #f1dcb3; background: var(--warn-bg); color: #4a2f00; }
+  .notice .wrap { display: flex; gap: 10px; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+  .notice .t { flex: 1; }
+  .notice b { font-weight: 600; }
+  .notice a { color: #4a2f00; font-weight: 600; }
+  .notice .ib { width: 32px; height: 32px; margin: -6px -6px 0 0; color: #4a2f00; }
+  .hero { padding: 24px 0 8px; display: grid; gap: 20px; }
+  h1 { text-wrap: balance; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 18px; max-width: 44ch; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--primary); color: #fff; font: 600 16px var(--f); text-decoration: none; }
+  .btn:hover { background: var(--primary-hover); }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .btnrow a.l { font-weight: 600; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+  /* signature: the pack, live */
+  .pack { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .pack .top { display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .pack .top b { color: var(--text); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stats div { padding: 12px 14px; border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: 0; }
+  .stats strong { display: block; white-space: nowrap; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 13px; color: var(--muted); }
+  .photo { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; }
+  /* category bar as one list card */
+  .cats { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 18px rgba(16,24,40,.06); margin-top: 24px; display: grid; }
+  .cats a { display: grid; grid-template-columns: 40px 1fr auto 20px; gap: 12px; align-items: center; min-height: 56px; padding: 6px 16px; text-decoration: none; color: var(--text); font-weight: 600; border-bottom: 1px solid var(--line); }
+  .cats a:last-child { border-bottom: 0; }
+  .cats a:hover { background: var(--surface); }
+  .cats .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--tint); color: var(--primary); display: grid; place-items: center; }
+  .cats .n { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .cats .chev { color: #9aa3ae; }
+  .sign { margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .sign h2 { font-size: 17px; margin: 0 0 4px; }
+  .sign p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 400px) { .chip { padding-right: 12px; } .chip img { width: 40px; height: 40px; } }
+  .chip { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 600 15px var(--f); color: var(--text); }
+  .chip img { width: 44px; height: 44px; border-radius: 50%; background: var(--tint); }
+  .chip.add { padding: 0 16px; min-width: 0; color: var(--primary); border-style: dashed; border-color: #a9bedc; }
+  .teacher { display: block; margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .how { margin-top: 32px; }
+  .how h2 { font-size: 20px; margin: 0 0 12px; }
+  .how ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--muted); }
+  .how b { color: var(--text); }
+  footer { margin-top: 36px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 16px 16px 28px; font-size: 14px; align-items: center; }
+  .ok { color: var(--ok); font-weight: 600; margin-right: auto; display: inline-flex; gap: 6px; align-items: center; }
+  footer a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  @media (min-width: 1024px) {
+    .wrap { padding: 0 32px; }
+    .hero { grid-template-columns: 1.15fr 1fr; gap: 48px; padding-top: 48px; align-items: start; }
+    h1 { font-size: 42px; }
+    .lead { font-size: 18px; }
+    .side { display: grid; gap: 16px; }
+    .lower { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; }
+    .cats { grid-template-columns: 1fr 1fr; }
+    .cats a:nth-child(odd) { border-right: 1px solid var(--line); }
+    .cats a:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><span class="mark" data-i="lamp" data-s="16" data-w="2.2"></span>Light Learning</a>
+  <button class="ib" aria-label="Notifications, 0 unread"><i data-i="bell"></i></button>
+  <button class="ib" aria-label="Switch to dark theme"><i data-i="moon"></i></button>
+  <button class="ib" aria-label="Accessibility settings"><i data-i="access"></i></button>
+</div></header>
+<div class="notice" role="status"><div class="wrap">
+  <i data-i="info" data-s="18" style="margin-top:2px"></i>
+  <span class="t"><b>7 scholarships close on 30 November 2026</b>, including AICTE Pragati for girls. <a href="#">See them</a></span>
+  <button class="ib" aria-label="Dismiss notice"><i data-i="x" data-s="18"></i></button>
+</div></div>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="langs" role="radiogroup" aria-label="Language"><button class="on" role="radio" aria-checked="true">English</button><button role="radio" aria-checked="false" lang="hi">हिन्दी</button></div>
+      <h1 style="margin-top:18px">Find the scholarships and exams you can really apply for.</h1>
+      <p class="lead">A few questions, then a clear answer for each opportunity in Guntur: eligible, nearly there, or what we still need to know. Works offline.</p>
+      <div class="btnrow"><a class="btn" href="#">Start, it takes 5 minutes</a><a class="l" href="#how">How it works</a></div>
+    </div>
+    <div class="side">
+      <div class="pack" aria-label="What the Guntur pack holds today">
+        <div class="top"><i data-i="check" data-s="16" data-w="2.5" style="color:#1f7a4d"></i><span><b>Guntur pack</b> · checked against official sources</span></div>
+        <div class="stats">
+          <div><strong>11</strong><span>verified</span></div>
+          <div><strong>7</strong><span>open now</span></div>
+          <div><strong>30 Nov</strong><span>next deadline</span></div>
+        </div>
+      </div>
+      <div class="photo"><img src="assets/hero-wide.webp" alt="A student reading a book between library shelves" /></div>
+    </div>
+  </section>
+
+  <div class="lower">
+    <nav class="cats" aria-label="Browse by category">
+      <a href="#"><span class="ic" data-i="cap"></span>Scholarships<span class="n">9</span><span class="chev" data-i="chevron" data-s="18"></span></a>
+      <a href="#"><span class="ic" data-i="landmark"></span>Govt exams<span class="n">2</span><span class="chev" data-i="chevron" data-s="18"></span></a>
+      <a href="#"><span class="ic" data-i="school"></span>Admissions<span class="n"></span><span class="chev" data-i="chevron" data-s="18"></span></a>
+      <a href="#"><span class="ic" data-i="book"></span>Free courses<span class="n"></span><span class="chev" data-i="chevron" data-s="18"></span></a>
+      <a href="#"><span class="ic" data-i="award"></span>Certifications<span class="n"></span><span class="chev" data-i="chevron" data-s="18"></span></a>
+      <a href="#"><span class="ic" data-i="wrench"></span>Apprenticeships<span class="n"></span><span class="chev" data-i="chevron" data-s="18"></span></a>
+    </nav>
+    <section class="sign" role="region" aria-label="Log in or sign up">
+      <h2>Students on this phone</h2>
+      <p>Tap your picture and enter your PIN.</p>
+      <div class="row">
+        <button class="chip"><img src="assets/avatar-asha.svg" alt="" />Asha</button>
+        <button class="chip"><img src="assets/avatar-meena.svg" alt="" />Meena</button>
+        <button class="chip add">+ Sign up</button>
+      </div>
+      <a class="teacher" href="#">I'm a teacher: log in</a>
+    </section>
+  </div>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Answer a few questions.</b> Tap pictures or listen. "I don't know" is always fine.</li>
+      <li><b>See what fits.</b> Every result shows the official rule it comes from.</li>
+      <li><b>Follow the steps.</b> Collect the papers, ask your teacher, mark "I applied".</li>
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span class="ok"><i data-i="check" data-s="16" data-w="2.5"></i>Ready offline</span>
+  <a href="#">For teachers</a><a href="#">Privacy</a><a href="#">Check this device</a>
+</div></footer>
+<script src="assets/icons.js"></script>
+</body>
+</html>
