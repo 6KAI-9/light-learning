@@ -5,7 +5,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
 import { test as base, type BrowserContext, type Page } from '@playwright/test';
 
-const CPU_SLOWDOWN = 4;
+export const CPU_SLOWDOWN = 4;
 const SERVER_START_MS = 20_000;
 
 export async function slowCpu(context: BrowserContext, page: Page): Promise<void> {

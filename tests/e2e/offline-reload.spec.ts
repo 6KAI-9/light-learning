@@ -2,8 +2,10 @@
 // ROADMAP §14.1 requires two proofs, because the browser's offline switch doesn't always cover
 // service worker traffic, while a stopped server can't be faked. Each proof has a control: a
 // browser that never saved the app must fail to load it under the same conditions.
-import { expect, networkOff, slowCpu, startPreview, test, waitForOfflineShell } from './support/harness';
+import { CPU_SLOWDOWN, expect, networkOff, slowCpu, startPreview, test, waitForOfflineShell } from './support/harness';
 import type { Browser, Page } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 
 const COLD_OPEN_LIMIT_MS = 3_000;
 const STOPPED_SERVER_PORT = 4174;
@@ -70,6 +72,7 @@ test('[row 1] the saved app reloads and opens other pages with the preview serve
 test(`[row 1] a cold open with no network shows the app in under ${COLD_OPEN_LIMIT_MS} ms on a slowed CPU`, async ({
   context,
   page,
+  browserName,
 }) => {
   await page.goto('/');
   await waitForOfflineShell(page);
@@ -81,5 +84,25 @@ test(`[row 1] a cold open with no network shows the app in under ${COLD_OPEN_LIM
   const started = Date.now();
   await reopened.goto('/');
   await expect(reopened.getByTestId('app-shell')).toBeVisible();
-  expect(Date.now() - started).toBeLessThan(COLD_OPEN_LIMIT_MS);
+  const elapsed = Date.now() - started;
+  // Kept for metrics/perf.json (the lead's script merges it). Written whether or not the assertion passes.
+  const size = reopened.viewportSize();
+  const raw = path.join(process.cwd(), 'metrics', '.raw');
+  mkdirSync(raw, { recursive: true });
+  writeFileSync(
+    path.join(raw, 'cold-open.json'),
+    `${JSON.stringify(
+      {
+        cold_open_ms: Math.round(elapsed),
+        limit_ms: COLD_OPEN_LIMIT_MS,
+        cpu_slowdown: CPU_SLOWDOWN,
+        browser: browserName,
+        viewport: size ? `${size.width}x${size.height}` : 'unknown',
+        network: 'offline',
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  expect(elapsed).toBeLessThan(COLD_OPEN_LIMIT_MS);
 });
