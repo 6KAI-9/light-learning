@@ -1,4 +1,4 @@
-// Row 40, UI-1 (ADR-0035 (1), (2)): the theme follows the device by default, the toggle changes every screen
+// Row 40, UI-1 (ADR-0035 (1), ADR-0037): the first visit is light, the toggle changes every screen
 // without a reload, nothing flashes on first paint, and the choice survives a restart with no network, proved
 // both ways (browser offline, and a preview server that is really stopped).
 // Finders are by role and name (support/v3.ts). The theme is read from <html data-theme> (the ADR-0035 contract)
@@ -30,21 +30,40 @@ async function watchTheme(page: Page): Promise<void> {
 const themesSeen = (page: Page) => page.evaluate(() => (window as unknown as { __themeSeen: (string | null)[] }).__themeSeen);
 const themeAtDcl = (page: Page) => page.evaluate(() => (window as unknown as { __themeAtDcl: string | null }).__themeAtDcl);
 
+// ADR-0037 (Kaustav's ruling) replaces "the default follows prefers-color-scheme": every first-time visitor
+// gets the light theme whatever the device setting; the toggle stays, and a saved choice wins on later visits.
 for (const device of ['light', 'dark'] as const) {
   test.describe(`device prefers ${device}`, () => {
     test.use({ colorScheme: device });
 
-    test(`[row 40] with no saved choice the app follows the device (${device}) and never flashes the other theme`, async ({ page }) => {
+    test(`[row 40] first visit with no saved choice is light whatever the device prefers (${device}), and never flashes dark`, async ({ page }) => {
       await watchTheme(page);
       await page.goto('/');
       await expect(themeToggle(page)).toBeVisible();
-      expect(await themeAtDcl(page), 'data-theme must already be set when DOM content loads (no flash)').toBe(device);
-      const other = device === 'light' ? 'dark' : 'light';
-      expect(await themesSeen(page), 'the theme attribute must never hold the other theme, or the first paint flashes').not.toContain(other);
-      expect(await theme(page)).toBe(device);
+      expect(await themeAtDcl(page), 'data-theme must already be light when DOM content loads (no flash)').toBe('light');
+      expect(await themesSeen(page), 'the theme attribute must never hold dark on a first visit').not.toContain('dark');
+      expect(await theme(page)).toBe('light');
     });
   });
 }
+
+test.describe('a dark device, saved choice', () => {
+  test.use({ colorScheme: 'dark' });
+
+  test('[row 40] on a dark device, choosing dark is kept on reload with the network off, set before first paint', async ({ context, page }) => {
+    await watchTheme(page);
+    await page.goto('/');
+    expect(await theme(page)).toBe('light');
+    await themeToggle(page).click();
+    await expect.poll(() => theme(page)).toBe('dark');
+    await goOffline(context, page);
+    await page.reload();
+    await expect(themeToggle(page)).toBeVisible();
+    expect(await theme(page)).toBe('dark');
+    expect(await themeAtDcl(page), 'a saved dark choice is applied by DOMContentLoaded').toBe('dark');
+    expect(await themesSeen(page), 'a saved dark choice never paints light first').not.toContain('light');
+  });
+});
 
 test.describe('the toggle', () => {
   test.use({ colorScheme: 'light' });
