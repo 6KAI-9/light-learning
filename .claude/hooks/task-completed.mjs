@@ -17,6 +17,7 @@ const ROOT = path.resolve(process.env.CLAUDE_PROJECT_DIR || process.cwd());
 const MAKE_TARGETS = new Set([
   'ci', 'lint', 'typecheck', 'test-unit', 'pack', 'completeness', 'test-api', 'openapi-check', 'release-check',
   ...Array.from({ length: 11 }, (_, i) => `gate-p${i}`),
+  'gate-v3', 'gate-v3a', 'gate-v3b', 'gate-v3c', 'gate-v3d',
 ]);
 const SAFE_ARG = /^[A-Za-z0-9_][A-Za-z0-9_./@:[\]=-]*$/;
 const UNFINISHED = /\b(TODO|FIXME|TBD)\b/;

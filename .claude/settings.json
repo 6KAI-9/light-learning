@@ -21,6 +21,7 @@
       "Bash(make build)",
       "Bash(make preview)",
       "Bash(make gate-p*)",
+      "Bash(make gate-v3*)",
       "Bash(npm run build)",
       "Bash(npm run preview)",
       "Bash(npm run typecheck)",
