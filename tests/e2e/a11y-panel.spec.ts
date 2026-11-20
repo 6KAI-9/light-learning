@@ -8,7 +8,9 @@
 // persistence.
 import type { Page } from '@playwright/test';
 import { expect, startPreview, test, waitForOfflineShell } from './support/harness';
-import { PIN_A, setUpAsha, unlock } from './support/flow';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { PIN_A, opportunity, setUpAsha, spokenLines, spyOnVoice, unlock } from './support/flow';
 import {
   TEXT_SIZES,
   closePanel,
@@ -18,6 +20,7 @@ import {
   liveText,
   openPanel,
   setting,
+  studentOnPicker,
   textSize,
   theme,
 } from './support/v3';
@@ -220,4 +223,55 @@ test('[row 45] the accessibility panel itself fits at 200% text', async ({ page 
   const found = await overflow(page);
   expect(found.page, 'sideways scroll').toBeLessThanOrEqual(0);
   expect(found.clipped).toEqual([]);
+});
+
+// ------------------------------------------------------------------------------------------ read aloud
+
+interface UiItem {
+  key: string;
+  text: string;
+}
+const fixtureText = (key: string): string => {
+  const items = (JSON.parse(readFileSync(path.resolve('tests/fixtures/packs/lang-en-v1/ui.json'), 'utf8')) as { items: UiItem[] }).items;
+  const found = items.find((item) => item.key === key);
+  if (!found) throw new Error(`no fixture item ${key}`);
+  return found.text;
+};
+
+test('[row 45] read everything aloud: off is silent, on makes the landing page speak its whole sentences once, off again stays silent', async ({ page }) => {
+  await spyOnVoice(page);
+  // A language is chosen first: the landing page can only speak pack sentences once a language pack is loaded.
+  await studentOnPicker(page);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.waitForTimeout(1_000);
+  // The screen's own prompt (for example "Make your profile.") is not read-aloud; only what comes after it counts.
+  const base = await spokenLines(page);
+  expect(base, 'with the setting off the page adds no read-aloud sentence').not.toContain(fixtureText('ui.hero_title'));
+
+  await openPanel(page);
+  await setting(page, /read (everything )?aloud|read everything/i).click();
+  await closePanel(page);
+  await expect.poll(async () => (await spokenLines(page)).length, { message: 'turning read aloud on makes the screen speak', timeout: 10_000 }).toBeGreaterThan(base.length);
+  await page.waitForTimeout(1_500);
+  const spoken = (await spokenLines(page)).slice(base.length);
+  // Whole pack sentences only (VOI-3): the headline, then the supporting line, then the notice sentence.
+  expect(spoken[0], 'the first line is the whole headline').toBe(fixtureText('ui.hero_title'));
+  expect(spoken[1], 'then the whole supporting line').toBe(fixtureText('ui.hero_lead'));
+  expect(spoken.slice(2).join(' ')).toContain(opportunity('l').name_en);
+  expect(new Set(spoken).size, 'no sentence is spoken twice').toBe(spoken.length);
+  // Once per visit: opening and closing the panel, or waiting, does not read the screen again.
+  const count = spoken.length;
+  await openPanel(page);
+  await closePanel(page);
+  await page.waitForTimeout(1_000);
+  expect((await spokenLines(page)).length - base.length, 'the screen is read once per visit').toBe(count);
+
+  // Off again, and a fresh visit stays silent.
+  await openPanel(page);
+  await setting(page, /read (everything )?aloud|read everything/i).click();
+  await closePanel(page);
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.waitForTimeout(1_500);
+  expect(await spokenLines(page), 'after turning it off, a new visit does not read the page').not.toContain(fixtureText('ui.hero_title'));
 });
