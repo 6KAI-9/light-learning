@@ -275,3 +275,24 @@ test('[row 45] read everything aloud: off is silent, on makes the landing page s
   await page.waitForTimeout(1_500);
   expect(await spokenLines(page), 'after turning it off, a new visit does not read the page').not.toContain(fixtureText('ui.hero_title'));
 });
+
+test('[row 45] with no language chosen, read aloud speaks the English headline once (lead ruling: English fallback)', async ({ page }) => {
+  await spyOnVoice(page);
+  await page.goto('/');
+  // The spoken sentence is the English pack's whole headline item (the fixture pack's text), spoken before any language is chosen.
+  const headline = fixtureText('ui.hero_title');
+  await expect(page.getByTestId('language-en')).toBeVisible();
+  const base = await spokenLines(page);
+  await openPanel(page);
+  await setting(page, /read (everything )?aloud|read everything/i).click();
+  await closePanel(page);
+  await expect
+    .poll(async () => (await spokenLines(page)).slice(base.length).map((line) => line.replace(/\s+/g, ' ').trim()), {
+      message: `the whole headline "${headline}" is spoken as one sentence`,
+      timeout: 10_000,
+    })
+    .toContain(headline);
+  await page.waitForTimeout(1_500);
+  const spoken = (await spokenLines(page)).slice(base.length).map((line) => line.replace(/\s+/g, ' ').trim());
+  expect(spoken.filter((line) => line === headline), 'the headline is spoken once').toHaveLength(1);
+});
