@@ -14,6 +14,7 @@ import { createBrowserRecorder } from './providers/recorder/impl/browser';
 import { createBrowserVoice } from './providers/voice/impl/browser';
 import { App } from './screens/App';
 import type { Services } from './screens/state/AppContext';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 
