@@ -117,8 +117,8 @@ export function Header() {
   const language = app?.index?.language_packs.find((pack) => pack.language === app.settings.language);
   const session = app?.session ?? null;
   return (
-    <header className="ll-header" data-testid="app-header">
-      <div className="ll-header__row">
+    <header className={`ll-header${session ? ' ll-header--signed' : ''}`} data-testid="app-header">
+      <div className="ll-wrap ll-header__row">
         <NavLink to="/" className="ll-logo" testId="logo">
           <LogoMark />
           <span className="ll-logo__word">{label('ui.app_name', 'Light Learning')}</span>
@@ -132,9 +132,11 @@ export function Header() {
             onClick={() => router.go('/language')}
           >
             <Globe aria-hidden="true" />
-            <span className="ll-header__lang" lang={language?.language}>
-              {language ? language.native_name : label('ui.language_short', 'Language')}
-            </span>
+            {language && (
+              <span className="ll-header__lang" lang="en">
+                {language.language.toUpperCase()}
+              </span>
+            )}
           </button>
           <NotificationsButton />
           <ThemeButton />

@@ -1,7 +1,7 @@
 // The frame around every screen (UI-4): header, navigation, footer. Student tabs and teacher
 // tabs list only screens that exist today; later phases add theirs.
 import type { ReactNode } from 'react';
-import { CircleHelp, Shield, Compass, House, MessageCircleQuestionMark, School, Users, type LucideIcon } from 'lucide-react';
+import { Compass, House, MessageCircleQuestionMark, School, Users, type LucideIcon } from 'lucide-react';
 import { useRouter } from '../router';
 import './shell.css';
 import { useAppOptional } from '../state/AppContext';
@@ -92,11 +92,9 @@ function Footer() {
           {label('ui.footer_teachers', 'For teachers')}
         </NavLink>
         <NavLink to="/privacy" className="ll-footer__link">
-          <Shield aria-hidden="true" />
           {label('ui.footer_privacy', 'Privacy')}
         </NavLink>
         <NavLink to="/device-check" className="ll-footer__link">
-          <CircleHelp aria-hidden="true" />
           {label('ui.footer_device', 'Check this device')}
         </NavLink>
       </nav>

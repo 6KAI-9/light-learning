@@ -3,6 +3,7 @@
 import { Delete, Plus, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import type { PickerData } from '../../core';
+import { useLabel } from '../shell/labels';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
 import { Frame, Heading, Picture, SpeakerButton, useSpeakOnShow } from './common';
@@ -10,22 +11,24 @@ import { Frame, Heading, Picture, SpeakerButton, useSpeakOnShow } from './common
 const PIN_LENGTH = 4;
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const SHAPES = ['avatar_sun', 'avatar_tree', 'avatar_bird', 'avatar_lotus', 'avatar_star', 'avatar_kite'];
-/** The people avatars (UI-3), each with the words a screen reader says for it. */
+/** The people avatars (UI-3, ADR-0038), each with the words a screen reader says for it. */
 const PEOPLE: Record<string, string> = {
-  av_girl_plait: 'Girl with two plaits',
-  av_boy_short: 'Boy with short hair',
-  av_girl_glasses: 'Girl with a bun and glasses',
-  av_boy_glasses: 'Boy with glasses',
-  av_girl_headscarf: 'Girl wearing a headscarf',
-  av_boy_turban: 'Boy wearing a turban',
-  av_girl_hearing_aid: 'Girl with a hearing aid',
-  av_boy_hearing_aid: 'Boy with a hearing aid',
-  av_girl_wheelchair: 'Girl in a wheelchair',
-  av_boy_wheelchair: 'Boy in a wheelchair',
-  av_girl_curly: 'Girl with curly hair',
-  av_boy_cap: 'Boy with a cap',
-  av_girl_longhair: 'Girl with long hair',
-  av_boy_curly: 'Boy with curly hair',
+  nt_asha: 'Person with a dark hoodie',
+  nt_ravi: 'Person with sunglasses and a patterned shirt',
+  nt_meena: 'Person with long hair and raised hands',
+  nt_kiran: 'Person with sunglasses and a jacket',
+  nt_anjali: 'Person with glasses and a patterned shirt',
+  nt_gopal: 'Person with round glasses and a hooded top',
+  nt_suresh: 'Person in a cap',
+  nt_divya: 'Person with a bow in their hair',
+  nt_anil: 'Person with hair in two buns',
+  nt_padma: 'Person with two buns and sunglasses',
+  nt_teja: 'Person with a beard',
+  nt_vikram: 'Person with a goatee',
+  nt_priya: 'Person with a bob haircut',
+  nt_sunita: 'Person with a shaved side',
+  nt_sita: 'Person with a bun and a tie',
+  nt_venkat: 'Person with long wavy hair',
 };
 export const AVATARS = [...Object.keys(PEOPLE), ...SHAPES];
 const avatarName = (id: string) => PEOPLE[id] ?? id.replace('avatar_', '');
@@ -115,6 +118,7 @@ function UnlockPanel({ profile, onCancel }: { profile: PickerData; onCancel: () 
 
 export function ProfilesScreen() {
   const { profiles, t } = useApp();
+  const label = useLabel();
   const router = useRouter();
   const [chosen, setChosen] = useState<PickerData | null>(null);
   useSpeakOnShow(chosen ? null : 'ui.create_profile');
@@ -124,7 +128,7 @@ export function ProfilesScreen() {
 
   return (
     <Frame>
-      <Heading className="ll-prompt">{t('ui.app_name')}</Heading>
+      <Heading className="ll-prompt">{label('ui.who_is_using', 'Who is using this phone?')}</Heading>
       <div className="ll-grid" role="group">
         {profiles.map((profile) => (
           <button

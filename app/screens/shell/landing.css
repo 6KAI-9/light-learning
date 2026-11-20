@@ -1,37 +1,34 @@
-/* The landing page (UI-2). Mobile first: text, card, image; on a desktop, text left, image centre, card right. */
-.ll-landing {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  max-width: 75rem;
-  margin: 0 auto;
-  padding: 0 var(--space-4) var(--space-7);
-}
-
+/* The landing page (ADR-0038 "Portal"). Mobile first: text, photo, card; from 64rem, text | photo | card. */
 .ll-notice {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 var(--space-2);
-  margin: var(--space-3) calc(var(--space-4) * -1) 0;
-  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
   background: var(--color-notice-bg);
   color: var(--color-notice-text);
 }
 
+.ll-notice__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+  padding-right: var(--space-2);
+}
+
 .ll-notice__icon {
-  flex: none;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 0.8rem;
+  color: var(--color-primary);
 }
 
 .ll-notice__text {
   grid-column: 2 / 4;
   grid-row: 1;
+  min-width: 0;
+  padding: var(--space-3) 0 0;
   font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.ll-notice__icon {
-  grid-row: 1;
+  line-height: 1.45;
 }
 
 .ll-notice__link {
@@ -39,15 +36,25 @@
   grid-row: 2;
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   min-height: var(--tap);
   color: var(--color-notice-text);
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
-.ll-notice .ll-icon-button {
+.ll-notice__close {
   grid-column: 3;
   grid-row: 2;
   color: var(--color-notice-text);
+}
+
+.ll-landing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-4);
 }
 
 .ll-hero {
@@ -57,47 +64,74 @@
 }
 
 .ll-hero__text {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
   min-width: 0;
-  gap: var(--space-3);
-}
-
-.ll-hero__text .ll-button {
-  align-self: flex-start;
-}
-
-.ll-hero__overline {
-  color: var(--color-primary);
-  font-size: var(--text-sm);
-  font-weight: 800;
-  letter-spacing: 0.08em;
 }
 
 .ll-hero__title {
-  overflow-wrap: anywhere;
-  font-size: var(--text-hero);
-  line-height: 1.15;
+  max-width: 14ch;
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.875rem, 7vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .ll-hero__lead {
+  max-width: 42ch;
+  margin-bottom: var(--space-5);
   color: var(--color-text-muted);
-  font-size: var(--text-base);
+  font-size: 1rem;
 }
 
-.ll-hero__image {
+.ll-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.ll-hero__cta .ll-button {
+  padding-right: var(--space-5);
+  padding-left: var(--space-5);
+}
+
+.ll-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap);
+  color: var(--color-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ll-textlink:hover {
+  text-decoration: underline;
+}
+
+.ll-hero__photo {
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.ll-hero__photo img {
+  display: block;
   width: 100%;
-  max-width: 28rem;
-  height: auto;
-  margin: 0 auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
 }
 
+/* ---- the sign-in card: the existing start and picker screens, restyled ---- */
 .ll-authcard {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface-raised);
@@ -105,122 +139,232 @@
 }
 
 .ll-authcard .ll-prompt {
-  font-size: var(--text-lg);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-@media (min-width: 56rem) {
-  .ll-hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 24rem);
-    align-items: center;
-    gap: var(--space-6);
-    padding-top: var(--space-5);
-  }
-  .ll-hero__text {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .ll-hero__image {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .ll-authcard {
-    grid-column: 3;
-    grid-row: 1;
-  }
+.ll-authcard .ll-list,
+.ll-authcard .ll-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-/* The category bar scrolls sideways on a phone; its tiles are real links. */
+.ll-authcard .ll-tile {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: 0.375rem var(--space-3) 0.375rem 0.375rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.ll-authcard .ll-tile--row {
+  padding-left: var(--space-3);
+}
+
+.ll-authcard .ll-tile:hover {
+  border-color: var(--color-input-border);
+  background: var(--color-surface);
+}
+
+.ll-authcard .ll-tile .ll-picture {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-info-bg);
+}
+
+.ll-authcard .ll-tile__label {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ll-authcard .ll-grid--three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ll-authcard .ll-grid--three .ll-tile {
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.ll-authcard .ll-grid--three .ll-tile .ll-picture {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* ---- category bar: one elevated card with dividers ---- */
 .ll-categories {
   min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
 }
 
 .ll-categories__list {
-  max-width: 100%;
   display: flex;
-  gap: var(--space-3);
   margin: 0;
-  padding: var(--space-1);
+  padding: 0;
   overflow-x: auto;
   list-style: none;
-  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, black 82%, transparent);
+  mask-image: linear-gradient(90deg, black 82%, transparent);
+}
+
+.ll-categories__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ll-categories__list > li {
+  flex: 1 0 auto;
+  border-right: 1px solid var(--color-border);
+}
+
+.ll-categories__list > li:last-child {
+  border-right: 0;
 }
 
 .ll-category {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-width: 6.5rem;
-  min-height: 5.5rem;
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  gap: var(--space-1);
+  min-width: 7.25rem;
+  height: 100%;
+  padding: var(--space-4) var(--space-3) 0.875rem;
   color: var(--color-text);
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
-  scroll-snap-align: start;
+}
+
+.ll-category:hover {
+  background: var(--color-surface);
 }
 
 .ll-category svg {
   color: var(--color-primary);
 }
 
-.ll-category:hover {
-  border-color: var(--color-primary);
+.ll-category__count {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
-.ll-how {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
+/* ---- how it works ---- */
 .ll-how:focus {
   outline: none;
+}
+
+.ll-how h2 {
+  margin-bottom: var(--space-4);
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
 }
 
 .ll-how__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: step;
 }
 
-.ll-how__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+.ll-how__step {
+  position: relative;
+  min-width: 0;
+  padding-left: 3rem;
+  counter-increment: step;
 }
 
-.ll-how__icon {
-  display: inline-grid;
+.ll-how__step::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-md);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.ll-how__card h3 {
-  font-size: var(--text-lg);
-}
-
-.ll-how__number {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-notice-bg);
   color: var(--color-primary);
+  font-weight: 700;
 }
 
-@media (min-width: 48rem) {
+.ll-how__step h3 {
+  margin: 0.25rem 0 0.125rem;
+  font-size: 1rem;
+}
+
+.ll-how__step p {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 64rem) {
+  .ll-landing {
+    gap: var(--space-7);
+    padding-top: var(--space-6);
+  }
+  .ll-hero {
+    grid-template-columns: 1.15fr 0.95fr 0.9fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .ll-hero__title {
+    font-size: 2.75rem;
+  }
+  .ll-hero__lead {
+    font-size: 1.125rem;
+  }
+  .ll-hero__photo {
+    aspect-ratio: 4 / 5;
+  }
+  .ll-categories {
+    overflow: visible;
+  }
+  .ll-categories__list {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ll-category {
+    padding: 1.25rem var(--space-3);
+    font-size: var(--text-base);
+  }
   .ll-how__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
   }
+}
+
+.ll-authcard .ll-speaker {
+  width: var(--tap);
+  height: var(--tap);
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.ll-authcard .ll-tile--row {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
 }

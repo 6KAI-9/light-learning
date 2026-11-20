@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { isDismissed, nearestDeadline } from './notice';
+import { countByType, isDismissed, nearestDeadline } from './notice';
 import type { LoadedPack, OpportunityRecord } from './content';
 
 function opportunity(id: string, rows: { kind: string; opens?: string; closes?: string }[]): OpportunityRecord {
@@ -56,5 +56,14 @@ describe('dismissal (UI-2)', () => {
     expect(isDismissed({ id: 'opp_b@2026-11-28' }, dismissed)).toBe(false);
     expect(isDismissed({ id: 'opp_a@2026-12-01' }, dismissed)).toBe(false);
     expect(isDismissed({ id: 'opp_a@2026-11-23' }, null)).toBe(false);
+  });
+});
+
+describe('countByType (UI-2 category bar)', () => {
+  test('[row 42] counts opportunities per type and shows nothing for a type the pack lacks', () => {
+    const typed = (id: string, type?: string) => ({ ...opportunity(id, []), type }) as OpportunityRecord;
+    const counts = countByType([pack([typed('a', 'scholarship'), typed('b', 'scholarship'), typed('c', 'entrance_exam'), typed('d')])]);
+    expect(counts).toEqual({ scholarship: 2, entrance_exam: 1 });
+    expect(counts.apprenticeship).toBeUndefined();
   });
 });

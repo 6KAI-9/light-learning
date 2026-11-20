@@ -64,11 +64,11 @@
 }
 
 .ll-speaker--large {
-  width: 64px;
-  height: 64px;
-  border-color: var(--ll-ink);
-  background: var(--ll-turmeric);
-  color: var(--ll-ink);
+  width: 56px;
+  height: 56px;
+  border-color: var(--ll-primary);
+  background: var(--color-info-bg);
+  color: var(--ll-primary);
 }
 
 .ll-speaker.is-speaking {
@@ -111,10 +111,10 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  min-height: 120px;
+  min-height: 7rem;
   width: 100%;
   padding: 12px;
-  border: 2px solid var(--ll-primary);
+  border: 1px solid var(--ll-line);
   border-radius: var(--radius-md);
   background: var(--ll-surface);
   color: var(--ll-ink);
@@ -182,19 +182,20 @@
   gap: 6px;
   min-height: 56px;
   padding: 12px 16px;
-  border: 2px solid var(--ll-primary);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--ll-primary);
+  border-radius: var(--radius-md);
   background: var(--ll-primary);
   color: var(--ll-on-primary);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .ll-action--quiet {
-  background: transparent;
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
   color: var(--ll-primary);
 }
 
@@ -213,8 +214,8 @@
   min-height: 56px;
   width: 100%;
   padding: 10px 12px;
-  border: 2px solid var(--ll-primary);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--ll-line);
+  border-radius: var(--radius-md);
   background: var(--ll-surface);
   color: var(--ll-ink);
   font: inherit;
@@ -252,8 +253,8 @@
 
 .ll-pin__keys button {
   min-height: 60px;
-  border: 2px solid var(--ll-primary);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--ll-line);
+  border-radius: var(--radius-md);
   background: var(--ll-surface);
   color: var(--ll-ink);
   font: inherit;
@@ -264,7 +265,8 @@
 
 .ll-alert {
   padding: 10px 12px;
-  border-left: 6px solid var(--ll-chilli);
+  border: 1px solid var(--ll-bad);
+  border-radius: var(--radius-md);
   background: var(--ll-bad-bg);
   color: var(--ll-bad);
   font-weight: 600;
@@ -321,9 +323,9 @@
   gap: 6px;
   width: 100%;
   padding: 14px;
-  border: 0;
-  border-left: 8px solid var(--ll-primary);
-  border-radius: 0 8px 8px 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
   background: var(--ll-surface);
   color: var(--ll-ink);
   font: inherit;
@@ -352,7 +354,7 @@
   flex-direction: column;
   gap: 10px;
   padding-top: 14px;
-  border-top: 3px solid var(--ll-primary);
+  border-top: 1px solid var(--color-border);
 }
 
 .ll-section h2 {
@@ -361,9 +363,9 @@
 
 .ll-section--prepare {
   padding: 14px 12px;
-  border-top: 0;
-  border-left: 8px solid var(--ll-turmeric);
-  background: var(--ll-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-bg);
 }
 
 .ll-plain,
@@ -434,7 +436,7 @@
 .ll-why blockquote {
   margin: 0;
   padding-left: 12px;
-  border-left: 4px solid var(--ll-turmeric);
+  border-left: 3px solid var(--color-input-border);
 }
 
 

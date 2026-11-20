@@ -49,7 +49,7 @@ export function LanguageScreen() {
 
   return (
     <Frame showBack={settings.language !== null}>
-      <Heading className="ll-prompt">{bundle ? t('ui.choose_language') : 'Light Learning'}</Heading>
+      <Heading className="ll-prompt">{bundle ? t('ui.choose_language') : 'Choose your language'}</Heading>
       <div className="ll-list" role="group">
         {orderLanguages(index?.language_packs ?? []).map((pack) => (
           <div className="ll-language" key={pack.pack_id}>

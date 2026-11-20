@@ -1,8 +1,8 @@
 // "Read everything aloud" (A11Y-1): a screen that does not speak a prompt by itself says its main
 // content, once per visit, when the setting is on. Only whole pack items are spoken, one utterance
 // each (VOI-3), and never over a prompt that is already playing: it waits for that one to end.
-import { useEffect, useRef } from 'react';
-import type { SlotValues, SpokenLine } from '../../providers/language';
+import { useEffect, useRef, useState } from 'react';
+import type { LanguageBundle, SlotValues, SpokenLine } from '../../providers/language';
 import type { VoiceOut } from '../../providers/voice';
 import { playSequence } from '../../providers/voice/sequence';
 import { useAppOptional } from '../state/AppContext';
@@ -39,7 +39,23 @@ export function readWhenFree(voice: VoiceOut, lines: SpokenLine[]): () => void {
 export function useReadAloud(items: ReadItem[] | null): void {
   const app = useAppOptional();
   const { a11y } = useUiSettings();
-  const bundle = app?.bundle ?? null;
+  // Before a language is chosen the page reads from the English pack; the language picker still speaks each option itself.
+  const [english, setEnglish] = useState<LanguageBundle | null>(null);
+  const chosen = app?.bundle ?? null;
+  const loadEnglish = app?.loadFamilyBundle;
+  const wantsEnglish = a11y.readAloud && chosen === null && app?.index != null;
+  useEffect(() => {
+    if (!wantsEnglish || english || !loadEnglish) return;
+    let active = true;
+    void loadEnglish('en').then(
+      (loaded) => active && setEnglish(loaded),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [wantsEnglish, english, loadEnglish]);
+  const bundle = chosen ?? english;
   const signature = items ? JSON.stringify(items) : null;
   const started = useRef(false);
 

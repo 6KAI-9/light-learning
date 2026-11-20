@@ -47,19 +47,36 @@ async function readPack(store: PackStore, entry: DataPackEntry): Promise<LoadedP
   return { manifest, opportunities: opportunities.opportunities, questions: questions.questions };
 }
 
+export interface LandingFacts {
+  notice: Notice | null;
+  /** Verified opportunities per pack `type`, across the packs read. Empty when none were read. */
+  counts: Record<string, number>;
+}
+
+/** Opportunities per type. Every opportunity in a pack has an official source behind it (ADR-0003), so they count as verified. */
+export function countByType(packs: Pick<LoadedPack, 'opportunities'>[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const pack of packs) {
+    for (const item of pack.opportunities) {
+      if (item.type) counts[item.type] = (counts[item.type] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
+
 /**
- * The nearest deadline across the districts a visitor could still choose, or in the chosen district's
- * pack. Only text files are fetched, so this never downloads audio. Returns null when nothing is open
- * with a closing date, or when the packs are not on the phone and there is no network.
+ * The nearest deadline and the counts by type, across the districts a visitor could still choose, or in
+ * the chosen district's pack. Only text files are fetched, so this never downloads audio. Returns nothing
+ * when the packs are not on the phone and there is no network.
  */
-export async function findNotice(
+export async function findLandingFacts(
   store: PackStore,
   entries: DataPackEntry[],
   district: string | null,
   loaded: LoadedPack | null,
   demo: boolean,
   clock: Clock,
-): Promise<Notice | null> {
+): Promise<LandingFacts> {
   try {
     const packs: { pack: LoadedPack; clock: Clock }[] = [];
     if (district && loaded) packs.push({ pack: loaded, clock: clockFor(loaded, demo, clock) });
@@ -70,9 +87,12 @@ export async function findNotice(
       }
     }
     const found = packs.map(({ pack, clock: packClock }) => nearestDeadline(pack, packClock.now())).filter((notice): notice is Notice => notice !== null);
-    return found.sort((a, b) => a.closesOn.localeCompare(b.closesOn) || a.id.localeCompare(b.id))[0] ?? null;
+    return {
+      notice: found.sort((a, b) => a.closesOn.localeCompare(b.closesOn) || a.id.localeCompare(b.id))[0] ?? null,
+      counts: countByType(packs.map((item) => item.pack)),
+    };
   } catch {
-    return null;
+    return { notice: null, counts: {} };
   }
 }
 
