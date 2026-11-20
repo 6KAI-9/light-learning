@@ -1,51 +1,4 @@
-/* Student screens. The look comes from Mangalagiri handloom cotton, woven in Guntur district:
-   plain cloth, one strong dye, and a narrow woven border that is the only decoration. */
-.ll-student {
-  min-height: 100dvh;
-  background: var(--ll-paper);
-}
-
-.ll-weave {
-  height: 14px;
-  background:
-    repeating-linear-gradient(90deg, var(--ll-turmeric) 0 6px, var(--ll-primary) 6px 12px, var(--ll-chilli) 12px 15px, var(--ll-primary) 15px 21px);
-  border-bottom: 3px solid var(--ll-primary);
-}
-
-.ll-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 56px;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 4px 12px;
-}
-
-.ll-bar__button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--ll-tap);
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ll-primary);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ll-bar__end {
-  margin-left: auto;
-}
-
-.ll-ready {
-  color: var(--ll-good);
-  font-size: 16px;
-  font-weight: 700;
-}
+/* Student screens: plain surfaces, one strong colour, strong edges. Colours come from tokens.css. */
 
 .ll-screen {
   display: flex;
@@ -64,19 +17,19 @@
 
 .ll-prompt {
   flex: 1;
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .ll-title {
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1.2;
 }
 
 .ll-count {
   flex: 1;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
@@ -87,7 +40,7 @@
 }
 
 .ll-who h1 {
-  font-size: 26px;
+  font-size: 1.625rem;
 }
 
 .ll-picture {
@@ -162,7 +115,7 @@
   width: 100%;
   padding: 12px;
   border: 2px solid var(--ll-primary);
-  border-radius: 6px 18px 6px 6px;
+  border-radius: var(--radius-md);
   background: var(--ll-surface);
   color: var(--ll-ink);
   font: inherit;
@@ -187,7 +140,7 @@
 }
 
 .ll-tile__label {
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -196,7 +149,7 @@
   position: absolute;
   top: 8px;
   right: 10px;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
 }
 
@@ -230,7 +183,7 @@
   min-height: 56px;
   padding: 12px 16px;
   border: 2px solid var(--ll-primary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--ll-primary);
   color: var(--ll-on-primary);
   font: inherit;
@@ -261,11 +214,11 @@
   width: 100%;
   padding: 10px 12px;
   border: 2px solid var(--ll-primary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--ll-surface);
   color: var(--ll-ink);
   font: inherit;
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 .ll-pin {
@@ -300,11 +253,11 @@
 .ll-pin__keys button {
   min-height: 60px;
   border: 2px solid var(--ll-primary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--ll-surface);
   color: var(--ll-ink);
   font: inherit;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -319,7 +272,7 @@
 
 .ll-note {
   color: var(--ll-ink-soft);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .ll-link {
@@ -337,7 +290,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 4px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -379,18 +332,18 @@
 }
 
 .ll-match__name {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .ll-match__when {
   color: var(--ll-ink-soft);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .ll-match__prepare {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -403,7 +356,7 @@
 }
 
 .ll-section h2 {
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 
 .ll-section--prepare {
@@ -438,7 +391,7 @@
 }
 
 .ll-gap__type {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -458,10 +411,10 @@
   width: var(--ll-tap);
   height: var(--ll-tap);
   border: 2px solid var(--ll-primary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--ll-surface);
   color: var(--ll-on-primary);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -484,12 +437,11 @@
   border-left: 4px solid var(--ll-turmeric);
 }
 
-.ll-update {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  font-weight: 700;
-  border: 2px solid currentColor;
-  border-radius: 8px;
+
+/* Large text: long words wrap inside their box instead of widening the page. */
+.ll-tile__label,
+.ll-prompt,
+.ll-count {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

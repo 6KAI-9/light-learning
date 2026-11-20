@@ -101,6 +101,11 @@ export function useApp(): AppValue {
   return value;
 }
 
+/** For parts of the shell that also appear on screens outside the student app (teacher, device check). */
+export function useAppOptional(): AppValue | null {
+  return useContext(AppContext);
+}
+
 export function AppProvider({
   services,
   onBootError,

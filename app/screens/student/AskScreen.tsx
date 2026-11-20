@@ -1,5 +1,6 @@
 // Ask (AI-2, VIN-1): a typed or spoken question, answered from the pack's opportunities with a citation.
 // Only the question and at most one opportunity ID leave the phone. The engine's result always wins.
+import { Mic, Play } from 'lucide-react';
 import { useState } from 'react';
 import type { AskDisplay } from '../../core';
 import { useRouter } from '../router';
@@ -79,7 +80,7 @@ export function AskScreen({ opportunityId }: { opportunityId: string | null }) {
       {mic && (
         <>
           <button type="button" className="ll-action ll-action--quiet" data-testid="ask-mic" disabled={listening} onClick={() => void listen()}>
-            <span aria-hidden="true">🎤 </span>
+            <Mic aria-hidden="true" size={20} />
             {listening ? t('ask.mic_listening') : t('ask.mic')}
           </button>
           <p className="ll-note" data-testid="ask-mic-disclosure">
@@ -100,7 +101,7 @@ export function AskScreen({ opportunityId }: { opportunityId: string | null }) {
         <section className="ll-section" data-testid="ask-answer" data-show="answer">
           <p>{shown.answer_text}</p>
           <button type="button" className="ll-speaker" data-testid="ask-hear" aria-label={t('ui.replay')} onClick={() => speakAnswer(shown.answer_text, shown.language)}>
-            <span aria-hidden="true">▶</span>
+            <Play aria-hidden="true" size={20} />
           </button>
           <p className="ll-note">
             {t('ask.cited')} {shown.citations.map((citation) => nameOf(citation.opportunity_id)).join(', ')}

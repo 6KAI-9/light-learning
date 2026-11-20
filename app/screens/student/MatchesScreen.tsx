@@ -1,4 +1,5 @@
 // Matches, in the engine's order (ENG-6, TIM-1). Not eligible stays behind "See all".
+import { Flag } from 'lucide-react';
 import { useState } from 'react';
 import type { OpportunityResult, Timing } from '../../core';
 import type { SlotValues } from '../../providers/language';
@@ -42,7 +43,7 @@ function MatchCard({ result, nameKey }: { result: OpportunityResult; nameKey: st
       <span className="ll-match__when">{t(timing.key, timing.values)}</span>
       {result.prepare_now.shown && (
         <span className="ll-match__prepare" data-testid={`prepare-${result.opportunity_id}`}>
-          <span aria-hidden="true">⚑ </span>
+          <Flag aria-hidden="true" size={20} />
           {t('ui.prepare_now')}
         </span>
       )}

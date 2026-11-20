@@ -1,5 +1,6 @@
 // The preflight screen (DEM-2, ROADMAP §19.7). One tick per check; a failing check is red and says why.
 // It is an operator screen for the team, so its words are plain English.
+import { Check, X } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { checkDemo } from '../../demo/demo-session';
 import { personaMismatches, runPreflight, type PreflightCheck, type PreflightPersona, type PreflightProbes } from '../../demo/preflight';
@@ -96,7 +97,7 @@ export function PreflightScreen() {
         {checks?.map((check) => (
           <li key={check.id} data-testid={`preflight-${check.id}`} data-ok={check.ok}>
             <strong>
-              <span aria-hidden="true">{check.ok ? '✓ ' : '✗ '}</span>
+              {check.ok ? <Check aria-hidden="true" size={18} /> : <X aria-hidden="true" size={18} />}
               <span className="ll-offscreen">{check.ok ? 'Pass: ' : 'Fail: '}</span>
               {check.label}
             </strong>

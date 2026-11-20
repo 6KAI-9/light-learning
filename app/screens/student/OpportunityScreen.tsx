@@ -1,5 +1,6 @@
 // One opportunity: what is missing, when, Prepare now, the pathway and the checklist
 // (ENG-3, TIM-2, TIM-3, PTH-1, PTH-2, PTH-5, PTH-6; rows 5, 10, 11).
+import { ArrowRight, Check, CircleQuestionMark, Clock, FileText, Flag, type LucideIcon, Pencil, TriangleAlert, X } from 'lucide-react';
 import { useEffect } from 'react';
 import type { Gap, GapFixType, OpportunityResult, PrepareItem } from '../../core';
 import { useRouter } from '../router';
@@ -9,7 +10,7 @@ import { documentHeld, hasApplied, heardAnswer, markPathwayOpened, setApplied, s
 import { formatDate, formatParams, Frame, SpeakerButton, StatusChip, useOnline, useSpeakOnShow } from './common';
 import { lastCycleLine, timingLine } from './MatchesScreen';
 
-const FIX_ICON: Record<GapFixType, string> = { document: '▤', action: '➤', wait: '◷', exam: '✎' };
+const FIX_ICON: Record<GapFixType, LucideIcon> = { document: FileText, action: ArrowRight, wait: Clock, exam: Pencil };
 
 function SpokenRow({ itemKey, values, testId }: { itemKey: string; values?: Record<string, string | number>; testId: string }) {
   const { t } = useApp();
@@ -27,7 +28,10 @@ function GapRow({ gap, prefix = '' }: { gap: Gap; prefix?: string }) {
   return (
     <li className="ll-gap" data-testid={`${prefix}gap-${gap.condition_id}`} data-fix-type={gap.fix_type}>
       <span className="ll-gap__type">
-        <span aria-hidden="true">{FIX_ICON[gap.fix_type]} </span>
+        {(() => {
+          const Icon = FIX_ICON[gap.fix_type];
+          return <Icon aria-hidden="true" size={20} />;
+        })()}
         {t(`ui.fix_${gap.fix_type}`)}
       </span>
       <SpokenRow itemKey={gap.step_key} values={values} testId={`${prefix}step-${gap.condition_id}`} />
@@ -96,7 +100,7 @@ function Checklist({ record }: { record: OpportunityRecord }) {
                 data-testid={`doc-tick-${document.document_id}`}
                 onClick={() => void update((state, now) => setDocumentHeld(state, document.document_id, !held, now))}
               >
-                <span aria-hidden="true">{held ? '✓' : ''}</span>
+                {held ? <Check aria-hidden="true" size={22} /> : null}
               </button>
               <div className="ll-doc__text">
                 <SpokenRow itemKey={document.name_key} testId={`doc-name-${document.document_id}`} />
@@ -149,11 +153,11 @@ function HeardPrompt({ opportunityId }: { opportunityId: string }) {
       </div>
       <div className="ll-list">
         <button type="button" className="ll-action" data-testid="heard-yes" onClick={() => answer(true)}>
-          <span aria-hidden="true">✓ </span>
+          <Check aria-hidden="true" size={20} />
           {t('ui.heard_yes')}
         </button>
         <button type="button" className="ll-action ll-action--quiet" data-testid="heard-no" onClick={() => answer(false)}>
-          <span aria-hidden="true">✗ </span>
+          <X aria-hidden="true" size={20} />
           {t('ui.heard_no')}
         </button>
       </div>
@@ -177,7 +181,7 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
     return (
       <Frame showBack>
         <p className="ll-alert" role="alert">
-          <span aria-hidden="true">! </span>
+          <TriangleAlert aria-hidden="true" size={20} />
           {t('ui.error_title')}
         </p>
       </Frame>
@@ -214,7 +218,7 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
 
       {result.prepare_now.shown && (
         <section className="ll-section ll-section--prepare" data-testid="prepare-now">
-          <h2><span aria-hidden="true">⚑ </span>{t('ui.prepare_now')}</h2>
+          <h2><Flag aria-hidden="true" size={20} />{t('ui.prepare_now')}</h2>
           <ul className="ll-plain">
             {result.prepare_now.items.map((item, position) => <PrepareRow key={position} item={item} />)}
           </ul>
@@ -243,7 +247,7 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
         data-testid="i-applied"
         onClick={() => void update((state, now) => setApplied(state, opportunityId, !applied, now))}
       >
-        {applied && <span aria-hidden="true">✓ </span>}
+        {applied && <Check aria-hidden="true" size={20} />}
         {t('ui.i_applied')}
       </button>
     </Frame>
@@ -269,7 +273,7 @@ export function WhyScreen({ opportunityId }: { opportunityId: string }) {
           return (
             <li key={condition.condition_id} className="ll-why" data-testid={`why-${condition.condition_id}`} data-outcome={condition.outcome}>
               <span className={`ll-chip ll-chip--${condition.outcome === 'pass' ? 'good' : condition.outcome === 'fail' ? 'bad' : 'info'}`}>
-                <span aria-hidden="true">{condition.outcome === 'pass' ? '✓' : condition.outcome === 'fail' ? '✕' : '?'}</span>
+                {condition.outcome === 'pass' ? <Check aria-hidden="true" size={18} /> : condition.outcome === 'fail' ? <X aria-hidden="true" size={18} /> : <CircleQuestionMark aria-hidden="true" size={18} />}
                 {t(`ui.outcome_${condition.outcome}`)}
               </span>
               {source && (

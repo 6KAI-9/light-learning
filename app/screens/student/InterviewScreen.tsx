@@ -1,6 +1,7 @@
 // The interview (INT-1, INT-3, INT-5, INT-6, row 3): every answer is a tap, every prompt is
 // spoken, and each answer is saved before the next question appears. The engine picks the
 // questions; this screen only shows them.
+import { Ban, Check, CircleQuestionMark, Minus } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { nextInterviewStep, type Answer, type AnswerValue, type InterviewStep } from '../../core';
 import { useRouter } from '../router';
@@ -41,14 +42,14 @@ function StandingAnswers({ step, disabled, onAnswer }: { step: QuestionStep; dis
     <div className="ll-standing">
       <SpokenAnswer itemKey="common.dont_know" speakId="speak-dont-know">
         <button type="button" className="ll-action ll-action--quiet" disabled={disabled} data-testid="answer-dont-know" onClick={() => onAnswer({ state: 'unknown' })}>
-          <span aria-hidden="true">? </span>
+          <CircleQuestionMark aria-hidden="true" size={20} />
           {t('common.dont_know')}
         </button>
       </SpokenAnswer>
       {step.show_prefer_not_to_say && (
         <SpokenAnswer itemKey="common.prefer_not_to_say" speakId="speak-prefer-not">
           <button type="button" className="ll-action ll-action--quiet" disabled={disabled} data-testid="answer-prefer-not" onClick={() => onAnswer({ state: 'prefer_not_to_say' })}>
-            <span aria-hidden="true">— </span>
+            <Minus aria-hidden="true" size={20} />
             {t('common.prefer_not_to_say')}
           </button>
         </SpokenAnswer>
@@ -116,7 +117,7 @@ function OptionTile({
       data-testid={`option-${optionId}`}
       onClick={onTap}
     >
-      {selected && <span className="ll-tile__tick" aria-hidden="true">✓</span>}
+      {selected && <span className="ll-tile__tick" aria-hidden="true"><Check size={20} /></span>}
       <Picture id={pictureId} />
       <span className="ll-tile__label">{t(labelKey)}</span>
     </button>
@@ -173,7 +174,7 @@ function QuestionView({ step }: { step: QuestionStep }) {
       {valueType === 'multi_enum' && t('common.none_of_these') !== '' && (
         <SpokenAnswer itemKey="common.none_of_these" speakId="speak-none-of-these">
           <button type="button" className="ll-action ll-action--quiet" disabled={saving} data-testid="answer-none-of-these" onClick={() => choose([])}>
-            <span aria-hidden="true">∅ </span>
+            <Ban aria-hidden="true" size={20} />
             {t('common.none_of_these')}
           </button>
         </SpokenAnswer>

@@ -1,10 +1,11 @@
 // First run: language and region (LNG-3). Each language name is spoken in that language.
+import { Check, Play, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import type { LanguagePackEntry } from '../../providers/packs';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
 import { regionChoices } from '../state/newest-pack';
-import { Frame, SpeakerButton, useSpeakOnShow } from './common';
+import { Frame, Heading, SpeakerButton, useSpeakOnShow } from './common';
 
 const PRIMARY = ['en', 'hi'];
 
@@ -48,7 +49,7 @@ export function LanguageScreen() {
 
   return (
     <Frame showBack={settings.language !== null}>
-      <h1 className="ll-prompt">{bundle ? t('ui.choose_language') : 'Light Learning'}</h1>
+      <Heading className="ll-prompt">{bundle ? t('ui.choose_language') : 'Light Learning'}</Heading>
       <div className="ll-list" role="group">
         {orderLanguages(index?.language_packs ?? []).map((pack) => (
           <div className="ll-language" key={pack.pack_id}>
@@ -62,7 +63,7 @@ export function LanguageScreen() {
               onClick={() => void choose(pack)}
             >
               <span className="ll-tile__label">
-                {settings.language === pack.language && <span aria-hidden="true">✓ </span>}
+                {settings.language === pack.language && <Check aria-hidden="true" size={20} />}
                 {pack.native_name}
               </span>
               {pack.review_status !== 'reviewed' && (
@@ -78,14 +79,14 @@ export function LanguageScreen() {
               data-testid={`language-${pack.language}-speak`}
               onClick={() => speakName(pack)}
             >
-              <span aria-hidden="true">▶</span>
+              <Play aria-hidden="true" size={20} />
             </button>
           </div>
         ))}
       </div>
       {failed && (
         <p className="ll-alert" role="alert">
-          <span aria-hidden="true">! </span>
+          <TriangleAlert aria-hidden="true" size={20} />
           {bundle ? t('ui.error_title') : 'This language could not be downloaded. Connect to the internet and try again.'}
         </p>
       )}
@@ -116,7 +117,7 @@ export function RegionScreen() {
   return (
     <Frame>
       <div className="ll-ask">
-        <h1 className="ll-prompt">{t('ui.choose_region')}</h1>
+        <Heading className="ll-prompt">{t('ui.choose_region')}</Heading>
         <SpeakerButton itemKey="ui.choose_region" testId="replay-prompt" large />
       </div>
       <div className="ll-list" role="group">
@@ -135,7 +136,7 @@ export function RegionScreen() {
       </div>
       {failed && (
         <p className="ll-alert" role="alert">
-          <span aria-hidden="true">! </span>
+          <TriangleAlert aria-hidden="true" size={20} />
           {t('ui.error_title')}
         </p>
       )}

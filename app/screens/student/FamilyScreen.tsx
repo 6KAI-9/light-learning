@@ -1,6 +1,7 @@
 // The family step (FAM-1, FAM-2): a one-minute spoken summary in the family's language, then the
 // consent choice. Everything runs on the phone, offline. The summary is whole sentences, each its own
 // utterance (VOI-3), and opens with the student's name.
+import { Check, Circle, Mic, Play, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { ConsentLevel } from '../../core';
 import type { LanguageBundle } from '../../providers/language';
@@ -49,13 +50,13 @@ function NameClipSection({ clip, onChange }: { clip: NameClip | null; onChange: 
         <SpeakerButton itemKey="ui.record_name_explain" testId="replay-record-name-explain" />
       </p>
       <button type="button" className="ll-action" disabled={recording} data-testid="record-name" data-state={recording ? 'recording' : 'idle'} onClick={() => void record()}>
-        <span aria-hidden="true">{recording ? '● ' : '🎤 '}</span>
+        {recording ? <Circle aria-hidden="true" size={20} fill="currentColor" /> : <Mic aria-hidden="true" size={20} />}
         {recording ? text('ui.recording_name', 'Recording…') : clip ? text('ui.record_name_again', 'Record again') : text('ui.record_name_button', 'Record my name')}
       </button>
       {clip && (
         <div className="ll-standing__row" data-testid="name-clip" data-state="recorded" data-ms={clip.ms}>
           <button type="button" className="ll-action ll-action--quiet" data-testid="play-name-clip" onClick={() => void services.recorder.play(clip)}>
-            <span aria-hidden="true">▶ </span>
+            <Play aria-hidden="true" size={20} />
             {text('ui.play_name', 'Hear my name')}
           </button>
           <button
@@ -64,14 +65,14 @@ function NameClipSection({ clip, onChange }: { clip: NameClip | null; onChange: 
             data-testid="delete-name-clip"
             onClick={() => void deleteNameClip().then(() => onChange(null))}
           >
-            <span aria-hidden="true">✕ </span>
+            <X aria-hidden="true" size={20} />
             {text('ui.delete_name', 'Delete')}
           </button>
         </div>
       )}
       {problem && (
         <p className="ll-alert" role="alert" data-testid="name-clip-problem">
-          <span aria-hidden="true">! </span>
+          <TriangleAlert aria-hidden="true" size={20} />
           {problem === 'denied'
             ? text('ui.record_name_denied', 'The microphone is not allowed. You can skip this; the voice will say your name.')
             : text('ui.record_name_failed', 'The recording did not work. You can skip this or try again.')}
@@ -160,6 +161,7 @@ export function FamilyScreen() {
 
   return (
     <Frame showBack>
+      <h1 className="ll-title">{t('ui.family_summary')}</h1>
       <section className="ll-section" data-testid="family-language">
         <h2>{t('ui.family_language')}</h2>
         <div className="ll-list" role="group">
@@ -174,7 +176,7 @@ export function FamilyScreen() {
               onClick={() => setLanguage(pack.language)}
             >
               <span className="ll-tile__label">
-                {language === pack.language && <span aria-hidden="true">✓ </span>}
+                {language === pack.language && <Check aria-hidden="true" size={20} />}
                 {pack.native_name}
               </span>
             </button>
@@ -182,7 +184,7 @@ export function FamilyScreen() {
         </div>
         {unavailable && (
           <p className="ll-alert" role="alert" data-testid="family-language-missing">
-            <span aria-hidden="true">! </span>
+            <TriangleAlert aria-hidden="true" size={20} />
             {t('ui.family_language_missing')}
           </p>
         )}

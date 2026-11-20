@@ -1,24 +1,25 @@
-/* Shared foundations. Every text and background pair below meets WCAG 2.1 AA, and tap
-   targets are at least 48 px (PRD §7). */
+/* Shared foundations. Colours come only from tokens.css (UI-1); tap targets are at least
+   48 px (PRD §7). */
 :root {
-  --ll-paper: #f6f7fb;
-  --ll-surface: #ffffff;
-  --ll-ink: #141a3a;
-  --ll-ink-soft: #454b6b;
-  --ll-line: #cfd3e6;
-  --ll-primary: #1f2a7a;
-  --ll-on-primary: #ffffff;
-  --ll-turmeric: #f5b700;
-  --ll-chilli: #b3261e;
-  --ll-good: #1b6b3a;
-  --ll-good-bg: #dcf3e4;
-  --ll-warn: #7a4a00;
-  --ll-warn-bg: #fff0c2;
-  --ll-info-bg: #e4e7f5;
-  --ll-bad: #8f1d17;
-  --ll-bad-bg: #fde4e1;
-  --ll-focus: #1d4ed8;
-  --ll-tap: 48px;
+  /* Older screen styles use the --ll-* names; they are aliases of the tokens in tokens.css. */
+  --ll-paper: var(--color-bg);
+  --ll-surface: var(--color-surface-raised);
+  --ll-ink: var(--color-text);
+  --ll-ink-soft: var(--color-text-muted);
+  --ll-line: var(--color-input-border);
+  --ll-primary: var(--color-primary);
+  --ll-on-primary: var(--color-on-primary);
+  --ll-turmeric: var(--color-accent);
+  --ll-chilli: var(--color-accent-2);
+  --ll-good: var(--color-success-text);
+  --ll-good-bg: var(--color-success-bg);
+  --ll-warn: var(--color-warning-text);
+  --ll-warn-bg: var(--color-warning-bg);
+  --ll-info-bg: var(--color-info-bg);
+  --ll-bad: var(--color-danger-text);
+  --ll-bad-bg: var(--color-danger-bg);
+  --ll-focus: var(--color-focus);
+  --ll-tap: var(--tap);
 }
 
 *,
@@ -34,11 +35,12 @@ html {
 
 body {
   margin: 0;
+  overflow-wrap: break-word;
   min-height: 100dvh;
   background: var(--ll-paper);
   color: var(--ll-ink);
-  font-family: system-ui, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', sans-serif;
-  font-size: 18px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   line-height: 1.5;
 }
 
@@ -99,7 +101,7 @@ p {
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -118,12 +120,12 @@ p {
   color: var(--ll-bad);
 }
 
-/* Present for tools and tests, with no visible mark on the screen. */
+/* Present for screen readers, tools and tests, with no visible mark. It is fixed so it never adds to the page's width. */
 .ll-offscreen {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
   clip-path: inset(50%);
   white-space: nowrap;
+  pointer-events: none;
 }

@@ -5,13 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Light Learning</title>
     <meta name="description" content="Find real opportunities near you and get ready to apply, even with no internet." />
-    <meta name="theme-color" content="#1f2a7a" />
+    <meta name="theme-color" content="#0b4ea2" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <style>
-      html { background: #f6f7fb; }
+      html { background: #ffffff; }
+      html[data-theme="dark"] { background: #0e1420; }
+      html[data-theme="contrast"] { background: #000000; }
     </style>
+    <!-- Sets the theme and text size before first paint, so there is no flash (UI-1, ADR-0035). -->
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var theme = null;
+          var a11y = {};
+          try { theme = localStorage.getItem('ll.theme'); } catch (e) {}
+          try { a11y = JSON.parse(localStorage.getItem('ll.a11y') || '{}') || {}; } catch (e) {}
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          root.setAttribute('data-theme', a11y.contrast === true ? 'contrast' : theme);
+          var sizes = [100, 125, 150, 200];
+          root.setAttribute('data-text-size', String(sizes.indexOf(a11y.textSize) > -1 ? a11y.textSize : 100));
+          if (a11y.reduceMotion === true) root.setAttribute('data-motion', 'reduce');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,16 +1,16 @@
-.ll-teacher { max-width: 40rem; margin: 0 auto; padding: 16px; color: #1d2430; background: #fbf7ef; min-height: 100vh; font-size: 1.0625rem; }
+.ll-teacher { max-width: 40rem; margin: 0 auto; padding: 16px; color: var(--color-text); background: var(--color-bg); font-size: 1.0625rem; }
 .ll-teacher h1 { font-size: 1.6rem; margin: 0 0 16px; }
 .ll-teacher h2 { font-size: 1.25rem; margin: 0 0 6px; }
-.ll-teacher__form { display: grid; gap: 14px; }
+.ll-teacher__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ll-teacher__form label { display: grid; gap: 4px; font-weight: 600; }
-.ll-teacher__form input { min-height: 48px; padding: 0 12px; font-size: 1rem; border: 2px solid #5b6472; border-radius: 8px; background: #fff; }
-.ll-teacher__button { min-height: 48px; min-width: 48px; padding: 0 18px; font-size: 1rem; font-weight: 700; color: #fff; background: #1f4f8f; border: 0; border-radius: 8px; cursor: pointer; }
-.ll-teacher__button--quiet { color: #1f4f8f; background: transparent; border: 2px solid #1f4f8f; margin-top: 16px; }
+.ll-teacher__form input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; font-size: 1rem; border: 2px solid var(--color-input-border); border-radius: 8px; background: var(--color-surface-raised); }
+.ll-teacher__button { min-height: 48px; min-width: 48px; padding: 0 18px; font-size: 1rem; font-weight: 700; color: var(--color-on-primary); background: var(--color-primary); border: 0; border-radius: 8px; cursor: pointer; }
+.ll-teacher__button--quiet { color: var(--color-primary); background: transparent; border: 2px solid var(--color-primary); margin-top: 16px; }
 .ll-teacher__list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 12px; }
-.ll-teacher__student { padding: 14px; background: #fff; border: 2px solid #c9c2b2; border-radius: 10px; display: grid; gap: 6px; }
-.ll-teacher__student[data-stuck='true'] { border-color: #a4380f; }
-.ll-teacher__stuck { color: #a4380f; }
-.ll-teacher__note { color: #4a5260; margin: 0; }
+.ll-teacher__student { padding: 14px; background: var(--color-surface-raised); border: 2px solid var(--color-input-border); border-radius: 10px; display: grid; gap: 6px; }
+.ll-teacher__student[data-stuck='true'] { border-color: var(--color-danger-text); }
+.ll-teacher__stuck { color: var(--color-danger-text); }
+.ll-teacher__note { color: var(--color-text-muted); margin: 0; }
 .ll-teacher__matches { margin: 0; padding-left: 20px; }
 .ll-teacher p { margin: 0; }
-[role='alert'] { color: #a4380f; font-weight: 600; }
+[role='alert'] { color: var(--color-danger-text); font-weight: 600; }

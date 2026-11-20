@@ -1,7 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useSyncExternalStore } from 'react';
+import { House, RefreshCw, TriangleAlert } from 'lucide-react';
 import { ErrorBoundary } from './ErrorBoundary';
 import { createErrorLog, placeOf, type ErrorLog } from './state/error-log';
 import { TeacherScreen } from './teacher/TeacherScreen';
+import { ChromeProvider } from './shell/chrome-context';
+import { Shell } from './shell/Chrome';
+import { Landing } from './shell/Landing';
+import { PrivacyScreen } from './shell/PrivacyScreen';
+import { SessionSettingsBridge } from './shell/SessionSettings';
+import { UiSettingsProvider } from './shell/ui-settings';
 import { RouterProvider, useRouter } from './router';
 import { AppProvider, useApp, type Services } from './state/AppContext';
 import { DemoScreen } from './student/DemoScreen';
@@ -58,7 +65,17 @@ function StudentRoutes() {
   }, [needsHome, replace]);
 
   if (boot !== 'ready') return <BootScreen failed={boot === 'failed'} />;
-  if (!settings.language || path === '/language') return <LanguageScreen />;
+  if (path === '/privacy') {
+    return (
+      <Shell nav={session ? 'student' : 'none'}>
+        <PrivacyScreen />
+      </Shell>
+    );
+  }
+  if (path === '/language') return <LanguageScreen />;
+  // Before a profile is open, the landing page holds language, region and the profile picker.
+  if (!session && (path === '/' || path === '/profiles')) return <Landing />;
+  if (!settings.language) return <LanguageScreen />;
   if (!settings.district) return <RegionScreen />;
   if (path === '/demo') return <DemoScreen />;
   if (path === '/preflight') return <PreflightScreen />;
@@ -92,11 +109,11 @@ function Recover({ reset }: { reset: () => void }) {
   return (
     <main className="ll-page" data-testid="error-state">
       <p className="ll-alert" role="alert" data-testid="error-message">
-        <span aria-hidden="true">! </span>
+        <TriangleAlert aria-hidden="true" size={22} />
         {bundle ? t('ui.error_title') : 'Something went wrong. Try again.'}
       </p>
       <button type="button" className="ll-action" data-testid="error-retry" onClick={reset}>
-        <span aria-hidden="true">↻ </span>
+        <RefreshCw aria-hidden="true" size={20} />
         {bundle ? t('ui.error_retry') : 'Try again'}
       </button>
       <button
@@ -108,7 +125,7 @@ function Recover({ reset }: { reset: () => void }) {
           router.replace('/');
         }}
       >
-        <span aria-hidden="true">⌂ </span>
+        <House aria-hidden="true" size={20} />
         {bundle ? t('ui.home') : 'Home'}
       </button>
     </main>
@@ -124,9 +141,16 @@ function Routes({ services, log }: { services: Services; log: ErrorLog }) {
       </Suspense>
     );
   }
-  if (path === '/teacher') return <TeacherScreen api={services.teacher} packs={services.packs} />;
+  if (path === '/teacher') {
+    return (
+      <Shell nav="teacher">
+        <TeacherScreen api={services.teacher} packs={services.packs} />
+      </Shell>
+    );
+  }
   return (
     <AppProvider services={services} onBootError={(error) => log.record(error, 'start-up')}>
+      <SessionSettingsBridge />
       <ErrorBoundary log={log} where={placeOf(path)} resetKey={path} fallback={(reset) => <Recover reset={reset} />}>
         <StudentRoutes />
       </ErrorBoundary>
@@ -148,8 +172,12 @@ export function App({ services }: { services: Services }) {
     };
   }, [log]);
   return (
-    <RouterProvider>
-      <Routes services={services} log={log} />
-    </RouterProvider>
+    <UiSettingsProvider>
+      <ChromeProvider shell={services.shell}>
+        <RouterProvider>
+          <Routes services={services} log={log} />
+        </RouterProvider>
+      </ChromeProvider>
+    </UiSettingsProvider>
   );
 }

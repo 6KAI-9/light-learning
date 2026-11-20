@@ -1,0 +1,481 @@
+/* The shell (UI-4): header, navigation, footer, panels. Colours come only from tokens.css. */
+.ll-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ---- header ---- */
+.ll-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.ll-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: var(--space-1) var(--space-2);
+}
+
+.ll-header__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.ll-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+
+.ll-logo__mark {
+  flex: none;
+}
+
+.ll-logo__glow {
+  fill: var(--color-accent);
+}
+
+.ll-logo__base {
+  fill: var(--color-primary);
+}
+
+.ll-logo__rays {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* The words stay for screen readers on a narrow phone, where the tools need the room. */
+@media (max-width: 34rem) {
+  .ll-logo__word,
+  .ll-header__lang {
+    position: fixed;
+    top: 0;
+    left: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+.ll-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-icon-button:hover {
+  background: var(--color-surface);
+}
+
+.ll-icon-button[aria-expanded='true'] {
+  border-color: var(--color-primary);
+}
+
+.ll-icon-button--wide {
+  padding: 0 var(--space-3);
+}
+
+.ll-avatar-button {
+  padding: 0;
+}
+
+.ll-bell .ll-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 1.25rem;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.ll-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-notice-bg);
+  color: var(--color-notice-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---- panels ---- */
+.ll-panel {
+  position: absolute;
+  top: 100%;
+  right: var(--space-2);
+  left: var(--space-2);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: auto;
+  max-width: min(26rem, calc(100vw - 1rem));
+  max-height: 80dvh;
+  margin-left: auto;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-2);
+}
+
+.ll-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ll-panel__title {
+  font-size: var(--text-lg);
+}
+
+.ll-panel__label {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.ll-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-segment {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.ll-segment__option {
+  min-height: var(--tap);
+  border: 2px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ll-segment__option[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ll-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-switch__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ll-switch__name {
+  font-weight: 700;
+}
+
+.ll-switch__hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.ll-switch__track {
+  flex: none;
+  width: 3rem;
+  height: 1.75rem;
+  padding: 2px;
+  border: 2px solid var(--color-input-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.ll-switch__thumb {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--color-input-border);
+  transition: transform var(--motion-fast);
+}
+
+.ll-switch[aria-checked='true'] .ll-switch__track {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.ll-switch[aria-checked='true'] .ll-switch__thumb {
+  background: var(--color-on-primary);
+  transform: translateX(1.25rem);
+}
+
+/* ---- body, navigation ---- */
+.ll-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.ll-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.ll-app--nav .ll-content {
+  padding-bottom: 5rem;
+}
+
+.ll-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--tap);
+  min-height: 3.5rem;
+  padding: var(--space-1) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ll-nav__link[aria-current='page'] {
+  color: var(--color-primary);
+  box-shadow: inset 0 3px 0 var(--color-primary);
+}
+
+/* Bottom tab bar on a phone. */
+.ll-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.ll-nav__list > li {
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-nav__link span {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56rem) {
+  .ll-body {
+    flex-direction: row;
+  }
+  .ll-app--nav .ll-content {
+    padding-bottom: 0;
+  }
+  /* Side nav on a desktop. */
+  .ll-nav {
+    position: sticky;
+    top: 4.5rem;
+    align-self: flex-start;
+    flex: none;
+    width: 12rem;
+    margin: var(--space-4) 0 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .ll-nav__list {
+    flex-direction: column;
+    padding: var(--space-2);
+  }
+  .ll-nav__link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    text-align: left;
+  }
+  .ll-nav__link[aria-current='page'] {
+    background: var(--color-surface-raised);
+    box-shadow: none;
+  }
+}
+
+/* ---- footer ---- */
+.ll-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.ll-app--nav .ll-footer {
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 56rem) {
+  .ll-app--nav .ll-footer {
+    padding-bottom: var(--space-3);
+  }
+}
+
+.ll-footer__status {
+  font-weight: 700;
+}
+
+.ll-footer__status.is-ready {
+  color: var(--color-success-text);
+}
+
+.ll-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.ll-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+/* ---- shared controls ---- */
+a {
+  color: var(--color-link);
+}
+
+.ll-button--small {
+  min-height: var(--tap);
+  padding: var(--space-1) var(--space-3);
+}
+
+.ll-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  padding: 0 var(--space-3) 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-link);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-switch__thumb {
+    transition: none;
+  }
+}
+
+/* Large text makes the header tall, so it scrolls away instead of covering the page. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+:root[data-text-size="150"] .ll-header,
+:root[data-text-size="200"] .ll-header {
+  position: static;
+}
+
+:root[data-text-size="150"],
+:root[data-text-size="200"] {
+  scroll-padding-top: 0;
+}
+
+:root[data-text-size="150"] .ll-nav,
+:root[data-text-size="200"] .ll-nav {
+  position: static;
+}
+
+:root[data-text-size="150"] .ll-app--nav .ll-content,
+:root[data-text-size="200"] .ll-app--nav .ll-content,
+:root[data-text-size="150"] .ll-app--nav .ll-footer,
+:root[data-text-size="200"] .ll-app--nav .ll-footer {
+  padding-bottom: var(--space-4);
+}

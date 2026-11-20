@@ -9,7 +9,7 @@
 }
 
 .ll-check__section h2 {
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.3;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .ll-check__row h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .ll-check__question {
@@ -39,7 +39,7 @@
 
 .ll-check__detail {
   color: var(--ll-ink-soft);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .ll-check__facts {

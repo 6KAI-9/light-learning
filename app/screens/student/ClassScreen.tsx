@@ -1,5 +1,6 @@
 // Joining a teacher's class by its 6-digit code (TCH-0). Works offline: the code is saved on the phone
 // and one class_joined event waits to be sent at the next sync. Nothing sensitive is queued.
+import { Delete } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
@@ -43,7 +44,7 @@ export function ClassScreen() {
   return (
     <Frame showBack>
       <div className="ll-ask">
-        <p className="ll-prompt">{t('ui.class_code_prompt')}</p>
+        <h1 className="ll-prompt">{t('ui.class_code_prompt')}</h1>
         <SpeakerButton itemKey="ui.class_code_prompt" testId="replay-prompt" large />
       </div>
       {saved && (
@@ -64,7 +65,7 @@ export function ClassScreen() {
             </button>
           ))}
           <button type="button" disabled={code.length === 0} aria-label={t('ui.back')} data-testid="class-erase" onClick={() => setCode(code.slice(0, -1))}>
-            ⌫
+            <Delete aria-hidden="true" />
           </button>
           <button type="button" data-testid="class-key-0" onClick={() => press('0')}>
             0

@@ -2,6 +2,7 @@
 // Every change goes through one of these pure functions, then is sealed and saved.
 import type { ConsentRecord } from './consent';
 import type { Answer, GapTracker, ProfileInput, ProgressFacts, SyncEvent } from '../../core';
+import type { A11ySettings } from '../shell/ui-settings';
 import type { SharedResult, SyncErrorRecord } from './sync';
 
 export interface ProfileState {
@@ -24,6 +25,8 @@ export interface ProfileState {
   sync_errors?: SyncErrorRecord[];
   /** The last `seq` given to an event of this profile. */
   last_seq?: number;
+  /** This student's accessibility settings (A11Y-1). Kept in the vault, never synced. */
+  ui?: A11ySettings;
 }
 
 const WHY_WE_ASK_ACK = 'f_why_we_ask_ack';

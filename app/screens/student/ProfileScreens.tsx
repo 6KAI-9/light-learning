@@ -1,14 +1,34 @@
 // Profiles on a shared phone (PRO-1, PRO-2, row 2): the picker shows only a first name and
 // a picture, and each profile opens with its own 4-digit PIN.
+import { Delete, Plus, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import type { PickerData } from '../../core';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
-import { Frame, Picture, SpeakerButton, useSpeakOnShow } from './common';
+import { Frame, Heading, Picture, SpeakerButton, useSpeakOnShow } from './common';
 
 const PIN_LENGTH = 4;
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
-export const AVATARS = ['avatar_sun', 'avatar_tree', 'avatar_bird', 'avatar_lotus', 'avatar_star', 'avatar_kite'];
+const SHAPES = ['avatar_sun', 'avatar_tree', 'avatar_bird', 'avatar_lotus', 'avatar_star', 'avatar_kite'];
+/** The people avatars (UI-3), each with the words a screen reader says for it. */
+const PEOPLE: Record<string, string> = {
+  av_girl_plait: 'Girl with two plaits',
+  av_boy_short: 'Boy with short hair',
+  av_girl_glasses: 'Girl with a bun and glasses',
+  av_boy_glasses: 'Boy with glasses',
+  av_girl_headscarf: 'Girl wearing a headscarf',
+  av_boy_turban: 'Boy wearing a turban',
+  av_girl_hearing_aid: 'Girl with a hearing aid',
+  av_boy_hearing_aid: 'Boy with a hearing aid',
+  av_girl_wheelchair: 'Girl in a wheelchair',
+  av_boy_wheelchair: 'Boy in a wheelchair',
+  av_girl_curly: 'Girl with curly hair',
+  av_boy_cap: 'Boy with a cap',
+  av_girl_longhair: 'Girl with long hair',
+  av_boy_curly: 'Boy with curly hair',
+};
+export const AVATARS = [...Object.keys(PEOPLE), ...SHAPES];
+const avatarName = (id: string) => PEOPLE[id] ?? id.replace('avatar_', '');
 
 function PinPad({ busy, onComplete }: { busy: boolean; onComplete: (pin: string) => void }) {
   const { t } = useApp();
@@ -39,7 +59,7 @@ function PinPad({ busy, onComplete }: { busy: boolean; onComplete: (pin: string)
           </button>
         ))}
         <button type="button" disabled={busy || pin.length === 0} aria-label={t('ui.back')} data-testid="pin-erase" onClick={() => setPin(pin.slice(0, -1))}>
-          ⌫
+          <Delete aria-hidden="true" />
         </button>
         <button type="button" disabled={busy} data-testid="pin-key-0" onClick={() => press('0')}>
           0
@@ -73,7 +93,7 @@ function UnlockPanel({ profile, onCancel }: { profile: PickerData; onCancel: () 
     <Frame>
       <div className="ll-who">
         <Picture id={profile.picture} size={64} />
-        <h1>{profile.first_name}</h1>
+        <Heading>{profile.first_name}</Heading>
       </div>
       <div className="ll-ask">
         <p className="ll-prompt">{t('ui.enter_pin')}</p>
@@ -81,7 +101,7 @@ function UnlockPanel({ profile, onCancel }: { profile: PickerData; onCancel: () 
       </div>
       {wrong && (
         <p className="ll-alert" role="alert" data-testid="wrong-pin">
-          <span aria-hidden="true">! </span>
+          <TriangleAlert aria-hidden="true" size={20} />
           {t('ui.wrong_pin')}
         </p>
       )}
@@ -104,7 +124,7 @@ export function ProfilesScreen() {
 
   return (
     <Frame>
-      <h1 className="ll-prompt">{t('ui.app_name')}</h1>
+      <Heading className="ll-prompt">{t('ui.app_name')}</Heading>
       <div className="ll-grid" role="group">
         {profiles.map((profile) => (
           <button
@@ -120,7 +140,7 @@ export function ProfilesScreen() {
         ))}
       </div>
       <button type="button" className="ll-action ll-action--quiet" data-testid="new-profile" onClick={() => router.go('/profiles/new')}>
-        <span aria-hidden="true">+ </span>
+        <Plus aria-hidden="true" size={20} />
         {t('ui.create_profile')}
       </button>
     </Frame>
@@ -154,7 +174,7 @@ export function CreateProfileScreen() {
   return (
     <Frame>
       <div className="ll-ask">
-        <h1 className="ll-prompt">{t(promptKey)}</h1>
+        <Heading className="ll-prompt">{t(promptKey)}</Heading>
         <SpeakerButton itemKey={promptKey} testId="replay-prompt" large />
       </div>
       {step === 'name' && (
@@ -180,7 +200,7 @@ export function CreateProfileScreen() {
               type="button"
               key={avatar}
               className="ll-tile"
-              aria-label={avatar.replace('avatar_', '')}
+              aria-label={avatarName(avatar)}
               data-testid={avatar}
               onClick={() => {
                 setPicture(avatar);
@@ -195,7 +215,7 @@ export function CreateProfileScreen() {
       {step === 'pin' && <PinPad busy={busy} onComplete={(pin) => void finish(pin)} />}
       {failed && (
         <p className="ll-alert" role="alert">
-          <span aria-hidden="true">! </span>
+          <TriangleAlert aria-hidden="true" size={20} />
           {t('ui.error_title')}
         </p>
       )}
