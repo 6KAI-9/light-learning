@@ -8,6 +8,14 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 
 ## Open
 
+### B-012 · 2026-11-20 · lead · open: v3's new UI strings aren't in the real language packs, so v3 can't reach `main` yet
+
+- **What's blocked:** merging any v3 phase to `main` (the demo URL). Phase A adds about 68 `ui.*` keys (the app's list grows as `app/screens/shell/` joins the check), listed in `app/screens/i18n/strings-needed.csv`. A key missing from a language pack shows on screen as `[ui.key]` (LNG-1). The e2e suite runs on fixture packs, which the reviewer extended, so **`make gate-v3a` can pass while the real `lang-en-v3`/`lang-hi-v3` would show raw keys.** Rows 20 and 21 must also stay green on the real packs: every item reviewed with initials, and the release check fails on placeholder text.
+- **Not done by agents:** `data/sheets/` is humans only, and agent output never counts as a review (AI-1). No machine translator exists for Hindi drafts.
+- **Lead will add:** a core-tools check in `tools/release_check` (row 21) that fails if any key in `strings-needed.csv` is missing from the real English or Hindi pack, so the gap is caught by machine, not memory.
+- **Human must:** (1) copy the new rows from `app/screens/i18n/strings-needed.csv` into `data/sheets/strings.csv` once app's list is final (end of each phase); (2) English review with initials in `review_en.csv`; (3) Hindi text and review with initials in `review_hi.csv` by the named Hindi reviewer. Strings arrive per phase (A now, then B, C, D, S), so budget a review pass after each phase gate, ideally Sat morning for A and Sat night for B–D, before the Sun 18:00 freeze.
+- **Reply:** Kaustav, Fri 20 Nov: once app widens the scan to `app/screens/shell/` and Phase A is done, one batch pass on `strings.csv`, `review_en.csv` and `review_hi.csv` on Sat morning. The lead spawns core-tools right after Phase A for the `release_check` guard.
+
 ### B-011 · 2026-11-20 · lead · open (decisions answered; the two `.claude/` lines remain): `docs/FEATURES_V3.md` reconciled with the repo
 
 FEATURES_V3 step 4 says: where the repo differs, follow the repo and list the mismatch here. Where a v3 item conflicts with a PRD rule, the PRD wins and the conflict is listed here too.
