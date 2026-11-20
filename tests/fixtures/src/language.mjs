@@ -153,13 +153,15 @@ export function englishItems(packs) {
 const PRERENDERED_ONLY = 'prompt.q_fixture_stage';
 const BOTH_ROUTES = 'ui.ready_offline';
 const SLOTTED_CLIP = 'cond.cond_fixture_d_age.step';
+// Unslotted, device and clip, and it has a speaker on a screen the e2e specs can reach (ADR-0032: clip first).
+const UNSLOTTED_BOTH = 'ui.heard_of_this';
 const NO_VOICE = 'ui.text_only_sample';
 
 function routesFor(key, hasAudio) {
   if (key === NO_VOICE) return [];
   if (!hasAudio) return ['device'];
   if (key === PRERENDERED_ONLY) return ['prerendered'];
-  if (key === BOTH_ROUTES || key === SLOTTED_CLIP) return ['device', 'prerendered'];
+  if (key === BOTH_ROUTES || key === SLOTTED_CLIP || key === UNSLOTTED_BOTH) return ['device', 'prerendered'];
   return ['device'];
 }
 
@@ -204,7 +206,7 @@ function slotsOf(text) {
 
 function buildItem(key, en, noNumberEn, render, withAudio, extension) {
   const slots = slotsOf(en);
-  const hasAudio = withAudio && [PRERENDERED_ONLY, BOTH_ROUTES, SLOTTED_CLIP].includes(key);
+  const hasAudio = withAudio && [PRERENDERED_ONLY, BOTH_ROUTES, SLOTTED_CLIP, UNSLOTTED_BOTH].includes(key);
   const routes = routesFor(key, hasAudio);
   const spoken = routes.includes('device') ? render(en) : routes.length ? render(en) : '';
   return {

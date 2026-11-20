@@ -602,9 +602,10 @@
       "speech": {
         "spoken_text": "Have you heard of this before?",
         "no_number_text": null,
-        "audio": null,
+        "audio": "audio/90b6030b4d6dd587.wav",
         "routes": [
-          "device"
+          "device",
+          "prerendered"
         ]
       },
       "review": {

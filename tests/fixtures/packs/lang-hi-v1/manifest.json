@@ -21,7 +21,7 @@
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "54f5c09d84f10079672723fdc138a0e596e1b47304cd3a6fd2d59bfc765d57d1",
+  "content_hash": "c8c3ad906e90c999af67b77c847d9cc358b8d93de897820164cbd78d070e597a",
   "files": [
     {
       "path": "audio/2729bf3a284430f5.mp3",
@@ -30,6 +30,11 @@
     },
     {
       "path": "audio/5dd3610af5311ce8.mp3",
+      "bytes": 8340,
+      "sha256": "f8c0dd251ff45a54cbaa86cf581c335a74541decd04abe4e00defc85df0c99b7"
+    },
+    {
+      "path": "audio/90b6030b4d6dd587.mp3",
       "bytes": 8340,
       "sha256": "f8c0dd251ff45a54cbaa86cf581c335a74541decd04abe4e00defc85df0c99b7"
     },
@@ -50,8 +55,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 96320,
-      "sha256": "22eda32a00b2067d3b6ddb6546a9b134975cc5e9ee079e5ff180d463ba092290"
+      "bytes": 96369,
+      "sha256": "3275071de86322005ab1c406a3bd72ca5bf2f2bed310f51f6c35cfc38b4fec3a"
     }
   ]
 }
