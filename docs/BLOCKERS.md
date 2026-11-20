@@ -34,14 +34,6 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Human must:** (1) confirm Isha Ukey as backup presenter and Rishi Vivek Choudhary as second backup by **Wed 18, 22:00**, after checking neither has an exam or class on Mon 23 between 10:00 and 14:00; (2) ask Citi whether a team member other than the lead may present, and to copy the backup on slot messages (PRD Q13).
 - **Reply:**
 
-### B-008 · 2026-11-18 · lead · open: the API needs Kaustav's Render account for P0
-
-- **What's blocked:** `make gate-p0` needs a deployed API URL, and P0's hard stop is **Wed 21:00**. `/health` is green, and `render.yaml` is ready. No agent has access to a Render account.
-- **Human must:** in Render, choose **New > Blueprint**, select `6KAI-9/light-learning` on branch `integration`, and apply it. Set `ALLOWED_ORIGINS` to the app's deployed origin once it exists. Send the lead the service URL.
-- **Progress, Wed 23:30:** the API is live at `https://light-learning-api-3p53.onrender.com` and `/health` returns 200 after a 24-second cold start. `ALLOWED_ORIGINS` still needs the app's deployed origin.
-- **Decision for Kaustav:** `render.yaml` uses the free plan, which sleeps and can take up to a minute to wake. ADR-0007 allows that only with keep-alive pings through Mon 23 Nov; an always-on plan avoids this but costs money.
-- **Reply:** Kaustav, Wed 18 Nov: keep the free plan, with keep-alive pings through Monday (ADR-0026).
-
 ### B-009 · 2026-11-18 · lead · open: the usage limit can't carry the planned team to RC1
 
 - **What's blocked:** every phase. With five teammates running, the 18:10 usage window was gone by about 18:31, and nothing could run again until 23:10. Resets are five hours apart, so about 9 windows remain before RC1 on Fri 20:00. At that rate that is roughly 3 hours of team time, an estimate from one window, against 27 MUST rows that are not yet green.
@@ -49,6 +41,15 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Reply:**
 
 ## Resolved
+
+### B-008 · 2026-11-18 · lead · resolved: the API needs Kaustav's Render account for P0
+
+- **What's blocked:** `make gate-p0` needs a deployed API URL, and P0's hard stop is **Wed 21:00**. `/health` is green, and `render.yaml` is ready. No agent has access to a Render account.
+- **Human must:** in Render, choose **New > Blueprint**, select `6KAI-9/light-learning` on branch `integration`, and apply it. Set `ALLOWED_ORIGINS` to the app's deployed origin once it exists. Send the lead the service URL.
+- **Progress, Wed 23:30:** the API is live at `https://light-learning-api-3p53.onrender.com` and `/health` returns 200 after a 24-second cold start. `ALLOWED_ORIGINS` still needs the app's deployed origin.
+- **Decision for Kaustav:** `render.yaml` uses the free plan, which sleeps and can take up to a minute to wake. ADR-0007 allows that only with keep-alive pings through Mon 23 Nov; an always-on plan avoids this but costs money.
+- **Reply:** Kaustav, Wed 18 Nov: keep the free plan, with keep-alive pings through Monday (ADR-0026).
+- **Resolved Fri 20 Nov (~13:00 IST):** on Kaustav's instruction and with his Render API key, the lead created the free Postgres `light-learning-db` (Singapore, **expires 20 Dec 2026**) and set `DATABASE_URL`, `TOKEN_SIGNING_KEY`, `DEMO_TEACHER_PASSWORD`, `ADMIN_PASSWORD`, then `LLM_PROVIDER=gemini`, `LLM_MODEL`, `LLM_API_KEY` (ADR-0033). Secrets were generated locally and never shown; Kaustav holds them in `~/.config/render/`. API deployed at `1a66939`. Checked live: `/health` (guntur-v3), demo class clean with the stuck student, teacher sign-in in the live app at `/teacher`, wrong password rejected, Ask on and answering in English and Hindi with pack citations in 2.5–3.0 s. Kaustav keeps the Render key for now.
 
 ### B-005 · 2026-11-18 · lead · resolved: one line for `eslint.config.js`, which only Kaustav can add
 
