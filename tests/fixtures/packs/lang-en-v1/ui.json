@@ -1150,6 +1150,2370 @@
       "placeholder": false
     },
     {
+      "key": "ui.join_class",
+      "category": "ui",
+      "text": "Join my teacher's class",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Join my teacher's class",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "64842ae145822a38440adb137dcbf64526473465840c4d4b73237dd866d5ee5b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_code_prompt",
+      "category": "ui",
+      "text": "Enter the 6 numbers your teacher gave you.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Enter the 6 numbers your teacher gave you.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "87aa147b8acc6e661b5134416b7fae92b0dbec84aece9f6cf45d45d8041e7e65"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_code_invalid",
+      "category": "ui",
+      "text": "That code is not 6 numbers. Please check it.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "That code is not 6 numbers. Please check it.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb8c9e0538fcb3c970bccabc8b61e20286572badef4b169a8b21a53cc4ee2116"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_saved",
+      "category": "ui",
+      "text": "Saved. Your teacher will see you when you are online.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Saved. Your teacher will see you when you are online.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "70d51e49143841fb1bb348c33c54cf9282e5b766dfe9950bda3464ad12d4b128"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.class_code_current",
+      "category": "ui",
+      "text": "Your class code:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Your class code:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "91c7744105abc87ff03c98d254945b37f6789f65517c97fe3365967e79712db5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.family_language",
+      "category": "ui",
+      "text": "Which language does your family prefer?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Which language does your family prefer?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cf8920c0bf46f7c5ee29390800628cf761252fd883be4be2f9c566c4a6ec005b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.family_language_missing",
+      "category": "ui",
+      "text": "This language is not on the phone yet. Connect to the internet once to get it.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This language is not on the phone yet. Connect to the internet once to get it.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "af12baccc4a8384ef79ff450bb3c257619fe1809a4dce496dc2d87db9e992a57"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.play_summary",
+      "category": "ui",
+      "text": "Play the summary",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Play the summary",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "64a79ece390c18c6751203b19deeddfcd6559f144fd763ba7fe66ff65041ab9f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.share_with_teacher",
+      "category": "ui",
+      "text": "Share my matches with my teacher?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Share my matches with my teacher?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f33d129b183f43967eb8ddb87bd3610d130ecab853ee781ae0f3db9b2f0db400"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.consent_parent_confirm",
+      "category": "ui",
+      "text": "A parent or guardian is choosing for me.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "A parent or guardian is choosing for me.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e2a17f809806361a79de4557e9e70ed42f47973bebce1c5111e64b84e6b0a2ca"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_yes",
+      "category": "ui",
+      "text": "Yes",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Yes",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_no",
+      "category": "ui",
+      "text": "No",
+      "slots": [],
+      "speech": {
+        "spoken_text": "No",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.heard_tally",
+      "category": "ui",
+      "text": "{count} of the matches you answered about were new to you.",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "{count} of the matches you answered about were new to you.",
+        "no_number_text": "Some of these matches were new to you. The number is on the screen.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0fd917134de67557fa80bb8749d10570cb65530412fa26c7a2bf6ad1f52b012e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_done",
+      "category": "ui",
+      "text": "Sent. Your teacher can see your progress.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Sent. Your teacher can see your progress.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "deb5a74d766b275817d00fca960b5da41fb991b805be3dd6a4b0e62046e0071d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_nothing",
+      "category": "ui",
+      "text": "Nothing new to send.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Nothing new to send.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "99c365270a1207cd31214094474b669f84a8ac5ccc99fc1350a6386307fcd41b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_offline",
+      "category": "ui",
+      "text": "No internet. It will send when you are online.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "No internet. It will send when you are online.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ce910d14db74dccf4cae66f4d8b2e7101611581d43dacf8c023da47ff554fd98"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_failed",
+      "category": "ui",
+      "text": "It could not send. Try again later.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "It could not send. Try again later.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a60975b40eb9f847633f2470c4229f5bb5123bf6fab4d829693df975f069a98f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.error_retry",
+      "category": "ui",
+      "text": "Try again",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Try again",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d8b8392e2c542950ca64867168e4ef87d4ad606882d5898f826b51c6d553988f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.home",
+      "category": "ui",
+      "text": "Home",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Home",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.update_ready",
+      "category": "ui",
+      "text": "A new version is ready.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "A new version is ready.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b9d4487cad049dd7a72a9cc649d7c795eadf701b1bb560fedf58e972aa65cc7d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.update_now",
+      "category": "ui",
+      "text": "Update now",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Update now",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "63bf045213cebbafc438a7a79e633015cbd047b8864eb2f9dffc45b641607048"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.sync_check_code",
+      "category": "ui",
+      "text": "The teacher code was not found. Check the code and enter it again.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The teacher code was not found. Check the code and enter it again.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3226f1465bc6e2c5a2c64bb8671fe8feaac2bd4040a50f3f7dc5acf946e207f2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.ask",
+      "category": "ui",
+      "text": "Ask a question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask a question",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3a533d7ef80f45c6b573b9823f11d30159bafd95dcc419b7ca57ff9175f73806"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.about",
+      "category": "ask",
+      "text": "Your question is about:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Your question is about:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fc73ad330e9fe5c000e775cfa4719a934e325d2fc171a3b39fb5aed2c6facfd7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.no_personal",
+      "category": "ask",
+      "text": "Do not write your name or other personal details.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Do not write your name or other personal details.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "17e0391abdd703f289917f17fc4bc2c3fc5ad90f457d40bf832b5d3b12a7fa54"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.send",
+      "category": "ask",
+      "text": "Ask",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Ask",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b8c209cdead61a095ec097b7a13c4fc9264c04b3e3bd0fca42ec8dbaeebeeafe"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.thinking",
+      "category": "ask",
+      "text": "Looking for an answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Looking for an answer",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2f1ee0a43cf07b91101b35c6441f3a262bc6e3de3e5e6b1bdf46c40d3c98b15b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic",
+      "category": "ask",
+      "text": "Speak your question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Speak your question",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3701e28787a3c22556f9a588b34c63ae07a8b024c6a1141eff8f258aec8e15ee"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_listening",
+      "category": "ask",
+      "text": "Listening",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Listening",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "49c4605816cfbf30455bf95871bcd0ff7c634d728b9d34a85d1ec9f75235d1d4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_disclosure",
+      "category": "ask",
+      "text": "Your voice is sent to a speech service to turn it into words.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Your voice is sent to a speech service to turn it into words.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ac07f655d38d02b88d5da777c6333eb7e26fd534bea2f2733dac409f93ff2aad"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_denied",
+      "category": "ask",
+      "text": "The microphone is not allowed. Type your question instead.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The microphone is not allowed. Type your question instead.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "23edc478c3e9e34aa899a0da5d3ffdbbbfc7c162b2a46e047277d3fa103c0ffc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.mic_failed",
+      "category": "ask",
+      "text": "We could not hear you. Try again or type.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "We could not hear you. Try again or type.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "962f2e8895b909827b4898fa5fed949f34474f99b3083c1bc840dc672868a78c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.cited",
+      "category": "ask",
+      "text": "From:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "From:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc45d36f35e84e07f49bc9d0477f690df21bc59254c4c3f74185dbc588e6dd3e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ask.saved_pathway",
+      "category": "ask",
+      "text": "See the steps",
+      "slots": [],
+      "speech": {
+        "spoken_text": "See the steps",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5a2c70045f8033b60eaf5b9e4924306b0859e70d2191ae0c9249bea3d3973a9c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name",
+      "category": "ui",
+      "text": "My name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "My name",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f4bf32faaa0e8593a108d55189a21b982fd0b603ff13fc4839ff15f20cbb4373"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_explain",
+      "category": "ui",
+      "text": "Say your name in your own voice. It takes up to three seconds. Your phone will ask to use the microphone. The recording stays on this phone and is locked with your PIN. You can skip this.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Say your name in your own voice. It takes up to three seconds. Your phone will ask to use the microphone. The recording stays on this phone and is locked with your PIN. You can skip this.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5bdc166a8c26ca3d26fd73d5193923bec6b4761bc9c395ac6ea240400b4fbac1"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_button",
+      "category": "ui",
+      "text": "Record my name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Record my name",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb251c04c8029b1424d03e1a2c8cd08239f1e0939ebe6a294b1cc9b7dcc24c4e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_again",
+      "category": "ui",
+      "text": "Record again",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Record again",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb8d93c61887e4014d6ecd1444066a0ae5a0c84fdd0d1e031dd8c8237385f26c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.recording_name",
+      "category": "ui",
+      "text": "Recording",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Recording",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "80e8dd1a5a05f7071a7ff71bccab5ed94aef4ad940c86bee6d2034d458f3946c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.play_name",
+      "category": "ui",
+      "text": "Hear my name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Hear my name",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "af7688c251d3a0d94c7004053748013da197b91f562832bc41cf3e9e35648001"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.delete_name",
+      "category": "ui",
+      "text": "Delete",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Delete",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_denied",
+      "category": "ui",
+      "text": "The microphone is not allowed. You can skip this. The voice will say your name.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The microphone is not allowed. You can skip this. The voice will say your name.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "85e72e3b03cbca393470c6ea769378144576d7e2d4843979b3f9ed2fd8535c1b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.record_name_failed",
+      "category": "ui",
+      "text": "The recording did not work. You can skip this or try again.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The recording did not work. You can skip this or try again.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3ba39270b901dded98a23b4e1c4cc17daff1d26cd5816467307da23b2e3e2951"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_close",
+      "category": "ui",
+      "text": "Close",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Close",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_contrast",
+      "category": "ui",
+      "text": "High contrast",
+      "slots": [],
+      "speech": {
+        "spoken_text": "High contrast",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "415a8336713e6a3bb61660818c7ae7691e2246b94bcbc61a3f92dd33408d5488"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_contrast_hint",
+      "category": "ui",
+      "text": "Black and yellow, with strong edges.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Black and yellow, with strong edges.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "842ff735067558eac8abfdbedb2d896c9152ebb2ad2ef978236d2519139045a0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_done",
+      "category": "ui",
+      "text": "Done",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Done",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_motion",
+      "category": "ui",
+      "text": "Reduce motion",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Reduce motion",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "297ef4c79b4b21dd8fe7d32df1ad5dbeaeb3c70193ec7386f67d597140bf1537"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_motion_hint",
+      "category": "ui",
+      "text": "Turns off animation.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Turns off animation.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb474fa2893b505ed0783b5360ab969691ec4850cf29fbe9b9cd04f598646419"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_off",
+      "category": "ui",
+      "text": "off",
+      "slots": [],
+      "speech": {
+        "spoken_text": "off",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_on",
+      "category": "ui",
+      "text": "on",
+      "slots": [],
+      "speech": {
+        "spoken_text": "on",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b8d31e852725afb1e26d53bab6095b2bff1749c9275be13ed1c05a56ed31ec09"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_open",
+      "category": "ui",
+      "text": "Accessibility settings",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Accessibility settings",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0bba24f9876389599642554e3d0c2cebb6b1954ae45b6ac90365ef20eb1bf052"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_read_aloud",
+      "category": "ui",
+      "text": "Read everything aloud",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Read everything aloud",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "32cf82faffcdabcd10b83a200c03a92307b144060073e69b11f4c31aa3f959b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_read_aloud_hint",
+      "category": "ui",
+      "text": "Each screen speaks its prompt.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Each screen speaks its prompt.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f4b8bc9203a414af84d87f7d2157321a299de6fc11af73a98078507628f413bd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_simple",
+      "category": "ui",
+      "text": "Simple language",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Simple language",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "12aef679f18999bd4d7ca551b67e33b67da6d723287de3d5dab15985f47bf796"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_simple_hint",
+      "category": "ui",
+      "text": "Shorter, simpler wording where we have it.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Shorter, simpler wording where we have it.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "05c5a183c31a665e02d0815d6d67b97025d7524f12a46d2a828413289a8e302b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_text_size",
+      "category": "ui",
+      "text": "Text size",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Text size",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d68761cc1eb296478531e007ff1fda9252fb7be5d24429a97eb05765211dafe5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.a11y_title",
+      "category": "ui",
+      "text": "Accessibility settings",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Accessibility settings",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0bba24f9876389599642554e3d0c2cebb6b1954ae45b6ac90365ef20eb1bf052"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.auth_label",
+      "category": "ui",
+      "text": "Log in or sign up",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Log in or sign up",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "38f519b7da68e9b92411375fdd79148fb8fd36bd8c51dfcc72f8c5ac1731b070"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_apprenticeships",
+      "category": "ui",
+      "text": "Apprenticeships",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Apprenticeships",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c2a7e71936d776dabd43cebc57d29571ac9222d0f3260c19ee21d6cc9f8b6374"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_certifications",
+      "category": "ui",
+      "text": "Certifications",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Certifications",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "471502f86c773c591d914c08da1b2e181e793a08bd85616b5edfd6094eb3f78b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_courses",
+      "category": "ui",
+      "text": "Free courses",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Free courses",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c9e5b22606477bb9ca3a5e8f9d88cdf56d5c5c0ec8ddc9acbce5f0f42846e6b4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_exams",
+      "category": "ui",
+      "text": "Govt exams",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Govt exams",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "77940a1aa6f4b59c0754e07c436b550859baf821b0effa23f5b3b91c833d69b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_label",
+      "category": "ui",
+      "text": "Opportunity types",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Opportunity types",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "185f4eff613df784579189b6b7332c2530b801691a4717fc3d4503defe7b3622"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_resources",
+      "category": "ui",
+      "text": "Resources",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Resources",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e89b30aa1dc30a6ad8c34610689bede83b3ef645a24c3a84a0990826687fb735"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.cat_scholarships",
+      "category": "ui",
+      "text": "Scholarships",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Scholarships",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b803788fc35100f32ec1be9f4d500236b39303d4cb55488c5e227073d51b3786"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.downloading",
+      "category": "ui",
+      "text": "Downloading",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Downloading",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "37b345555d7ea6c1724d28076ce47b956d202574c211fefa36afba778f335373"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.downloading_count",
+      "category": "ui",
+      "text": "Downloading {done}/{total}",
+      "slots": [
+        {
+          "name": "done",
+          "kind": "number"
+        },
+        {
+          "name": "total",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "Downloading {done}/{total}",
+        "no_number_text": "Downloading the app to this phone.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "44fdb2b226ad6ee097512278f3134b4ec3231885ce544123a7a230f2b6fffc2d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.footer_device",
+      "category": "ui",
+      "text": "Check this device",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Check this device",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "66a24b8389d5fadda73ff94725368a3de57d47f8f7e3833aba973583718de92c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.footer_links",
+      "category": "ui",
+      "text": "More",
+      "slots": [],
+      "speech": {
+        "spoken_text": "More",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d47d7cb0e4f8fd2be5ee07826694c18917d83ca77d0a01698582d05f432db996"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.footer_teachers",
+      "category": "ui",
+      "text": "For teachers",
+      "slots": [],
+      "speech": {
+        "spoken_text": "For teachers",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "caee3d45d17f32b7732a28ce918adacd64078645e23a220517a6705fad0792bd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_alt",
+      "category": "ui",
+      "text": "A student studying by lamplight, with a village and a school behind",
+      "slots": [],
+      "speech": {
+        "spoken_text": "A student studying by lamplight, with a village and a school behind",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2680e5cf8156628c5a44957533c98a2437b25f823bcc0ecbdfb3147752c1d8bb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_cta",
+      "category": "ui",
+      "text": "See how it works",
+      "slots": [],
+      "speech": {
+        "spoken_text": "See how it works",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a105ad29235aa71ee321d02ba00ee1cf7e9273406367343fdf9a721daa38419e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_lead",
+      "category": "ui",
+      "text": "Answer a few questions. We check real opportunities in your district and tell you what is missing and when you can apply. It works with no internet.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Answer a few questions. We check real opportunities in your district and tell you what is missing and when you can apply. It works with no internet.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cbb5a07aecae42772119102c716b97e165d67d120ed8c1d23c1559010fde02c3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_overline",
+      "category": "ui",
+      "text": "From your village to a real application",
+      "slots": [],
+      "speech": {
+        "spoken_text": "From your village to a real application",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "083e8cbfc08367def692a226342f2fa9cf266ff7e244dca9ce7903640c8c4678"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hero_title",
+      "category": "ui",
+      "text": "Find scholarships, exams and apprenticeships you can actually apply for",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Find scholarships, exams and apprenticeships you can actually apply for",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "43c75f03b773c6eadfb844a523bcb82515993419a0d3f09062e374bacd03fa37"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_1_text",
+      "category": "ui",
+      "text": "Tap pictures or listen. Say \"I do not know\" any time.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Tap pictures or listen. Say \"I do not know\" any time.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5971f950e7c877ca08928d7828cfbaf75f5b2fb52f27b81f40232c48cdd6c48d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_1_title",
+      "category": "ui",
+      "text": "Answer a few questions",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Answer a few questions",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f4adf96c1a673707bdff7f16f311959d1f3e718f251f21451bbad875384c7f99"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_2_text",
+      "category": "ui",
+      "text": "We check real opportunities near you and say what is missing and when to apply.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "We check real opportunities near you and say what is missing and when to apply.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3c1f3b2e470d3588acbfb4c5cf4b1211074af1f332547bd5204a9417050ccda3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_2_title",
+      "category": "ui",
+      "text": "See what fits",
+      "slots": [],
+      "speech": {
+        "spoken_text": "See what fits",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "17271316139f1420aa632d63eb53dbb6a82c15fdc085607c1f196a6cdbff6ecb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_3_text",
+      "category": "ui",
+      "text": "Collect the papers, ask your teacher, and mark \"I applied\".",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Collect the papers, ask your teacher, and mark \"I applied\".",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6da5c7f63292d6b8d8c9e3c4afbbb3d60ffad181da6c753dd2972d0387c37bb7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_3_title",
+      "category": "ui",
+      "text": "Follow the steps",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Follow the steps",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "71cd5c6ea339b5f2c7bf305170facda89301fee8dec2d72b24e9ae2fbd4e0421"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.how_title",
+      "category": "ui",
+      "text": "How it works",
+      "slots": [],
+      "speech": {
+        "spoken_text": "How it works",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_class",
+      "category": "ui",
+      "text": "Class",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Class",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_family",
+      "category": "ui",
+      "text": "Family",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Family",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bd2d677b2ed4381b48bb1d0841052c6d076e7d634d5052e85dcbe0b8a0dedd80"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_student",
+      "category": "ui",
+      "text": "Main",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Main",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb814be3ca3b78c0734c560518be2a03e8d8f6e7e26447224cc7c7b105e1193e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_student_app",
+      "category": "ui",
+      "text": "Student app",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Student app",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "08867c2bd8e05a587ae7553c8111d268f1e26b15247c2240ebf9034806e69278"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_teacher",
+      "category": "ui",
+      "text": "Teacher",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Teacher",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5eeee52ec1e580989be944ee7cae917d7b8115a193759c60f246f8097a4a744c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.nav_teacher_class",
+      "category": "ui",
+      "text": "Class",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Class",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.not_saved",
+      "category": "ui",
+      "text": "Not saved on this phone yet",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Not saved on this phone yet",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1bbfae386a16d1cb2e57decdfdca15f256c1f2f9ba77c5bab82eddd31ba9ad85"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notice_closes",
+      "category": "ui",
+      "text": "Applications for {name} close on {date}.",
+      "slots": [
+        {
+          "name": "name",
+          "kind": "name"
+        },
+        {
+          "name": "date",
+          "kind": "date"
+        }
+      ],
+      "speech": {
+        "spoken_text": "Applications for {name} close on {date}.",
+        "no_number_text": "An application is closing soon. The details are on the screen.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d9284ccc8e77f585e7962f34cb226d1cc622001fe85d6be53f5c786d59bb9b58"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notice_dismiss",
+      "category": "ui",
+      "text": "Dismiss notice",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Dismiss notice",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a179917679701032d47671a324e1040f06f1e79718fdc80a7a3a6bcd72b33378"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notice_label",
+      "category": "ui",
+      "text": "Notice",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Notice",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "65659145569b894bd67d06e685509c2decc5b2ac5e18700c085a253506b0fb75"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notice_see_open",
+      "category": "ui",
+      "text": "See what's open now",
+      "slots": [],
+      "speech": {
+        "spoken_text": "See what's open now",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8f0410f7d5d693369719b15c93b8f440a0dec96b454f1ccf4984d0eacd2792d6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notifications",
+      "category": "ui",
+      "text": "Notifications",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Notifications",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "788011833a5a0f22db90c91e8eb7bd8e9f5cd423354ff5ef8c338e7895f44ba9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notifications_none",
+      "category": "ui",
+      "text": "No notifications yet",
+      "slots": [],
+      "speech": {
+        "spoken_text": "No notifications yet",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "37ecf3603dbfc2ca4b34413c1b0abc3fa34867681c68549596a14c80dcf48306"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.notifications_unread",
+      "category": "ui",
+      "text": "Notifications, {count} unread",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "Notifications, {count} unread",
+        "no_number_text": "Notifications.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0bca2ad23aa24c7359e6a0abe3c5e9355afe41ed5a9a62678d6f4eb8547326da"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.offline_chip",
+      "category": "ui",
+      "text": "Offline: everything you need still works",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Offline: everything you need still works",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b503ab81d5b9bfcca3deb2db5fca7106be5befdcfc4a843e43468e5b2cdba47a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.profile_of",
+      "category": "ui",
+      "text": "Profile: {name}",
+      "slots": [
+        {
+          "name": "name",
+          "kind": "name"
+        }
+      ],
+      "speech": {
+        "spoken_text": "Profile: {name}",
+        "no_number_text": "Your profile.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5c9e972fb7acf9ea211d4b2ac535f0d39e1ec7cb2c65a71d5b6115646319ce98"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.theme_dark_on",
+      "category": "ui",
+      "text": "Dark theme on",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Dark theme on",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2744b81ae2a04d2e272a9f4617548f5aa06c7650122c586446de3c50bdedc604"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.theme_light_on",
+      "category": "ui",
+      "text": "Light theme on",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Light theme on",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "46d2623757b281fe5f0f39cdb5e91c3cd095c30945697b056ca444db7741166b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.theme_to_dark",
+      "category": "ui",
+      "text": "Switch to dark theme",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Switch to dark theme",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8abe9e0ba6b6f3834c2e48d2f858557641277e2c17463e526685fe3f95967843"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.theme_to_light",
+      "category": "ui",
+      "text": "Switch to light theme",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Switch to light theme",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2f740f4cf6888e99dfe73f3d6208323cb350b33a37016e1ae3367a90b3e93c84"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.privacy_1",
+      "category": "ui",
+      "text": "Your answers stay on this phone, locked with your PIN.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Your answers stay on this phone, locked with your PIN.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0a3de1416ba974b7e68ccc1ff53a1bc076cde952b1a5a90a9a81ec5087fc27f5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.privacy_2",
+      "category": "ui",
+      "text": "Answers about caste category, income, disability or religion, and any photo, leave your phone only if you say yes. If you are under 18, your parent must say yes too.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Answers about caste category, income, disability or religion, and any photo, leave your phone only if you say yes. If you are under 18, your parent must say yes too.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "396e12e64403cfba36c3ab83b510d34b7419bbbfca112438ec3935bc4f4d0159"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.privacy_3",
+      "category": "ui",
+      "text": "If you join a class, your teacher by default sees only your first name, your class, how far you have got, how many matches you have and how many applications you sent, and whether you seem stuck. Your teacher does not see caste or income.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "If you join a class, your teacher by default sees only your first name, your class, how far you have got, how many matches you have and how many applications you sent, and whether you seem stuck. Your teacher does not see caste or income.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e6a9d3a0b328fb2e01ca629687ec07b7ef9808c44e06c75eb7b3655df05798b3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.privacy_4",
+      "category": "ui",
+      "text": "When you ask a question, only the question is sent, never your profile.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "When you ask a question, only the question is sent, never your profile.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ccd938bf90c479101b34f094a59d4a67ef87ca070fcb122df9be7b4300600483"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.privacy_5",
+      "category": "ui",
+      "text": "We never ask for an Aadhaar number, a bank account number or your full address.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "We never ask for an Aadhaar number, a bank account number or your full address.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4eec1f85be8053bc446c2189c4667217c04861be407eff809e8e10e92ad6f6d7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.privacy_title",
+      "category": "ui",
+      "text": "How we look after your information",
+      "slots": [],
+      "speech": {
+        "spoken_text": "How we look after your information",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "16bd6af545d24e6d64f580ca053d3a109d9280b17e092053824472818241ec68"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.footer_privacy",
+      "category": "ui",
+      "text": "Privacy",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Privacy",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.language_short",
+      "category": "ui",
+      "text": "Language",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Language",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1"
+      },
+      "placeholder": false
+    },
+    {
       "key": "common.dont_know",
       "category": "ui",
       "text": "I do not know",
