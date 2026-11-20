@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
-export const BUDGET_BYTES = 200_000; // "under 200 KB compressed" (PRD APP-4), read as 200,000 bytes gzip
+export const BUDGET_BYTES = 400_000; // "under 400 KB compressed" (PRD APP-4, raised from 200 KB by ADR-0037), read as 400,000 bytes gzip
 const CODE = /\.(m?js|css|html)$/;
 const EXCLUDED_DIRS = new Set(['packs', 'audio']);
 
