@@ -96,7 +96,7 @@ stage_openapi() {
   fi
 }
 
-stage_report() { node scripts/engine-perf.mjs; node scripts/rows.mjs report; }
+stage_report() { node scripts/engine-perf.mjs; node scripts/cold-open-perf.mjs; node scripts/rows.mjs report; }
 
 check_urls() {
   if [ -z "${APP_URL:-}" ] || [ -z "${API_URL:-}" ]; then
