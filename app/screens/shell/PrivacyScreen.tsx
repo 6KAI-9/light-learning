@@ -1,6 +1,7 @@
 // What the app keeps and what leaves the phone (ADR-0005, SYN-2, AI-2). Plain sentences, each one a rule the code enforces.
 import { Shield } from 'lucide-react';
 import { useLabel } from './labels';
+import { useReadAloud } from './read-aloud';
 
 const POINTS: { key: string; text: string }[] = [
   { key: 'ui.privacy_1', text: 'Your answers stay on this phone, locked with your PIN.' },
@@ -12,6 +13,7 @@ const POINTS: { key: string; text: string }[] = [
 
 export function PrivacyScreen() {
   const label = useLabel();
+  useReadAloud([{ key: 'ui.privacy_title' }, ...POINTS.map((point) => ({ key: point.key }))]);
   return (
     <main className="ll-screen" data-testid="app-shell">
       <h1 className="ll-title">

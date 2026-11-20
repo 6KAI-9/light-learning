@@ -6,7 +6,6 @@ import type { GapParam, Status } from '../../core';
 import type { SlotValues } from '../../providers/language';
 import { Shell } from '../shell/Chrome';
 import { useVoiceStatus } from './voice-hooks';
-import { useReadAloud } from '../shell/read-aloud';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
 
@@ -98,12 +97,11 @@ export function Heading({ className, children, testId }: { className?: string; c
   );
 }
 
-export function Frame({ children, showBack = false, readKey = null }: { children: ReactNode; showBack?: boolean; readKey?: string | null }) {
+export function Frame({ children, showBack = false }: { children: ReactNode; showBack?: boolean }) {
   const { t, bundle } = useApp();
   const router = useRouter();
   const embedded = useContext(EmbeddedContext);
   const { session } = useApp();
-  useReadAloud(readKey);
   if (embedded) return <>{children}</>;
   return (
     <Shell nav={session ? 'student' : 'none'}>

@@ -11,6 +11,7 @@ import { Shell } from './Chrome';
 import './landing.css';
 import { fill, useLabel } from './labels';
 import { NavLink } from './NavLink';
+import { useReadAloud } from './read-aloud';
 import { useUiSettings } from './ui-settings';
 
 const DISMISSED_KEY = 'll.notice.dismissed';
@@ -23,27 +24,29 @@ function dismissedNotice(): string | null {
   }
 }
 
-function NoticeStrip() {
-  const { index, settings, pack, services, bundle, t } = useApp();
-  const label = useLabel();
+/** The nearest deadline from the pack, and whether this visitor has dismissed that very notice. */
+function useNotice() {
+  const { index, settings, pack, services } = useApp();
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [dismissed, setDismissed] = useState<string | null>(dismissedNotice);
 
   useEffect(() => {
     if (!index) return;
     let active = true;
     void findNotice(services.packs, index.data_packs, settings.district, pack, settings.demo, services.clock).then((found) => {
-      if (active) setNotice(found);
+      if (active) {
+        setNotice(found);
+        setLoaded(true);
+      }
     });
     return () => {
       active = false;
     };
   }, [index, settings.district, settings.demo, pack, services.packs, services.clock]);
 
-  if (!notice || isDismissed(notice, dismissed)) return null;
-  const name = bundle?.has(notice.opportunity.name_key) ? t(notice.opportunity.name_key) : notice.opportunity.name_en;
-  const date = formatDate(notice.closesOn, bundle?.speechLang ?? 'en-IN');
   const dismiss = () => {
+    if (!notice) return;
     setDismissed(notice.id);
     try {
       window.localStorage.setItem(DISMISSED_KEY, notice.id);
@@ -51,14 +54,27 @@ function NoticeStrip() {
       // Without storage the notice returns next visit, which is harmless.
     }
   };
+  const shown = notice && !isDismissed(notice, dismissed) ? notice : null;
+  return { notice: shown, loaded, dismiss };
+}
+
+function useNoticeText(notice: Notice | null) {
+  const { bundle, t } = useApp();
+  if (!notice) return null;
+  const name = bundle?.has(notice.opportunity.name_key) ? t(notice.opportunity.name_key) : notice.opportunity.name_en;
+  return { name, date: formatDate(notice.closesOn, bundle?.speechLang ?? 'en-IN') };
+}
+
+function NoticeStrip({ notice, text, onDismiss }: { notice: Notice; text: { name: string; date: string }; onDismiss: () => void }) {
+  const label = useLabel();
   return (
     <section className="ll-notice" aria-label={label('ui.notice_label', 'Notice')} data-testid="notice-strip" data-notice={notice.id}>
       <Info aria-hidden="true" className="ll-notice__icon" />
-      <p className="ll-notice__text">{label('ui.notice_closes', 'Applications for {name} close on {date}.', { name, date })}</p>
+      <p className="ll-notice__text">{label('ui.notice_closes', 'Applications for {name} close on {date}.', text)}</p>
       <NavLink to="/matches" className="ll-notice__link">
         {label('ui.notice_see_open', "See what's open now")}
       </NavLink>
-      <button type="button" className="ll-icon-button" aria-label={label('ui.notice_dismiss', 'Dismiss notice')} onClick={dismiss} data-testid="notice-dismiss">
+      <button type="button" className="ll-icon-button" aria-label={label('ui.notice_dismiss', 'Dismiss notice')} onClick={onDismiss} data-testid="notice-dismiss">
         <X aria-hidden="true" />
       </button>
     </section>
@@ -95,6 +111,14 @@ function AuthCard() {
 export function Landing() {
   const label = useLabel();
   const { a11y } = useUiSettings();
+  const { notice, loaded, dismiss } = useNotice();
+  const noticeText = useNoticeText(notice);
+  // Read aloud says the headline, the supporting line and the notice, once the notice is known.
+  useReadAloud(
+    loaded
+      ? [{ key: 'ui.hero_title' }, { key: 'ui.hero_lead' }, ...(noticeText ? [{ key: 'ui.notice_closes', values: noticeText }] : [])]
+      : null,
+  );
   const showHow = () => {
     const target = document.getElementById('how-it-works');
     target?.scrollIntoView({ behavior: a11y.reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -103,7 +127,7 @@ export function Landing() {
   return (
     <Shell>
       <main className="ll-landing" data-testid="app-shell">
-        <NoticeStrip />
+        {notice && noticeText && <NoticeStrip notice={notice} text={noticeText} onDismiss={dismiss} />}
         <div className="ll-hero">
           <div className="ll-hero__text">
             <p className="ll-hero__overline">{label('ui.hero_overline', 'From your village to a real application')}</p>
