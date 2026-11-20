@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from server.app import API_VERSION
+from server.app.ask_gemini import GeminiProvider
 from server.app.ask_provider import AnthropicProvider, AskProvider
 from server.app.clock import Clock, SystemClock
 from server.app.config import Settings
@@ -43,6 +44,8 @@ _UNSET: Any = object()
 def _default_provider(settings: Settings) -> AskProvider | None:
     if not settings.llm_api_key:
         return None
+    if settings.llm_provider == "gemini":
+        return GeminiProvider(settings.llm_api_key, settings.llm_model, settings.llm_base_url)
     return AnthropicProvider(settings.llm_api_key, settings.llm_model, settings.llm_base_url)
 
 
