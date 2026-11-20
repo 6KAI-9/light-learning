@@ -140,7 +140,8 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 3. **ADR-0033:** Ask uses Gemini (`gemini-3.1-flash-lite`, the only model measured near the 3.5 s limit). server `1a66939` (`GeminiProvider`, `LLM_PROVIDER`; API 269 passed). Deployed; live Ask answered 3 of 3 (English, Hindi) with pack citations in 2.5–3.0 s. Locally 2 of 4 took 4.2–4.4 s, which would fall back to the saved answer. Free-tier Gemini may use prompts: paid tier before real students.
 4. Open for Kaustav: `metrics/field-test.json`; row 30 recording (Sowmiya); human gate checks for P4 to P6 (gate-p5: offline change reaches the teacher; gate-p6: 5 English + 5 Hindi Ask questions checked by a team member, now possible live). Render API key kept on his machine for now.
 5. **~14:00 gate results (shared checkout):** `gate-p5` PASS (rows 14, 15, 17, 18; optional 16, 33 green; OpenAPI matches), `gate-p4` PASS (12, 13; 38 green; 30 not built, human), `gate-p6` PASS (22, 23, 24). e2e 95 passed, 4 failed: the uncommitted V6 row 19 spec, a **spec fault** (it used the slotted D step as a clip-first item, against the ADR-0032 clarification). reviewer fixed and committed **`bc46117`** (new unslotted device+clip fixture item `ui.heard_of_this`; 4 new slotted-item tests; voice-chain 11/11, prerendered-clip 3/3; fault injection caught both wrong orders; app files untouched). P7 checks: size 142.8 kB of 200 kB gzip; `tools.release_check` passes.
-6. Next: the 18:00 merge slot, `scripts/merge-green.sh --gate p7` (or p6) in a clean checkout once CI on `bc46117` is green. Kaustav: the human gate checks above, and tag `p4/p5/p6-green` after the clean-checkout gate.
+6. **~14:30: P7 green and merged.** Kaustav ordered the merge without waiting for 18:00. CI green on `0175bbf`; `scripts/merge-green.sh --gate p7` passed in a clean checkout (27/27 MUST, release-check, size budget) and fast-forwarded `main` to `0175bbf`. The same run covers the p4, p5 and p6 machine rows.
+7. **Kaustav's own items are deferred at his instruction** ("save it for later"); don't chase them until he picks them up: human gate checks (p5 offline-to-teacher, p6 5+5 Ask questions), his phone-check line, row 30 recording (Sowmiya), `metrics/field-test.json`, and tags `p4`–`p7-green`.
 
 ---
 
@@ -300,7 +301,7 @@ Agents commit green tasks with `scripts/commit-green.sh`, which pushes `origin i
 | P5 Sync + backend + teacher | Fri 13:00 | `make gate-p5` | **passed in the shared checkout ~14:00** (rows 14, 15, 17, 18; optional 16, 33); clean-checkout gate at the 18:00 slot | — | none |
 | P4 Family + consent + alumni | Fri 14:00 | `make gate-p4` | **passed in the shared checkout ~14:00** (rows 12, 13; optional 38 green, 30 human and not built) | — | none (30 is optional) |
 | P6 AI layer | Fri 17:00 | `make gate-p6` | **passed in the shared checkout ~14:00** (rows 22, 23, 24); Ask live on Gemini (ADR-0033) | — | — |
-| P7 Hardening + demo + RC1 | **Fri 20:00** | `make gate-p7` + `make release-check` | not started | — | — |
+| P7 Hardening + demo + RC1 | **Fri 20:00** | `make gate-p7` + `make release-check` | **green**: clean-checkout gate at `0175bbf` (all 27 MUST rows; optional 34 green, 35 untagged; release-check and size budget enforced pass; unit 1150, data 168 + 114, e2e 103, API 269), merged to `main` Fri ~14:30 by `merge-green.sh`, off-slot at Kaustav's instruction | `p7-green` (Kaustav to tag) | none |
 | D Deck track | Sat 22:00; field numbers Sun 16:00 | Numbers checked against `metrics/`; Kaustav's sign-off | not started | — | — |
 | P8 Field sessions + fixes | Sun 17:00 | `make gate-p8` | not started | — | — |
 | P9 Citi's Round 2 window | Citi's deadline; if none, Sun 18:00 | `make gate-p9` | running | — | — |
