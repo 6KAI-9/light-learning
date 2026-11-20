@@ -137,7 +137,7 @@ The **Row** column refers to the behavioural test matrix in ROADMAP §14.2. Ever
 | APP-1 | MUST | Installs to the home screen from a link. The install caches the app shell. The data pack and the chosen languages' audio then download file by file in the background, with retry, skipping files already cached. **Once the "Ready offline ✓" badge shows,** the student flow, family summary and demo mode run with no network. | Once the badge shows, the app opens from the home screen in airplane mode in under 3 s on the test phone. The end-to-end flow passes in browser offline mode **and** with the preview server stopped. An interrupted fetch resumes without downloading finished files again. | 1 |
 | APP-2 | MUST | Nothing saved is lost if the app is killed or the phone restarts. | Kill the app after answer 4 of the interview; on reopening, answers 1–4 are there. | 25 |
 | APP-3 | SHOULD | A new app version never replaces the running one without the user agreeing. | An update shows a prompt; the old version keeps running until the user accepts. | 34 |
-| APP-4 | SHOULD | App code downloaded to the phone is small enough for weak connections. | Under 200 KB compressed, excluding audio and the pack. | 35 |
+| APP-4 | SHOULD | App code downloaded to the phone is small enough for weak connections. | Under 400 KB compressed (JS, CSS and HTML), excluding audio, the pack, fonts and images; raised from 200 KB by ADR-0037. | 35 |
 
 ### 5.2 PRO — profiles on a shared phone
 

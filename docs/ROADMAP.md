@@ -735,7 +735,7 @@ Everything else is synthesised and is never presented as a person.
 | 32 | **Top SHOULD, cut last.** `tools/draft_translations` produces a complete pack for any language code with no code change (CI runs it on a second code with a stub translator, so there's no LLM call; not shipped). The Telugu sample pack downloads from the picker, then the whole interview runs in Telugu in airplane mode, labelled unreviewed unless reviewed | LNG-4 | Data + e2e | P3 |
 | 33 | With consent, the teacher sees a student's matches and gaps; without, only counts | TCH-2, FAM-3 | e2e + API | P5 |
 | 34 | A new app version never replaces the running one without the user agreeing | APP-3 | e2e | P7 |
-| 35 | App code downloaded to the phone stays under 200 KB compressed | APP-4 | CI | P7 |
+| 35 | App code downloaded to the phone stays under 400 KB compressed *(raised from 200 KB by ADR-0037)* | APP-4 | CI | P7 |
 | 36 | Pathway steps link to official learning content where it exists; none invented | PTH-4 | Data | P2 |
 | 37 | A student who can't move sees no opportunity that needs relocation | ENG-6 | Unit | P1 |
 | 38 | The student's recorded name (3 s at most) is stored encrypted and opens the family summary | PRO-3 | e2e + unit | P4 |
