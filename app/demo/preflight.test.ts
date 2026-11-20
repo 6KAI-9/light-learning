@@ -11,7 +11,7 @@ const green: PreflightProbes = {
   server: async () => ({ ms: 200, is_clean: true, seeded_stuck_present: true }),
   personaMismatches: async () => [],
   offlineReloadReady: () => true,
-  askReady: async () => true,
+  askReady: async () => ({ server: true, saved: true }),
   battery: async () => ({ level: 0.95, charging: true }),
   appVersions: async () => ({ running: '0.0.0', release: '0.0.0' }),
 };
@@ -25,7 +25,7 @@ const failing: Record<string, Partial<PreflightProbes>> = {
   personas: { personaMismatches: async () => ['p on o'] },
   offline_reload: { offlineReloadReady: () => false },
   api_speed: { server: async () => ({ ms: 1500, is_clean: true, seeded_stuck_present: true }) },
-  ask: { askReady: async () => false },
+  ask: { askReady: async () => ({ server: false, saved: false }) },
   battery: { battery: async () => ({ level: 0.5, charging: true }) },
   app_version: { appVersions: async () => ({ running: '0.0.0', release: '0.0.1' }) },
 };
@@ -46,6 +46,23 @@ describe('preflight (DEM-2)', () => {
   test.each(Object.keys(failing))('[row 27] forcing %s to fail turns that check, and only that check, red', async (id) => {
     const checks = await runPreflight({ ...green, ...failing[id] });
     expect(checks.filter((check) => !check.ok).map((check) => check.id)).toEqual([id]);
+  });
+
+  test('[row 27] Ask is green and says "on" when the server says it is on', async () => {
+    const ask = (await runPreflight({ ...green, askReady: async () => ({ server: true, saved: false }) })).find((c) => c.id === 'ask')!;
+    expect(ask).toMatchObject({ ok: true, detail: 'Ask is on.' });
+  });
+
+  test('[row 27] Ask is green and says the saved answer will show when the server is off but the answer is present', async () => {
+    const ask = (await runPreflight({ ...green, askReady: async () => ({ server: false, saved: true }) })).find((c) => c.id === 'ask')!;
+    expect(ask.ok).toBe(true);
+    expect(ask.detail).toContain('saved answer will show');
+  });
+
+  test('[row 27] Ask is red with a reason when the server is off and there is no saved answer', async () => {
+    const ask = (await runPreflight({ ...green, askReady: async () => ({ server: false, saved: false }) })).find((c) => c.id === 'ask')!;
+    expect(ask.ok).toBe(false);
+    expect(ask.detail).toContain('saved answer is missing');
   });
 
   test('[row 27] a check that throws is red, not a crash', async () => {

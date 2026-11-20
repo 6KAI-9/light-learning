@@ -36,4 +36,33 @@ describe('Ask transport (AI-2)', () => {
       new Promise((_resolve, reject) => init.signal?.addEventListener('abort', () => reject(new DOMException('a', 'AbortError'))))) as unknown as typeof fetch, 20);
     expect(await slow.ask({ question: 'q' })).toEqual({ outcome: 'timeout' });
   });
+
+  describe('status', () => {
+    const answer = (body: string, status = 200) => (async () => new Response(body, { status })) as unknown as typeof fetch;
+    test('[row 23] enabled true means Ask is on', async () => {
+      expect(await createHttpAsk('', answer('{"enabled":true}')).status()).toBe(true);
+    });
+    test.each([
+      ['503', answer('{}', 503)],
+      ['enabled false', answer('{"enabled":false}')],
+      ['bad JSON', answer('nope')],
+      ['network error', (async () => { throw new TypeError('x'); }) as unknown as typeof fetch],
+    ])('[row 23] %s means Ask is off, never a throw', async (_name, fetcher) => {
+      expect(await createHttpAsk('', fetcher).status()).toBe(false);
+    });
+    test('[row 22] the request carries no credentials, body or identifying headers', async () => {
+      let url = '';
+      let seen: RequestInit | null = null;
+      const fetcher = (async (u: string, init: RequestInit) => {
+        url = u;
+        seen = init;
+        return new Response('{"enabled":true}', { status: 200 });
+      }) as unknown as typeof fetch;
+      await createHttpAsk('https://api.test', fetcher).status();
+      expect(url).toBe('https://api.test/v1/ask/status');
+      expect(seen!.credentials).toBe('omit');
+      expect(seen!.body).toBeUndefined();
+      expect(seen!.headers).toBeUndefined();
+    });
+  });
 });

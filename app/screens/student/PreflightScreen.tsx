@@ -20,7 +20,7 @@ declare const __APP_VERSION__: string | undefined;
 
 export function PreflightScreen() {
   const app = useApp();
-  const { services, index, settings, packsComplete, now } = app;
+  const { services, index, settings, packsComplete, now, t } = app;
   const [checks, setChecks] = useState<PreflightCheck[] | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -45,7 +45,10 @@ export function PreflightScreen() {
         return personaMismatches(personas, releasePack, now());
       },
       offlineReloadReady: () => services.shell.getStatus().state === 'ready',
-      askReady: async () => false,
+      askReady: async () => {
+        const saved = t('ask.saved_answer').trim();
+        return { server: await services.ask.status(), saved: saved !== '' && saved !== 'ask.saved_answer' };
+      },
       appVersions: async () => ({
         // Injected at build time as __APP_VERSION__ (vite `define`, lead-owned); unknown until then.
         running: typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null,
@@ -59,7 +62,7 @@ export function PreflightScreen() {
       },
     };
     setChecks(await runPreflight(probes));
-  }, [index, now, packsComplete, services, settings.district]);
+  }, [index, now, packsComplete, services, settings.district, t]);
 
   useEffect(() => {
     void run();

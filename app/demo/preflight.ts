@@ -21,7 +21,8 @@ export interface PreflightProbes {
   personaMismatches(): Promise<string[]>;
   /** The service worker has the whole app stored, so a reload works with no network. */
   offlineReloadReady(): boolean;
-  askReady(): Promise<boolean>;
+  /** Whether the server says Ask is on, and whether the saved answer is in the loaded language pack. */
+  askReady(): Promise<{ server: boolean; saved: boolean }>;
   battery(): Promise<{ level: number; charging: boolean } | null>;
   /** The running app's version and the one release.json names. Either can be unknown (null). */
   appVersions(): Promise<{ running: string | null; release: string | null }>;
@@ -87,8 +88,9 @@ export async function runPreflight(probes: PreflightProbes): Promise<PreflightCh
       return tick('api_speed', label, serverState.ms <= API_LIMIT_MS, `${Math.round(serverState.ms)} ms.`);
     }),
     guarded('ask', 'Ask answers, or its saved answer is ready', async () => {
-      const ok = await probes.askReady();
-      return tick('ask', 'Ask answers, or its saved answer is ready', ok, ok ? 'Ready.' : 'Ask is not ready.');
+      const { server, saved } = await probes.askReady();
+      const detail = server ? 'Ask is on.' : saved ? 'Ask is off or unreachable; the saved answer will show.' : 'Ask is off or unreachable, and the saved answer is missing from the language pack.';
+      return tick('ask', 'Ask answers, or its saved answer is ready', server || saved, detail);
     }),
     guarded('app_version', 'The app is the version the release was built for', async () => {
       const label = 'The app is the version the release was built for';

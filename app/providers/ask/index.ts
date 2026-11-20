@@ -3,6 +3,7 @@
 import type { AskResponse } from '../../core';
 
 export const ASK_WAIT_MS = 4000;
+export const ASK_STATUS_WAIT_MS = 2000;
 
 export interface AskRequest {
   question: string;
@@ -16,4 +17,6 @@ export class AskUnavailable extends Error {}
 export interface AskTransport {
   /** Resolves with `timeout` after 4 s. Rejects with AskUnavailable on 503, a network error or a bad reply. */
   ask(request: AskRequest): Promise<AskResponse>;
+  /** Whether the server says Ask is on (GET /v1/ask/status). Never throws: any failure is `false`. */
+  status(): Promise<boolean>;
 }

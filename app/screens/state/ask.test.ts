@@ -17,6 +17,9 @@ const evaluation = evaluateOpportunities(asha, pack, '2026-11-23T11:00:00+05:30'
 const near = evaluation.results.find((r) => r.status === 'near')!;
 const fake = (reply: AskResponse | Error): AskTransport & { sent: AskRequest[] } => ({
   sent: [],
+  async status() {
+    return true;
+  },
   async ask(request) {
     this.sent.push(request);
     if (reply instanceof Error) throw reply;
