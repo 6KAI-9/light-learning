@@ -10,12 +10,17 @@ import { DISTRICT, PIN_A, createProfile, nextScreen } from './support/flow';
 
 const secondDistrict = (JSON.parse(readFileSync('tests/fixtures/packs/fixture_district_two-v1/opportunities.json', 'utf8')) as { opportunities: { name_en: string }[] }).opportunities.map((item) => item.name_en);
 const QAA = '[qaa] ';
+/** The code a language pack declares for itself (its manifest), uppercased: what the header button may show. */
+const packCode = (code: string): string =>
+  (JSON.parse(readFileSync(`tests/fixtures/packs/lang-${code}-v1/manifest.json`, 'utf8')) as { language: string }).language.toUpperCase();
 const SECOND = 'fixture_district_two';
 
 /** Visible text lines on the page that do not carry the language's marker. */
-async function linesWithout(page: Page, marker: string): Promise<string[]> {
+async function linesWithout(page: Page, marker: string, code = ''): Promise<string[]> {
   const lines = await page.evaluate(() => document.body.innerText.split('\n').map((line) => line.trim()).filter(Boolean));
-  return lines.filter((line) => !line.includes(marker));
+  // The header's language button may show the active pack's own language code. It comes from the pack manifest, so it is allowed
+  // only when it equals that code, uppercased (lead's ruling); any other typed-in text still fails.
+  return lines.filter((line) => !line.includes(marker) && (code === '' || line !== code));
 }
 
 test('[row 26] the first-run picker offers English and Hindi first, then the on-demand pack, each in its own name', async ({ page }) => {
@@ -47,7 +52,7 @@ test('[row 26] switching language from a screen changes every string and does no
   await expect(page.getByTestId('first-name')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
   // Every line of text on the screen is a Hindi pack item. The only exception is the language button, which shows the name in its own script.
-  const untranslated = await linesWithout(page, 'FIXTURE हिन्दी पाठ');
+  const untranslated = await linesWithout(page, 'FIXTURE हिन्दी पाठ', packCode('hi'));
   expect(untranslated.filter((line) => line !== 'हिन्दी')).toEqual([]);
   expect(dataPackRequests).toEqual([]);
 });
@@ -59,14 +64,16 @@ test('[row 26] a language pack no code knows about downloads on demand, switches
   await expect(page.getByTestId('first-name')).toBeVisible();
   await expect(page.getByTestId('ready-offline')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('html')).toHaveAttribute('lang', 'qaa');
-  expect(await linesWithout(page, QAA)).toEqual(['qaa stub']);
+  // ADR-0038: the header shows the pack's code (icon only on a phone), no longer its native name, so every line is a pack item.
+  expect(await linesWithout(page, QAA, packCode('qaa'))).toEqual([]);
   // Not reviewed, and the picker says so: AI-1, LNG-4.
   await page.getByTestId('change-language').click();
   await expect(page.getByTestId('language-qaa-unreviewed')).toBeVisible();
   await networkOff(context, page);
   await page.goto('/');
   await expect(page.getByTestId('first-name')).toBeVisible();
-  expect(await linesWithout(page, QAA)).toEqual(['qaa stub']);
+  // ADR-0038: the header shows the pack's code (icon only on a phone), no longer its native name, so every line is a pack item.
+  expect(await linesWithout(page, QAA, packCode('qaa'))).toEqual([]);
 });
 
 test('[row 26] a second district pack loads with no code change: its own questions and its own opportunities', async ({ context, page }) => {
@@ -89,4 +96,26 @@ test('[row 26] a second district pack loads with no code change: its own questio
   // The second district's two opportunities, and none of the first district's eighteen.
   for (const name of secondDistrict) await expect(page.getByTestId('matches')).toContainText(name);
   await expect(page.getByTestId('match-opp_fixture_a')).toHaveCount(0);
+});
+
+test.describe('language button code', () => {
+  test.use({ viewport: { width: 480, height: 800 } });
+
+  test('[row 26] the header language button shows the active pack\'s own code, uppercased, and it changes when the language switches', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('language-en').click();
+    await page.getByTestId(`region-${DISTRICT}`).click();
+    await expect(page.getByTestId('first-name')).toBeVisible();
+    const button = page.getByRole('banner').getByRole('button', { name: /language/i }).first();
+    await expect(button).toContainText(packCode('en'));
+    await page.getByTestId('change-language').click();
+    await page.getByTestId('language-hi').click();
+    await expect(page.getByTestId('first-name')).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('button', { name: /language/i }).first()).toContainText(packCode('hi'));
+    expect(packCode('hi'), 'the code is the pack\'s, not a constant').not.toBe(packCode('en'));
+    await page.getByTestId('change-language').click();
+    await page.getByTestId('language-qaa').click();
+    await expect(page.getByTestId('first-name')).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('button', { name: /language/i }).first()).toContainText(packCode('qaa'));
+  });
 });

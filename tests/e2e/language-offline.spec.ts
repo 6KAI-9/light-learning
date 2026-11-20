@@ -3,7 +3,11 @@
 // Hindi is downloaded only on the second launch, so in the first session a student who goes offline
 // cannot switch to it. Uncommitted until app fixes it.
 import { expect, networkOff, test } from './support/harness';
+import { readFileSync } from 'node:fs';
 import { DISTRICT } from './support/flow';
+
+// The code the Hindi pack declares for itself, uppercased: the only code the header button may show (lead's ruling).
+const hiCode = (JSON.parse(readFileSync('tests/fixtures/packs/lang-hi-v1/manifest.json', 'utf8')) as { language: string }).language.toUpperCase();
 
 async function linesWithout(page: import('@playwright/test').Page, marker: string): Promise<string[]> {
   const lines = await page.evaluate(() => document.body.innerText.split('\n').map((line) => line.trim()).filter(Boolean));
@@ -25,6 +29,6 @@ test('[row 26] after install, the picker lists every language offline and Hindi 
   await page.getByTestId('language-hi').click();
   await expect(page.getByTestId('first-name')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
-  expect((await linesWithout(page, 'FIXTURE हिन्दी पाठ')).filter((line) => line !== 'हिन्दी')).toEqual([]);
+  expect((await linesWithout(page, 'FIXTURE हिन्दी पाठ')).filter((line) => line !== 'हिन्दी' && line !== hiCode)).toEqual([]);
 });
 

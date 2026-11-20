@@ -6,7 +6,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/harness';
-import { NAME, a11yButton, closePanel, eachScreen, openPanel, panel, setting, theme } from './support/v3';
+import { NAME, a11yButton, closePanel, eachScreen, openPanel, panel, setting, theme, themeToggle } from './support/v3';
+
+/** ADR-0037: every first visit is light, so a dark run first toggles to dark; the saved choice then holds on every screen. */
+async function chooseTheme(page: Page, wanted: 'light' | 'dark'): Promise<void> {
+  await page.goto('/');
+  if ((await theme(page)) !== wanted) await themeToggle(page).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', wanted);
+}
 
 const BLOCKING = new Set(['serious', 'critical']);
 
@@ -23,6 +30,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
     test(`[row 46] axe finds no serious or critical violation on any screen in the ${scheme} theme`, async ({ page }) => {
       test.setTimeout(240_000);
+      await chooseTheme(page, scheme);
       const found: string[] = [];
       await eachScreen(page, async (screen) => {
         await expect(page.locator('html'), `${screen.name}: the ${scheme} theme is applied`).toHaveAttribute('data-theme', scheme);
@@ -32,7 +40,7 @@ for (const scheme of ['light', 'dark'] as const) {
     });
 
     test(`[row 46] axe finds no serious or critical violation with the accessibility panel open in the ${scheme} theme`, async ({ page }) => {
-      await page.goto('/');
+      await chooseTheme(page, scheme);
       await openPanel(page);
       await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
       expect(await blockingViolations(page)).toEqual([]);
