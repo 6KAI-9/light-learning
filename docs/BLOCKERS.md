@@ -34,6 +34,13 @@ Written when the 3-strike repair loop (ROADMAP §1) fails, when a content deadli
 - **Human must:** (1) confirm Isha Ukey as backup presenter and Rishi Vivek Choudhary as second backup by **Wed 18, 22:00**, after checking neither has an exam or class on Mon 23 between 10:00 and 14:00; (2) ask Citi whether a team member other than the lead may present, and to copy the backup on slot messages (PRD Q13).
 - **Reply:**
 
+### B-010 · 2026-11-20 · lead · open: the keep-alive pings aren't running, so the free API sleeps
+
+- **What's blocked:** a warm API for Monday's demo (ADR-0007, ADR-0026). `.github/workflows/keep-alive.yml` is scheduled every 10 minutes, but GitHub has run it only twice (Thu 22:04 and Fri 03:07 UTC). GitHub delays or drops frequent schedules on busy runners. Render's free plan sleeps after 15 idle minutes, and a cold `/health` took 43 s on Fri morning. Everything on the phone still works offline; sync, the teacher view and Ask wait for the API to wake.
+- **Not done by the lead:** a single long-running ping job would cost about 5,000 Actions minutes to Monday, more than a private repo's free 2,000 a month.
+- **Human must choose one:** (a) a free external pinger (for example cron-job.org or UptimeRobot) hitting `https://light-learning-api-3p53.onrender.com/health` every 10 minutes until Tue 24 Nov 00:00 IST; (b) Render's paid always-on plan, which ADR-0007 allows; (c) make the repo public, which makes Actions minutes free, and then the lead can make the keep-alive job loop. Option (c) waits on B-003 (personal details in `docs/source/`). Whatever is chosen, run `/preflight` on the demo phone before presenting; it calls the API and wakes it.
+- **Reply:**
+
 ### B-009 · 2026-11-18 · lead · open: the usage limit can't carry the planned team to RC1
 
 - **What's blocked:** every phase. With five teammates running, the 18:10 usage window was gone by about 18:31, and nothing could run again until 23:10. Resets are five hours apart, so about 9 windows remain before RC1 on Fri 20:00. At that rate that is roughly 3 hours of team time, an estimate from one window, against 27 MUST rows that are not yet green.
