@@ -814,7 +814,7 @@ If the P0 device check picks browser recognition, this endpoint is not built, an
 
 ### 6.10 Server configuration
 
-All from environment variables, never committed: `DATABASE_URL`, `TOKEN_SIGNING_KEY`, `PACK_DIR`, `ALLOWED_ORIGINS`, `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `SPEECH_API_KEY`, `DEMO_TEACHER_PASSWORD`, `ADMIN_PASSWORD`.
+All from environment variables, never committed: `DATABASE_URL`, `TOKEN_SIGNING_KEY`, `PACK_DIR`, `ALLOWED_ORIGINS`, `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `SPEECH_API_KEY`, `DEMO_TEACHER_PASSWORD`, `ADMIN_PASSWORD`. `LLM_PROVIDER` is `gemini` or `anthropic` (ADR-0033); when `LLM_BASE_URL` is unset, it defaults to that provider's public endpoint.
 
 ---
 

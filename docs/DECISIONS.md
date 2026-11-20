@@ -248,6 +248,12 @@ Status: Accepted · Date: 2026-11-20 · Source: Kaustav's decisions of Fri 20 No
 
 *Clarification (lead, Fri 20 Nov ~04:20 IST), appended per the log's rules:* "an item with a clip" means an item **without slots**. An item with slots (a number, name or date) also has a clip, but only of its `no_number_text`; playing that first would hide the number from a student who can't read it. So a slotted item keeps **device speech first**, speaking the whole sentence with its values, and its no-number clip is the fallback, with the number on screen (VOI-3). Found in app's C1 e2e run (row 5 wait-gap specs).
 
+## ADR-0033 — Ask's answer provider is Google Gemini, not Anthropic
+
+Status: Accepted · Date: 2026-11-20 · Source: Kaustav's decision of Fri 20 Nov ~13:15 IST; ADR-0002, AI-2, CONTRACTS §6.8 and §6.10
+
+(1) **Gemini drafts Ask's answers.** Kaustav holds a Gemini API key and no Anthropic key for the server, so `server/app/ask_provider.py` gains a Gemini provider (REST `generateContent` over plain httpx, no SDK, so no new dependency), selected by a new environment variable **`LLM_PROVIDER`** (`gemini` or `anthropic`; the deployed API sets `gemini`). `LLM_API_KEY`, `LLM_MODEL` and `LLM_BASE_URL` keep their meaning; CONTRACTS §6.10 gains `LLM_PROVIDER`. (2) **Model `gemini-3.1-flash-lite`**, set through `LLM_MODEL`. Measured by the lead from India on Fri 20 Nov with a two-sentence prompt: `gemini-3.1-flash-lite` 2.1–3.1 s; `gemini-flash-lite-latest` ~7 s; `gemini-3.5-flash-lite` ~9 s; `gemini-3.5-flash`, `gemini-flash-latest` and `gemini-3.8-flash` over 15 s or timed out. Ask's 3.5 s limit and the saved-answer fallback (row 23) are unchanged, so a slow answer degrades to the saved answer, never a hang. (3) **Nothing else changes:** the rules decide and the model only explains (ADR-0002); the request still carries only the question and the pack records (AI-2); output is still forced to `ANSWER_SCHEMA` and checked by `ask_logic`; the key stays on the server. **Known:** on Google's free tier, prompts may be used to improve Google's products. Ask is anonymous (no profile, device or class identifier), so AI-2 holds, but the paid tier is needed before any real student use. **Rejected:** an Anthropic key (Kaustav doesn't have one for this); Gemini's OpenAI-compatible endpoint (a third request format to test, with no gain over the native one).
+
 ## Dependency log
 
 One line per dependency: why it's here, and the ADR it serves. Exact versions live in `package-lock.json` and `uv.lock`. Add the line **before** adding the dependency (§1.1).
