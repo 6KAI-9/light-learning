@@ -162,6 +162,60 @@ def test_a_benefit_of_none_needs_no_benefit_pair() -> None:
     assert [r["quote_column"] for r in check(row)] == ["source_quote"]
 
 
+def test_the_streams_pair_is_checked_like_the_benefit_pair() -> None:
+    row = evidence(
+        streams="science",
+        streams_source_url=URL,
+        streams_quote="Applicants must own at least three striped zebras.",
+    )
+    assert [(r["quote_column"], r["result"]) for r in check(row)] == [
+        ("source_quote", "pass"),
+        ("streams_quote", "pass"),
+    ]
+    row = evidence(
+        streams="science",
+        streams_source_url=URL,
+        streams_quote="Only students of the imaginary stream may apply here.",
+    )
+    assert [(r["quote_column"], r["result"]) for r in check(row)] == [
+        ("source_quote", "pass"),
+        ("streams_quote", "fail"),
+    ]
+
+
+def test_streams_with_no_streams_pair_fails() -> None:
+    row = evidence(streams="science|technical", streams_source_url="", streams_quote="")
+    results = check(row)
+    assert [(r["quote_column"], r["result"]) for r in results] == [
+        ("source_quote", "pass"),
+        ("streams_quote", "fail"),
+    ]
+    assert "streams_source_url is blank" in results[1]["reason"]
+
+
+def test_blank_streams_need_no_streams_pair() -> None:
+    row = evidence(streams="", streams_source_url="", streams_quote="")
+    assert [r["quote_column"] for r in check(row)] == ["source_quote"]
+
+
+def test_a_stray_streams_quote_with_no_streams_is_still_checked() -> None:
+    row = evidence(streams="", streams_source_url=URL, streams_quote="A made up sentence of words.")
+    assert [(r["quote_column"], r["result"]) for r in check(row)] == [
+        ("source_quote", "pass"),
+        ("streams_quote", "fail"),
+    ]
+
+
+def test_a_streams_only_patch_file_is_checked_without_source_columns() -> None:
+    row = {
+        "opportunity_id": "opp_fake",
+        "streams": "science",
+        "streams_source_url": URL,
+        "streams_quote": GOOD_QUOTE,
+    }
+    assert [(r["quote_column"], r["result"]) for r in check(row)] == [("streams_quote", "pass")]
+
+
 def test_official_text_is_checked_against_the_source_url() -> None:
     row = evidence(official_text="Fake Zebra Scholarship Applicants must own at least three")
     assert [(r["quote_column"], r["result"]) for r in check(row)] == [

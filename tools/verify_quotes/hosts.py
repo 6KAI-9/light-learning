@@ -22,6 +22,7 @@ OFFICIAL_HOSTS = (
     "polycet.ap.gov.in",  # AP POLYCET
     "diksha.gov.in",  # DIKSHA
     "swayam.gov.in",  # SWAYAM
+    "depwd.gov.in",  # Department of Empowerment of Persons with Disabilities (UDID)
 )
 
 

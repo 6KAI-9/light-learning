@@ -73,6 +73,11 @@ def _pairs(row: Row) -> list[tuple[str, str]]:
         blank = not _cell(row, "benefit_source_url") and not _cell(row, "benefit_quote")
         if not (no_benefit and blank):
             pairs.append(("benefit_source_url", "benefit_quote"))
+    if "streams_source_url" in row and "streams_quote" in row:
+        has_streams = bool(_cell(row, "streams"))
+        has_pair = bool(_cell(row, "streams_source_url") or _cell(row, "streams_quote"))
+        if has_streams or has_pair:
+            pairs.append(("streams_source_url", "streams_quote"))
     if "source_url" in row and _cell(row, "official_text"):
         pairs.append(("source_url", "official_text"))
     return pairs

@@ -15,6 +15,7 @@ from tools.verify_quotes.hosts import is_official_url
         "https://cets.apsche.ap.gov.in/EAPCET/PDF/fake.pdf",
         "https://itiadmissions.ap.gov.in/iti/",
         "https://polycet.ap.gov.in/DefaultPage.aspx",
+        "https://depwd.gov.in/en/udid-scheme/",
     ],
 )
 def test_listed_hosts_and_their_subdomains_are_official(url: str) -> None:

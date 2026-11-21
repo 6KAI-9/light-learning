@@ -26,7 +26,9 @@ One Google Sheet, one tab per CSV in this folder. Import each CSV as a tab with 
 
 | List | Values | Used in |
 |---|---|---|
-| `type` | `scholarship,apprenticeship,entrance_exam,iti_seat,polytechnic_seat,internship` | `opportunities.type` |
+| `type` | `scholarship,apprenticeship,entrance_exam,iti_seat,polytechnic_seat,internship,free_course,certification` | `opportunities.type` |
+| `stream` | `science,commerce,arts_humanities,technical` | `opportunities.streams` (zero or more, pipe-separated) |
+| `faq_group` | `getting_started,privacy_safety,eligibility,documents,for_teachers,for_families,accessibility` | `faq.group` |
 | `geographic_scope` | `district,state,national` | `opportunities.geographic_scope` |
 | `stages` | `class_9_10,class_11_12,iti_polytechnic,degree` | `opportunities.stages` (one or more, pipe-separated) |
 | `yes_no` | `yes,no` | `needs_relocation`, `documents.required`, `personas.is_demo` |
@@ -57,7 +59,7 @@ One Google Sheet, one tab per CSV in this folder. Import each CSV as a tab with 
 
 ## Tab notes
 
-**`opportunities`.** `name_official` and `name_official_language` are needed only if the official name differs from `name_en`. `district` is required for district scope and `state` for state scope. `benefit_text` is required, or `none` for something with no benefit, such as an exam. Unless it is `none`, `benefit_source_url` and `benefit_quote` are required. `official_text` is word-for-word source text.
+**`opportunities`.** `name_official` and `name_official_language` are needed only if the official name differs from `name_en`. `district` is required for district scope and `state` for state scope. `benefit_text` is required, or `none` for something with no benefit, such as an exam. Unless it is `none`, `benefit_source_url` and `benefit_quote` are required. `official_text` is word-for-word source text. `streams` is blank for an opportunity open to any stream; otherwise it needs `streams_source_url` and `streams_quote`, the exact sentence that limits the streams (checked like `benefit_quote`). `pwd_relevant` is `yes` or `no` (default `no`); `yes` only for an opportunity for students with disabilities, and the build fails unless one of its conditions tests a disability question. `type` is exactly one value, and a missing or unknown one fails the build.
 
 **`conditions`.** Rows sharing a `group_id` are alternatives: passing any one passes the group, and every group must pass. `field_id` is a question's field, a reserved field (`f_education_stage`, `f_birth_month`, `f_gender`, `f_district`, `f_can_relocate`) or a `doc_` ID. `value` is required except for `is_true`, `is_false` and `has_document`. `value_2` is the upper bound, for `between` and `age_between` only. `as_of_date` is optional, for age rules, and must appear in the quote. `fix_step_en` is one whole plain sentence, required unless `fix_type` is `cannot_change`, and numbers appear only as slots such as `{months}`.
 
@@ -75,6 +77,10 @@ One Google Sheet, one tab per CSV in this folder. Import each CSV as a tab with 
 | `last_cycle` | `opens_on` required, `closes_on` optional. Both before 2026-11-23 | Any kind but `rolling` |
 
 **`learning_links`.** The URL must be an official source.
+
+**`links`.** `url` is `https://` on a `.gov.in`, `.nic.in` or `.ac.in` host, or a host Kaustav added by ADR. `description_en` is one plain sentence about what the site is for, with no rule, amount or date. `state` is needed when `geographic_scope` is `state`. `icon` is a Lucide icon name or blank. A person opens each URL and initials it.
+
+**`faq`.** 15 to 20 rows across the seven groups. `source_url` and `date_checked` are needed when an answer states a rule, an amount, a date or a fact about an opportunity. Answers about the app must match how it works.
 
 **`questions` and `question_options`.** One question per field. `picture_id` must name an SVG in `app/public/pictures/`, and the build fails on an unknown ID. A `sensitive_class` other than `none` needs tier 3, and tier 3 needs a sensitive class. The interest question is the one tier 2 row. Don't enter "I don't know" or "Prefer not to say": the build adds them.
 
