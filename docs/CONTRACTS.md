@@ -248,10 +248,11 @@ A `question` step returns `question_id`, `field_id`, `tier`, the prompt key, the
 | Unlock | Takes PIN and sealed block; returns the decrypted state, or a wrong-PIN result. Decrypts once per session |
 | Seal | Re-encrypts the whole state after each change, using the session key |
 | Seal or open name clip | Its own record, same key |
+| Seal, open or delete photo (PROF-1, ADR-0040) | Its own record of kind `photo`, same key: a square JPEG or WebP of at most 256 × 256 px. Never in plain data, never synced, never shown on the picker. Deleting it removes the record |
 | Plain data | Only profile ID, first name, picture and last-used time |
 | Encrypted state | Answers, results, progress, ticks, consent records, gap tracker, **and the outbox** (§5.7) |
 
-**Cryptography (ADR-0020).** Key derivation is PBKDF2-HMAC-SHA-256 through Web Crypto, with a 16-byte random salt per profile and 250,000 iterations. The iteration count is stored in each sealed block. Encryption is AES-256-GCM with a non-extractable key and a fresh 12-byte IV from `crypto.getRandomValues` on every seal. The profile ID and record kind (`state` or `name_clip`) are additional authenticated data. A wrong PIN appears as an authentication failure. A 4-digit PIN can be brute-forced by anyone who copies the storage, so this stops a sibling, not a forensic attacker.
+**Cryptography (ADR-0020).** Key derivation is PBKDF2-HMAC-SHA-256 through Web Crypto, with a 16-byte random salt per profile and 250,000 iterations. The iteration count is stored in each sealed block. Encryption is AES-256-GCM with a non-extractable key and a fresh 12-byte IV from `crypto.getRandomValues` on every seal. The profile ID and record kind (`state`, `name_clip` or `photo`) are additional authenticated data. A wrong PIN appears as an authentication failure. A 4-digit PIN can be brute-forced by anyone who copies the storage, so this stops a sibling, not a forensic attacker.
 
 ---
 
@@ -692,6 +693,10 @@ FastAPI publishes the OpenAPI document at `/openapi.json` and docs at `/docs` (S
 | `GET /health` | None | §6.3 | MUST |
 | `POST /v1/sync` | None (§6.4) | Send events | MUST |
 | `POST /v1/auth/token` | Password form | Teacher token | MUST |
+| `POST /v1/teachers` | None | Teacher sign-up (§6.11, AUTH-3) | R2-MUST |
+| `GET /v1/teacher/profile` | Teacher | Own profile (§6.11, PROF-2) | R2-MUST |
+| `PATCH /v1/teacher/profile` | Teacher | Edit own profile (§6.11, PROF-2) | R2-MUST |
+| `GET /v1/classes/{class_code}/teacher` | None | Student-facing teacher card (§6.11, PROF-2) | R2-MUST |
 | `GET /v1/teacher/classes` | Teacher | The teacher's classes | MUST |
 | `GET /v1/teacher/classes/{class_code}` | Teacher, owner | Class view | MUST |
 | `PATCH /v1/teacher/classes/{class_code}/students/{profile_id}` | Teacher, owner | Teacher-written field | SHOULD (SYN-3) |
@@ -712,7 +717,8 @@ Every error except the token endpoint's has one shape: `error` containing `code`
 | 403 | `forbidden` | Valid token, wrong role |
 | 404 | `not_found` | Unknown resource, or a class the teacher doesn't own |
 | 413 | `payload_too_large` | Over the size limit |
-| 422 | `invalid_request` | Body fails validation |
+| 409 | `email_taken` | Teacher sign-up with an email already registered (§6.11) |
+| 422 | `invalid_request`, `weak_password` | Body fails validation; a sign-up password is under 10 characters or on the common-password list (§6.11) |
 | 429 | `rate_limited` | Too many requests. Includes `Retry-After` |
 | 500 | `internal_error` | Unexpected failure |
 | 503 | `ask_disabled`, `service_unavailable` | Switched off, or a dependency is down |
@@ -744,9 +750,19 @@ The server processes events in the order sent and handles each independently. A 
 
 ### 6.5 Teacher token (TCH-1, ADR-0010)
 
-`POST /v1/auth/token`, form-encoded: `grant_type` (`password`), `username`, `password`. **Response 200:** `access_token`, `token_type` (`bearer`), `expires_in` (28800), `role` (`teacher`, `demo_teacher`, `admin`). **Failure:** 400 with the OAuth2 fields `error` (`invalid_grant`, `unsupported_grant_type`) and `error_description`.
+`POST /v1/auth/token`, form-encoded: `grant_type` (`password`), `username`, `password`. **Response 200:** `access_token`, `token_type` (`bearer`), `expires_in` (43200, 12 hours, AUTH-3 and ADR-0040), `role` (`teacher`, `demo_teacher`, `admin`). **Failure:** 400 with the OAuth2 fields `error` (`invalid_grant`, `unsupported_grant_type`) and `error_description`.
 
-Tokens are signed and carry the subject, role and expiry. Accounts are created by seed or admin tooling, with no sign-up. **This is the OAuth2 password flow, a PoC shortcut.** RFC 9700 says this grant must not be used. The API docs say so, and it is never described as best practice. Production moves to authorization code with PKCE.
+Tokens are signed and carry the subject, role and expiry. Accounts are created by seed or admin tooling, or by teacher sign-up (§6.11); `username` is the teacher's email, compared case-insensitively. **Rate limit (AUTH-3):** at most 5 attempts per 10 minutes per username; the 6th returns 429 `rate_limited` with `Retry-After`, in the §6.2 error shape. **This is the OAuth2 password flow, a PoC shortcut.** RFC 9700 says this grant must not be used. The API docs say so, and it is never described as best practice. Production moves to authorization code with PKCE.
+
+### 6.11 Teacher accounts and profile (AUTH-3, PROF-2, ADR-0040)
+
+**`POST /v1/teachers`** (no auth, online only). Body: `name` (1–80 characters), `designation` (`teacher`, `lecturer`, `principal`, `training_officer`, `coordinator`), `institution` (1–120), `institution_type` (`school`, `junior_college`, `iti`, `polytechnic`, `degree_college`, `ngo`), `district` (a district ID from the pack index), `email`, `password`. The password must be at least 10 characters and not on the common-password list in `server/config/`, or the response is 422 `weak_password`. Passwords are stored only as Argon2id hashes (`argon2-cffi`). **Response 201:** the teacher profile below. 409 `email_taken` if the email exists. Sign-up never returns a token; the client then calls `POST /v1/auth/token`.
+
+**`GET /v1/teacher/profile`** (teacher token) returns `name`, `designation`, `institution`, `institution_type`, `district`, `email`, `verification`, `office_hours` (string up to 120 characters, or null) and `classes` (each `class_code`, `name`). `verification` is `{ "kind": "none" | "seed" | "email" | "invite", "detail": string | null }`: sign-up gives `none`, the seeded demo teacher has `seed`, and `email`/`invite` arrive with AUTH-4. **`PATCH /v1/teacher/profile`** takes any of `name`, `designation`, `institution`, `institution_type`, `district`, `office_hours` and returns the profile. Email and password don't change here.
+
+**`GET /v1/classes/{class_code}/teacher`** (no auth) is the student-facing card: **only** `name`, `designation`, `institution` and `verification`. Never the email, district, office hours or other classes. 404 `not_found` for an unknown code.
+
+A teacher only ever sees classes they own (§6.6). Class creation by a signed-up teacher is not in phase B.
 
 ### 6.6 Class view (TCH-1, TCH-2, SYN-3)
 
