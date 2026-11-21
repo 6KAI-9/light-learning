@@ -21,7 +21,7 @@
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "49c5140864d80135504e3568e03328690695afbbe8b8b7db32f51e5e2a1035fb",
+  "content_hash": "865fca61562effb6967c13120958d184bbdb38c7bb48332af8df41f1ffdf0c97",
   "files": [
     {
       "path": "audio/2729bf3a284430f5.wav",
@@ -55,8 +55,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 152457,
-      "sha256": "a6236c5a38aab66f84287b9c2f640b4aa1b19a6426fb0180d491c66f24d4b300"
+      "bytes": 152317,
+      "sha256": "b4ade5a664f859d72fe71e2792047485de36fe97779923d15adc60f241615e16"
     }
   ]
 }

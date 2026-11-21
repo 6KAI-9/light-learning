@@ -8,11 +8,11 @@
   "language_packs": [
     {
       "pack_id": "lang-en-v1",
-      "content_hash": "49c5140864d80135504e3568e03328690695afbbe8b8b7db32f51e5e2a1035fb"
+      "content_hash": "865fca61562effb6967c13120958d184bbdb38c7bb48332af8df41f1ffdf0c97"
     },
     {
       "pack_id": "lang-hi-v1",
-      "content_hash": "c7097d6436e692ea6eeb7fc8d192fecfb665132e0cafbabd19a9b10ca13a7eda"
+      "content_hash": "ec96a302c7b71521b60353cb73da15d6be96343a827ae7c984ab440fd887dc47"
     }
   ],
   "fixture": true

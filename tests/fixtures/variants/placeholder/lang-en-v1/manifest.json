@@ -23,7 +23,7 @@
     "ui.next"
   ],
   "fixture": true,
-  "content_hash": "e09bc997acf2ae0e4d74f38ee1aa8e1fb62358aec3c9aa3d0806799496ec2053",
+  "content_hash": "75df2be8941b1b27c465edff8f9458c7df8af9e21ea5168ee336a1d298ca90c9",
   "files": [
     {
       "path": "audio/2729bf3a284430f5.wav",
@@ -57,8 +57,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 152456,
-      "sha256": "b61dd34f56316d96bd4ac9def8e0061a516a2731c1e8003110aea4523687c829"
+      "bytes": 152316,
+      "sha256": "a90598e36a6fc3d77450df54db06d4bace54500f98eb6ce65cb42b553c7b6d88"
     }
   ]
 }

@@ -2788,10 +2788,10 @@
     {
       "key": "ui.hero_alt",
       "category": "ui",
-      "text": "A student studying by lamplight, with a village and a school behind",
+      "text": "A student reading a book between library shelves",
       "slots": [],
       "speech": {
-        "spoken_text": "A student studying by lamplight, with a village and a school behind",
+        "spoken_text": "A student reading a book between library shelves",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -2802,7 +2802,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "2680e5cf8156628c5a44957533c98a2437b25f823bcc0ecbdfb3147752c1d8bb"
+        "source_hash": "29e913776fc26265f538558352a1560a8e4f6d4876ccf1f6cad92759852aec4d"
       },
       "placeholder": false
     },
@@ -2830,10 +2830,10 @@
     {
       "key": "ui.hero_lead",
       "category": "ui",
-      "text": "Answer a few questions. We check real opportunities in your district and tell you what is missing and when you can apply. It works with no internet.",
+      "text": "Answer a few questions. We check real opportunities in your district and tell you what is missing, and when to apply. It works without internet.",
       "slots": [],
       "speech": {
-        "spoken_text": "Answer a few questions. We check real opportunities in your district and tell you what is missing and when you can apply. It works with no internet.",
+        "spoken_text": "Answer a few questions. We check real opportunities in your district and tell you what is missing, and when to apply. It works without internet.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -2844,7 +2844,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "cbb5a07aecae42772119102c716b97e165d67d120ed8c1d23c1559010fde02c3"
+        "source_hash": "930503b26ecc09bd940d03e009fb7534deb011b1879985543ebbbc9e2e6462dc"
       },
       "placeholder": false
     },
@@ -2872,10 +2872,10 @@
     {
       "key": "ui.hero_title",
       "category": "ui",
-      "text": "Find scholarships, exams and apprenticeships you can actually apply for",
+      "text": "Scholarships and exams you can actually apply for.",
       "slots": [],
       "speech": {
-        "spoken_text": "Find scholarships, exams and apprenticeships you can actually apply for",
+        "spoken_text": "Scholarships and exams you can actually apply for.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -2886,17 +2886,17 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "43c75f03b773c6eadfb844a523bcb82515993419a0d3f09062e374bacd03fa37"
+        "source_hash": "83398697ab608fc4c8697c6f559cd5d258c9c4a6b635ea4e3bba4278977bc3e2"
       },
       "placeholder": false
     },
     {
       "key": "ui.how_1_text",
       "category": "ui",
-      "text": "Tap pictures or listen. Say \"I do not know\" any time.",
+      "text": "Tap pictures or listen. \"I do not know\" is always fine.",
       "slots": [],
       "speech": {
-        "spoken_text": "Tap pictures or listen. Say \"I do not know\" any time.",
+        "spoken_text": "Tap pictures or listen. \"I do not know\" is always fine.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -2907,7 +2907,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "5971f950e7c877ca08928d7828cfbaf75f5b2fb52f27b81f40232c48cdd6c48d"
+        "source_hash": "544137124c8b944f434b2cd063fc9beb6069c171c24f48c6d261e1fd8d5187fd"
       },
       "placeholder": false
     },
@@ -2935,10 +2935,10 @@
     {
       "key": "ui.how_2_text",
       "category": "ui",
-      "text": "We check real opportunities near you and say what is missing and when to apply.",
+      "text": "Every result shows the official rule it comes from.",
       "slots": [],
       "speech": {
-        "spoken_text": "We check real opportunities near you and say what is missing and when to apply.",
+        "spoken_text": "Every result shows the official rule it comes from.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -2949,7 +2949,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "3c1f3b2e470d3588acbfb4c5cf4b1211074af1f332547bd5204a9417050ccda3"
+        "source_hash": "763ddbac103d03b5894712797fcaf6d3359376598bb7a3912d6222e448a2691f"
       },
       "placeholder": false
     },
