@@ -18,6 +18,15 @@ const ICONS: Record<string, LucideIcon> = {
   wrench: Wrench,
 };
 
+/** Until the pack's words are there, the site's own address names the link, never an internal ID. */
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
+
 function LinkIcon({ name }: { name: string | null | undefined }) {
   const Icon = (name && ICONS[name]) || Link2;
   return <Icon aria-hidden="true" size={20} />;
@@ -40,7 +49,7 @@ export function LinksScreen() {
           <li key={link.link_id} className="ll-link-row" data-testid={`link-${link.link_id}`}>
             <a className="ll-link-row__name" href={link.url} target="_blank" rel="noopener noreferrer">
               <LinkIcon name={link.icon} />
-              {word(link.name_key) || link.link_id}
+              {word(link.name_key) || hostOf(link.url)}
             </a>
             <p className="ll-link-row__about">{word(link.description_key)}</p>
             <span className="ll-link-row__online">

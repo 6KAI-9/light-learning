@@ -23,7 +23,8 @@ function savedWho(): Who {
   }
 }
 
-function Tabs<T extends string>({ name, tabs, value, onChange, prefix }: { name: string; tabs: { id: T; text: string }[]; value: T; onChange: (id: T) => void; prefix: string }) {
+/** `controls` is the ID of the panel the tabs switch, when there is one; the Student and Teacher tabs swap the whole card, so they have none. */
+function Tabs<T extends string>({ name, tabs, value, onChange, prefix, controls }: { name: string; tabs: { id: T; text: string }[]; value: T; onChange: (id: T) => void; prefix: string; controls?: string }) {
   return (
     <div role="tablist" aria-label={name} className={`ll-tabs ll-tabs--${prefix}`}>
       {tabs.map((tab) => (
@@ -33,7 +34,7 @@ function Tabs<T extends string>({ name, tabs, value, onChange, prefix }: { name:
           key={tab.id}
           id={`ll-${prefix}-${tab.id}`}
           aria-selected={value === tab.id}
-          aria-controls={`ll-${prefix}-panel`}
+          aria-controls={controls}
           tabIndex={value === tab.id ? 0 : -1}
           className="ll-tab"
           data-testid={`auth-${prefix}-${tab.id}`}
@@ -106,6 +107,7 @@ export function AuthCard({ cardRef }: { cardRef: RefObject<HTMLElement | null> }
       />
       <Tabs
         prefix="mode"
+        controls="ll-mode-panel"
         name={label('ui.auth_mode', 'Log in or sign up')}
         value={mode}
         onChange={setMode}
