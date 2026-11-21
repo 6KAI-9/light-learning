@@ -27,15 +27,26 @@ export interface ProfileState {
   last_seq?: number;
   /** This student's accessibility settings (A11Y-1). Kept in the vault, never synced. */
   ui?: A11ySettings;
+  /** Display details from the profile screen (PROF-1): never engine inputs, never synced (ADR-0040 5). */
+  details?: ProfileDetails;
+}
+
+export interface ProfileDetails {
+  stream?: string;
+  languages?: string[];
 }
 
 const WHY_WE_ASK_ACK = 'f_why_we_ask_ack';
 
-export function createProfileState(district: string): ProfileState {
+/** The details asked at sign-up (AUTH-2). They are the engine's own fields: editing one re-runs matching (PROF-1). */
+export function createProfileState(district: string, details?: { birth: string; stage: string }): ProfileState {
   return {
     schema_version: 1,
     input: {
-      answers: { f_district: { state: 'answered', value: district } },
+      answers: {
+        f_district: { state: 'answered', value: district },
+        ...(details ? { f_birth_month: { state: 'answered' as const, value: details.birth }, f_education_stage: { state: 'answered' as const, value: details.stage } } : {}),
+      },
       interest_cards: [],
       interest_step_done: false,
     },

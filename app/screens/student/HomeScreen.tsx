@@ -5,6 +5,7 @@ import { nextInterviewStep } from '../../core';
 import { useRouter } from '../router';
 import { useApp, type SyncOutcome } from '../state/AppContext';
 import { appliedCount } from '../state/profile-state';
+import { useVox } from '../state/vox';
 import { Frame, Picture, SpeakerButton, useSpeakOnShow } from './common';
 
 function NavRow({ icon: Icon, testId, to, children }: { icon: LucideIcon; testId: string; to: string; children: string }) {
@@ -33,7 +34,9 @@ export function HomeScreen() {
   );
   const count = session ? appliedCount(session.state) : 0;
   const matches = evaluation?.shown.length ?? null;
-  useSpeakOnShow('ui.applied_count', { count });
+  // With the context items in the pack the greeting replaces the bare count; without them the count is said as before.
+  const greeted = useVox();
+  useSpeakOnShow(greeted ? null : 'ui.applied_count', { count });
 
   if (!session) return null;
   return (

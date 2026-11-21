@@ -1,0 +1,148 @@
+/* The auth card's tabs and forms (AUTH-1, ADR-0039): two segmented controls, then the panel, then the links. */
+.ll-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.ll-tab {
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-tab[aria-selected='true'] {
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-primary);
+}
+
+:root[data-theme='contrast'] .ll-tab[aria-selected='true'] {
+  border: 2px solid var(--color-primary);
+}
+
+/* The second control is quieter: text with an underline, so the card does not read as two stacked toolbars. */
+.ll-tabs--mode {
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ll-tabs--mode .ll-tab {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.ll-tabs--mode .ll-tab[aria-selected='true'] {
+  box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+.ll-authcard__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ll-authcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+}
+
+.ll-authcard__foot .ll-textbtn {
+  padding: 0 var(--space-2);
+  text-decoration: none;
+}
+
+/* Forms inside a card have no card of their own. */
+.ll-form--flat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ll-form--flat label,
+.ll-form--flat .ll-field {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.ll-form--flat .ll-field label {
+  display: block;
+}
+
+.ll-select {
+  appearance: none;
+  padding-right: var(--space-6);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%;
+  background-size: 0.4rem 0.4rem;
+  background-repeat: no-repeat;
+}
+
+.ll-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ll-fieldset legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.ll-avatars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.ll-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: var(--tap);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-info-bg);
+  cursor: pointer;
+}
+
+.ll-avatar .ll-picture {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.ll-avatar.is-selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.ll-avatar .ll-tile__tick {
+  top: -2px;
+  right: -2px;
+}
+
+.ll-form--flat .ll-pair > label {
+  min-width: 0;
+}

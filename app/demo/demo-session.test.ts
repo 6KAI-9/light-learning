@@ -56,6 +56,14 @@ function memoryStorage() {
     readNameClip: async () => null,
     saveNameClip: async () => undefined,
     deleteNameClip: async () => undefined,
+    readPhoto: async () => null,
+    savePhoto: async () => undefined,
+    deletePhoto: async () => undefined,
+    updatePicker: async (plain) => void profiles.set(plain.profile_id, plain),
+    deleteProfile: async (id) => {
+      profiles.delete(id);
+      sealed.delete(id);
+    },
     markUsed: async () => undefined,
     readSettings: async () => settings,
     saveSettings: async (next) => void (settings = next),

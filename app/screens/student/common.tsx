@@ -5,6 +5,7 @@ import { Check, ChevronLeft, CircleDashed, CircleQuestionMark, Volume2, X, type 
 import type { GapParam, Status } from '../../core';
 import type { SlotValues } from '../../providers/language';
 import { Shell } from '../shell/Chrome';
+import { VoiceToggle } from '../shell/VoiceToggle';
 import { useVoiceStatus } from './voice-hooks';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
@@ -106,12 +107,15 @@ export function Frame({ children, showBack = false }: { children: ReactNode; sho
   return (
     <Shell nav={session ? 'student' : 'none'}>
       <main className="ll-screen" data-testid="app-shell">
-        {showBack && bundle && (
-          <button type="button" className="ll-back" data-testid="back" onClick={router.back}>
-            <ChevronLeft aria-hidden="true" />
-            {t('ui.back')}
-          </button>
-        )}
+        <div className="ll-toprow">
+          {showBack && bundle && (
+            <button type="button" className="ll-back" data-testid="back" onClick={router.back}>
+              <ChevronLeft aria-hidden="true" />
+              {t('ui.back')}
+            </button>
+          )}
+          <VoiceToggle />
+        </div>
         {children}
       </main>
     </Shell>

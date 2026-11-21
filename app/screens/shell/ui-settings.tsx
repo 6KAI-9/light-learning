@@ -13,9 +13,11 @@ export interface A11ySettings {
   reduceMotion: boolean;
   simple: boolean;
   readAloud: boolean;
+  /** The voice is muted: no prompt speaks by itself. Kept per student in the vault (VOX-1). */
+  muted: boolean;
 }
 
-export const DEFAULT_A11Y: A11ySettings = { textSize: 100, contrast: false, reduceMotion: false, simple: false, readAloud: false };
+export const DEFAULT_A11Y: A11ySettings = { textSize: 100, contrast: false, reduceMotion: false, simple: false, readAloud: false, muted: false };
 export const THEME_KEY = 'll.theme';
 export const A11Y_KEY = 'll.a11y';
 
@@ -45,6 +47,7 @@ export function parseA11y(raw: unknown): A11ySettings {
     reduceMotion: value.reduceMotion === true,
     simple: value.simple === true,
     readAloud: value.readAloud === true,
+    muted: value.muted === true,
   };
 }
 
@@ -77,6 +80,9 @@ export interface UiSettings {
   setA11y(change: Partial<A11ySettings>, announcement: string): void;
   announce(message: string): void;
   bindSession(binding: SessionBinding | null): void;
+  /** The accessibility panel in the header, which a screen (the profile) can also open. */
+  panelOpen: boolean;
+  setPanelOpen(open: boolean): void;
 }
 
 const UiSettingsContext = createContext<UiSettings | null>(null);
@@ -91,6 +97,7 @@ export function UiSettingsProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => readTheme() ?? 'light');
   const [a11y, setA11yState] = useState<A11ySettings>(readDeviceA11y);
   const [message, setMessage] = useState('');
+  const [panelOpen, setPanelOpen] = useState(false);
   const binding = useRef<SessionBinding | null>(null);
   const saved = useRef(readTheme() !== null);
   const themeRef = useRef(theme);
@@ -143,8 +150,8 @@ export function UiSettingsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ theme, a11y, toggleTheme, setA11y, announce, bindSession }),
-    [theme, a11y, toggleTheme, setA11y, announce, bindSession],
+    () => ({ theme, a11y, toggleTheme, setA11y, announce, bindSession, panelOpen, setPanelOpen }),
+    [theme, a11y, toggleTheme, setA11y, announce, bindSession, panelOpen],
   );
 
   return (

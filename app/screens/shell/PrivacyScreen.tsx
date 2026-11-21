@@ -1,6 +1,7 @@
 // What the app keeps and what leaves the phone (ADR-0005, SYN-2, AI-2). Plain sentences, each one a rule the code enforces.
 import { CircleCheck, Shield } from 'lucide-react';
 import { useLabel } from './labels';
+import { VoiceToggle } from './VoiceToggle';
 import { useReadAloud } from './read-aloud';
 
 const POINTS: { key: string; text: string }[] = [
@@ -16,6 +17,9 @@ export function PrivacyScreen() {
   useReadAloud([{ key: 'ui.privacy_title' }, ...POINTS.map((point) => ({ key: point.key }))]);
   return (
     <main className="ll-screen" data-testid="app-shell">
+      <div className="ll-toprow">
+        <VoiceToggle />
+      </div>
       <div className="ll-head">
         <span className="ll-badge-icon ll-badge-icon--large">
           <Shield aria-hidden="true" size={26} />

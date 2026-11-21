@@ -113,12 +113,12 @@ export function Header() {
   const app = useAppOptional();
   const router = useRouter();
   const online = useOnline();
-  const [panelOpen, setPanelOpen] = useState(false);
+  const { panelOpen, setPanelOpen } = useUiSettings();
   const panelButton = useRef<HTMLButtonElement>(null);
   const closePanel = useCallback(() => {
     setPanelOpen(false);
     panelButton.current?.focus();
-  }, []);
+  }, [setPanelOpen]);
   const language = app?.index?.language_packs.find((pack) => pack.language === app.settings.language);
   const session = app?.session ?? null;
   return (
@@ -152,7 +152,7 @@ export function Header() {
             aria-expanded={panelOpen}
             ref={panelButton}
             data-testid="a11y-button"
-            onClick={() => setPanelOpen((value) => !value)}
+            onClick={() => setPanelOpen(!panelOpen)}
           >
             <Accessibility aria-hidden="true" />
           </button>
@@ -162,7 +162,7 @@ export function Header() {
               className="ll-icon-button ll-avatar-button"
               aria-label={label('ui.profile_of', 'Profile: {name}', { name: session.profile.first_name })}
               data-testid="header-avatar"
-              onClick={() => router.go('/home')}
+              onClick={() => router.go('/profile')}
             >
               <Picture id={session.profile.picture} size={36} />
             </button>

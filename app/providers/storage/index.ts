@@ -20,6 +20,14 @@ export interface AppStorage {
   readNameClip(profileId: string): Promise<SealedBlock | null>;
   saveNameClip(profileId: string, sealed: SealedBlock): Promise<void>;
   deleteNameClip(profileId: string): Promise<void>;
+  /** The student's photo (PROF-1, ADR-0040): its own sealed record, apart from the main state. Never on the picker. */
+  readPhoto(profileId: string): Promise<SealedBlock | null>;
+  savePhoto(profileId: string, sealed: SealedBlock): Promise<void>;
+  deletePhoto(profileId: string): Promise<void>;
+  /** Rewrites the picker's plain data (first name, picture) after an edit. */
+  updatePicker(plain: PickerData): Promise<void>;
+  /** Removes one profile and every record of it: plain data, state, name clip and photo (RIGHTS-1). */
+  deleteProfile(profileId: string): Promise<void>;
   readSettings(): Promise<DeviceSettings>;
   saveSettings(settings: DeviceSettings): Promise<void>;
   /** Removes every profile and its sealed state, and nothing else. The demo reset uses it (CONTRACTS §6.7). */

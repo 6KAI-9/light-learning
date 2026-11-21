@@ -17,11 +17,13 @@ class LightLearningDb extends Dexie {
   vaults!: Table<VaultRow, string>;
   settings!: Table<SettingsRow, string>;
   nameClips!: Table<VaultRow, string>;
+  photos!: Table<VaultRow, string>;
 
   constructor() {
     super('light-learning');
     this.version(1).stores({ profiles: 'profile_id', vaults: 'profile_id', settings: 'id' });
     this.version(2).stores({ nameClips: 'profile_id' });
+    this.version(3).stores({ photos: 'profile_id' });
   }
 }
 
@@ -48,6 +50,23 @@ export function createDexieStorage(): AppStorage {
     deleteNameClip: async (profileId) => {
       await db.nameClips.delete(profileId);
     },
+    readPhoto: async (profileId) => (await db.photos.get(profileId))?.sealed ?? null,
+    savePhoto: async (profileId, sealed) => {
+      await db.photos.put({ profile_id: profileId, sealed });
+    },
+    deletePhoto: async (profileId) => {
+      await db.photos.delete(profileId);
+    },
+    updatePicker: async (plain) => {
+      await db.profiles.put(plain);
+    },
+    deleteProfile: (profileId) =>
+      db.transaction('rw', db.profiles, db.vaults, db.nameClips, db.photos, async () => {
+        await db.profiles.delete(profileId);
+        await db.vaults.delete(profileId);
+        await db.nameClips.delete(profileId);
+        await db.photos.delete(profileId);
+      }),
     readSettings: async () => {
       const row = await db.settings.get('device');
       return { language: row?.language ?? null, district: row?.district ?? null, demo: row?.demo ?? false };
@@ -56,10 +75,11 @@ export function createDexieStorage(): AppStorage {
       await db.settings.put({ id: 'device', ...settings });
     },
     clearProfiles: () =>
-      db.transaction('rw', db.profiles, db.vaults, db.nameClips, async () => {
+      db.transaction('rw', db.profiles, db.vaults, db.nameClips, db.photos, async () => {
         await db.profiles.clear();
         await db.vaults.clear();
         await db.nameClips.clear();
+        await db.photos.clear();
       }),
   };
 }

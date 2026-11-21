@@ -461,6 +461,22 @@ a {
   padding: var(--space-1) var(--space-3);
 }
 
+.ll-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+}
+
+.ll-toprow--landing {
+  margin-bottom: calc(var(--space-4) * -1);
+}
+
+.ll-voice-toggle {
+  margin-left: auto;
+  margin-right: calc(var(--space-2) * -1);
+}
+
 .ll-back {
   align-self: flex-start;
   margin-left: calc(var(--space-2) * -1);

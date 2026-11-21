@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Award, BookOpen, ChevronRight, GraduationCap, Info, Landmark, Library, Wrench, X, type LucideIcon } from 'lucide-react';
 import { useApp } from '../state/AppContext';
 import { findLandingFacts, isDismissed, type LandingFacts, type Notice } from '../state/notice';
-import { CreateProfileScreen, ProfilesScreen } from '../student/ProfileScreens';
-import { LanguageScreen, RegionScreen } from '../student/SetupScreens';
-import { EmbeddedContext, formatDate } from '../student/common';
+import { formatDate } from '../student/common';
+import { AuthCard } from './AuthCard';
 import { Shell } from './Chrome';
 import { useLabel } from './labels';
 import { NavLink } from './NavLink';
 import { useReadAloud } from './read-aloud';
 import { useUiSettings } from './ui-settings';
+import { VoiceToggle } from './VoiceToggle';
 import './landing.css';
 
 const DISMISSED_KEY = 'll.notice.dismissed';
@@ -108,18 +108,6 @@ const STEPS = [
   { key: 'ui.how_3', title: 'Follow the steps', text: 'Collect the papers, ask your teacher, and mark "I applied".' },
 ];
 
-function AuthCard({ cardRef }: { cardRef: React.RefObject<HTMLElement | null> }) {
-  const { settings, profiles } = useApp();
-  const label = useLabel();
-  return (
-    <section className="ll-authcard" aria-label={label('ui.auth_label', 'Log in or sign up')} data-testid="auth-card" ref={cardRef}>
-      <EmbeddedContext.Provider value={true}>
-        {!settings.language ? <LanguageScreen /> : !settings.district ? <RegionScreen /> : profiles.length === 0 ? <CreateProfileScreen /> : <ProfilesScreen />}
-      </EmbeddedContext.Provider>
-    </section>
-  );
-}
-
 export function Landing() {
   const label = useLabel();
   const { a11y } = useUiSettings();
@@ -146,6 +134,9 @@ export function Landing() {
     <Shell>
       {notice && noticeText && <NoticeStrip notice={notice} text={noticeText} onDismiss={dismiss} />}
       <main className="ll-landing ll-wrap" data-testid="app-shell">
+        <div className="ll-toprow ll-toprow--landing">
+          <VoiceToggle />
+        </div>
         <div className="ll-hero">
           <div className="ll-hero__text">
             <h1 className="ll-hero__title">{label('ui.hero_title', 'Scholarships and exams you can actually apply for.')}</h1>

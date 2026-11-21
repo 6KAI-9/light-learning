@@ -50,7 +50,52 @@ export interface DemoStatus {
   student_count: number;
 }
 
-export type TeacherError = 'bad_login' | 'signed_out' | 'offline' | 'failed';
+/** The designations and institution types a teacher picks at sign-up (CONTRACTS §6.11). */
+export const DESIGNATIONS = ['teacher', 'lecturer', 'principal', 'training_officer', 'coordinator'] as const;
+export const INSTITUTION_TYPES = ['school', 'junior_college', 'iti', 'polytechnic', 'degree_college', 'ngo'] as const;
+export type Designation = (typeof DESIGNATIONS)[number];
+export type InstitutionType = (typeof INSTITUTION_TYPES)[number];
+
+/** What was proved about a teacher: `none` after sign-up, `seed` for the demo teacher, `email` and `invite` come with AUTH-4. */
+export interface Verification {
+  kind: 'none' | 'seed' | 'email' | 'invite';
+  detail: string | null;
+}
+
+export interface TeacherSignUp {
+  name: string;
+  designation: Designation;
+  institution: string;
+  institution_type: InstitutionType;
+  district: string;
+  email: string;
+  password: string;
+}
+
+/** The teacher's own profile (CONTRACTS §6.11). */
+export interface TeacherProfile {
+  name: string;
+  designation: Designation;
+  institution: string;
+  institution_type: InstitutionType;
+  district: string;
+  email: string;
+  verification: Verification;
+  office_hours: string | null;
+  classes: { class_code: string; name: string }[];
+}
+
+export type TeacherProfilePatch = Partial<Pick<TeacherProfile, 'name' | 'designation' | 'institution' | 'institution_type' | 'district' | 'office_hours'>>;
+
+/** What a student sees of a teacher: only these four fields, never the email or district (CONTRACTS §6.11). */
+export interface TeacherCard {
+  name: string;
+  designation: Designation;
+  institution: string;
+  verification: Verification;
+}
+
+export type TeacherError = 'bad_login' | 'signed_out' | 'offline' | 'failed' | 'email_taken' | 'weak_password' | 'rate_limited' | 'not_found';
 
 export class TeacherApiError extends Error {
   constructor(readonly kind: TeacherError) {
@@ -68,4 +113,10 @@ export interface TeacherApi {
   /** Needs the demo teacher's token. Deletes everything in the demo class and restores the seed. */
   demoReset(token: string): Promise<DemoStatus>;
   setFollowedUp(token: string, classCode: string, profileId: string, followedUp: boolean): Promise<ClassStudent>;
+  /** Online only. Never returns a token: the teacher then logs in (CONTRACTS §6.11). */
+  signUp(input: TeacherSignUp): Promise<TeacherProfile>;
+  profile(token: string): Promise<TeacherProfile>;
+  updateProfile(token: string, patch: TeacherProfilePatch): Promise<TeacherProfile>;
+  /** The student-facing card for a class code. No sign-in. Rejects with `not_found` for an unknown code. */
+  classTeacher(classCode: string): Promise<TeacherCard>;
 }

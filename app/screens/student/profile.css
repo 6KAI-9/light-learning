@@ -1,0 +1,199 @@
+/* The profile screen, the FAQ and the teacher's profile: Direction A cards, a progress ring, label and value pairs. */
+.ll-profile__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ll-profile__who > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-profile__photo,
+.ll-profile__who .ll-picture {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-info-bg);
+}
+
+.ll-profile__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.ll-profile__delete-photo {
+  align-self: flex-start;
+}
+
+.ll-ring {
+  flex: none;
+}
+
+.ll-ring__track,
+.ll-ring__bar {
+  fill: none;
+  stroke-width: 6;
+}
+
+.ll-ring__track {
+  stroke: var(--color-info-bg);
+}
+
+.ll-ring__bar {
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+}
+
+:root[data-theme='contrast'] .ll-ring__track {
+  stroke: var(--color-border);
+}
+
+.ll-facts {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.ll-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.ll-facts > div + div {
+  border-top: 1px solid var(--color-border);
+}
+
+.ll-facts dt {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.ll-facts dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ll-textbtn--danger {
+  align-self: center;
+  color: var(--color-danger-text);
+}
+
+.ll-action--danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.ll-action--danger:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  opacity: 0.9;
+}
+
+.ll-profile__confirm {
+  flex-direction: row;
+}
+
+.ll-profile__confirm > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ll-filebutton {
+  position: relative;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.ll-faq details {
+  padding: 0 var(--space-4);
+}
+
+.ll-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ll-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ll-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.ll-faq p {
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.ll-teacher__profile {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ll-teacher__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.ll-teacher__facts dt {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.ll-teacher__facts dd {
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+
+.ll-teacher__inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ll-teacher__inline input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.ll-teacher__codes {
+  margin: 0;
+  padding-left: var(--space-5);
+}

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
 import { joinClass, pendingClassCode } from '../state/class-join';
+import { TeacherCardLoader } from '../teacher/TeacherCardLoader';
 import { Frame, SpeakerButton, useSpeakOnShow } from './common';
 
 const CODE_LENGTH = 6;
@@ -55,6 +56,7 @@ export function ClassScreen() {
           </span>
         </p>
       )}
+      {saved && <TeacherCardLoader code={saved} />}
       <div className="ll-pin">
         <div className="ll-pin__dots" role="img" aria-label={`${code.length} / ${CODE_LENGTH}`} data-testid="class-code-dots" data-length={code.length}>
           {Array.from({ length: CODE_LENGTH }, (_, position) => (

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { PackStore } from '../../providers/packs';
 import { isAudioFile } from '../../providers/packs';
 import { TeacherApiError, type ClassStudent, type ClassSummary, type ClassView, type TeacherApi } from '../../providers/teacher';
+import { useTeacherToken } from './session';
 import './teacher.css';
 
 const ERROR_TEXT: Record<TeacherApiError['kind'], string> = {
@@ -12,6 +13,10 @@ const ERROR_TEXT: Record<TeacherApiError['kind'], string> = {
   signed_out: 'You were signed out. Sign in again.',
   offline: 'There is no connection. Check the network and try again.',
   failed: 'Something went wrong on the server. Try again in a moment.',
+  email_taken: 'There is already an account with this email.',
+  weak_password: 'Use at least 10 characters, and not a common password.',
+  rate_limited: 'Too many tries. Wait a few minutes, then try again.',
+  not_found: 'Something went wrong on the server. Try again in a moment.',
 };
 const REASON_TEXT = { inactive: 'Has not used the app for 7 days or more', near_gap: 'Has been stuck on the same missing step for 7 days or more' };
 const STAGE_TEXT = { discover: 'Answering questions', learn: 'Reading about an option', apply: 'Preparing to apply', family: 'Family has heard the summary' };
@@ -206,7 +211,7 @@ function ClassPage({ api, token, packs, onSignedOut }: { api: TeacherApi; token:
 }
 
 export function TeacherScreen({ api, packs }: { api: TeacherApi; packs: PackStore }) {
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setToken] = useTeacherToken();
   return (
     <main className="ll-teacher" data-testid="teacher-page" lang="en">
       <div className="ll-teacher__head">

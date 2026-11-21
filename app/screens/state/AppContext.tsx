@@ -4,94 +4,26 @@ import {
   createProfileVault,
   evaluateOpportunities,
   fixedClock,
-  openNameClip,
-  sealNameClip,
   sealProfileState,
   unlockProfileVault,
-  type Clock,
-  type EvaluationResult,
   type PickerData,
   type VaultSession,
 } from '../../core';
-import type { LanguageBundle, SlotValues } from '../../providers/language';
-import type { OfflineShell } from '../../providers/offline';
-import type { PackIndex, PackStore } from '../../providers/packs';
-import type { AppStorage, DeviceSettings } from '../../providers/storage';
-import type { AskTransport } from '../../providers/ask';
-import type { ClipRecorder } from '../../providers/recorder';
-import type { SpeechIn } from '../../providers/speech';
-import type { TeacherApi } from '../../providers/teacher';
-import { MAX_EVENTS_PER_REQUEST, SyncError, type SyncTransport } from '../../providers/sync';
-import type { VoiceOut } from '../../providers/voice';
+import { MAX_EVENTS_PER_REQUEST, SyncError } from '../../providers/sync';
 import { endDemo, startDemo, type DemoStart } from '../../demo/demo-session';
+import type { LanguageBundle } from '../../providers/language';
+import type { PackIndex } from '../../providers/packs';
+import type { DeviceSettings } from '../../providers/storage';
 import { loadBundle, prefetchBundledLanguages, loadDataPack, stopBackgroundFetches, type LoadedPack } from './content';
 import { consentLevel } from './consent';
 import { newestPackFor } from './newest-pack';
-import { packNameClip, unpackNameClip, type NameClip } from './name-clip';
+import { useVaultRecords } from './vault-records';
 import { createProfileState, type ProfileState } from './profile-state';
 import { applySyncResults, prepareOutbox, sendableEvents } from './sync';
 
-export interface Services {
-  shell: OfflineShell;
-  packs: PackStore;
-  storage: AppStorage;
-  voice: VoiceOut;
-  clock: Clock;
-  teacher: TeacherApi;
-  sync: SyncTransport;
-  ask: AskTransport;
-  speech: SpeechIn;
-  recorder: ClipRecorder;
-}
+import type { AppValue, Boot, Services, Session, SyncOutcome } from './app-types';
 
-export type SyncOutcome =
-  | { status: 'done'; accepted: number; refused: string[]; waiting: number }
-  | { status: 'nothing' }
-  | { status: 'offline' | 'failed'; waiting: number };
-
-export interface Session {
-  profile: PickerData;
-  state: ProfileState;
-}
-
-type Boot = 'loading' | 'failed' | 'ready';
-
-export interface AppValue {
-  services: Services;
-  boot: Boot;
-  retryBoot(): void;
-  index: PackIndex | null;
-  settings: DeviceSettings;
-  bundle: LanguageBundle | null;
-  pack: LoadedPack | null;
-  chooseLanguage(language: string): Promise<void>;
-  chooseDistrict(district: string): Promise<void>;
-  /** A language pack for the family summary, which can differ from the student's (FAM-1). */
-  loadFamilyBundle(language: string): Promise<LanguageBundle>;
-  /** Starts demo mode, or resets it: the two demo students come back under new profile IDs (DEM-1, DEM-3). */
-  startDemoMode(): Promise<DemoStart>;
-  leaveDemoMode(): Promise<void>;
-  /** Every file this student needs is stored on the phone (CONTRACTS §4.5). */
-  packsComplete: boolean;
-  profiles: PickerData[];
-  session: Session | null;
-  createProfile(firstName: string, picture: string, pin: string): Promise<void>;
-  unlock(profile: PickerData, pin: string): Promise<boolean>;
-  lock(): void;
-  /** Sends the unlocked profile's waiting events (SYN-1, CONTRACTS §5.7). Never needed for the core flow. */
-  syncNow(): Promise<SyncOutcome>;
-  /** Tries one sync when online, then locks. */
-  syncAndLock(): Promise<void>;
-  update(change: (state: ProfileState, now: string) => ProfileState): Promise<void>;
-  /** The student's recorded name, kept as its own encrypted record (PRO-3). Null when there is none. */
-  readNameClip(): Promise<NameClip | null>;
-  saveNameClip(clip: NameClip): Promise<void>;
-  deleteNameClip(): Promise<void>;
-  evaluation: EvaluationResult | null;
-  now(): string;
-  t(key: string, values?: SlotValues): string;
-  say(key: string, values?: SlotValues): void;
-}
+export type { AppValue, Boot, Services, Session, SyncOutcome } from './app-types';
 
 const AppContext = createContext<AppValue | null>(null);
 
@@ -126,6 +58,7 @@ export function AppProvider({
   const [packStates, setPackStates] = useState<Record<string, boolean>>({});
   const [profiles, setProfiles] = useState<PickerData[]>([]);
   const [session, setSession] = useState<Session | null>(null);
+  const [choosing, setChoosing] = useState(0);
   const vault = useRef<VaultSession | null>(null);
   const current = useRef<Session | null>(null);
   const saving = useRef<Promise<unknown>>(Promise.resolve());
@@ -182,16 +115,27 @@ export function AppProvider({
     [pack, services.clock, settings.demo],
   );
 
+  // Until a choice is downloaded and saved the phone is not "ready offline": a reload now would lose it.
+  const whileChoosing = useCallback(async (work: () => Promise<void>) => {
+    setChoosing((count) => count + 1);
+    try {
+      await work();
+    } finally {
+      setChoosing((count) => count - 1);
+    }
+  }, []);
+
   const chooseLanguage = useCallback(
-    async (language: string) => {
-      if (!index) return;
-      setBundle(await loadBundle(packs, index, language, settings.district, track));
-      const next = { ...settings, language };
-      setSettings(next);
-      await storage.saveSettings(next);
-      void prefetchBundledLanguages(packs, index);
-    },
-    [index, packs, settings, storage, track],
+    (language: string) =>
+      whileChoosing(async () => {
+        if (!index) return;
+        setBundle(await loadBundle(packs, index, language, settings.district, track));
+        const next = { ...settings, language };
+        setSettings(next);
+        await storage.saveSettings(next);
+        void prefetchBundledLanguages(packs, index);
+      }),
+    [index, packs, settings, storage, track, whileChoosing],
   );
 
   const loadFamilyBundle = useCallback(
@@ -234,27 +178,28 @@ export function AppProvider({
   }, [settings, storage]);
 
   const chooseDistrict = useCallback(
-    async (district: string) => {
-      if (!index || !settings.language) return;
-      await openDistrict(index, district);
-      setBundle(await loadBundle(packs, index, settings.language, district, track));
-      const next = { ...settings, district };
-      setSettings(next);
-      await storage.saveSettings(next);
-      void prefetchBundledLanguages(packs, index);
-    },
-    [index, openDistrict, packs, settings, storage, track],
+    (district: string) =>
+      whileChoosing(async () => {
+        if (!index || !settings.language) return;
+        await openDistrict(index, district);
+        setBundle(await loadBundle(packs, index, settings.language, district, track));
+        const next = { ...settings, district };
+        setSettings(next);
+        await storage.saveSettings(next);
+        void prefetchBundledLanguages(packs, index);
+      }),
+    [index, openDistrict, packs, settings, storage, track, whileChoosing],
   );
 
-  const begin = useCallback((profile: PickerData, state: ProfileState, key: VaultSession) => {
+  const begin = useCallback((profile: PickerData, state: ProfileState, key: VaultSession, fresh = false) => {
     vault.current = key;
-    const next = { profile, state };
+    const next: Session = { profile, state, fresh };
     current.current = next;
     setSession(next);
   }, []);
 
   const createProfile = useCallback(
-    async (firstName: string, picture: string, pin: string) => {
+    async (firstName: string, picture: string, pin: string, details?: { birth: string; stage: string }) => {
       if (!settings.district) throw new Error('choose a district first');
       const plain: PickerData = {
         profile_id: crypto.randomUUID(),
@@ -262,11 +207,11 @@ export function AppProvider({
         picture,
         last_used_at: clock.now(),
       };
-      const state = createProfileState(settings.district);
+      const state = createProfileState(settings.district, details);
       const created = await createProfileVault(pin, plain, state);
       await storage.createProfile(plain, created.sealed);
       setProfiles(await storage.listProfiles());
-      begin(plain, state, created.session);
+      begin(plain, state, created.session, true);
     },
     [begin, clock, settings.district, storage],
   );
@@ -310,26 +255,33 @@ export function AppProvider({
     [clock, storage],
   );
 
-  const readNameClip = useCallback(async (): Promise<NameClip | null> => {
-    const key = vault.current;
-    if (!key) return null;
-    const record = await storage.readNameClip(key.profile_id);
-    const packed = record ? await openNameClip(key, record) : null;
-    return packed ? unpackNameClip(packed) : null;
-  }, [storage]);
+  const records = useVaultRecords(storage, vault);
 
-  const saveNameClip = useCallback(
-    async (clip: NameClip) => {
-      const key = vault.current;
-      if (key) await storage.saveNameClip(key.profile_id, await sealNameClip(key, packNameClip(clip)));
+  const updatePicker = useCallback(
+    async (change: { first_name?: string; picture?: string }) => {
+      const active = current.current;
+      if (!active) return;
+      const plain: PickerData = { ...active.profile, ...change };
+      await storage.updatePicker(plain);
+      const next = { ...active, profile: plain };
+      current.current = next;
+      setSession(next);
+      setProfiles(await storage.listProfiles());
     },
     [storage],
   );
 
-  const deleteNameClip = useCallback(async () => {
+  const deleteProfile = useCallback(async () => {
     const key = vault.current;
-    if (key) await storage.deleteNameClip(key.profile_id);
-  }, [storage]);
+    if (!key) return;
+    await saving.current;
+    await storage.deleteProfile(key.profile_id);
+    setProfiles(await storage.listProfiles());
+    vault.current = null;
+    current.current = null;
+    setSession(null);
+    voice.stop();
+  }, [storage, voice]);
 
   const syncing = useRef(false);
   const syncNow = useCallback(async (): Promise<SyncOutcome> => {
@@ -397,6 +349,7 @@ export function AppProvider({
     settings,
     bundle,
     pack,
+    choosing: choosing > 0,
     packsComplete: pack !== null && bundle !== null && Object.values(packStates).every(Boolean),
     chooseLanguage,
     chooseDistrict,
@@ -411,9 +364,9 @@ export function AppProvider({
     syncNow,
     syncAndLock,
     update,
-    readNameClip,
-    saveNameClip,
-    deleteNameClip,
+    ...records,
+    updatePicker,
+    deleteProfile,
     evaluation,
     now: () => clock.now(),
     t: (key, values) => bundle?.text(key, values) ?? '',

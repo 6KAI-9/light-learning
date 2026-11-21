@@ -3,9 +3,11 @@ import { House, RefreshCw, TriangleAlert } from 'lucide-react';
 import { ErrorBoundary } from './ErrorBoundary';
 import { createErrorLog, placeOf, type ErrorLog } from './state/error-log';
 import { TeacherScreen } from './teacher/TeacherScreen';
+import { TeacherProfilePage } from './teacher/TeacherProfilePage';
 import { ChromeProvider } from './shell/chrome-context';
 import { Shell } from './shell/Chrome';
 import { Landing } from './shell/Landing';
+import { FaqScreen } from './shell/FaqScreen';
 import { PrivacyScreen } from './shell/PrivacyScreen';
 import { SessionSettingsBridge } from './shell/SessionSettings';
 import { UiSettingsProvider } from './shell/ui-settings';
@@ -20,11 +22,15 @@ import { HomeScreen } from './student/HomeScreen';
 import { InterviewScreen } from './student/InterviewScreen';
 import { MatchesScreen } from './student/MatchesScreen';
 import { OpportunityScreen, WhyScreen } from './student/OpportunityScreen';
-import { CreateProfileScreen, ProfilesScreen } from './student/ProfileScreens';
+import { ProfileScreen } from './student/ProfileScreen';
+import { ProfilesScreen } from './student/ProfileScreens';
+import { CreateProfileScreen } from './student/SignUpScreen';
 import { LanguageScreen, RegionScreen } from './student/SetupScreens';
 import '../styles/portal.css';
 import './student/student.css';
 import './student/opportunity.css';
+import './student/profile.css';
+import './shell/auth.css';
 
 const DeviceCheck = lazy(() => import('./device-check/DeviceCheck'));
 
@@ -74,9 +80,17 @@ function StudentRoutes() {
       </Shell>
     );
   }
+  if (path === '/faq') {
+    return (
+      <Shell nav={session ? 'student' : 'none'}>
+        <FaqScreen />
+      </Shell>
+    );
+  }
   if (path === '/language') return <LanguageScreen />;
-  // Before a profile is open, the landing page holds language, region and the profile picker.
-  if (!session && (path === '/' || path === '/profiles')) return <Landing />;
+  // Before a profile is open, the landing page holds language, region and the log-in card. A locked phone reloaded on any
+  // student route lands there too, never on a half-open screen of the profile that was open.
+  if (!session && path !== '/demo' && path !== '/preflight') return <Landing />;
   if (!settings.language) return <LanguageScreen />;
   if (!settings.district) return <RegionScreen />;
   if (path === '/demo') return <DemoScreen />;
@@ -93,6 +107,7 @@ function StudentRoutes() {
   if (path === '/matches') return <MatchesScreen />;
   if (path === '/class') return <ClassScreen />;
   if (path === '/family') return <FamilyScreen />;
+  if (path === '/profile') return <ProfileScreen />;
   return <HomeScreen />;
 }
 
@@ -145,10 +160,10 @@ function Routes({ services, log }: { services: Services; log: ErrorLog }) {
       </Shell>
     );
   }
-  if (path === '/teacher') {
+  if (path === '/teacher' || path === '/teacher/profile') {
     return (
       <Shell nav="teacher">
-        <TeacherScreen api={services.teacher} packs={services.packs} />
+        {path === '/teacher' ? <TeacherScreen api={services.teacher} packs={services.packs} /> : <TeacherProfilePage api={services.teacher} />}
       </Shell>
     );
   }

@@ -1,7 +1,7 @@
 // The frame around every screen (UI-4): header, navigation, footer. Student tabs and teacher
 // tabs list only screens that exist today; later phases add theirs.
 import type { ReactNode } from 'react';
-import { Check, Compass, House, MessageCircleQuestionMark, School, Users, type LucideIcon } from 'lucide-react';
+import { Check, Compass, House, MessageCircleQuestionMark, School, UserRound, Users, type LucideIcon } from 'lucide-react';
 import { useRouter } from '../router';
 import './shell.css';
 import { useAppOptional } from '../state/AppContext';
@@ -28,6 +28,7 @@ const STUDENT_TABS: Tab[] = [
 
 const TEACHER_TABS: Tab[] = [
   { to: '/teacher', match: (p) => p === '/teacher', icon: School, name: (l) => l('ui.nav_teacher_class', 'Class') },
+  { to: '/teacher/profile', match: (p) => p === '/teacher/profile', icon: UserRound, name: (l) => l('ui.nav_teacher_profile', 'Profile') },
   { to: '/', match: () => false, icon: House, name: (l) => l('ui.nav_student_app', 'Student app') },
 ];
 
@@ -66,14 +67,14 @@ function OfflineStatus() {
   const status = useShellState();
   // Before a language and district are chosen there is nothing more to wait for than the app itself.
   const waitsForPacks = app !== null && app.settings.language !== null && app.settings.district !== null;
-  const ready = status.state === 'ready' && (waitsForPacks ? app.packsComplete : true);
+  const ready = status.state === 'ready' && !app?.choosing && (waitsForPacks ? app.packsComplete : true);
   let text: string;
   if (ready) text = app?.bundle ? app.t('ui.ready_offline') : label('ui.ready_offline', 'Ready offline');
   else if (status.state === 'failed' || status.state === 'unsupported') text = label('ui.not_saved', 'Not saved on this phone yet');
   else text = label('ui.downloading_count', 'Downloading {done}/{total}', { done: status.cachedFiles, total: status.totalFiles });
   return (
     <>
-      <span className="ll-offscreen" data-testid="shell-status" data-state={status.state} />
+      <span className="ll-offscreen" data-testid="shell-status" data-state={status.state === 'ready' && !ready ? 'installing' : status.state} />
       <p className={`ll-footer__status${ready ? ' is-ready' : ''}`} role="status" data-testid={ready ? 'ready-offline' : 'offline-progress'}>
         {ready && <Check aria-hidden="true" size={16} strokeWidth={3} />}
         {text}

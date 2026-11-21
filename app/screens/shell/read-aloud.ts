@@ -6,6 +6,7 @@ import type { LanguageBundle, SlotValues, SpokenLine } from '../../providers/lan
 import type { VoiceOut } from '../../providers/voice';
 import { playSequence } from '../../providers/voice/sequence';
 import { useAppOptional } from '../state/AppContext';
+import { useMuted } from '../state/muted';
 import { useUiSettings } from './ui-settings';
 
 export interface ReadItem {
@@ -39,6 +40,7 @@ export function readWhenFree(voice: VoiceOut, lines: SpokenLine[]): () => void {
 export function useReadAloud(items: ReadItem[] | null): void {
   const app = useAppOptional();
   const { a11y } = useUiSettings();
+  const muted = useMuted();
   // Before a language is chosen the page reads from the English pack; the language picker still speaks each option itself.
   const [english, setEnglish] = useState<LanguageBundle | null>(null);
   const chosen = app?.bundle ?? null;
@@ -64,6 +66,7 @@ export function useReadAloud(items: ReadItem[] | null): void {
       started.current = false;
       return;
     }
+    if (muted) return;
     // Once per visit: later changes to the content (a dismissed notice) do not read the screen again.
     if (!app || !bundle || !items || signature === null || started.current) return;
     // A tick lets the screen's own prompt start first, so this one queues behind it.
@@ -78,5 +81,5 @@ export function useReadAloud(items: ReadItem[] | null): void {
       cancel();
     };
     // The screen's content and the setting start it; `app` and `items` change on every render.
-  }, [signature, a11y.readAloud, bundle]);
+  }, [signature, a11y.readAloud, muted, bundle]);
 }
