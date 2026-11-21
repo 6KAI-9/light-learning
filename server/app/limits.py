@@ -90,33 +90,45 @@ class RateLimiter:
 
 
 class AttemptLimiter:
-    """At most `limit` attempts per `window` for one key, counted on the injected clock (AUTH-3).
+    """At most `limit` failed attempts per `window` for one key, counted on the injected clock
+    (AUTH-3, ADR-0040 (7)).
 
-    A sliding window kept only in memory. Keys are what the client typed, so the caller normalises
-    them first. Every attempt counts, whether or not it was right."""
+    A sliding window kept only in memory. Keys are what the client typed, so the caller
+    normalises them first. Only failures count, and a success clears the key's failures."""
 
     def __init__(self, now: Callable[[], datetime], limit: int, window: timedelta) -> None:
         self._now = now
         self.limit = limit
         self.window = window
         self._lock = threading.Lock()
-        self._attempts: dict[str, list[datetime]] = {}
+        self._failures: dict[str, list[datetime]] = {}
+
+    def _prune(self, moment: datetime) -> None:
+        self._failures = {
+            k: kept
+            for k, times in self._failures.items()
+            if (kept := [t for t in times if moment - t < self.window])
+        }
 
     def check(self, key: str) -> None:
+        """Raise 429 when the key already has `limit` failures inside the window."""
         moment = self._now()
         with self._lock:
-            self._attempts = {
-                k: kept
-                for k, times in self._attempts.items()
-                if (kept := [t for t in times if moment - t < self.window])
-            }
-            times = self._attempts.setdefault(key, [])
+            self._prune(moment)
+            times = self._failures.get(key, [])
             if len(times) >= self.limit:
                 wait = times[0] + self.window - moment
                 raise ApiError(
                     429,
                     "rate_limited",
-                    "Too many sign-in attempts. Try again later.",
+                    "Too many failed sign-in attempts. Try again later.",
                     headers={"Retry-After": str(max(1, math.ceil(wait.total_seconds())))},
                 )
-            times.append(moment)
+
+    def record_failure(self, key: str) -> None:
+        with self._lock:
+            self._failures.setdefault(key, []).append(self._now())
+
+    def clear(self, key: str) -> None:
+        with self._lock:
+            self._failures.pop(key, None)

@@ -233,3 +233,33 @@ def test_row_49_a_teacher_sees_only_the_classes_they_own(api):
     assert api.get("/v1/teacher/classes/246810", headers=mine).status_code == 200
     assert api.get("/v1/teacher/classes/246810", headers=theirs).status_code == 404
     assert api.get(f"/v1/teacher/classes/{TEACHER_CLASS}", headers=mine).status_code == 404
+
+
+def test_row_49_successful_log_ins_never_count_toward_the_limit(api):
+    sign_up(api)
+
+    for _ in range(8):
+        assert log_in(api, SIGNUP["email"]).status_code == 200
+
+
+def test_row_49_a_successful_log_in_clears_that_usernames_failures(api):
+    sign_up(api)
+    for _ in range(4):
+        log_in(api, SIGNUP["email"], "not-the-password")
+    assert log_in(api, SIGNUP["email"]).status_code == 200
+
+    for _ in range(5):
+        assert log_in(api, SIGNUP["email"], "not-the-password").status_code == 400
+    assert log_in(api, SIGNUP["email"], "not-the-password").status_code == 429
+
+
+def test_row_49_five_failures_then_a_sixth_attempt_is_429_with_retry_after(api):
+    sign_up(api)
+    for _ in range(5):
+        assert log_in(api, SIGNUP["email"], "not-the-password").status_code == 400
+
+    response = log_in(api, SIGNUP["email"])
+
+    assert response.status_code == 429
+    assert error_code(response) == "rate_limited"
+    assert int(response.headers["Retry-After"]) == 600

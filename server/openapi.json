@@ -947,7 +947,7 @@
     },
     "/v1/auth/token": {
       "post": {
-        "description": "The OAuth2 **password grant**. This is a **proof-of-concept shortcut**: RFC 9700 says this\ngrant MUST NOT be used, and it is not best practice. Production moves to authorization code\nwith PKCE (ADR-0010).\n\n`username` is the teacher's email, compared without regard to letter case. A token lasts 12\nhours. At most 5 attempts are allowed per username in 10 minutes; the 6th is 429.",
+        "description": "The OAuth2 **password grant**. This is a **proof-of-concept shortcut**: RFC 9700 says this\ngrant MUST NOT be used, and it is not best practice. Production moves to authorization code\nwith PKCE (ADR-0010).\n\n`username` is the teacher's email, compared without regard to letter case. A token lasts 12\nhours. After 5 failed attempts for a username within 10 minutes, the next attempt is 429; a\nsuccessful log-in clears that username's failures.",
         "operationId": "token_v1_auth_token_post",
         "requestBody": {
           "content": {
@@ -983,7 +983,7 @@
             "description": "Validation Error"
           },
           "429": {
-            "description": "More than 5 attempts in 10 minutes for this username (AUTH-3). The `Retry-After` header gives the seconds to wait."
+            "description": "5 failed attempts in 10 minutes for this username (AUTH-3). The `Retry-After` header gives the seconds to wait."
           }
         },
         "summary": "Sign in (OAuth2 password flow, a PoC shortcut)",

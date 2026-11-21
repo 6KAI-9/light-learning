@@ -34,7 +34,7 @@ def _grant_error(code: str, description: str) -> JSONResponse:
     responses={
         400: {"description": "OAuth2 error: `invalid_grant` or `unsupported_grant_type`."},
         429: {
-            "description": "More than 5 attempts in 10 minutes for this username (AUTH-3). "
+            "description": "5 failed attempts in 10 minutes for this username (AUTH-3). "
             "The `Retry-After` header gives the seconds to wait."
         },
     },
@@ -53,7 +53,8 @@ def token(
     with PKCE (ADR-0010).
 
     `username` is the teacher's email, compared without regard to letter case. A token lasts 12
-    hours. At most 5 attempts are allowed per username in 10 minutes; the 6th is 429."""
+    hours. After 5 failed attempts for a username within 10 minutes, the next attempt is 429; a
+    successful log-in clears that username's failures."""
     if grant_type != "password":
         return _grant_error("unsupported_grant_type", "Only the password grant is supported.")
     if not settings.token_signing_key:
@@ -67,7 +68,9 @@ def token(
         ).fetchone()
     stored = row["password_hash"] if row else None
     if not verify_password(stored, password or "") or row is None:
+        limiter.record_failure(name)
         return _grant_error("invalid_grant", "The username or password is wrong.")
+    limiter.clear(name)
     access = issue_token(settings.token_signing_key, row["username"], row["role"], clock.now())
     return TokenResponse(
         access_token=access, expires_in=int(TOKEN_LIFETIME.total_seconds()), role=row["role"]
