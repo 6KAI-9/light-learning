@@ -6,6 +6,7 @@ import type { PackStore } from '../../providers/packs';
 import { isAudioFile } from '../../providers/packs';
 import { TeacherApiError, type ClassStudent, type ClassSummary, type ClassView, type TeacherApi } from '../../providers/teacher';
 import { useTeacherToken } from './session';
+import { formatWhen } from './format-time';
 import './teacher.css';
 
 const ERROR_TEXT: Record<TeacherApiError['kind'], string> = {
@@ -121,7 +122,7 @@ function StudentRow({ student, names, onFollowUp }: { student: ClassStudent; nam
         Eligible {student.counts.eligible}, near {student.counts.near}, needs information {student.counts.need_info}.
       </p>
       <p className="ll-teacher__note">
-        {CONSENT_TEXT[student.consent_level]}. Last active {student.last_active_at ?? 'never'}.
+        {CONSENT_TEXT[student.consent_level]}. Last active {student.last_active_at ? formatWhen(student.last_active_at) : 'never'}.
       </p>
       <Matches student={student} names={names} />
       <button type="button" className="ll-teacher__button" aria-pressed={student.followed_up} data-testid={`followed-up-${student.first_name}`} onClick={() => onFollowUp(student)}>
