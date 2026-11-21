@@ -1,0 +1,291 @@
+/* Discover: category tabs, search, filters and the bell's alert rows (DISC-1 to DISC-3, NAV-1). Direction A "Portal". */
+.ll-discover__controls {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ll-discover__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ll-search {
+  position: relative;
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.ll-search > svg {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.ll-search__input {
+  width: 100%;
+  padding-left: calc(var(--space-3) + 1.75rem);
+}
+
+.ll-discover__filters {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+}
+
+.ll-discover__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.ll-flip {
+  transform: rotate(180deg);
+}
+
+.ll-discover__panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ll-discover__panel .ll-field {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.ll-discover__toggles {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ll-check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.ll-check-row input {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  accent-color: var(--color-primary);
+}
+
+.ll-discover__active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ll-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.25rem;
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-info-bg);
+  font-weight: 600;
+}
+
+.ll-filter-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: -0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Tabs scroll sideways on a narrow phone; the selected one is underlined as well as bold, never colour alone. */
+.ll-cats {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-3);
+  padding-bottom: var(--space-1);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.ll-cat {
+  display: grid;
+  flex: none;
+  min-width: 8.5rem;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.ll-cat__name {
+  font-weight: 600;
+}
+
+.ll-cat__counts {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.ll-cat[aria-selected='true'] {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 -3px 0 var(--color-primary);
+}
+
+.ll-cat[aria-selected='true'] .ll-cat__name {
+  font-weight: 800;
+}
+
+.ll-cat-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ll-alert-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-alert-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-alert-row > span:first-of-type {
+  flex: 1;
+}
+
+.ll-alert-row.is-read {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.ll-alert-row__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* Useful links and FAQ (NAV-2, NAV-3). */
+.ll-faq-group {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.ll-faq-group__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.ll-faq details,
+.ll-link-row {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.ll-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ll-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ll-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.ll-faq details p {
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.ll-faq__hear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+}
+
+.ll-link-row {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ll-link-row__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ll-link-row__about {
+  margin: 0;
+}
+
+.ll-link-row__online {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

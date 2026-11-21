@@ -92,6 +92,12 @@ function Footer() {
         <NavLink to="/teacher" className="ll-footer__link">
           {label('ui.footer_teachers', 'For teachers')}
         </NavLink>
+        <NavLink to="/links" className="ll-footer__link">
+          {label('ui.footer_useful_links', 'Useful links')}
+        </NavLink>
+        <NavLink to="/faq" className="ll-footer__link">
+          {label('ui.footer_faq', 'FAQ')}
+        </NavLink>
         <NavLink to="/privacy" className="ll-footer__link">
           {label('ui.footer_privacy', 'Privacy')}
         </NavLink>

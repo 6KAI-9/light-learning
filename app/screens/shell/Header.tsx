@@ -1,7 +1,7 @@
 // The header on every screen (UI-4): logo, language, notifications, theme, accessibility, and the
 // student's picture once unlocked. It also shows the offline chip and the update prompt.
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Accessibility, Bell, Globe, Moon, Sun, WifiOff, X } from 'lucide-react';
+import { useCallback, useRef } from 'react';
+import { Accessibility, Globe, Moon, Sun, WifiOff } from 'lucide-react';
 import { useRouter } from '../router';
 import { useAppOptional } from '../state/AppContext';
 import { A11yPanel } from './A11yPanel';
@@ -11,65 +11,8 @@ import { LogoMark } from './Logo';
 import { useOnline } from './online';
 import { Picture } from './Picture';
 import { NavLink } from './NavLink';
+import { NotificationsButton } from './Notifications';
 import { useUiSettings } from './ui-settings';
-
-/** Notifications arrive in phase C (NAV-1); until then the bell is honest: none, and a real empty state. */
-const UNREAD = 0;
-
-function NotificationsButton() {
-  const label = useLabel();
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-  const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        close();
-        button.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, close]);
-  return (
-    <>
-      <button
-        type="button"
-        ref={button}
-        className="ll-icon-button ll-bell"
-        aria-label={label('ui.notifications_unread', 'Notifications, {count} unread', { count: UNREAD })}
-        aria-expanded={open}
-        data-testid="bell"
-        data-unread={UNREAD}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <Bell aria-hidden="true" />
-        {UNREAD > 0 && (
-          <span className="ll-badge" aria-hidden="true" data-testid="bell-count">
-            {UNREAD}
-          </span>
-        )}
-      </button>
-      {open && (
-        <div className="ll-panel ll-panel--small" role="dialog" aria-modal="false" aria-label={label('ui.notifications', 'Notifications')} data-testid="notifications-panel">
-          <div className="ll-panel__head">
-            <h2 className="ll-panel__title">{label('ui.notifications', 'Notifications')}</h2>
-            <button type="button" className="ll-icon-button" aria-label={label('ui.a11y_close', 'Close')} onClick={close}>
-              <X aria-hidden="true" />
-            </button>
-          </div>
-          <div className="ll-empty">
-            <span className="ll-badge-icon ll-badge-icon--large">
-              <Bell aria-hidden="true" size={24} />
-            </span>
-            <p>{label('ui.notifications_none', 'No notifications yet')}</p>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
 
 function ThemeButton() {
   const label = useLabel();

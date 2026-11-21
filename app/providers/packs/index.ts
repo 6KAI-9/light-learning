@@ -4,6 +4,8 @@
 export interface DataPackEntry {
   pack_id: string;
   district: string;
+  /** The state's code, such as `andhra_pradesh` (ADR-0042). Absent in older indexes. */
+  state?: string;
   version: number;
   content_hash: string;
   fixture?: boolean;

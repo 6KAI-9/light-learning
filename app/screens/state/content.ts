@@ -28,6 +28,12 @@ export interface OpportunityRecord extends PackOpportunity {
   official_url: string;
   where_type: string;
   where_text_en: string;
+  /** ADR-0042 fields. Packs built before it lack them: a missing one counts as empty or false. */
+  streams?: string[];
+  pwd_relevant?: boolean;
+  girls_only?: boolean;
+  exam_needed?: boolean;
+  geographic_scope?: string;
   documents: DocumentRecord[];
   pathway_steps: StepRecord[];
 }
@@ -39,7 +45,7 @@ export interface QuestionRecord extends PackQuestion {
 export interface LoadedPack extends DataPack {
   opportunities: OpportunityRecord[];
   questions: QuestionRecord[];
-  manifest: DataPack['manifest'] & { demo_clock?: string; fixture?: boolean };
+  manifest: DataPack['manifest'] & { demo_clock?: string; fixture?: boolean; district?: string; state?: string };
 }
 
 export type ConditionSource = SourceRef;

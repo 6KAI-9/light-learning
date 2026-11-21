@@ -36,10 +36,14 @@ export function LanguageScreen() {
     speakName(pack);
     setBusy(pack.language);
     setFailed(false);
+    const startedAt = window.location.pathname;
     try {
       await chooseLanguage(pack.language);
-      if (settings.language) router.back();
-      else router.replace('/');
+      // A student who has already moved on (to the FAQ, say) while the pack downloaded is not sent back.
+      if (window.location.pathname === startedAt) {
+        if (settings.language) router.back();
+        else router.replace('/');
+      }
     } catch {
       setFailed(true);
     } finally {
@@ -104,9 +108,10 @@ export function RegionScreen() {
   const choose = async (district: string) => {
     setBusy(true);
     setFailed(false);
+    const startedAt = window.location.pathname;
     try {
       await chooseDistrict(district);
-      router.replace('/');
+      if (window.location.pathname === startedAt) router.replace('/');
     } catch {
       setFailed(true);
     } finally {

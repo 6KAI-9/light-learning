@@ -27,6 +27,8 @@ export interface ProfileState {
   last_seq?: number;
   /** This student's accessibility settings (A11Y-1). Kept in the vault, never synced. */
   ui?: A11ySettings;
+  /** Deadline alerts the student has opened (NAV-1), as `<opportunity_id>-<kind>`. Stays on the phone, never synced. */
+  alerts_read?: string[];
   /** Display details from the profile screen (PROF-1): never engine inputs, never synced (ADR-0040 5). */
   details?: ProfileDetails;
 }
