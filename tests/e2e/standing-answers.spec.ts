@@ -18,7 +18,8 @@ const LANGUAGES: [string, (english: string) => string][] = [
 ];
 // Fixture questions: a tier 1 question for "I don't know", the pick-several one for "None of these",
 // and a tier 3 (sensitive) one, where "Prefer not to say" is offered.
-const TIER_ONE = 'q_fixture_stage';
+// The stage question moved to the sign-up details screen (AUTH-2), so the first tier 1 question the interview asks is gender.
+const TIER_ONE = 'q_fixture_gender';
 const PICK_SEVERAL = 'q_fixture_skills';
 const TIER_THREE = 'q_fixture_income';
 

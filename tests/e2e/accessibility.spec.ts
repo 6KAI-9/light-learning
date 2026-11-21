@@ -76,11 +76,14 @@ test('[row 2] setup screens: every control is 48 px or more, named, with one hea
   await page.getByTestId('region-fixture_district_one').click();
   await expect(page.getByTestId('first-name')).toBeVisible();
   await expectClean(page, 'profile name');
+  // AUTH-2: the picture, birth month and year and class or stage are on the same details screen as the name.
   await page.getByTestId('first-name').fill('Asha');
-  await page.getByTestId('next').click();
-  await expect(page.getByTestId('avatar_sun')).toBeVisible();
-  await expectClean(page, 'profile picture');
   await page.getByTestId('avatar_sun').click();
+  await page.getByLabel(/birth.?month/i).selectOption('03');
+  await page.getByLabel(/birth.?year/i).selectOption('2009');
+  await page.getByLabel(/class.?or.?stage/i).selectOption('class_12');
+  await expectClean(page, 'profile details');
+  await page.getByTestId('next').click();
   await expect(page.getByTestId('pin-key-1')).toBeVisible();
   await expectClean(page, 'PIN pad');
 });

@@ -116,23 +116,29 @@ export const STUDENT_SCREENS: Screen[] = [
     },
   },
   {
+    // AUTH-2: name, picture, birth month and year, class or stage are one details screen; the picture is chosen on it.
     name: 'profile picture',
     reach: async (page) => {
       await page.getByTestId('first-name').fill('Asha');
-      await page.getByTestId('next').click();
-      await expect(page.getByTestId('avatar_sun')).toBeVisible();
+      await page.getByTestId('avatar_sun').click();
+      await page.getByLabel(/birth.?month/i).selectOption('03');
+      await page.getByLabel(/birth.?year/i).selectOption('2009');
+      await page.getByLabel(/class.?or.?stage/i).selectOption('class_12');
+      await expect(page.getByTestId('next')).toBeEnabled();
     },
   },
   {
     name: 'PIN pad',
     reach: async (page) => {
-      await page.getByTestId('avatar_sun').click();
+      await page.getByTestId('next').click();
       await expect(page.getByTestId('pin-key-1')).toBeVisible();
     },
   },
   {
+    // The PIN is typed twice (AUTH-2): the pad starts again for the confirmation.
     name: 'home',
     reach: async (page) => {
+      for (const digit of PIN_A) await page.getByTestId(`pin-key-${digit}`).click();
       for (const digit of PIN_A) await page.getByTestId(`pin-key-${digit}`).click();
       await expect(page.getByTestId('profile-name')).toHaveText('Asha');
     },

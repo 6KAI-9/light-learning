@@ -20,7 +20,8 @@ import {
 
 const MIN_TAP_TARGET = 48;
 // This one prompt has only a pre-rendered clip in the fixture pack (CONTRACTS §7.4).
-const CLIP_ONLY_QUESTION = 'q_fixture_stage';
+// The stage question moved to the sign-up details screen (AUTH-2); the clip-only item is now the first question asked, gender.
+const CLIP_ONLY_QUESTION = 'q_fixture_gender';
 const clipName = (key: string) => `${createHash('sha256').update(key).digest('hex').slice(0, 16)}.wav`;
 
 async function offlineWithProfile(context: BrowserContext, page: Page): Promise<void> {
@@ -61,8 +62,10 @@ test('[row 3] every answer is a large tap target with a picture or label, and a 
   await spyOnVoice(page);
   await offlineWithProfile(context, page);
   await page.getByTestId('start-interview').click();
+  // The first question asked is the clip-only one; this checks the second, a device-speech item, which can be replayed.
   await walkAsha(page, 1);
   await nextScreen(page, `question:${CLIP_ONLY_QUESTION}`);
+  const secondId = ashaWalk[1]?.question_id ?? '';
 
   const targets = page.getByTestId('question').locator('..').getByRole('button');
   expect(await targets.count()).toBeGreaterThan(2);
@@ -72,7 +75,7 @@ test('[row 3] every answer is a large tap target with a picture or label, and a 
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   }
 
-  const prompt = question('q_fixture_gender').prompt_en;
+  const prompt = question(secondId).prompt_en;
   await expect.poll(() => spokenLines(page)).toContain(prompt);
   const before = (await spokenLines(page)).filter((line) => line === prompt).length;
   await page.getByTestId('replay-prompt').click();

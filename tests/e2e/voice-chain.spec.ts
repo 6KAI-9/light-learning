@@ -6,7 +6,7 @@
 //  - an item without a clip starts with device speech.
 // Each tier that is missing or slow hands over within 1.5 s and the screen keeps working. The fixture
 // pack gives one item per case (CONTRACTS §7.4):
-//   prompt.q_fixture_stage        clip only                  (first interview question)
+//   prompt.q_fixture_gender       clip only                  (first interview question since AUTH-2 moved stage to sign-up)
 //   ui.heard_of_this              unslotted, device and clip (the "heard of this?" prompt): clip first
 //   cond.cond_fixture_d_age.step  slotted, device and clip   (the Wait gap of opportunity D): device first
 //   every other item with a voice device only                (e.g. ui.matches_so_far): device first

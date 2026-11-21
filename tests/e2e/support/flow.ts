@@ -53,7 +53,20 @@ export interface FixtureOpportunity {
 
 export const questions = readJson<{ questions: Question[] }>('packs', PACK, 'questions.json').questions;
 export const opportunities = readJson<{ opportunities: FixtureOpportunity[] }>('packs', PACK, 'opportunities.json').opportunities;
-export const ashaWalk = readJson<{ steps: WalkStep[] }>('cases', 'interview-walk.json').steps;
+/**
+ * Asked on the details screen at sign-up since AUTH-2 (FEATURES_V3: first name, picture, birth month and year, class or stage), so
+ * the interview no longer asks them. Both are Asha's hand-worked answers: createProfile gives them (birth 2009-03, class 12).
+ */
+const GIVEN_AT_SIGN_UP = new Set(['q_fixture_stage', 'q_fixture_birth_month']);
+
+/**
+ * Asha's hand-worked interview walk (tests/fixtures/cases/interview-walk.json) as the app now runs it: the same steps in the same
+ * order, minus the two questions sign-up answers. Every remaining question still has its hand-worked answer and its hand-worked
+ * place in the order (the other questions' scores do not depend on a question that is already answered).
+ */
+export const ashaWalk = readJson<{ steps: WalkStep[] }>('cases', 'interview-walk.json').steps.filter(
+  (step) => !(step.type === 'question' && step.question_id && GIVEN_AT_SIGN_UP.has(step.question_id)),
+);
 
 export function opportunity(letter: string): FixtureOpportunity {
   const found = opportunities.find((item) => item.opportunity_id === `opp_fixture_${letter}`);
@@ -109,10 +122,27 @@ export async function enterPin(page: Page, pin: string): Promise<void> {
   for (const digit of pin) await page.getByTestId(`pin-key-${digit}`).click();
 }
 
-export async function createProfile(page: Page, name: string, pin: string, avatar = 'avatar_sun'): Promise<void> {
+/** What the sign-up details screen collects besides the name and picture (AUTH-2). The defaults are Asha's hand-worked values. */
+export interface SignUpDetails {
+  /** Birth month and year as the engine stores them, YYYY-MM. */
+  birth?: string;
+  /** A value of the pack's f_education_stage options. */
+  stage?: string;
+}
+
+/**
+ * The AUTH-2 sign-up: one details screen (first name, a picture, birth month and year, class or stage), then the PIN typed twice.
+ * Birth month and stage become the engine's own fields f_birth_month and f_education_stage, so the interview never asks them.
+ */
+export async function createProfile(page: Page, name: string, pin: string, avatar = 'avatar_sun', details: SignUpDetails = {}): Promise<void> {
+  const [year, month] = (details.birth ?? '2009-03').split('-') as [string, string];
   await page.getByTestId('first-name').fill(name);
-  await page.getByTestId('next').click();
   await page.getByTestId(avatar).click();
+  await page.getByLabel(/birth.?month/i).selectOption(month);
+  await page.getByLabel(/birth.?year/i).selectOption(year);
+  await page.getByLabel(/class.?or.?stage/i).selectOption(details.stage ?? 'class_12');
+  await page.getByTestId('next').click();
+  await enterPin(page, pin);
   await enterPin(page, pin);
   await expect(page.getByTestId('profile-name')).toHaveText(name);
 }
@@ -157,7 +187,7 @@ export async function tapAnswer(page: Page, item: Question, answer: Answer): Pro
   return tapOption(item.options.find((o) => o.value === answer.value));
 }
 
-/** Follows Asha's hand-worked walk for `count` steps (all of it if omitted). */
+/** Follows Asha's hand-worked walk for `count` steps of it (all of it if omitted). Every screen must be the hand-worked one, in order. */
 export async function walkAsha(page: Page, count = ashaWalk.length): Promise<void> {
   let screen: string | null = null;
   for (const step of ashaWalk.slice(0, count)) {

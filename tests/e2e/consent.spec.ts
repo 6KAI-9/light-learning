@@ -105,15 +105,14 @@ test('[row 13] a Basic consent still keeps a sensitive-flagged "I applied" off t
 
 test('[FAM-3] a student who is 18 or over consents for themself, with no parent step', async ({ page }) => {
   await chooseLanguageAndRegion(page);
-  await createProfile(page, 'Asha', PIN_A);
+  // Born January 2004: 22 on the fixture clock. Birth month is given at sign-up since AUTH-2, no longer in the interview.
+  await createProfile(page, 'Asha', PIN_A, 'avatar_sun', { birth: '2004-01' });
   await page.getByTestId('start-interview').click();
   let screen: string | null = null;
   for (const step of ashaWalk) {
     screen = await nextScreen(page, screen);
     if (step.type === 'question' && step.question_id && step.answer) {
-      // Born January 2004: 22 on the fixture clock.
-      const answer = step.question_id === 'q_fixture_birth_month' ? { state: 'answered', value: '2004-01' } : step.answer;
-      await tapAnswer(page, question(step.question_id), answer);
+      await tapAnswer(page, question(step.question_id), step.answer);
     } else if (step.type === 'interest_cards' || step.type === 'why_we_ask') {
       await page.getByTestId('next').click();
     }
