@@ -7,6 +7,7 @@ import type { Page } from '@playwright/test';
 import { expect, networkOff, test } from './support/harness';
 import { readFileSync } from 'node:fs';
 import { DISTRICT, PIN_A, createProfile, nextScreen } from './support/flow';
+import { visibleLines } from './support/lines';
 
 const secondDistrict = (JSON.parse(readFileSync('tests/fixtures/packs/fixture_district_two-v1/opportunities.json', 'utf8')) as { opportunities: { name_en: string }[] }).opportunities.map((item) => item.name_en);
 const QAA = '[qaa] ';
@@ -17,7 +18,7 @@ const SECOND = 'fixture_district_two';
 
 /** Visible text lines on the page that do not carry the language's marker. */
 async function linesWithout(page: Page, marker: string, code = ''): Promise<string[]> {
-  const lines = await page.evaluate(() => document.body.innerText.split('\n').map((line) => line.trim()).filter(Boolean));
+  const lines = await visibleLines(page); // ADR-0043: minus the Intl month names and four-digit years in the birth selects
   // The header's language button may show the active pack's own language code. It comes from the pack manifest, so it is allowed
   // only when it equals that code, uppercased (lead's ruling); any other typed-in text still fails.
   return lines.filter((line) => !line.includes(marker) && (code === '' || line !== code));

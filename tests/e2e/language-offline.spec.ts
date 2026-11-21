@@ -5,12 +5,13 @@
 import { expect, networkOff, test } from './support/harness';
 import { readFileSync } from 'node:fs';
 import { DISTRICT } from './support/flow';
+import { visibleLines } from './support/lines';
 
 // The code the Hindi pack declares for itself, uppercased: the only code the header button may show (lead's ruling).
 const hiCode = (JSON.parse(readFileSync('tests/fixtures/packs/lang-hi-v1/manifest.json', 'utf8')) as { language: string }).language.toUpperCase();
 
 async function linesWithout(page: import('@playwright/test').Page, marker: string): Promise<string[]> {
-  const lines = await page.evaluate(() => document.body.innerText.split('\n').map((line) => line.trim()).filter(Boolean));
+  const lines = await visibleLines(page); // ADR-0043: minus the Intl month names and four-digit years in the birth selects
   return lines.filter((line) => !line.includes(marker));
 }
 
