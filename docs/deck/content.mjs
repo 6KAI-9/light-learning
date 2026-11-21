@@ -10,7 +10,13 @@ export const TEAM = [
   { name: 'GV Sowmiya', role: 'Users and field', line: 'Field and discovery sessions; consent; demo video' },
   { name: 'Vedhesh A', role: 'Demo operations', line: 'Demo phone operator and second data checker (proposed)' },
 ];
-export const MENTOR = { name: 'Vel Iyappan Punamalai', role: 'Mentor, Citi India Hackathon Round 2' };
+// Name as Citi wrote it (docs/BRIEF.md §3). The change is Kaustav's account of the session (Sat 21 Nov);
+// only what is in the pack is claimed (opp_pre_matric_disability, opp_post_matric_disability).
+export const MENTOR = {
+  name: 'Punamalai, Vel Iyappan',
+  role: 'Mentor · Citi India Hackathon Round 2',
+  change: 'What changed after our session: scholarships for students with disabilities (pre- and post-matric) are now in the pack',
+};
 
 export function slides(f) {
   const field = f.fieldTest
@@ -38,7 +44,7 @@ export function slides(f) {
     {
       id: 'team', section: '3 · Meet the team', time: '0:30', layout: 'team',
       title: 'Meet the team',
-      notes: `Five of us. Kaustav built the app, directing AI coding agents under a test-first loop. Isha and Rishi own the opportunity data and the test personas. Sowmiya leads users and field work. Vedhesh runs the demo phone. Our mentor for Round 2 is Vel Iyappan Punamalai. [Kaustav: confirm each card matches what each person actually did this week, and Vedhesh's role, PRD Q11. Never say the data was checked by two people (ADR-0028). If a mentor session changed something, say the one real change here; otherwise say only his name.]`,
+      notes: `Five of us. Kaustav built the app, directing AI coding agents under a test-first loop. Isha and Rishi own the opportunity data and the test personas. Sowmiya leads users and field work. Vedhesh runs the demo phone. Our mentor for Round 2 is Vel Iyappan Punamalai. After our session with him we added scholarships for students with disabilities to the pack. [Kaustav: Vedhesh's role is still unconfirmed (PRD Q11): fill it in content.mjs or the card stays "proposed". UDID card guidance is NOT in the guntur-v3 pack yet, so don't say it on stage unless research drafts it from an official source and it ships before the freeze. Confirm each card matches what each person actually did. Never say the data was checked by two people (ADR-0028).]`,
     },
     {
       id: 'problem', section: '4 · Problem statement', time: '0:45', layout: 'problem',

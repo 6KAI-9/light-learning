@@ -58,7 +58,7 @@ From “what could I do?” to an application a rural student can actually submi
 
 **Speaker notes**
 
-> Five of us. Kaustav built the app, directing AI coding agents under a test-first loop. Isha and Rishi own the opportunity data and the test personas. Sowmiya leads users and field work. Vedhesh runs the demo phone. Our mentor for Round 2 is Vel Iyappan Punamalai. [Kaustav: confirm each card matches what each person actually did this week, and Vedhesh's role, PRD Q11. Never say the data was checked by two people (ADR-0028). If a mentor session changed something, say the one real change here; otherwise say only his name.]
+> Five of us. Kaustav built the app, directing AI coding agents under a test-first loop. Isha and Rishi own the opportunity data and the test personas. Sowmiya leads users and field work. Vedhesh runs the demo phone. Our mentor for Round 2 is Vel Iyappan Punamalai. After our session with him we added scholarships for students with disabilities to the pack. [Kaustav: Vedhesh's role is still unconfirmed (PRD Q11): fill it in content.mjs or the card stays "proposed". UDID card guidance is NOT in the guntur-v3 pack yet, so don't say it on stage unless research drafts it from an official source and it ships before the freeze. Confirm each card matches what each person actually did. Never say the data was checked by two people (ADR-0028).]
 
 ## Slide 4: Rural students fall out of education exactly where school should turn into a livelihood
 

@@ -84,9 +84,9 @@ export function makeRender(pres, assets) {
     });
     card(slide, 0.6, 5.3, 12.05, 1.35, { fill: HEX.surface, flat: true, noLine: true });
     await badge(slide, 'Award', 0.85, 5.55, 0.85);
-    t(slide, 'MENTOR', { x: 1.95, y: 5.55, w: 6, h: 0.25, fontSize: 10, bold: true, color: HEX.muted, charSpacing: 1.5 });
-    t(slide, MENTOR.name, { x: 1.95, y: 5.82, w: 7, h: 0.45, fontSize: 22, bold: true });
-    t(slide, MENTOR.role, { x: 1.95, y: 6.27, w: 9, h: 0.3, fontSize: 12, color: HEX.muted });
+    t(slide, MENTOR.role.toUpperCase(), { x: 1.95, y: 5.5, w: 10, h: 0.25, fontSize: 10, bold: true, color: HEX.muted, charSpacing: 1.5 });
+    t(slide, MENTOR.name, { x: 1.95, y: 5.77, w: 10, h: 0.45, fontSize: 22, bold: true });
+    t(slide, MENTOR.change, { x: 1.95, y: 6.24, w: 10.5, h: 0.3, fontSize: 12, color: HEX.text });
     footer(slide, s);
   };
 
