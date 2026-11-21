@@ -117,9 +117,11 @@ def test_row_21_an_uncovered_stage_only_warns(packs):
     assert any("degree" in warning for warning in outcome.warnings)
 
 
-def test_row_21_the_command_exits_1_on_failure_and_0_on_success(packs, capsys):
-    assert main(["--packs", str(packs), "--allow-fixture"]) == 0
-    assert main(["--packs", str(packs)]) == 1
+def test_row_21_the_command_exits_1_on_failure_and_0_on_success(packs, tmp_path, capsys):
+    # --needed names no file here: the fixture packs are not the app's real language packs.
+    no_needed = ["--needed", str(tmp_path / "none.csv")]
+    assert main(["--packs", str(packs), "--allow-fixture", *no_needed]) == 0
+    assert main(["--packs", str(packs), *no_needed]) == 1
     assert "FAIL" in capsys.readouterr().out
 
 
@@ -149,3 +151,42 @@ def test_row_21_a_release_naming_the_newest_pack_passes(packs):
     _write(packs / "fixture_district_one-v2" / "manifest.json", manifest)
     outcome = run_check(packs, allow_fixture=True)
     assert outcome.ok, outcome.failures
+
+
+def _needed_file(tmp_path, keys):
+    path = tmp_path / "strings-needed.csv"
+    rows = ["key,category,text_en,slots,spoken_without_numbers_en"]
+    rows += [f"{key},ui,Some text,," for key in keys]
+    path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return path
+
+
+def test_row_21_a_key_the_screens_use_that_is_in_every_language_pack_passes(packs, tmp_path):
+    keys = [i["key"] for i in _read(packs / "lang-en-v1" / "ui.json")["items"]][:3]
+    outcome = run_check(packs, allow_fixture=True, needed=_needed_file(tmp_path, keys))
+    assert outcome.ok
+
+
+def test_row_21_a_key_the_screens_use_that_a_language_pack_lacks_fails_and_is_named(
+    packs, tmp_path
+):
+    keys = ["ui.language_name", "ui.never_written_a", "ui.never_written_b"]
+    outcome = run_check(packs, allow_fixture=True, needed=_needed_file(tmp_path, keys))
+    failures = [f for f in outcome.failures if "the screens use" in f]
+    assert len(failures) == 2  # lang-en-v1 and lang-hi-v1
+    assert all("2 of the 3" in f and "ui.never_written_a" in f for f in failures)
+    assert any(f.startswith("lang-hi-v1") for f in failures)
+
+
+def test_row_21_the_command_line_checks_the_needed_file(packs, tmp_path, capsys):
+    path = _needed_file(tmp_path, ["ui.never_written_a"])
+    args = ["--packs", str(packs), "--allow-fixture", "--needed", str(path)]
+    assert main(args) == 1
+    assert "ui.never_written_a" in capsys.readouterr().out
+
+
+def test_row_21_a_key_found_in_a_district_file_counts_as_present(packs, tmp_path):
+    district = next((packs / "lang-en-v1").glob("district-*.json"))
+    key = _read(district)["items"][0]["key"]
+    outcome = run_check(packs, allow_fixture=True, needed=_needed_file(tmp_path, [key]))
+    assert not [f for f in outcome.failures if "lang-en-v1" in f and "the screens use" in f]

@@ -1,5 +1,6 @@
 """The release check (row 21, VOI-4, DAT-4, DEM-1): what fails and what only warns."""
 
+import csv
 import hashlib
 import json
 import re
@@ -89,7 +90,36 @@ def _check_newest(packs_dir: Path, release: dict, out: Outcome) -> None:
         )
 
 
-def run_check(packs_dir: Path, allow_fixture: bool = False) -> Outcome:
+def needed_keys(path: Path) -> list[str]:
+    """Every key the screens use (app/screens/i18n/strings-needed.csv), in file order."""
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        return [row["key"] for row in csv.DictReader(handle) if row["key"]]
+
+
+def _check_needed_keys(packs_dir: Path, release: dict, needed: Path, out: Outcome) -> None:
+    """Each key the screens use must be in every shipped language pack (B-012)."""
+    keys = needed_keys(needed)
+    for frozen in release["language_packs"]:
+        folder = packs_dir / frozen["pack_id"]
+        if not (folder / "manifest.json").is_file():
+            continue  # _check_one already said the pack is missing
+        present = {
+            item["key"]
+            for path in folder.glob("*.json")
+            if path.name != "manifest.json"
+            for item in _load(path).get("items", [])
+        }
+        missing = [key for key in keys if key not in present]
+        if missing:
+            shown = ", ".join(missing[:5]) + (", ..." if len(missing) > 5 else "")
+            out.failures.append(
+                f"{frozen['pack_id']}: {len(missing)} of the {len(keys)} sentences the screens "
+                f"use are missing, so those screens show English ({shown}). Add them to the "
+                "data sheet and rebuild."
+            )
+
+
+def run_check(packs_dir: Path, allow_fixture: bool = False, needed: Path | None = None) -> Outcome:
     out = Outcome()
     release_path = packs_dir / "release.json"
     if not release_path.is_file():
@@ -102,6 +132,8 @@ def run_check(packs_dir: Path, allow_fixture: bool = False) -> Outcome:
     _check_newest(packs_dir, release, out)
     for frozen in release["language_packs"]:
         _check_one(packs_dir / frozen["pack_id"], frozen, allow_fixture, out)
+    if needed is not None:
+        _check_needed_keys(packs_dir, release, needed, out)
     on_disk = {p.name for p in packs_dir.iterdir() if (p / "manifest.json").is_file()}
     shipped = {release["data_pack"]["pack_id"]} | {p["pack_id"] for p in release["language_packs"]}
     for extra in sorted(on_disk - shipped):
