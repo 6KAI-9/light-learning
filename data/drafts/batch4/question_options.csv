@@ -1,0 +1,3 @@
+option_id,question_id,option_order,label_en,picture_id,value,range_min,range_max,interest_tags
+opt_udid_have,q_doc_udid_card,1,I have it,pic_yes,true,,,
+opt_udid_missing,q_doc_udid_card,2,I do not have it,pic_no,false,,,

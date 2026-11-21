@@ -1,0 +1,12 @@
+link_id,name_en,description_en,url,geographic_scope,state,icon,sort_order,date_checked,checker_1_initials,checker_2_initials
+link_digilocker,DigiLocker,Keep your certificates and marksheets online and share them when an application asks for them.,https://www.digilocker.gov.in/,national,,folder-open,10,2026-11-21,,
+link_nsp,National Scholarship Portal,The central government website where students apply for many scholarships.,https://scholarships.gov.in/,national,,graduation-cap,20,2026-11-21,,
+link_swayam,SWAYAM,"Free online courses from Class 9 to postgraduate level, run by the Ministry of Education.",https://swayam.gov.in/,national,,book-open,30,2026-11-21,,
+link_nptel,NPTEL,Free online courses from the IITs and IISc.,https://nptel.ac.in/,national,,library,40,2026-11-21,,
+link_skill_india,Skill India Digital Hub,The government website for skill courses and training programmes.,https://skillindiadigital.gov.in/,national,,award,50,2026-11-21,,
+link_apprenticeship,Apprenticeship India,The government website where candidates register for apprenticeship training.,https://www.apprenticeshipindia.gov.in/,national,,hammer,60,2026-11-21,,
+link_udid,UDID portal,The government website to apply for a disability certificate and a Unique Disability ID card.,https://www.swavlambancard.gov.in/,national,,accessibility,70,2026-11-21,,
+link_csc,Common Service Centres,"Village centres, found through this website, that help people use government services online.",https://csc.gov.in/,national,,store,80,2026-11-21,,
+link_ap_scholarships,AP scholarship portal (JnanaBhumi),The Andhra Pradesh government website for state scholarships.,https://jnanabhumi.ap.gov.in/,state,Andhra Pradesh,landmark,90,2026-11-21,,
+link_ap_iti,AP ITI admissions,The Andhra Pradesh website for admission to government and private ITIs.,https://itiadmissions.ap.gov.in/iti,state,Andhra Pradesh,wrench,100,2026-11-21,,
+link_meeseva,MeeSeva (Andhra Pradesh),"The Andhra Pradesh service for getting government certificates, such as caste and income certificates.",https://ap.meeseva.gov.in/,state,Andhra Pradesh,file-text,110,2026-11-21,,

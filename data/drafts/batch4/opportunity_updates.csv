@@ -1,0 +1,13 @@
+opportunity_id,type,pwd_relevant,streams,streams_source_url,streams_quote
+opp_pragati_diploma,scholarship,no,,,
+opp_pragati_degree,scholarship,no,,,
+opp_pm_usp_csss,scholarship,no,,,
+opp_ap_eapcet_engineering,entrance_exam,no,science,https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf,"Candidates should have passed Intermediate Examination (10+2 pattern) with Mathematics, Physics, and Chemistry as options"
+opp_saksham_diploma,scholarship,yes,,,
+opp_saksham_degree,scholarship,yes,,,
+opp_pre_matric_disability,scholarship,yes,,,
+opp_post_matric_disability,scholarship,yes,,,
+opp_nmmss,scholarship,no,,,
+opp_ap_ecet,entrance_exam,no,,,
+opp_swanath,scholarship,no,,,
+opp_apprenticeship,apprenticeship,no,,,

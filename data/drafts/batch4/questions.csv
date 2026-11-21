@@ -1,0 +1,2 @@
+question_id,field_id,value_type,tier,sensitive_class,prompt_en,depends_on_field,depends_on_values,priority,picture_id
+q_doc_udid_card,doc_udid_card,document,3,documents_held,Do you have a UDID card or a UDID enrolment number?,,,36,pic_document
