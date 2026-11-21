@@ -31,7 +31,9 @@ export {
   KDF_ITERATIONS,
   createProfileVault,
   openNameClip,
+  openPhoto,
   sealNameClip,
+  sealPhoto,
   sealProfileState,
   unlockProfileVault,
   type PickerData,
@@ -40,3 +42,4 @@ export {
   type UnlockResult,
   type VaultSession,
 } from './vault/vault';
+export { PHOTO_MAX_PX, isAllowedPhoto, readPhotoHeader, type PhotoHeader } from './vault/photo';

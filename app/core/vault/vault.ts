@@ -1,6 +1,8 @@
 // Profile vault (CONTRACTS §1.9, PRO-2, PRO-3), using the browser's Web Crypto API.
 // Threat model (ROADMAP §12): this stops a sibling, not a forensic attacker. A 4-digit PIN has only
 // 10,000 values, so a copy of storage can be brute-forced whatever the iteration count.
+import { isAllowedPhoto, readPhotoHeader } from './photo';
+
 const VERSION = 1;
 const ALGORITHM = 'AES-GCM';
 const KDF_NAME = 'PBKDF2';
@@ -15,7 +17,7 @@ const PIN = /^\d{4}$/;
 /** ADR-0020. Each block records the value it used. Unlock time still needs a check on the test phone. */
 export const KDF_ITERATIONS = 250_000;
 
-export type RecordKind = 'state' | 'name_clip';
+export type RecordKind = 'state' | 'name_clip' | 'photo';
 
 export interface SealedBlock {
   version: number;
@@ -132,8 +134,17 @@ export function sealProfileState(session: VaultSession, state: unknown): Promise
   return seal(session, 'state', encoder.encode(JSON.stringify(state)));
 }
 
-export async function createProfileVault(pin: string, plain: PickerData, state: unknown) {
+/** Plain data holds these four fields and nothing else (CONTRACTS §1.9), so a photo can never ride along. */
+const pickerOnly = ({ profile_id, first_name, picture, last_used_at }: PickerData): PickerData => ({
+  profile_id,
+  first_name,
+  picture,
+  last_used_at,
+});
+
+export async function createProfileVault(pin: string, picker: PickerData, state: unknown) {
   if (!PIN.test(pin)) throw new RangeError('The PIN must be exactly 4 digits.');
+  const plain = pickerOnly(picker);
   const saltBytes = randomBytes(SALT_BYTES);
   const salt = toBase64(saltBytes);
   const session: VaultSession = {
@@ -168,4 +179,19 @@ export function sealNameClip(session: VaultSession, clip: Uint8Array): Promise<S
 export function openNameClip(session: VaultSession, record: SealedBlock): Promise<Uint8Array | null> {
   if (record.kind !== 'name_clip' || record.profile_id !== session.profile_id) return Promise.resolve(null);
   return open(session.key, record, 'name_clip');
+}
+
+/** Seals a student photo as its own record (PROF-1, ADR-0040). Throws a RangeError unless it is a square
+ *  JPEG or WebP of at most 256 × 256 px. Deleting it is the storage provider's job: remove the record. */
+export function sealPhoto(session: VaultSession, photo: Uint8Array): Promise<SealedBlock> {
+  if (!isAllowedPhoto(readPhotoHeader(photo))) {
+    return Promise.reject(new RangeError('A photo must be a square JPEG or WebP of at most 256 × 256 px.'));
+  }
+  return seal(session, 'photo', Uint8Array.from(photo));
+}
+
+/** The photo's bytes, or null if this record doesn't open with this session. */
+export function openPhoto(session: VaultSession, record: SealedBlock): Promise<Uint8Array | null> {
+  if (record.kind !== 'photo' || record.profile_id !== session.profile_id) return Promise.resolve(null);
+  return open(session.key, record, 'photo');
 }
