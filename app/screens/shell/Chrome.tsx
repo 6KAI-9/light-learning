@@ -1,7 +1,7 @@
 // The frame around every screen (UI-4): header, navigation, footer. Student tabs and teacher
 // tabs list only screens that exist today; later phases add theirs.
 import type { ReactNode } from 'react';
-import { Compass, House, MessageCircleQuestionMark, School, Users, type LucideIcon } from 'lucide-react';
+import { Check, Compass, House, MessageCircleQuestionMark, School, Users, type LucideIcon } from 'lucide-react';
 import { useRouter } from '../router';
 import './shell.css';
 import { useAppOptional } from '../state/AppContext';
@@ -75,7 +75,7 @@ function OfflineStatus() {
     <>
       <span className="ll-offscreen" data-testid="shell-status" data-state={status.state} />
       <p className={`ll-footer__status${ready ? ' is-ready' : ''}`} role="status" data-testid={ready ? 'ready-offline' : 'offline-progress'}>
-        <span aria-hidden="true">{ready ? '✓ ' : ''}</span>
+        {ready && <Check aria-hidden="true" size={16} strokeWidth={3} />}
         {text}
       </p>
     </>

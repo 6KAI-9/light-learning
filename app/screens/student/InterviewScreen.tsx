@@ -1,7 +1,7 @@
 // The interview (INT-1, INT-3, INT-5, INT-6, row 3): every answer is a tap, every prompt is
 // spoken, and each answer is saved before the next question appears. The engine picks the
 // questions; this screen only shows them.
-import { Ban, Check, CircleQuestionMark, Minus } from 'lucide-react';
+import { Ban, Check, CircleQuestionMark, Compass, Minus } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { nextInterviewStep, type Answer, type AnswerValue, type InterviewStep } from '../../core';
 import { useRouter } from '../router';
@@ -117,7 +117,7 @@ function OptionTile({
       data-testid={`option-${optionId}`}
       onClick={onTap}
     >
-      {selected && <span className="ll-tile__tick" aria-hidden="true"><Check size={20} /></span>}
+      {selected && <span className="ll-tile__tick" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>}
       <Picture id={pictureId} />
       <span className="ll-tile__label">{t(labelKey)}</span>
     </button>
@@ -228,7 +228,8 @@ function WhyWeAskView({ matches }: { matches: number }) {
   useSpeakOnShow('ui.why_we_ask');
   return (
     <>
-      <p className="ll-count" data-testid="matches-so-far" data-count={matches}>
+      <p className="ll-callout ll-count" data-testid="matches-so-far" data-count={matches}>
+        <Compass aria-hidden="true" size={18} />
         {t('ui.matches_so_far', { count: matches })}
       </p>
       <div className="ll-ask" data-testid="why-we-ask">

@@ -1,0 +1,536 @@
+/* Direction A "Portal" for every internal screen (ADR-0038, ADR-0039): a white page, grouped content on
+   surface sections or white cards with a 1 px border and a soft shadow, one solid deep-blue primary button
+   per view, outlined or text buttons for the rest. Colours come only from tokens.css. */
+
+/* ---- page ---- */
+.ll-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4) var(--space-6);
+}
+
+.ll-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.ll-prompt {
+  flex: 1;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.ll-lead {
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.ll-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ll-ask > .ll-picture {
+  border-radius: var(--radius-md);
+}
+
+.ll-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ll-who h1 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ll-who .ll-picture {
+  border-radius: 50%;
+  background: var(--color-info-bg);
+}
+
+.ll-note {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.ll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+/* ---- buttons: one solid primary per view; the rest outlined or text ---- */
+.ll-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-btn);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--motion-fast), border-color var(--motion-fast);
+}
+
+.ll-action:hover:not(:disabled) {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+}
+
+.ll-action--quiet,
+.ll-button.ll-button--quiet {
+  border: 1px solid var(--color-outline);
+  background: var(--color-surface-raised);
+  color: var(--color-primary);
+}
+
+.ll-action--quiet:hover:not(:disabled),
+.ll-button.ll-button--quiet:hover:not(:disabled) {
+  border-color: var(--color-outline);
+  background: var(--color-info-bg);
+}
+
+.ll-action.is-done {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: var(--color-on-success);
+}
+
+.ll-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ll-textbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--color-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-textbtn:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+.ll-textbtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ll-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.ll-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-3);
+}
+
+/* ---- speaker: the same round button, always in the same place ---- */
+.ll-speaker {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-info-bg);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.ll-speaker:hover {
+  border-color: var(--color-outline);
+}
+
+.ll-speaker--large {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.ll-speaker.is-speaking {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+:root[data-theme='contrast'] .ll-speaker {
+  border: 2px solid var(--color-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ll-speaker.is-speaking {
+    animation: ll-pulse 1.1s ease-in-out infinite;
+  }
+}
+
+@keyframes ll-pulse {
+  50% {
+    outline-offset: 5px;
+  }
+}
+
+/* ---- chips: shape and words always carry the meaning, never colour alone ---- */
+.ll-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 12px 4px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ll-chip--good {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.ll-chip--near,
+.ll-chip--prepare {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.ll-chip--info {
+  background: var(--color-info-bg);
+  color: var(--color-primary);
+}
+
+.ll-chip--bad {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+:root[data-theme='contrast'] .ll-chip {
+  border: 1px solid currentColor;
+}
+
+/* ---- cards, sections, rows ---- */
+.ll-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme='contrast'] .ll-card,
+:root[data-theme='contrast'] .ll-section {
+  border-color: var(--color-border);
+}
+
+.ll-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  font-size: 1.0625rem;
+}
+
+.ll-section h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.ll-section--prepare {
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.ll-section--prepare h2 {
+  color: var(--color-warning-text);
+}
+
+.ll-plain,
+.ll-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ll-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-notice-bg);
+  color: var(--color-notice-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+:root[data-theme='contrast'] .ll-callout {
+  border: 1px solid var(--color-notice-text);
+}
+
+.ll-callout svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+:root[data-theme='contrast'] .ll-callout svg {
+  color: var(--color-notice-text);
+}
+
+.ll-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  font-weight: 600;
+}
+
+.ll-alert svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* An icon in a soft round badge, used by rows and facts. */
+.ll-badge-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-info-bg);
+  color: var(--color-primary);
+}
+
+.ll-fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ll-fact > p {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ll-fact + .ll-fact {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+/* A white card of divided rows: icon, label, chevron. */
+.ll-rows {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.ll-rows > li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.ll-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ll-row:hover {
+  background: var(--color-surface);
+}
+
+.ll-row__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-row__chevron {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+/* ---- inputs ---- */
+.ll-input {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+/* Large text: long words wrap inside their box instead of widening the page. */
+.ll-prompt,
+.ll-title,
+.ll-count {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Forms: a label above a full-width input. */
+.ll-form {
+  gap: var(--space-4);
+}
+
+.ll-form label {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.ll-bullets {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+  font-weight: 500;
+}
+
+.ll-checkitem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.ll-badge-icon--good {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.ll-badge-icon--bad {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.ll-badge-icon--large {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.ll-point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  line-height: 1.5;
+}
+
+.ll-point svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-success-text);
+}
+
+.ll-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Header block of a page: an icon or chip, then the title and a lead line. */
+.ll-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.ll-action svg,
+.ll-textbtn svg {
+  flex: none;
+}
+
+.ll-pair .ll-action {
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  font-size: 0.9375rem;
+}

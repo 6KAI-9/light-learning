@@ -1,5 +1,6 @@
 // The teacher's class view as a route of this app (TCH-0, TCH-1, TCH-2). The teacher uses their own phone's
 // browser. The page shows who is stuck first, and what a student shared. Caste and income are never in the data.
+import { Check, LogOut, RefreshCw, School, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { PackStore } from '../../providers/packs';
 import { isAudioFile } from '../../providers/packs';
@@ -63,14 +64,15 @@ function SignIn({ api, onToken }: { api: TeacherApi; onToken: (token: string) =>
         Password
         <input name="password" type="password" autoComplete="current-password" required data-testid="teacher-password" />
       </label>
-      <button type="submit" className="ll-teacher__button" disabled={busy} data-testid="teacher-submit">
-        Sign in
-      </button>
       {error && (
-        <p role="alert" data-testid="teacher-error">
+        <p className="ll-teacher__error" role="alert" data-testid="teacher-error">
+          <TriangleAlert aria-hidden="true" size={20} />
           {error}
         </p>
       )}
+      <button type="submit" className="ll-teacher__button" disabled={busy} data-testid="teacher-submit">
+        Sign in
+      </button>
     </form>
   );
 }
@@ -99,8 +101,8 @@ function StudentRow({ student, names, onFollowUp }: { student: ClassStudent; nam
         {student.first_name}
         {student.stuck && (
           <span className="ll-teacher__stuck" data-testid="stuck-flag">
-            {' '}
-            <span aria-hidden="true">! </span>Stuck
+            <TriangleAlert aria-hidden="true" size={16} />
+            Stuck
           </span>
         )}
       </h2>
@@ -118,7 +120,8 @@ function StudentRow({ student, names, onFollowUp }: { student: ClassStudent; nam
       </p>
       <Matches student={student} names={names} />
       <button type="button" className="ll-teacher__button" aria-pressed={student.followed_up} data-testid={`followed-up-${student.first_name}`} onClick={() => onFollowUp(student)}>
-        {student.followed_up ? '✓ Followed up' : 'Mark as followed up'}
+        {student.followed_up && <Check aria-hidden="true" size={18} />}
+        {student.followed_up ? 'Followed up' : 'Mark as followed up'}
       </button>
     </li>
   );
@@ -168,7 +171,8 @@ function ClassPage({ api, token, packs, onSignedOut }: { api: TeacherApi; token:
   return (
     <>
       {error && (
-        <p role="alert" data-testid="teacher-error">
+        <p className="ll-teacher__error" role="alert" data-testid="teacher-error">
+          <TriangleAlert aria-hidden="true" size={20} />
           {error}
         </p>
       )}
@@ -186,7 +190,8 @@ function ClassPage({ api, token, packs, onSignedOut }: { api: TeacherApi; token:
       {view && (
         <section data-testid="class-view" data-class={view.class_code}>
           <h2>{view.name}</h2>
-          <button type="button" className="ll-teacher__button" data-testid="teacher-refresh" onClick={refresh}>
+          <button type="button" className="ll-teacher__button ll-teacher__button--quiet" data-testid="teacher-refresh" onClick={refresh}>
+            <RefreshCw aria-hidden="true" size={18} />
             Refresh
           </button>
           <ul className="ll-teacher__list">
@@ -204,11 +209,18 @@ export function TeacherScreen({ api, packs }: { api: TeacherApi; packs: PackStor
   const [token, setToken] = useState<string | null>(null);
   return (
     <main className="ll-teacher" data-testid="teacher-page" lang="en">
-      <h1>Your class</h1>
+      <div className="ll-teacher__head">
+        <span className="ll-badge-icon ll-badge-icon--large">
+          <School aria-hidden="true" size={26} />
+        </span>
+        <h1>Your class</h1>
+        {!token && <p className="ll-teacher__lead">Sign in to see who needs a nudge. Caste and income are never shown.</p>}
+      </div>
       {token ? (
         <>
           <ClassPage api={api} token={token} packs={packs} onSignedOut={() => setToken(null)} />
-          <button type="button" className="ll-teacher__button ll-teacher__button--quiet" data-testid="teacher-signout" onClick={() => setToken(null)}>
+          <button type="button" className="ll-teacher__textbtn" data-testid="teacher-signout" onClick={() => setToken(null)}>
+            <LogOut aria-hidden="true" size={18} />
             Sign out
           </button>
         </>

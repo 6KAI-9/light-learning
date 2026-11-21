@@ -1,11 +1,12 @@
+import { Check, Clock, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import type { OfflineShell, ShellState } from '../providers/offline';
 
-const VIEW: Record<ShellState, { icon: string; text: string; tone: string }> = {
-  ready: { icon: '✓', text: 'App saved on this phone', tone: 'good' },
-  installing: { icon: '…', text: 'Saving the app on this phone', tone: 'warn' },
-  failed: { icon: '!', text: 'Could not save the app yet', tone: 'bad' },
-  unsupported: { icon: '!', text: 'This browser cannot save the app', tone: 'bad' },
+const VIEW: Record<ShellState, { Icon: LucideIcon; text: string; tone: string }> = {
+  ready: { Icon: Check, text: 'App saved on this phone', tone: 'good' },
+  installing: { Icon: Clock, text: 'Saving the app on this phone', tone: 'warn' },
+  failed: { Icon: TriangleAlert, text: 'Could not save the app yet', tone: 'bad' },
+  unsupported: { Icon: TriangleAlert, text: 'This browser cannot save the app', tone: 'bad' },
 };
 
 export function useShellStatus(shell: OfflineShell) {
@@ -17,12 +18,12 @@ export function ShellStatusBadge({ shell }: { shell: OfflineShell }) {
   const view = VIEW[status.state];
   return (
     <p
-      className={`ll-status ll-status--${view.tone}`}
+      className={`ll-chip ll-chip--${view.tone === 'warn' ? 'near' : view.tone}`}
       role="status"
       data-testid="shell-status"
       data-state={status.state}
     >
-      <span aria-hidden="true">{view.icon}</span>
+      <view.Icon aria-hidden="true" size={16} />
       {view.text}
     </p>
   );

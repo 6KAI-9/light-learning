@@ -1,5 +1,5 @@
 // Matches, in the engine's order (ENG-6, TIM-1). Not eligible stays behind "See all".
-import { Flag } from 'lucide-react';
+import { ChevronRight, Flag, Info } from 'lucide-react';
 import { useState } from 'react';
 import type { OpportunityResult, Timing } from '../../core';
 import type { SlotValues } from '../../providers/language';
@@ -38,22 +38,24 @@ function MatchCard({ result, nameKey }: { result: OpportunityResult; nameKey: st
       data-timing={result.timing.state}
       onClick={() => router.go(`/opportunity/${result.opportunity_id}`)}
     >
-      <span className="ll-match__name">{t(nameKey)}</span>
-      <StatusChip status={result.status} />
-      <span className="ll-match__when">{t(timing.key, timing.values)}</span>
-      {result.prepare_now.shown && (
-        <span className="ll-match__prepare" data-testid={`prepare-${result.opportunity_id}`}>
-          <Flag aria-hidden="true" size={20} />
-          {t('ui.prepare_now')}
-        </span>
-      )}
+      <span className="ll-match__body">
+        <span className="ll-match__name">{t(nameKey)}</span>
+        <StatusChip status={result.status} />
+        <span className="ll-match__when">{t(timing.key, timing.values)}</span>
+        {result.prepare_now.shown && (
+          <span className="ll-chip ll-chip--prepare" data-testid={`prepare-${result.opportunity_id}`}>
+            <Flag aria-hidden="true" size={16} />
+            {t('ui.prepare_now')}
+          </span>
+        )}
+      </span>
+      <ChevronRight className="ll-match__chevron" aria-hidden="true" size={22} />
     </button>
   );
 }
 
 export function MatchesScreen() {
   const { evaluation, pack, session, t } = useApp();
-  const router = useRouter();
   const [showAll, setShowAll] = useState(false);
   const count = evaluation?.shown.length ?? 0;
   useSpeakOnShow('ui.matches_so_far', { count });
@@ -78,7 +80,8 @@ export function MatchesScreen() {
         <SpeakerButton itemKey="ui.matches_so_far" values={{ count }} testId="replay-prompt" large />
       </div>
       {tally && tally.answered > 0 && (
-        <p className="ll-note" data-testid="heard-tally" data-new={tally.new_to_you} data-answered={tally.answered}>
+        <p className="ll-callout" data-testid="heard-tally" data-new={tally.new_to_you} data-answered={tally.answered}>
+          <Info aria-hidden="true" size={18} />
           {t('ui.heard_tally', { count: tally.new_to_you })}
         </p>
       )}
@@ -95,9 +98,6 @@ export function MatchesScreen() {
           {cards(evaluation.see_all)}
         </div>
       )}
-      <button type="button" className="ll-action ll-action--quiet" data-testid="home" onClick={() => router.go('/home')}>
-        {t('ui.back')}
-      </button>
     </Frame>
   );
 }

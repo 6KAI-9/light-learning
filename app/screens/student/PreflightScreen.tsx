@@ -1,6 +1,6 @@
 // The preflight screen (DEM-2, ROADMAP §19.7). One tick per check; a failing check is red and says why.
 // It is an operator screen for the team, so its words are plain English.
-import { Check, X } from 'lucide-react';
+import { Check, RefreshCw, X } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { checkDemo } from '../../demo/demo-session';
 import { personaMismatches, runPreflight, type PreflightCheck, type PreflightPersona, type PreflightProbes } from '../../demo/preflight';
@@ -90,39 +90,44 @@ export function PreflightScreen() {
       <h1 className="ll-title" data-testid="preflight-title">
         Preflight
       </h1>
-      <p role="status" data-testid="preflight-summary" data-green={allGreen}>
+      <p className={`ll-chip ll-chip--${checks === null ? 'info' : allGreen ? 'good' : 'bad'}`} role="status" data-testid="preflight-summary" data-green={allGreen}>
         {checks === null ? 'Checking...' : allGreen ? 'Every check is green.' : 'Some checks are red.'}
       </p>
-      <ul className="ll-plain" data-testid="preflight-list">
+      <ul className="ll-rows" data-testid="preflight-list">
         {checks?.map((check) => (
-          <li key={check.id} data-testid={`preflight-${check.id}`} data-ok={check.ok}>
-            <strong>
+          <li key={check.id} className="ll-checkitem" data-testid={`preflight-${check.id}`} data-ok={check.ok}>
+            <span className={`ll-badge-icon ll-badge-icon--${check.ok ? 'good' : 'bad'}`}>
               {check.ok ? <Check aria-hidden="true" size={18} /> : <X aria-hidden="true" size={18} />}
-              <span className="ll-offscreen">{check.ok ? 'Pass: ' : 'Fail: '}</span>
-              {check.label}
-            </strong>
-            <p className="ll-note">{check.detail}</p>
+            </span>
+            <div>
+              <strong>
+                <span className="ll-offscreen">{check.ok ? 'Pass: ' : 'Fail: '}</span>
+                {check.label}
+              </strong>
+              <p className="ll-note">{check.detail}</p>
+            </div>
           </li>
         ))}
       </ul>
       <button type="button" className="ll-action" data-testid="preflight-run" onClick={() => void run()}>
+        <RefreshCw aria-hidden="true" size={20} />
         Check again
       </button>
-      <form onSubmit={(event) => void resetBoth(event)} data-testid="preflight-reset">
+      <form className="ll-card ll-form" onSubmit={(event) => void resetBoth(event)} data-testid="preflight-reset">
         <p className="ll-note">Reset the server demo class and this phone together.</p>
         <label>
           Demo teacher user name
-          <input name="username" autoComplete="username" required />
+          <input className="ll-input" name="username" autoComplete="username" required />
         </label>
         <label>
           Password
-          <input name="password" type="password" autoComplete="current-password" required />
+          <input className="ll-input" name="password" type="password" autoComplete="current-password" required />
         </label>
         <button type="submit" className="ll-action ll-action--quiet" data-testid="preflight-reset-submit">
           Reset server and phone
         </button>
       </form>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="ll-callout" role="status">{message}</p>}
     </Frame>
   );
 }

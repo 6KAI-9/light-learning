@@ -1,58 +1,70 @@
+/* The device check (a team tool), in the same Direction A system: white cards, hairline dividers. */
 .ll-check__section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--ll-line);
-  border-radius: 12px;
-  background: var(--ll-surface);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
 }
 
 .ll-check__section h2 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.3;
+}
+
+.ll-check .ll-action {
+  display: inline-flex;
+  width: auto;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
 }
 
 .ll-check__row {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--ll-line);
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
 .ll-check__row h3 {
-  font-size: 1.125rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .ll-check__question {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
-.ll-check__question .ll-button {
-  min-width: 72px;
+.ll-check__question .ll-action {
+  min-width: 4.5rem;
 }
 
 .ll-check__detail {
-  color: var(--ll-ink-soft);
-  font-size: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
 }
 
 .ll-check__facts {
   margin: 0;
-  padding-left: 20px;
+  padding-left: var(--space-5);
 }
 
 .ll-check__report {
   width: 100%;
-  padding: 8px;
-  border: 1px solid var(--ll-line);
-  border-radius: 8px;
-  background: var(--ll-paper);
-  color: var(--ll-ink);
+  padding: var(--space-2);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: 14px/1.4 ui-monospace, monospace;
 }

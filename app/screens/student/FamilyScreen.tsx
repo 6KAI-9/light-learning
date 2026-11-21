@@ -45,11 +45,11 @@ function NameClipSection({ clip, onChange }: { clip: NameClip | null; onChange: 
   return (
     <section className="ll-section" data-testid="name-clip-section">
       <h2>{text('ui.record_name', 'My name')}</h2>
-      <p className="ll-ask">
+      <p className="ll-spoken">
         <span>{text('ui.record_name_explain', 'Say your name in your own voice, up to three seconds. Your phone will ask to use the microphone. The recording stays on this phone, locked with your PIN. You can skip this.')}</span>
         <SpeakerButton itemKey="ui.record_name_explain" testId="replay-record-name-explain" />
       </p>
-      <button type="button" className="ll-action" disabled={recording} data-testid="record-name" data-state={recording ? 'recording' : 'idle'} onClick={() => void record()}>
+      <button type="button" className="ll-action ll-action--quiet" disabled={recording} data-testid="record-name" data-state={recording ? 'recording' : 'idle'} onClick={() => void record()}>
         {recording ? <Circle aria-hidden="true" size={20} fill="currentColor" /> : <Mic aria-hidden="true" size={20} />}
         {recording ? text('ui.recording_name', 'Recording…') : clip ? text('ui.record_name_again', 'Record again') : text('ui.record_name_button', 'Record my name')}
       </button>
@@ -195,9 +195,10 @@ export function FamilyScreen() {
       <section className="ll-section" data-testid="family-summary" data-language={language ?? ''}>
         <h2>{t('ui.family_summary')}</h2>
         <button type="button" className="ll-action" disabled={playing || lines.length === 0} data-testid="family-play" onClick={() => void play()}>
+          <Play aria-hidden="true" size={20} />
           {t('ui.play_summary')}
         </button>
-        <ol className="ll-plain">
+        <ol className="ll-summary-list">
           {sentences.map((sentence, position) => (
             <li
               key={position}
@@ -214,7 +215,7 @@ export function FamilyScreen() {
       <section className="ll-section" data-testid="consent" data-level={level} data-grantor={grantor}>
         <h2>{t('ui.share_with_teacher')}</h2>
         {grantor === 'parent_guardian' && (
-          <label className="ll-check">
+          <label className="ll-checkbox">
             <input
               type="checkbox"
               checked={parentConfirmed}
@@ -243,6 +244,7 @@ export function FamilyScreen() {
         </div>
         {consentProblem && (
           <p className="ll-alert" role="alert" data-testid="consent-problem">
+            <TriangleAlert aria-hidden="true" size={20} />
             {t('ui.error_title')}
           </p>
         )}

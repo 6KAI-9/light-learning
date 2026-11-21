@@ -1,5 +1,5 @@
 // What the app keeps and what leaves the phone (ADR-0005, SYN-2, AI-2). Plain sentences, each one a rule the code enforces.
-import { Shield } from 'lucide-react';
+import { CircleCheck, Shield } from 'lucide-react';
 import { useLabel } from './labels';
 import { useReadAloud } from './read-aloud';
 
@@ -16,12 +16,18 @@ export function PrivacyScreen() {
   useReadAloud([{ key: 'ui.privacy_title' }, ...POINTS.map((point) => ({ key: point.key }))]);
   return (
     <main className="ll-screen" data-testid="app-shell">
-      <h1 className="ll-title">
-        <Shield aria-hidden="true" size={28} /> {label('ui.privacy_title', 'How we look after your information')}
-      </h1>
-      <ul className="ll-plain" data-testid="privacy-points">
+      <div className="ll-head">
+        <span className="ll-badge-icon ll-badge-icon--large">
+          <Shield aria-hidden="true" size={26} />
+        </span>
+        <h1 className="ll-title">{label('ui.privacy_title', 'How we look after your information')}</h1>
+      </div>
+      <ul className="ll-rows" data-testid="privacy-points">
         {POINTS.map((point) => (
-          <li key={point.key}>{label(point.key, point.text)}</li>
+          <li key={point.key} className="ll-point">
+            <CircleCheck aria-hidden="true" size={22} />
+            <span>{label(point.key, point.text)}</span>
+          </li>
         ))}
       </ul>
     </main>

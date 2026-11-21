@@ -1,6 +1,7 @@
 // The P0 device check (ROADMAP §10, PRD Q4, ADR-0004). Kaustav runs it on the test phone,
 // a second phone and a laptop's Chrome. It is a team tool, not a student screen, so its
 // words are plain English here rather than language-pack items.
+import { Check as CheckIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { OfflineShell } from '../../providers/offline';
 import { ShellStatusBadge } from '../ShellStatusBadge';
@@ -194,8 +195,8 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
   const noTap = promptWithoutTapVerdict(results);
 
   return (
-    <main className="ll-page ll-check" data-testid="device-check">
-      <h1>Device check</h1>
+    <main className="ll-screen ll-check" data-testid="device-check">
+      <h1 className="ll-title">Device check</h1>
       <ShellStatusBadge shell={shell} />
       <Verdict tone={online ? 'warn' : 'good'} testId="network-state">
         {online ? 'Online. Turn on airplane mode to test offline voices.' : 'Offline. Airplane-mode results count.'}
@@ -210,7 +211,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
           const verdict = SPEECH_VERDICT_TEXT[speechVerdict(check)];
           return (
             <Row key={code} label={LANGUAGE_LABEL[code]} testId={`speech-${code}`}>
-              <button className="ll-button" disabled={busy !== null} onClick={() => void testSpeech(code)}>
+              <button className="ll-action ll-action--quiet" disabled={busy !== null} onClick={() => void testSpeech(code)}>
                 Speak {LANGUAGE_LABEL[code]}
               </button>
               <Verdict tone={verdict.tone}>{verdict.text}</Verdict>
@@ -230,7 +231,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
       <Check title="2. Does a prompt speak when the screen changes, with no new tap?">
         <p role="status">{screenChange ?? 'Tap a button. The screen changes and the phone should speak by itself.'}</p>
         <Row label="Right after a tap" testId="auto-after-tap">
-          <button className="ll-button" disabled={busy !== null} onClick={() => void changeScreen('after_tap')}>
+          <button className="ll-action ll-action--quiet" disabled={busy !== null} onClick={() => void changeScreen('after_tap')}>
             Change screen now
           </button>
           {results.autoSpeak.after_tap && (
@@ -238,7 +239,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
           )}
         </Row>
         <Row label="6 seconds after a tap" testId="auto-delayed">
-          <button className="ll-button" disabled={busy !== null} onClick={() => void changeScreen('delayed')}>
+          <button className="ll-action ll-action--quiet" disabled={busy !== null} onClick={() => void changeScreen('delayed')}>
             Change screen, then wait
           </button>
           {results.autoSpeak.delayed && (
@@ -247,7 +248,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
         </Row>
         <Row label="When the page opens" testId="auto-on-load">
           <button
-            className="ll-button ll-button--quiet"
+            className="ll-action ll-action--quiet"
             disabled={busy !== null}
             onClick={() => {
               markSpeakOnNextLoad();
@@ -275,7 +276,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
           return (
             <Row key={code} label={LANGUAGE_LABEL[code]} testId={`listen-${code}`}>
               <button
-                className="ll-button"
+                className="ll-action ll-action--quiet"
                 disabled={busy !== null || !recognitionAvailable()}
                 onClick={() => void testRecognition(code)}
               >
@@ -302,7 +303,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
           </ul>
         )}
         <Row label="Sound clip" testId="clip">
-          <button className="ll-button" disabled={busy !== null} onClick={() => void testClip(false)}>
+          <button className="ll-action ll-action--quiet" disabled={busy !== null} onClick={() => void testClip(false)}>
             Play a tone
           </button>
           {results.clip?.errorCode && <Verdict tone="bad">Error: {results.clip.errorCode}</Verdict>}
@@ -314,7 +315,7 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
           )}
         </Row>
         <Row label="Sound clip 6 seconds after a tap" testId="clip-delayed">
-          <button className="ll-button" disabled={busy !== null} onClick={() => void testClip(true)}>
+          <button className="ll-action ll-action--quiet" disabled={busy !== null} onClick={() => void testClip(true)}>
             {busy === 'clip-delayed' ? 'Waiting 6 seconds…' : 'Play a tone after a wait'}
           </button>
           {results.clipWithoutTap?.errorCode && <Verdict tone="bad">Error: {results.clipWithoutTap.errorCode}</Verdict>}
@@ -332,10 +333,11 @@ export default function DeviceCheck({ shell }: { shell: OfflineShell }) {
       <Check title="5. Send the results">
         <p>Copy this into the phone-check table in docs/STATE.md.</p>
         <textarea className="ll-check__report" readOnly rows={12} value={report} aria-label="Device check results" data-testid="report" />
-        <button className="ll-button" onClick={() => void copyReport()}>
-          {copied ? '✓ Copied' : 'Copy results'}
+        <button className="ll-action" onClick={() => void copyReport()}>
+          {copied && <CheckIcon aria-hidden="true" size={18} />}
+          {copied ? 'Copied' : 'Copy results'}
         </button>
-        <button className="ll-button ll-button--quiet" onClick={reset}>
+        <button className="ll-action ll-action--quiet" onClick={reset}>
           Clear results
         </button>
       </Check>

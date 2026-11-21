@@ -22,7 +22,9 @@ import { MatchesScreen } from './student/MatchesScreen';
 import { OpportunityScreen, WhyScreen } from './student/OpportunityScreen';
 import { CreateProfileScreen, ProfilesScreen } from './student/ProfileScreens';
 import { LanguageScreen, RegionScreen } from './student/SetupScreens';
+import '../styles/portal.css';
 import './student/student.css';
+import './student/opportunity.css';
 
 const DeviceCheck = lazy(() => import('./device-check/DeviceCheck'));
 
@@ -136,9 +138,11 @@ function Routes({ services, log }: { services: Services; log: ErrorLog }) {
   const { path } = useRouter();
   if (path === '/device-check') {
     return (
-      <Suspense fallback={<main className="ll-page">Loading…</main>}>
-        <DeviceCheck shell={services.shell} />
-      </Suspense>
+      <Shell nav="none">
+        <Suspense fallback={<main className="ll-page">Loading…</main>}>
+          <DeviceCheck shell={services.shell} />
+        </Suspense>
+      </Shell>
     );
   }
   if (path === '/teacher') {

@@ -14,6 +14,8 @@
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
+  --radius-card: 1rem;
+  --radius-btn: 0.625rem;
   --radius-pill: 999px;
   --font-body: Inter, 'Noto Sans Devanagari', system-ui, 'Noto Sans Telugu', sans-serif;
   --text-sm: 0.875rem;
@@ -49,6 +51,7 @@
   --color-on-danger: #ffffff;
   --color-notice-bg: #eaf1fb;
   --color-notice-text: #12325c;
+  --color-outline: #c7d6ec;
   /* Added tokens: soft tints with their own text, and two decorative accents. */
   --color-info-bg: #eaf1fb;
   --color-success-bg: #dcf3e4;
@@ -61,6 +64,7 @@
   --color-accent-2: #b3261e;
   --shadow-1: 0 1px 2px rgb(26 31 39 / 0.08);
   --shadow-2: 0 8px 24px rgb(26 31 39 / 0.12);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 8px 24px rgb(16 24 40 / 0.08);
   color-scheme: light;
 }
 
@@ -85,6 +89,7 @@
   --color-on-danger: #0b1220;
   --color-notice-bg: #17294a;
   --color-notice-text: #cfe0ff;
+  --color-outline: #3b4c70;
   --color-info-bg: #1b2a47;
   --color-success-bg: #12301f;
   --color-success-text: #7ddcaa;
@@ -96,6 +101,7 @@
   --color-accent-2: #ff8a80;
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
   --shadow-2: 0 8px 24px rgb(0 0 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
 
@@ -120,6 +126,7 @@
   --color-on-danger: #000000;
   --color-notice-bg: #000000;
   --color-notice-text: #ffffff;
+  --color-outline: #ffffff;
   --color-info-bg: #0a0a0a;
   --color-success-bg: #000000;
   --color-success-text: #3ddc84;
@@ -131,6 +138,7 @@
   --color-accent-2: #ff8a80;
   --shadow-1: none;
   --shadow-2: none;
+  --shadow-card: none;
   color-scheme: dark;
 }
 

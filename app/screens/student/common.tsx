@@ -61,7 +61,7 @@ export function SpeakerButton({
       data-voice-route={voice.key === itemKey ? (voice.route ?? 'none') : 'none'}
       onClick={() => say(itemKey, values)}
     >
-      <Volume2 aria-hidden="true" size={28} />
+      <Volume2 aria-hidden="true" size={large ? 28 : 24} />
     </button>
   );
 }

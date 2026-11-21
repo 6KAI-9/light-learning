@@ -1,6 +1,6 @@
 // Ask (AI-2, VIN-1): a typed or spoken question, answered from the pack's opportunities with a citation.
 // Only the question and at most one opportunity ID leave the phone. The engine's result always wins.
-import { Mic, Play } from 'lucide-react';
+import { Lock, Mic, Play, Send, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import type { AskDisplay } from '../../core';
 import { useRouter } from '../router';
@@ -58,11 +58,12 @@ export function AskScreen({ opportunityId }: { opportunityId: string | null }) {
         <SpeakerButton itemKey="ask.prompt" testId="replay-prompt" />
       </div>
       {record && (
-        <p className="ll-note" data-testid="ask-context">
+        <p className="ll-callout" data-testid="ask-context">
           {t('ask.about')} {t(record.name_key)}
         </p>
       )}
-      <p className="ll-note" data-testid="ask-privacy">
+      <p className="ll-callout" data-testid="ask-privacy">
+        <Lock aria-hidden="true" size={18} />
         {t('ask.no_personal')}
       </p>
       <label className="ll-offscreen" htmlFor="ask-question">
@@ -90,28 +91,32 @@ export function AskScreen({ opportunityId }: { opportunityId: string | null }) {
       )}
       {micMessage && (
         <p className="ll-alert" role="alert" data-testid="ask-mic-error">
+          <TriangleAlert aria-hidden="true" size={20} />
           {micMessage}
         </p>
       )}
       <button type="button" className="ll-action" data-testid="ask-send" disabled={busy || cleanQuestion(text) === ''} onClick={() => void send()}>
+        <Send aria-hidden="true" size={20} />
         {busy ? t('ask.thinking') : t('ask.send')}
       </button>
 
       {shown?.show === 'answer' && (
-        <section className="ll-section" data-testid="ask-answer" data-show="answer">
-          <p>{shown.answer_text}</p>
-          <button type="button" className="ll-speaker" data-testid="ask-hear" aria-label={t('ui.replay')} onClick={() => speakAnswer(shown.answer_text, shown.language)}>
-            <Play aria-hidden="true" size={20} />
-          </button>
+        <section className="ll-card" data-testid="ask-answer" data-show="answer">
+          <div className="ll-spoken">
+            <p>{shown.answer_text}</p>
+            <button type="button" className="ll-speaker" data-testid="ask-hear" aria-label={t('ui.replay')} onClick={() => speakAnswer(shown.answer_text, shown.language)}>
+              <Play aria-hidden="true" size={20} />
+            </button>
+          </div>
           <p className="ll-note">
             {t('ask.cited')} {shown.citations.map((citation) => nameOf(citation.opportunity_id)).join(', ')}
           </p>
         </section>
       )}
       {shown?.show === 'engine_result' && (
-        <section className="ll-section" data-testid="ask-answer" data-show="engine_result">
+        <section className="ll-card" data-testid="ask-answer" data-show="engine_result">
           <p>{t(shown.sentence_key)}</p>
-          <ul className="ll-plain">
+          <ul className="ll-plain ll-answer-list">
             {shown.contradictions.map((item) => (
               <li key={item.opportunity_id}>
                 <strong>{nameOf(item.opportunity_id)}</strong> <StatusChip status={item.status} />
@@ -121,7 +126,7 @@ export function AskScreen({ opportunityId }: { opportunityId: string | null }) {
         </section>
       )}
       {shown?.show === 'saved_answer' && (
-        <section className="ll-section" data-testid="ask-answer" data-show="saved_answer">
+        <section className="ll-card" data-testid="ask-answer" data-show="saved_answer">
           <p>{t(shown.sentence_key)}</p>
           <button type="button" className="ll-action ll-action--quiet" data-testid="ask-saved-path" onClick={() => router.go(record ? `/opportunity/${record.opportunity_id}` : '/matches')}>
             {t('ask.saved_pathway')}

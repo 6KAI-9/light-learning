@@ -1,6 +1,6 @@
 // Joining a teacher's class by its 6-digit code (TCH-0). Works offline: the code is saved on the phone
 // and one class_joined event waits to be sent at the next sync. Nothing sensitive is queued.
-import { Delete } from 'lucide-react';
+import { CircleCheck, Delete, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
@@ -48,8 +48,11 @@ export function ClassScreen() {
         <SpeakerButton itemKey="ui.class_code_prompt" testId="replay-prompt" large />
       </div>
       {saved && (
-        <p data-testid="class-code-saved" data-code={saved}>
-          {t('ui.class_code_current')} <strong>{saved}</strong>
+        <p className="ll-callout" data-testid="class-code-saved" data-code={saved}>
+          <CircleCheck aria-hidden="true" size={18} />
+          <span>
+            {t('ui.class_code_current')} <strong>{saved}</strong>
+          </span>
         </p>
       )}
       <div className="ll-pin">
@@ -74,6 +77,7 @@ export function ClassScreen() {
       </div>
       {problem && (
         <p role="alert" className="ll-alert" data-testid="class-code-error">
+          <TriangleAlert aria-hidden="true" size={20} />
           {t('ui.class_code_invalid')}
         </p>
       )}

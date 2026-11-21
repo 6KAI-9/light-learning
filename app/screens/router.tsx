@@ -34,6 +34,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const replace = useCallback((next: string) => {
     window.history.replaceState(null, '', next);
     setPath(next);
+    window.scrollTo(0, 0);
   }, []);
 
   const back = useCallback(() => window.history.back(), []);

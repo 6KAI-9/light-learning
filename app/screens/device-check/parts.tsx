@@ -1,15 +1,17 @@
+import { Check as CheckIcon, Clock, TriangleAlert, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Answer } from './report';
 import './device-check.css';
 
 type Tone = 'good' | 'warn' | 'bad';
 
-const TONE_ICON: Record<Tone, string> = { good: '✓', warn: '…', bad: '!' };
+const TONE_ICON: Record<Tone, LucideIcon> = { good: CheckIcon, warn: Clock, bad: TriangleAlert };
 
 export function Verdict({ tone, testId, children }: { tone: Tone; testId?: string; children: ReactNode }) {
+  const Icon = TONE_ICON[tone];
   return (
-    <p className={`ll-status ll-status--${tone}`} data-testid={testId} data-tone={tone}>
-      <span aria-hidden="true">{TONE_ICON[tone]}</span>
+    <p className={`ll-chip ll-chip--${tone === 'good' ? 'good' : tone === 'warn' ? 'near' : 'bad'}`} data-testid={testId} data-tone={tone}>
+      <Icon aria-hidden="true" size={16} />
       {children}
     </p>
   );
@@ -48,11 +50,11 @@ export function HeardQuestion({
       {(['yes', 'no'] as const).map((answer) => (
         <button
           key={answer}
-          className={`ll-button ${value === answer ? '' : 'll-button--quiet'}`}
+          className={`ll-action ${value === answer ? 'is-done' : 'll-action--quiet'}`}
           aria-pressed={value === answer}
           onClick={() => onAnswer(answer)}
         >
-          {value === answer ? '✓ ' : ''}
+          {value === answer && <CheckIcon aria-hidden="true" size={18} />}
           {answer === 'yes' ? 'Yes' : 'No'}
         </button>
       ))}

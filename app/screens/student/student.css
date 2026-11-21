@@ -1,449 +1,222 @@
-/* Student screens: plain surfaces, one strong colour, strong edges. Colours come from tokens.css. */
-
-.ll-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 8px 16px 40px;
-}
-
-.ll-ask {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ll-prompt {
-  flex: 1;
-  font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.ll-title {
-  font-size: 1.75rem;
-  line-height: 1.2;
-}
-
-.ll-count {
-  flex: 1;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.ll-who {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ll-who h1 {
-  font-size: 1.625rem;
-}
+/* Student screens, part 2: option tiles, PIN pad, standing answers, lists. Shared parts are in app/styles/portal.css. */
 
 .ll-picture {
   flex: none;
   display: block;
-  border-radius: 10px;
-}
-
-/* The one bold element: a large dyed speaker that is always in the same place. */
-.ll-speaker {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: var(--ll-tap);
-  height: var(--ll-tap);
-  border: 2px solid var(--ll-primary);
-  border-radius: 50%;
-  background: var(--ll-surface);
-  color: var(--ll-primary);
-  cursor: pointer;
-}
-
-.ll-speaker--large {
-  width: 56px;
-  height: 56px;
-  border-color: var(--ll-primary);
-  background: var(--color-info-bg);
-  color: var(--ll-primary);
-}
-
-.ll-speaker.is-speaking {
-  outline: 4px solid var(--ll-primary);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ll-speaker.is-speaking {
-    animation: ll-pulse 1.1s ease-in-out infinite;
-  }
-}
-
-@keyframes ll-pulse {
-  50% {
-    outline-offset: 6px;
-  }
+  border-radius: var(--radius-md);
 }
 
 .ll-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .ll-grid--three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.ll-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
+/* A tile is a white card you tap. Selected is a blue edge and a tick, never colour alone. */
 .ll-tile {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 7rem;
   width: 100%;
-  padding: 12px;
-  border: 1px solid var(--ll-line);
-  border-radius: var(--radius-md);
-  background: var(--ll-surface);
-  color: var(--ll-ink);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
+.ll-tile:hover:not(:disabled) {
+  border-color: var(--color-outline);
+  background: var(--color-surface);
+}
+
 .ll-tile--row {
-  min-height: 64px;
-  justify-content: center;
+  min-height: 3.5rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .ll-tile--compact {
-  min-height: 56px;
+  min-height: 3.5rem;
   justify-content: center;
-  padding: 8px;
+  padding: var(--space-2);
 }
 
-.ll-tile.is-selected {
-  background: var(--ll-primary);
-  color: var(--ll-on-primary);
+.ll-tile.is-selected,
+.ll-tile[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-info-bg);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
 }
 
 .ll-tile__label {
-  font-size: 1.1875rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .ll-tile__tick {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  font-size: 1.375rem;
-  font-weight: 700;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
-.ll-language {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ll-standing {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ll-standing__row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ll-standing__row > .ll-action {
-  flex: 1;
-}
-
-.ll-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 56px;
-  padding: 12px 16px;
-  border: 1px solid var(--ll-primary);
-  border-radius: var(--radius-md);
-  background: var(--ll-primary);
-  color: var(--ll-on-primary);
-  font: inherit;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.ll-action--quiet {
-  border-color: var(--color-border);
-  background: var(--color-surface-raised);
-  color: var(--ll-primary);
-}
-
-.ll-action.is-done {
-  border-color: var(--ll-good);
-  background: var(--ll-good);
-}
-
-.ll-action:disabled,
 .ll-tile:disabled {
   opacity: 0.6;
   cursor: wait;
 }
 
-.ll-input {
-  min-height: 56px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--ll-line);
-  border-radius: var(--radius-md);
-  background: var(--ll-surface);
-  color: var(--ll-ink);
-  font: inherit;
-  font-size: 1.375rem;
+.ll-language {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
+.ll-language > .ll-tile {
+  flex: 1;
+  min-width: 0;
+}
+
+/* "I don't know" and friends: quiet answers beside their own speaker. */
+.ll-standing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ll-standing__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ll-standing__row > .ll-action {
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  font-weight: 600;
+}
+
+.ll-checkbox input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--color-primary);
+}
+
+/* PIN and class-code pads. */
 .ll-pin {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .ll-pin__dots {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .ll-pin__dots span {
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--ll-primary);
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--color-primary);
   border-radius: 50%;
 }
 
 .ll-pin__dots .is-filled {
-  background: var(--ll-primary);
+  background: var(--color-primary);
 }
 
 .ll-pin__keys {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .ll-pin__keys button {
-  min-height: 60px;
-  border: 1px solid var(--ll-line);
-  border-radius: var(--radius-md);
-  background: var(--ll-surface);
-  color: var(--ll-ink);
+  display: grid;
+  place-items: center;
+  min-height: 3.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
   font: inherit;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.ll-alert {
-  padding: 10px 12px;
-  border: 1px solid var(--ll-bad);
-  border-radius: var(--radius-md);
-  background: var(--ll-bad-bg);
-  color: var(--ll-bad);
-  font-weight: 600;
+.ll-pin__keys button:hover:not(:disabled) {
+  background: var(--color-info-bg);
 }
 
-.ll-note {
-  color: var(--ll-ink-soft);
-  font-size: 1rem;
+.ll-pin__keys button:disabled {
+  opacity: 0.5;
 }
 
-.ll-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ll-tap);
-  color: var(--ll-focus);
-  font-weight: 600;
-}
-
-.ll-chip {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.ll-chip--good {
-  background: var(--ll-good-bg);
-  color: var(--ll-good);
-}
-
-.ll-chip--near {
-  background: var(--ll-warn-bg);
-  color: var(--ll-warn);
-}
-
-.ll-chip--info {
-  background: var(--ll-info-bg);
-  color: var(--ll-primary);
-}
-
-.ll-chip--bad {
-  background: var(--ll-bad-bg);
-  color: var(--ll-bad);
-}
-
-.ll-match {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-1);
-  background: var(--ll-surface);
-  color: var(--ll-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.ll-match__name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.ll-match__when {
-  color: var(--ll-ink-soft);
-  font-size: 1rem;
-}
-
-.ll-match__prepare {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.ll-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-border);
-}
-
-.ll-section h2 {
-  font-size: 1.3125rem;
-}
-
-.ll-section--prepare {
-  padding: 14px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-warning-bg);
-}
-
-.ll-plain,
-.ll-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+/* The family screen. */
+.ll-summary-list {
   margin: 0;
   padding: 0;
-}
-
-.ll-plain {
   list-style: none;
 }
 
-.ll-steps {
-  padding-left: 24px;
+.ll-summary-list li {
+  padding: var(--space-3) var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 
-.ll-spoken {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+.ll-summary-list li:first-child {
+  border-top: 0;
 }
 
-.ll-gap__type {
-  font-size: 1rem;
-  font-weight: 700;
+.ll-summary-list li[data-speaking='true'] {
+  border-radius: var(--radius-md);
+  background: var(--color-info-bg);
 }
 
-.ll-doc {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+/* Large text: tiles take fewer columns so words stay whole. */
+:root[data-text-size='150'] .ll-grid--three {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.ll-doc__text {
-  flex: 1;
-  min-width: 0;
-}
-
-.ll-tick {
-  flex: none;
-  width: var(--ll-tap);
-  height: var(--ll-tap);
-  border: 2px solid var(--ll-primary);
-  border-radius: var(--radius-sm);
-  background: var(--ll-surface);
-  color: var(--ll-on-primary);
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.ll-tick.is-on {
-  background: var(--ll-primary);
-}
-
-.ll-why {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--ll-line);
-}
-
-.ll-why blockquote {
-  margin: 0;
-  padding-left: 12px;
-  border-left: 3px solid var(--color-input-border);
-}
-
-
-/* Large text: long words wrap inside their box instead of widening the page. */
-.ll-tile__label,
-.ll-prompt,
-.ll-count {
-  min-width: 0;
-  overflow-wrap: anywhere;
+:root[data-text-size='200'] .ll-grid,
+:root[data-text-size='200'] .ll-grid--three {
+  grid-template-columns: minmax(0, 1fr);
 }

@@ -59,7 +59,12 @@ function NotificationsButton() {
               <X aria-hidden="true" />
             </button>
           </div>
-          <p>{label('ui.notifications_none', 'No notifications yet')}</p>
+          <div className="ll-empty">
+            <span className="ll-badge-icon ll-badge-icon--large">
+              <Bell aria-hidden="true" size={24} />
+            </span>
+            <p>{label('ui.notifications_none', 'No notifications yet')}</p>
+          </div>
         </div>
       )}
     </>

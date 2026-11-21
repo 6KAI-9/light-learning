@@ -1,16 +1,210 @@
-.ll-teacher { max-width: 40rem; margin: 0 auto; padding: 16px; color: var(--color-text); background: var(--color-bg); font-size: 1.0625rem; }
-.ll-teacher h1 { font-size: 1.6rem; margin: 0 0 16px; }
-.ll-teacher h2 { font-size: 1.25rem; margin: 0 0 6px; }
-.ll-teacher__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.ll-teacher__form label { display: grid; gap: 4px; font-weight: 600; }
-.ll-teacher__form input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; font-size: 1rem; border: 2px solid var(--color-input-border); border-radius: 8px; background: var(--color-surface-raised); }
-.ll-teacher__button { min-height: 48px; min-width: 48px; padding: 0 18px; font-size: 1rem; font-weight: 700; color: var(--color-on-primary); background: var(--color-primary); border: 0; border-radius: 8px; cursor: pointer; }
-.ll-teacher__button--quiet { color: var(--color-primary); background: transparent; border: 2px solid var(--color-primary); margin-top: 16px; }
-.ll-teacher__list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 12px; }
-.ll-teacher__student { padding: 14px; background: var(--color-surface-raised); border: 2px solid var(--color-input-border); border-radius: 10px; display: grid; gap: 6px; }
-.ll-teacher__student[data-stuck='true'] { border-color: var(--color-danger-text); }
-.ll-teacher__stuck { color: var(--color-danger-text); }
-.ll-teacher__note { color: var(--color-text-muted); margin: 0; }
-.ll-teacher__matches { margin: 0; padding-left: 20px; }
-.ll-teacher p { margin: 0; }
-[role='alert'] { color: var(--color-danger-text); font-weight: 600; }
+/* The teacher's page: the same Direction A system as the student screens (ADR-0039). Colours come from tokens.css. */
+.ll-teacher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.ll-teacher h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ll-teacher h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ll-teacher p {
+  margin: 0;
+}
+
+.ll-teacher__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.ll-teacher__lead {
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+/* Sign-in is the elevated white card, like the landing page's sign-in card. */
+.ll-teacher__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-2);
+}
+
+.ll-teacher__form label {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.ll-teacher__form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.ll-teacher__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: 3.25rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-btn);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-teacher__button:hover:not(:disabled) {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+}
+
+.ll-teacher__button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ll-teacher__button--quiet {
+  border-color: var(--color-outline);
+  background: var(--color-surface-raised);
+  color: var(--color-primary);
+}
+
+.ll-teacher__button--quiet:hover:not(:disabled) {
+  border-color: var(--color-outline);
+  background: var(--color-info-bg);
+}
+
+.ll-teacher__textbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  align-self: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--color-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ll-teacher__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  font-weight: 600;
+}
+
+.ll-teacher__error svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.ll-teacher__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-teacher__student {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.ll-teacher__student[data-stuck='true'] {
+  border-color: var(--color-danger);
+}
+
+.ll-teacher__student > .ll-teacher__button {
+  margin-top: var(--space-2);
+}
+
+.ll-teacher__student > .ll-teacher__button[aria-pressed='true'] {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.ll-teacher__stuck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: var(--space-2);
+  padding: 4px 12px 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.ll-teacher__note {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.ll-teacher__matches {
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+[data-testid='class-view'] {
+  display: grid;
+  gap: var(--space-4);
+}

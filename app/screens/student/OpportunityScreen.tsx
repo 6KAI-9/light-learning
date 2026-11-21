@@ -1,6 +1,6 @@
 // One opportunity: what is missing, when, Prepare now, the pathway and the checklist
 // (ENG-3, TIM-2, TIM-3, PTH-1, PTH-2, PTH-5, PTH-6; rows 5, 10, 11).
-import { ArrowRight, Check, CircleQuestionMark, Clock, FileText, Flag, type LucideIcon, Pencil, TriangleAlert, X } from 'lucide-react';
+import { ArrowRight, Check, CircleQuestionMark, Clock, ExternalLink, FileText, Flag, type LucideIcon, MessageCircleQuestionMark, Pencil, TriangleAlert, X } from 'lucide-react';
 import { useEffect } from 'react';
 import type { Gap, GapFixType, OpportunityResult, PrepareItem } from '../../core';
 import { useRouter } from '../router';
@@ -74,6 +74,7 @@ function TimingBlock({ result, record }: { result: OpportunityResult; record: Op
       {source?.url && (
         <a className="ll-link" href={source.url} target="_blank" rel="noopener noreferrer" data-testid="timing-source">
           {t('ui.official_source')}
+          <ExternalLink aria-hidden="true" size={16} />
         </a>
       )}
     </section>
@@ -131,8 +132,9 @@ function HandOff({ record }: { record: OpportunityRecord }) {
         <p data-testid="where-text">{record.where_text_en}</p>
       )}
       {online ? (
-        <a className="ll-action" href={record.official_url} target="_blank" rel="noopener noreferrer" data-testid="open-portal">
+        <a className="ll-action ll-action--quiet" href={record.official_url} target="_blank" rel="noopener noreferrer" data-testid="open-portal">
           {t('ui.open_portal')}
+          <ExternalLink aria-hidden="true" size={18} />
         </a>
       ) : (
         <SpokenRow itemKey="ui.show_teacher" testId="show-teacher" />
@@ -147,12 +149,12 @@ function HeardPrompt({ opportunityId }: { opportunityId: string }) {
   const answer = (heard: boolean) => void update((state, now) => setHeard(state, opportunityId, heard, now));
   return (
     <section className="ll-section" data-testid="heard-prompt">
-      <div className="ll-ask">
+      <div className="ll-spoken">
         <h2>{t('ui.heard_of_this')}</h2>
         <SpeakerButton itemKey="ui.heard_of_this" testId="play-heard-prompt" />
       </div>
-      <div className="ll-list">
-        <button type="button" className="ll-action" data-testid="heard-yes" onClick={() => answer(true)}>
+      <div className="ll-pair">
+        <button type="button" className="ll-action ll-action--quiet" data-testid="heard-yes" onClick={() => answer(true)}>
           <Check aria-hidden="true" size={20} />
           {t('ui.heard_yes')}
         </button>
@@ -193,17 +195,22 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
 
   return (
     <Frame showBack>
-      <h1 className="ll-title" data-testid="opportunity-name">{t(record.name_key)}</h1>
-      <StatusChip status={result.status} testId="opportunity-status" />
-      <SpokenRow itemKey={record.explanation_key} testId="explanation" />
+      <div className="ll-head">
+        <h1 className="ll-title" data-testid="opportunity-name">{t(record.name_key)}</h1>
+        <StatusChip status={result.status} testId="opportunity-status" />
+        <SpokenRow itemKey={record.explanation_key} testId="explanation" />
+      </div>
       {heardAnswer(session.state, opportunityId) === null && <HeardPrompt opportunityId={opportunityId} />}
-      <button type="button" className="ll-action ll-action--quiet" data-testid="why" onClick={() => router.go(`/opportunity/${opportunityId}/why`)}>
-        {t('ui.why')}
-      </button>
-
-      <button type="button" className="ll-action ll-action--quiet" data-testid="ask-about" onClick={() => router.go(`/ask/${opportunityId}`)}>
-        {t('ui.ask')}
-      </button>
+      <div className="ll-pair">
+        <button type="button" className="ll-action ll-action--quiet" data-testid="why" onClick={() => router.go(`/opportunity/${opportunityId}/why`)}>
+          <CircleQuestionMark aria-hidden="true" size={20} />
+          {t('ui.why')}
+        </button>
+        <button type="button" className="ll-action ll-action--quiet" data-testid="ask-about" onClick={() => router.go(`/ask/${opportunityId}`)}>
+          <MessageCircleQuestionMark aria-hidden="true" size={20} />
+          {t('ui.ask')}
+        </button>
+      </div>
 
       {result.gaps.length > 0 && (
         <section className="ll-section" data-testid="gaps">
@@ -264,9 +271,11 @@ export function WhyScreen({ opportunityId }: { opportunityId: string }) {
 
   return (
     <Frame showBack>
-      <h1 className="ll-title">{t('ui.why')}</h1>
-      <p>{t(record.name_key)}</p>
-      <ul className="ll-plain" data-testid="why-list">
+      <div className="ll-head">
+        <h1 className="ll-title">{t('ui.why')}</h1>
+        <p className="ll-lead">{t(record.name_key)}</p>
+      </div>
+      <ul className="ll-list ll-plain" data-testid="why-list">
         {result.conditions.map((condition) => {
           const source = record.conditions.find((c) => c.condition_id === condition.condition_id)?.source;
           const translationKey = `cond.${condition.condition_id}.unofficial_translation`;
@@ -286,6 +295,7 @@ export function WhyScreen({ opportunityId }: { opportunityId: string }) {
                   )}
                   <a className="ll-link" href={source.url} target="_blank" rel="noopener noreferrer" data-testid={`source-${condition.condition_id}`}>
                     {t('ui.official_source')}
+                    <ExternalLink aria-hidden="true" size={16} />
                   </a>
                   <p className="ll-note">{t('ui.date_checked', { date: formatDate(source.date_checked, locale) })}</p>
                 </>
