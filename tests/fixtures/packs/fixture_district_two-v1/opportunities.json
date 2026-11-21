@@ -23,6 +23,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_two_a",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_two_a.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_two_a",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_a.",
@@ -149,6 +153,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_two_b",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_two_b.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_two_b",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_b.",
@@ -251,6 +259,1271 @@
         "FY"
       ],
       "explanation_key": "opp.opp_fixture_two_b.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_c",
+      "name_en": "FIXTURE Girls Scholarship C",
+      "name_key": "opp.opp_fixture_two_c.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_9_10",
+        "class_11_12"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_c/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_c.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_c",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_c.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": true,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_c",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_c.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_c_gender",
+          "group_id": "grp_fixture_two_c_gender",
+          "field_id": "f_gender",
+          "condition_type": "choice",
+          "operator": "eq",
+          "value": "female",
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_c_gender",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_c_gender.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_c/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_c/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_c_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_c_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_c_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_c_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_c_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_c_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_c_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_c_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_c_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_c_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_c_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_c_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_c_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-11-21",
+          "closes_on": "2027-01-02",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_c_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_c_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_c.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_d",
+      "name_en": "FIXTURE PwD Scholarship D",
+      "name_key": "opp.opp_fixture_two_d.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_11_12",
+        "degree"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_d/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_d.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_d",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_d.",
+      "streams": [],
+      "pwd_relevant": true,
+      "girls_only": false,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_d",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_d.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "disability"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_d_disability",
+          "group_id": "grp_fixture_two_d_disability",
+          "field_id": "f_fixture_disability",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_d_disability",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_d_disability.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "condition_id": "cond_fixture_two_d_udid",
+          "group_id": "grp_fixture_two_d_udid",
+          "field_id": "doc_udid_card",
+          "condition_type": "document",
+          "operator": "has_document",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "document",
+          "fix_step_en": "Get your UDID card from the fixture disability portal.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_fixture_two_d_udid.step",
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_d_udid",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_d_udid.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_d/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_d/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "document_id": "doc_udid_card",
+          "name_en": "FIXTURE UDID card",
+          "where_to_get_en": "Apply for it on the fixture disability portal.",
+          "required": true,
+          "reveals_sensitive": "disability",
+          "name_key": "doc.doc_udid_card.name",
+          "where_key": "doc.doc_udid_card.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_d/doc_udid_card",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_d/doc_udid_card.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_d_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_d_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_d_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_d_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_d_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_d_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_d_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_d_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_d_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_d_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_d_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_d_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_d_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-10-14",
+          "closes_on": "2026-12-23",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_d_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_d_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_d.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_e",
+      "name_en": "FIXTURE PwD Seat E",
+      "name_key": "opp.opp_fixture_two_e.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "iti_seat",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_e/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_e.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_e",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_e.",
+      "streams": [],
+      "pwd_relevant": true,
+      "girls_only": false,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_e",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_e.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": true,
+      "sensitive_reasons": [
+        "disability"
+      ],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_e_disability",
+          "group_id": "grp_fixture_two_e_disability",
+          "field_id": "f_fixture_disability",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_e_disability",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_e_disability.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "condition_id": "cond_fixture_two_e_udid",
+          "group_id": "grp_fixture_two_e_udid",
+          "field_id": "doc_udid_card",
+          "condition_type": "document",
+          "operator": "has_document",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "document",
+          "fix_step_en": "Get your UDID card from the fixture disability portal.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_fixture_two_e_udid.step",
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_e_udid",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_e_udid.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_e/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_e/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "document_id": "doc_udid_card",
+          "name_en": "FIXTURE UDID card",
+          "where_to_get_en": "Apply for it on the fixture disability portal.",
+          "required": true,
+          "reveals_sensitive": "disability",
+          "name_key": "doc.doc_udid_card.name",
+          "where_key": "doc.doc_udid_card.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_e/doc_udid_card",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_e/doc_udid_card.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "document_id": "doc_disability_certificate",
+          "name_en": "FIXTURE disability certificate",
+          "where_to_get_en": "Ask at the fixture medical board.",
+          "required": false,
+          "reveals_sensitive": "disability",
+          "name_key": "doc.doc_disability_certificate.name",
+          "where_key": "doc.doc_disability_certificate.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_e/doc_disability_certificate",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_e/doc_disability_certificate.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_e_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_e_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_e_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_e_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_e_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_e_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_e_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_e_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_e_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_e_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_e_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_e_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_e_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2027-01-22",
+          "closes_on": "2027-02-21",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_e_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_e_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_e.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_f",
+      "name_en": "FIXTURE Exam F",
+      "name_key": "opp.opp_fixture_two_f.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "entrance_exam",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_11_12"
+      ],
+      "benefit_text": "none",
+      "benefit_source_url": null,
+      "benefit_quote": null,
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_f",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_f.",
+      "streams": [
+        "science"
+      ],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": true,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_f",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_f.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_f_year",
+          "group_id": "grp_fixture_two_f_year",
+          "field_id": "f_fixture_two_year",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_f_year",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_f_year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_f/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_f/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_f_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_f_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_f_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_f_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_f_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_f_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_f_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_f_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_f_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_f_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_f_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_f_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_f_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-10-24",
+          "closes_on": "2027-01-02",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_f_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_f_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_f.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_g",
+      "name_en": "FIXTURE Polytechnic Seat G",
+      "name_key": "opp.opp_fixture_two_g.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "polytechnic_seat",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_g/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_g.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_g",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_g.",
+      "streams": [
+        "technical"
+      ],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": true,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_g",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_g.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_g_year",
+          "group_id": "grp_fixture_two_g_year",
+          "field_id": "f_fixture_two_year",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "exam",
+          "fix_step_en": "Pass the fixture entrance test.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_fixture_two_g_year.step",
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_g_year",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_g_year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_g/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_g/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_g_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_g_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_g_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_g_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_g_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_g_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_g_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_g_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_g_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_g_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_g_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_g_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_g_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-10-24",
+          "closes_on": "2027-01-22",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_g_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_g_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_g.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_h",
+      "name_en": "FIXTURE Apprenticeship H",
+      "name_key": "opp.opp_fixture_two_h.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "apprenticeship",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "iti_polytechnic"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_h/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_h.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_h",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_h.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_h",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_h.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_h_year",
+          "group_id": "grp_fixture_two_h_year",
+          "field_id": "f_fixture_two_year",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Finish your current year first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_fixture_two_h_year.step",
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_h_year",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_h_year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_h/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_h/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_h_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_h_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_h_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_h_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_h_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_h_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_h_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_h_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_h_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_h_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_h_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_h_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_h_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-11-03",
+          "closes_on": "2026-11-30",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_h_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_h_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_h.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_i",
+      "name_en": "FIXTURE Internship I",
+      "name_key": "opp.opp_fixture_two_i.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "internship",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "national",
+      "district": null,
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "degree"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_i/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_i.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_i",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_i.",
+      "streams": [
+        "commerce"
+      ],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_i",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_i.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_i_year",
+          "group_id": "grp_fixture_two_i_year",
+          "field_id": "f_fixture_two_year",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Finish your current year first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_fixture_two_i_year.step",
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_i_year",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_i_year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_i/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_i/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_i_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_i_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_i_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_i_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_i_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_i_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_i_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_i_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_i_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_i_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_i_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_i_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_i_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-12-03",
+          "closes_on": "2027-01-02",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_i_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_i_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_i.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_j",
+      "name_en": "FIXTURE State Apprenticeship J",
+      "name_key": "opp.opp_fixture_two_j.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "apprenticeship",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "state",
+      "district": null,
+      "state": "fixture_state_two",
+      "needs_relocation": false,
+      "stages": [
+        "class_9_10",
+        "class_11_12"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_j/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_j.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_j",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_j.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_j",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_j.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_j_year",
+          "group_id": "grp_fixture_two_j_year",
+          "field_id": "f_fixture_two_year",
+          "condition_type": "flag",
+          "operator": "is_true",
+          "value": null,
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "action",
+          "fix_step_en": "Finish your current year first.",
+          "spoken_without_numbers_en": null,
+          "step_key": "cond.cond_fixture_two_j_year.step",
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_j_year",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_j_year.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_j/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_j/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_j_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_j_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_j_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_j_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_j_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_j_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_j_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_j_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_j_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_j_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_j_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_j_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_j_1",
+          "timing_kind": "rolling",
+          "opens_on": null,
+          "closes_on": null,
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_j_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_j_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_j.explanation"
+    },
+    {
+      "opportunity_id": "opp_fixture_two_k",
+      "name_en": "FIXTURE Boys Scholarship K",
+      "name_key": "opp.opp_fixture_two_k.name",
+      "name_official": null,
+      "name_official_language": null,
+      "type": "scholarship",
+      "provider": "FIXTURE Provider",
+      "geographic_scope": "district",
+      "district": "fixture_district_two",
+      "state": null,
+      "needs_relocation": false,
+      "stages": [
+        "class_11_12"
+      ],
+      "benefit_text": "FIXTURE amount",
+      "benefit_source_url": "https://fixture.invalid/opp_fixture_two_k/benefit",
+      "benefit_quote": "FIXTURE QUOTE: sample benefit text for opp_fixture_two_k.",
+      "where_type": "office",
+      "where_text_en": "Go to the fixture office in your block.",
+      "official_url": "https://fixture.invalid/opp_fixture_two_k",
+      "trade_tags": [],
+      "official_text": "FIXTURE official text for opp_fixture_two_k.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
+      "source": {
+        "url": "https://fixture.invalid/opp_fixture_two_k",
+        "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_k.",
+        "date_checked": "2026-11-16"
+      },
+      "sensitive": false,
+      "sensitive_reasons": [],
+      "conditions": [
+        {
+          "condition_id": "cond_fixture_two_k_gender",
+          "group_id": "grp_fixture_two_k_gender",
+          "field_id": "f_gender",
+          "condition_type": "choice",
+          "operator": "eq",
+          "value": "male",
+          "value_2": null,
+          "as_of_date": null,
+          "fix_type": "cannot_change",
+          "fix_step_en": null,
+          "spoken_without_numbers_en": null,
+          "step_key": null,
+          "source": {
+            "url": "https://fixture.invalid/cond_fixture_two_k_gender",
+            "quote": "FIXTURE QUOTE: sample rule text for cond_fixture_two_k_gender.",
+            "quote_language": "en",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc_fixture_id",
+          "name_en": "FIXTURE identity card",
+          "where_to_get_en": "Ask at the fixture identity office.",
+          "required": true,
+          "reveals_sensitive": "none",
+          "name_key": "doc.doc_fixture_id.name",
+          "where_key": "doc.doc_fixture_id.where",
+          "source": {
+            "url": "https://fixture.invalid/opp_fixture_two_k/doc_fixture_id",
+            "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_two_k/doc_fixture_id.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "pathway_steps": [
+        {
+          "step_id": "step_fixture_two_k_prepare",
+          "step_order": 1,
+          "step_phase": "prepare",
+          "text_en": "Collect your papers before the window opens.",
+          "text_key": "step.step_fixture_two_k_prepare.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_k_prepare",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_k_prepare.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_k_apply",
+          "step_order": 2,
+          "step_phase": "apply",
+          "text_en": "Hand in the fixture form at the fixture office.",
+          "text_key": "step.step_fixture_two_k_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_k_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_k_apply.",
+            "date_checked": "2026-11-16"
+          }
+        },
+        {
+          "step_id": "step_fixture_two_k_after_apply",
+          "step_order": 3,
+          "step_phase": "after_apply",
+          "text_en": "Keep your fixture receipt safe.",
+          "text_key": "step.step_fixture_two_k_after_apply.text",
+          "source": {
+            "url": "https://fixture.invalid/step_fixture_two_k_after_apply",
+            "quote": "FIXTURE QUOTE: sample rule text for step_fixture_two_k_after_apply.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "learning_links": [],
+      "timing_rows": [
+        {
+          "timing_id": "tim_fixture_two_k_1",
+          "timing_kind": "announced_window",
+          "opens_on": "2026-11-18",
+          "closes_on": "2026-11-28",
+          "source": {
+            "url": "https://fixture.invalid/tim_fixture_two_k_1",
+            "quote": "FIXTURE QUOTE: sample rule text for tim_fixture_two_k_1.",
+            "date_checked": "2026-11-16"
+          }
+        }
+      ],
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "explanation_key": "opp.opp_fixture_two_k.explanation"
     }
   ]
 }

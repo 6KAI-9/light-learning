@@ -36,6 +36,231 @@
           "interest_tags": []
         }
       ]
+    },
+    {
+      "question_id": "q_fixture_two_gender",
+      "field_id": "f_gender",
+      "value_type": "enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_two_gender",
+      "prompt_en": "Are you a girl or a boy?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 2,
+      "picture_id": "pic_fixture_two_gender",
+      "options": [
+        {
+          "option_id": "opt_fixture_two_gender_female",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_two_gender_female",
+          "label_en": "Girl",
+          "picture_id": "pic_fixture_two_gender_female",
+          "value": "female",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_gender_male",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_two_gender_male",
+          "label_en": "Boy",
+          "picture_id": "pic_fixture_two_gender_male",
+          "value": "male",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_gender_other",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_two_gender_other",
+          "label_en": "Other",
+          "picture_id": "pic_fixture_two_gender_other",
+          "value": "other",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_two_stage",
+      "field_id": "f_education_stage",
+      "value_type": "enum",
+      "tier": 1,
+      "sensitive_class": "none",
+      "prompt_key": "prompt.q_fixture_two_stage",
+      "prompt_en": "What are you studying now?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 3,
+      "picture_id": "pic_fixture_two_stage",
+      "options": [
+        {
+          "option_id": "opt_fixture_two_stage_class_9",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_two_stage_class_9",
+          "label_en": "Class 9",
+          "picture_id": "pic_fixture_two_stage_class_9",
+          "value": "class_9",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_class_10",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_two_stage_class_10",
+          "label_en": "Class 10",
+          "picture_id": "pic_fixture_two_stage_class_10",
+          "value": "class_10",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_class_11",
+          "option_order": 3,
+          "label_key": "option.opt_fixture_two_stage_class_11",
+          "label_en": "Class 11",
+          "picture_id": "pic_fixture_two_stage_class_11",
+          "value": "class_11",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_class_12",
+          "option_order": 4,
+          "label_key": "option.opt_fixture_two_stage_class_12",
+          "label_en": "Class 12",
+          "picture_id": "pic_fixture_two_stage_class_12",
+          "value": "class_12",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_iti",
+          "option_order": 5,
+          "label_key": "option.opt_fixture_two_stage_iti",
+          "label_en": "ITI",
+          "picture_id": "pic_fixture_two_stage_iti",
+          "value": "iti",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_polytechnic",
+          "option_order": 6,
+          "label_key": "option.opt_fixture_two_stage_polytechnic",
+          "label_en": "Polytechnic",
+          "picture_id": "pic_fixture_two_stage_polytechnic",
+          "value": "polytechnic",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_degree",
+          "option_order": 7,
+          "label_key": "option.opt_fixture_two_stage_degree",
+          "label_en": "Degree",
+          "picture_id": "pic_fixture_two_stage_degree",
+          "value": "degree",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_stage_not_studying",
+          "option_order": 8,
+          "label_key": "option.opt_fixture_two_stage_not_studying",
+          "label_en": "Not studying now",
+          "picture_id": "pic_fixture_two_stage_not_studying",
+          "value": "not_studying",
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_two_disability",
+      "field_id": "f_fixture_disability",
+      "value_type": "boolean",
+      "tier": 3,
+      "sensitive_class": "disability",
+      "prompt_key": "prompt.q_fixture_two_disability",
+      "prompt_en": "Do you have a disability?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 32,
+      "picture_id": "pic_fixture_two_disability",
+      "options": [
+        {
+          "option_id": "opt_fixture_two_disability_yes",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_two_disability_yes",
+          "label_en": "Yes",
+          "picture_id": "pic_fixture_two_disability_yes",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_disability_no",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_two_disability_no",
+          "label_en": "No",
+          "picture_id": "pic_fixture_two_disability_no",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
+    },
+    {
+      "question_id": "q_fixture_two_doc_udid",
+      "field_id": "doc_udid_card",
+      "value_type": "document",
+      "tier": 3,
+      "sensitive_class": "documents_held",
+      "prompt_key": "prompt.q_fixture_two_doc_udid",
+      "prompt_en": "Do you have your UDID card?",
+      "depends_on_field": null,
+      "depends_on_values": null,
+      "priority": 34,
+      "picture_id": "pic_fixture_two_doc_udid",
+      "options": [
+        {
+          "option_id": "opt_fixture_two_doc_udid_have",
+          "option_order": 1,
+          "label_key": "option.opt_fixture_two_doc_udid_have",
+          "label_en": "I have it",
+          "picture_id": "pic_fixture_two_doc_udid_have",
+          "value": true,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        },
+        {
+          "option_id": "opt_fixture_two_doc_udid_missing",
+          "option_order": 2,
+          "label_key": "option.opt_fixture_two_doc_udid_missing",
+          "label_en": "I do not have it",
+          "picture_id": "pic_fixture_two_doc_udid_missing",
+          "value": false,
+          "range_min": null,
+          "range_max": null,
+          "interest_tags": []
+        }
+      ]
     }
   ]
 }

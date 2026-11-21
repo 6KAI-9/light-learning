@@ -3,12 +3,23 @@
   "pack_id": "fixture_district_one-v1",
   "district": "fixture_district_one",
   "version": 1,
-  "content_hash": "88a84d05c3ba70c4b08083dd011408bfe6e6cee279e73d79c0dc2ccb1f766a03",
+  "state": "fixture_state",
+  "content_hash": "135af370934fe85924fbd14bab5ab3f09526bfc7263a69e647e0ccc00f1fa2be",
   "files": [
     {
+      "path": "faq.json",
+      "bytes": 5407,
+      "sha256": "6ff917c2a22dd9c5bad572f1a7971418b7ee915a69ee5f7d99de735a251998e1"
+    },
+    {
+      "path": "links.json",
+      "bytes": 4477,
+      "sha256": "c34f44dfe38b3f9c512a80b76d0d985c638b55605151b08f5ebd42b72d4446f0"
+    },
+    {
       "path": "opportunities.json",
-      "bytes": 94386,
-      "sha256": "72521325331042d75efca5bf03e27663339325319a8b51106111f8383fcb4ccc"
+      "bytes": 96272,
+      "sha256": "357d37dc0c6abd7bd41699e6b9fc7dfa9a7877770a1fb9f697e4e7ce8ee9ce32"
     },
     {
       "path": "personas.json",

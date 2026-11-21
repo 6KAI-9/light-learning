@@ -17,15 +17,16 @@ import { INTERVIEW_WALK, OPERATOR_CASES, RANKING_CASES, WAIT_MONTHS_CASES } from
 import { LANGUAGE_CODES, buildLanguagePack } from './language.mjs';
 import { SECOND_DISTRICT_SPECS, SPECS, buildOpportunity } from './opportunities.mjs';
 import { PERSONAS, SECOND_DISTRICT_PERSONAS, buildPersona } from './personas.mjs';
+import { STATE_ONE, STATE_TWO, faqRecords, linkRecords } from './portal.mjs';
 import { QUESTIONS, SECOND_DISTRICT_QUESTIONS } from './questions.mjs';
 import { COLUMNS, buildTabs, buildVariants, toCsv } from './sheets.mjs';
 
 const OUTPUTS = ['packs', 'variants', 'sheets', 'cases', 'pictures'];
 const STAGES = ['class_9_10', 'class_11_12', 'iti_polytechnic', 'degree'];
 
-function buildDataPack(pack_id, district, specs, questions, personas) {
+function buildDataPack(pack_id, district, state, specs, questions, personas) {
   const opportunities = specs.map((spec) => buildOpportunity(spec, questions));
-  return { pack_id, district, opportunities, questions, personas: personas.map((p) => buildPersona(p)) };
+  return { pack_id, district, state, opportunities, questions, personas: personas.map((p) => buildPersona(p)) };
 }
 
 function writeFiles(root, contents) {
@@ -41,6 +42,9 @@ function dataPackFiles(pack) {
     'opportunities.json': json({ opportunities: pack.opportunities }),
     'questions.json': json({ questions: pack.questions }),
     'personas.json': json({ personas: pack.personas }),
+    // ADR-0042: NAV-2 and NAV-3. Both districts carry the same files; the state links name the second district's state.
+    'links.json': json(linkRecords()),
+    'faq.json': json(faqRecords()),
   };
   const files = fileList(body);
   const manifest = {
@@ -48,6 +52,7 @@ function dataPackFiles(pack) {
     pack_id: pack.pack_id,
     district: pack.district,
     version: 1,
+    state: pack.state,
     content_hash: contentHash(files),
     files,
     opportunity_count: pack.opportunities.length,
@@ -105,8 +110,8 @@ function fixturePicture(id) {
 function generate(outDir) {
   for (const name of OUTPUTS) rmSync(path.join(outDir, name), { recursive: true, force: true });
 
-  const one = buildDataPack(PACK_ONE, DISTRICT_ONE, SPECS, QUESTIONS, PERSONAS);
-  const two = buildDataPack(PACK_TWO, DISTRICT_TWO, SECOND_DISTRICT_SPECS, SECOND_DISTRICT_QUESTIONS, SECOND_DISTRICT_PERSONAS);
+  const one = buildDataPack(PACK_ONE, DISTRICT_ONE, STATE_ONE, SPECS, QUESTIONS, PERSONAS);
+  const two = buildDataPack(PACK_TWO, DISTRICT_TWO, STATE_TWO, SECOND_DISTRICT_SPECS, SECOND_DISTRICT_QUESTIONS, SECOND_DISTRICT_PERSONAS);
   const dataPacks = [one, two].map((pack) => ({ pack, ...dataPackFiles(pack) }));
   for (const { pack, contents } of dataPacks) writeFiles(path.join(outDir, 'packs', pack.pack_id), contents);
 
@@ -122,6 +127,7 @@ function generate(outDir) {
       pack_id: manifest.pack_id,
       district: manifest.district,
       version: manifest.version,
+      state: manifest.state,
       content_hash: manifest.content_hash,
       fixture: true,
     })),

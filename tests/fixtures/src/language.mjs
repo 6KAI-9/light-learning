@@ -1,6 +1,8 @@
 // Fixture language packs (CONTRACTS §4, §7.4). The text is fake and marked; nothing is reviewed.
 import { Buffer } from 'node:buffer';
 import { PACK_ONE, PACK_TWO, sha256 } from './common.mjs';
+import { EXPLANATIONS } from './opportunities.mjs';
+import { FAQ, FAQ_GROUP_TEXT, LINKS } from './portal.mjs';
 
 const UI_TEXT = {
   'ui.app_name': 'Light Learning',
@@ -47,6 +49,17 @@ const UI_TEXT = {
   'ui.error_title': 'Something went wrong.',
   'ui.try_again': 'Try again',
   'ui.text_only_sample': 'This sentence has no voice.',
+  // VOX-1 voice prompts (FEATURES_V3, row 52): two variants per state. Fake wording, so a spec can tell exactly which was spoken.
+  'ui.voice_new_1': 'FIXTURE welcome. Let us make your profile.',
+  'ui.voice_new_2': 'FIXTURE hello there. First we make your profile.',
+  'ui.voice_pick_1': 'FIXTURE welcome back. Tap your picture and enter your PIN.',
+  'ui.voice_pick_2': 'FIXTURE good to see you again. Tap your picture, then your PIN.',
+  'ui.voice_unfinished_1': 'FIXTURE welcome back, {name}. Let us finish a few more questions.',
+  'ui.voice_unfinished_2': 'FIXTURE hello again, {name}. A few questions are still waiting.',
+  'ui.voice_complete_1': 'FIXTURE welcome back, {name}. You have {count} matches; {closing} close soon.',
+  'ui.voice_complete_2': 'FIXTURE hello again, {name}. {count} matches are yours, and {closing} close soon.',
+  'ui.voice_changed_1': 'FIXTURE here is what changed since your last visit.',
+  'ui.voice_changed_2': 'FIXTURE some things are new since you were last here.',
   // The rest match app/screens/i18n/strings-needed.csv.
   'ui.switch_student': 'Change student.',
   'ui.what_is_missing': 'What is missing',
@@ -176,6 +189,104 @@ const UI_TEXT = {
   'ui.privacy_title': 'How we look after your information',
   'ui.footer_privacy': 'Privacy',
   'ui.language_short': 'Language',
+  // v3 phase C and D (ADR-0042): Discover tabs and filters, alerts, Useful Links, FAQ. The app adds these keys to
+  // app/screens/i18n/strings-needed.csv with the same text; the e2e specs read the names from here.
+  'ui.cat_for_you': 'For you',
+  'ui.cat_admissions': 'Admissions',
+  'ui.cat_internships': 'Internships',
+  'ui.disc_tab_counts': '{eligible} eligible, {near} near, {need_info} need info',
+  'ui.disc_nothing_verified': 'Nothing verified here yet',
+  'ui.disc_filters': 'Filters',
+  'ui.disc_search': 'Search opportunities',
+  'ui.disc_stream': 'Stream',
+  'ui.stream_any': 'Any',
+  'ui.stream_science': 'Science',
+  'ui.stream_commerce': 'Commerce',
+  'ui.stream_arts': 'Arts and Humanities',
+  'ui.stream_technical': 'Technical (ITI, Polytechnic)',
+  'ui.disc_state': 'State',
+  'ui.disc_district': 'District',
+  'ui.disc_open_now': 'Open now',
+  'ui.disc_closing_14': 'Closing in 14 days',
+  'ui.disc_prepare_now': 'Prepare now',
+  'ui.disc_girls_only': 'Girls only',
+  'ui.disc_pwd': 'For students with disabilities',
+  'ui.disc_no_exam': 'No exam needed',
+  'ui.disc_active': 'Active filters',
+  'ui.disc_remove': 'Remove filter {filter}',
+  'ui.disc_clear_all': 'Clear all',
+  'ui.disc_no_results': 'No opportunity fits these filters.',
+  'ui.alert_closes': 'FIXTURE alert: {name} closes in {days} days.',
+  'ui.alert_opens_soon': 'FIXTURE alert: {name} opens soon.',
+  'ui.alert_now_open': 'FIXTURE alert: {name} is now open.',
+  'ui.footer_useful_links': 'Useful links',
+  'ui.footer_faq': 'FAQ',
+  'ui.links_title': 'Useful links',
+  'ui.links_opens_online': 'Opens online',
+  'ui.faq_hear': 'Hear this answer',
+  // v3 phase B (AUTH-1, AUTH-2, PROF-1, PROF-2, VOX-1, FAQ help): text copied from app/screens/i18n/strings-needed.csv, so the
+  // fixture packs have every key the screens ask for and none falls back to English. The third voice variants are left out on
+  // purpose: the voice-prompt spec works from two variants per state, and the app takes 2 or 3 (app/providers/voice/prompts.ts).
+  'ui.voice_mute': 'Mute voice',
+  'ui.voice_unmute': 'Unmute voice',
+  'ui.voice_muted': 'Voice muted',
+  'ui.voice_on': 'Voice on',
+  'ui.auth_who': 'I am a',
+  'ui.auth_mode': 'Log in or sign up',
+  'ui.auth_student': 'Student',
+  'ui.auth_teacher': 'Teacher',
+  'ui.auth_login': 'Log in',
+  'ui.auth_signup': 'Sign up',
+  'ui.auth_new_here': 'New here? Sign up',
+  'ui.auth_have_profile': 'Already have a profile? Log in',
+  'ui.auth_help': 'Need help?',
+  'ui.no_profiles_yet': 'There is no profile on this phone yet.',
+  'ui.signup_title': 'Make your profile',
+  'ui.create_pin': 'Choose four numbers for your PIN.',
+  'ui.confirm_pin': 'Type the same four numbers again.',
+  'ui.pin_mismatch': 'The two PINs were not the same. Try again.',
+  'ui.birth_month': 'Birth month',
+  'ui.birth_year': 'Birth year',
+  'ui.class_or_stage': 'Class or stage',
+  'ui.forgot_pin': 'Forgot PIN?',
+  'ui.forgot_pin_help': 'Your profile cannot be recovered without your PIN. Later, a teacher will be able to help you restore it online.',
+  'ui.profile_title': 'Your profile',
+  'ui.profile_summary': 'Your details',
+  'ui.profile_photo_alt': 'Your photo',
+  'ui.profile_photo_failed': 'The photo could not be used. Try another one.',
+  'ui.profile_not_set': 'Not set',
+  'ui.steps_done': '{done} of {total} steps done',
+  'ui.profile_birth': 'Born',
+  'ui.profile_district': 'District',
+  'ui.profile_stream': 'Stream',
+  'ui.profile_languages': 'Languages spoken',
+  'ui.profile_relocate': 'Can move for study or work',
+  'ui.profile_edit': 'Edit',
+  'ui.profile_save': 'Save',
+  'ui.profile_cancel': 'Cancel',
+  'ui.profile_accessibility': 'Accessibility',
+  'ui.profile_download': 'Download my data',
+  'ui.profile_delete': 'Delete profile',
+  'ui.profile_delete_warning': 'This removes your profile, your answers and your photo from this phone. It cannot be undone.',
+  'ui.profile_keep': 'Keep my profile',
+  'ui.profile_delete_yes': 'Delete it',
+  'ui.profile_photo': 'Photo',
+  'ui.profile_gallery': 'Choose a photo',
+  'ui.profile_camera': 'Take a photo',
+  'ui.profile_photo_ready': 'Your photo is ready. Press Save to keep it.',
+  'ui.profile_delete_photo': 'Delete photo',
+  'ui.profile_avatar': 'Or choose a picture',
+  'ui.nav_teacher_profile': 'Profile',
+  'ui.faq_title': 'Help',
+  'ui.faq_offline_q': 'Does it work without internet?',
+  'ui.faq_offline_a': 'Yes. After the first visit the app is saved on your phone, and your questions, matches and checklist all work offline.',
+  'ui.faq_pin_q': 'What if I forget my PIN?',
+  'ui.faq_pin_a': 'Your profile cannot be recovered without your PIN, because it is locked on your phone. Later, a teacher will be able to help you restore it online.',
+  'ui.faq_share_q': 'Who can see my answers?',
+  'ui.faq_share_a': 'Only you unless you choose to share with your teacher. Your teacher never sees caste or income.',
+  'ui.faq_teacher_q': 'I am a teacher. How do I begin?',
+  'ui.faq_teacher_a': 'Choose Teacher on the sign-up card, make your account while online, and share your class code with your students.',
+  ...Object.fromEntries(Object.entries(FAQ_GROUP_TEXT).map(([group, text]) => [`ui.faq_group_${group}`, text])),
 };
 
 const COMMON_TEXT = {
@@ -214,12 +325,19 @@ const categoryOf = (key) => (/^opp\..+\.where$/.test(key) ? 'pathway_step' : CAT
 const CATEGORY_BY_PREFIX = {
   ui: 'ui', common: 'ui', district: 'ui', prompt: 'prompt', option: 'option', opp: 'explanation', cond: 'gap_step',
   doc: 'document', step: 'pathway_step', timing: 'timing', summary: 'summary_sentence',
-  consent: 'consent', ask: 'ask',
+  consent: 'consent', ask: 'ask', state: 'ui', link: 'ui', faq: 'ui',
 };
 
-const SLOT_KINDS = { months: 'months', count: 'number', date: 'date', month: 'month', name: 'name', opportunity: 'name' };
+const SLOT_KINDS = {
+  months: 'months', closing: 'number', count: 'number', date: 'date', month: 'month', name: 'name', opportunity: 'name',
+  days: 'number', eligible: 'number', near: 'number', need_info: 'number', filter: 'name',
+};
 
 const NO_NUMBER_TEXT = {
+  'ui.voice_unfinished_1': 'FIXTURE welcome back. Let us finish a few more questions.',
+  'ui.voice_unfinished_2': 'FIXTURE hello again. A few questions are still waiting.',
+  'ui.voice_complete_1': 'FIXTURE welcome back. Your matches are on the screen.',
+  'ui.voice_complete_2': 'FIXTURE hello again. Your matches are on the screen.',
   'ui.applied_count': 'Your applications are counted here.',
   'ui.matches_so_far': 'Your matches so far are on the screen.',
   'ui.date_checked': 'The date this was checked is on the screen.',
@@ -235,6 +353,12 @@ const NO_NUMBER_TEXT = {
   'ui.downloading_count': 'Downloading the app to this phone.',
   'ui.notice_closes': 'An application is closing soon. The details are on the screen.',
   'ui.notifications_unread': 'Notifications.',
+  'ui.disc_tab_counts': 'The counts are on the screen.',
+  'ui.disc_remove': 'Remove this filter.',
+  'ui.alert_closes': 'FIXTURE alert: an application is closing soon.',
+  'ui.alert_opens_soon': 'FIXTURE alert: an application opens soon.',
+  'ui.alert_now_open': 'FIXTURE alert: an application is now open.',
+  'ui.steps_done': 'Your progress is on the screen.',
   'ui.profile_of': 'Your profile.',
 };
 
@@ -246,13 +370,23 @@ export function englishItems(packs) {
   for (const pack of packs) {
     const local = new Map();
     text.set(`district.${pack.district}.name`, `FIXTURE ${pack.district.replaceAll('_', ' ')}`);
+    // ADR-0042: each pack names its state (`state.<state>.name`, in ui.json) and carries the portal sentences.
+    text.set(`state.${pack.state}.name`, `FIXTURE ${pack.state.replaceAll('_', ' ')}`);
+    for (const item of LINKS) {
+      local.set(`link.${item.link_id}.name`, item.name_en);
+      local.set(`link.${item.link_id}.description`, item.description_en);
+    }
+    for (const item of FAQ) {
+      local.set(`faq.${item.faq_id}.question`, item.question_en);
+      local.set(`faq.${item.faq_id}.answer`, item.answer_en);
+    }
     for (const question of pack.questions) {
       text.set(question.prompt_key, question.prompt_en);
       for (const option of question.options) text.set(option.label_key, option.label_en);
     }
     for (const opportunity of pack.opportunities) {
       local.set(opportunity.name_key, opportunity.name_en);
-      local.set(opportunity.explanation_key, `This is the fixture explanation of ${opportunity.name_en}.`);
+      local.set(opportunity.explanation_key, EXPLANATIONS[opportunity.opportunity_id] ?? `This is the fixture explanation of ${opportunity.name_en}.`);
       local.set(`opp.${opportunity.opportunity_id}.where`, opportunity.where_text_en);
       for (const condition of opportunity.conditions) {
         if (!condition.step_key) continue;
@@ -274,7 +408,8 @@ export function englishItems(packs) {
 }
 
 // One item of each voice route (CONTRACTS §7.4). Everything else is device speech.
-const PRERENDERED_ONLY = 'prompt.q_fixture_stage';
+// The first question the interview asks. It was the stage question until AUTH-2 moved stage and birth month to the sign-up details screen.
+const PRERENDERED_ONLY = 'prompt.q_fixture_gender';
 const BOTH_ROUTES = 'ui.ready_offline';
 const SLOTTED_CLIP = 'cond.cond_fixture_d_age.step';
 // Unslotted, device and clip, and it has a speaker on a screen the e2e specs can reach (ADR-0032: clip first).

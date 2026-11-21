@@ -223,6 +223,25 @@ export const PERSONAS = [
   },
 ];
 
+/** The second district's timing, worked by hand on D = 2026-11-23 from the windows in opportunities.mjs. */
+export const TIMING_TWO = {
+  two_a: 'rolling',
+  two_b: 'open_now', // listed_open
+  two_c: 'open_now', // D-2 to D+40
+  two_d: 'open_now', // D-40 to D+30
+  two_e: 'opens_later', // opens D+60
+  two_f: 'open_now', // D-30 to D+40
+  two_g: 'open_now', // D-30 to D+60
+  two_h: 'closing_soon', // D-20 to D+7: closes in 7 days
+  two_i: 'opens_later', // opens D+10
+  two_j: 'rolling',
+  two_k: 'closing_soon', // D-5 to D+5: closes in 5 days
+};
+
+/**
+ * Esha answers only the final-year question. Gita, Ira and Hari answer everything the second district asks.
+ * A field a persona does not list is unanswered, which the engine treats like "I do not know" (unknown, never a fail).
+ */
 export const SECOND_DISTRICT_PERSONAS = [
   {
     slug: 'two_esha',
@@ -232,8 +251,97 @@ export const SECOND_DISTRICT_PERSONAS = [
     expected: {
       two_a: E('Final year answer is yes.'),
       two_b: X('The rule needs no final year, which cannot change.'),
+      two_c: I('Gender is unanswered, so the group is unknown.'),
+      two_d: I('Disability and the UDID card are unanswered.'),
+      two_e: I('Disability and the UDID card are unanswered.'),
+      two_f: E('Final year is yes.'),
+      two_g: E('Final year is yes, and the exam fix only matters when it fails.'),
+      two_h: E('Final year is yes.'),
+      two_i: E('Final year is yes.'),
+      two_j: E('Final year is yes.'),
+      two_k: I('Gender is unanswered, so the group is unknown.'),
     },
-    timing: { two_a: 'rolling', two_b: 'open_now' },
+    timing: TIMING_TWO,
+  },
+  {
+    slug: 'two_gita',
+    first_name: 'Gita Fixture',
+    description: 'FIXTURE persona. A girl in her final year with a disability and no UDID card yet.',
+    answers: {
+      f_district: pick(DISTRICT_TWO),
+      f_fixture_two_year: yes,
+      f_gender: pick('female'),
+      f_fixture_disability: yes,
+      doc_udid_card: no,
+    },
+    expected: {
+      two_a: E('Final year is yes.'),
+      two_b: X('The rule needs no final year, which cannot change.'),
+      two_c: E('Female passes.'),
+      two_d: N(['two_d_udid'], 'The disability rule passes. No UDID card is one fixable document gap.'),
+      two_e: N(['two_e_udid'], 'The disability rule passes. No UDID card is one fixable document gap.'),
+      two_f: E('Final year is yes.'),
+      two_g: E('Final year is yes.'),
+      two_h: E('Final year is yes.'),
+      two_i: E('Final year is yes.'),
+      two_j: E('Final year is yes.'),
+      two_k: X('The rule needs a boy, which cannot change.'),
+    },
+    timing: TIMING_TWO,
+  },
+  {
+    // Same as Gita, but she prefers not to say about disability: the PwD filter must stay off (DISC-3) and the
+    // results are the same, because the UDID gap fails on its own and an unknown group never adds to a gap (row 6).
+    slug: 'two_ira',
+    first_name: 'Ira Fixture',
+    description: 'FIXTURE persona. A girl in her final year. She prefers not to say about disability.',
+    answers: {
+      f_district: pick(DISTRICT_TWO),
+      f_fixture_two_year: yes,
+      f_gender: pick('female'),
+      f_fixture_disability: refuse,
+      doc_udid_card: no,
+    },
+    expected: {
+      two_a: E('Final year is yes.'),
+      two_b: X('The rule needs no final year, which cannot change.'),
+      two_c: E('Female passes.'),
+      two_d: N(['two_d_udid'], 'Disability is prefer not to say, so that group is unknown. No UDID card is one fixable gap.'),
+      two_e: N(['two_e_udid'], 'Disability is prefer not to say, so that group is unknown. No UDID card is one fixable gap.'),
+      two_f: E('Final year is yes.'),
+      two_g: E('Final year is yes.'),
+      two_h: E('Final year is yes.'),
+      two_i: E('Final year is yes.'),
+      two_j: E('Final year is yes.'),
+      two_k: X('The rule needs a boy, which cannot change.'),
+    },
+    timing: TIMING_TWO,
+  },
+  {
+    slug: 'two_hari',
+    first_name: 'Hari Fixture',
+    description: 'FIXTURE persona. A boy in his final year with no disability.',
+    answers: {
+      f_district: pick(DISTRICT_TWO),
+      f_fixture_two_year: yes,
+      f_gender: pick('male'),
+      f_fixture_disability: no,
+      doc_udid_card: dontKnow,
+    },
+    expected: {
+      two_a: E('Final year is yes.'),
+      two_b: X('The rule needs no final year, which cannot change.'),
+      two_c: X('The rule needs a girl, which cannot change.'),
+      two_d: X('No disability fails a rule that cannot change.'),
+      two_e: X('No disability fails a rule that cannot change.'),
+      two_f: E('Final year is yes.'),
+      two_g: E('Final year is yes.'),
+      two_h: E('Final year is yes.'),
+      two_i: E('Final year is yes.'),
+      two_j: E('Final year is yes.'),
+      two_k: E('Male passes.'),
+    },
+    timing: TIMING_TWO,
   },
 ];
 

@@ -3,31 +3,42 @@
   "pack_id": "fixture_district_two-v1",
   "district": "fixture_district_two",
   "version": 1,
-  "content_hash": "696d46134c93379a85c52fa7ba8c2632f0f04fae46e700617132de2b6abe877d",
+  "state": "fixture_state_two",
+  "content_hash": "1d4e66d727128212e8c6db577112c965d7eb41549c8b2cdf8c03becc1232ffe6",
   "files": [
     {
+      "path": "faq.json",
+      "bytes": 5407,
+      "sha256": "6ff917c2a22dd9c5bad572f1a7971418b7ee915a69ee5f7d99de735a251998e1"
+    },
+    {
+      "path": "links.json",
+      "bytes": 4477,
+      "sha256": "c34f44dfe38b3f9c512a80b76d0d985c638b55605151b08f5ebd42b72d4446f0"
+    },
+    {
       "path": "opportunities.json",
-      "bytes": 9442,
-      "sha256": "49d12b80f9e7d4e484710ae8e0e6311de01ae9658e4b355bf7c67090cfd3d7a9"
+      "bytes": 56561,
+      "sha256": "7cef5e0befae4cd521a927259252f813d1acf3aca70b644b325c909b10d47d26"
     },
     {
       "path": "personas.json",
-      "bytes": 1149,
-      "sha256": "a53dafe8cf5c9fc2f8afc3103ad0824e2f4f3daf42cf32ce353aa888a78b1605"
+      "bytes": 16511,
+      "sha256": "8cf836a4e92ad89b7f0cd5e6ea47fa0d88e20c4450ae7833137ad7eed1e38a3c"
     },
     {
       "path": "questions.json",
-      "bytes": 1159,
-      "sha256": "bd5810a33c0fbfc5bd63a0ada8b2ac86273f47b1bb0f4846bb21b377190f3295"
+      "bytes": 8585,
+      "sha256": "cae4a0f7d6db726a82d0f46fe4c29663894ce58a36882f82bc1c21e1567b2449"
     }
   ],
-  "opportunity_count": 2,
-  "sensitive_count": 0,
+  "opportunity_count": 11,
+  "sensitive_count": 2,
   "stage_coverage": {
-    "class_9_10": 0,
-    "class_11_12": 1,
-    "iti_polytechnic": 1,
-    "degree": 0
+    "class_9_10": 2,
+    "class_11_12": 6,
+    "iti_polytechnic": 4,
+    "degree": 2
   },
   "excluded": [],
   "demo_clock": "2026-11-23T11:00:00+05:30",

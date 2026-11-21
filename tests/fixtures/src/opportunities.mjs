@@ -150,6 +150,14 @@ export const SPECS = [
   },
 ];
 
+/**
+ * The second district is the discovery world of phases C and D (rows 53 to 58; ADR-0042). Its two original
+ * opportunities (two_a, two_b) are unchanged. Everything added hangs on four answers: whether the student is in
+ * the final year (tier 1), gender (tier 1), disability and the UDID card (tier 3). So the interview stays short
+ * and the main district's hand-worked walk, ranking and counts are untouched.
+ * Types: scholarship (a, c, d, k), entrance_exam (f), iti_seat and polytechnic_seat (e, g), apprenticeship (b, h, j),
+ * internship (i). No free_course and no certification: those two tabs must say "Nothing verified here yet".
+ */
 export const SECOND_DISTRICT_SPECS = [
   {
     letter: 'two_a', title: 'Second District Scholarship', type: 'scholarship', stages: ['class_11_12'],
@@ -163,16 +171,102 @@ export const SECOND_DISTRICT_SPECS = [
     groups: [['year', [c('year', 'f_fixture_two_year', 'flag', 'is_false', null, 'cannot_change')]]],
     timing: [LISTED], docs: ['doc_fixture_id'],
   },
+  {
+    // Girls only: the one condition lets only the female answer through (build flag girls_only).
+    letter: 'two_c', title: 'Girls Scholarship C', type: 'scholarship', stages: ['class_9_10', 'class_11_12'],
+    district: DISTRICT_TWO,
+    groups: [['gender', [c('gender', 'f_gender', 'choice', 'eq', 'female', 'cannot_change')]]],
+    timing: [OPEN(-2, 40)], docs: ['doc_fixture_id'],
+  },
+  {
+    // PwD (pwd_relevant): tests the disability answer, and needs the UDID card, which the checklist then lists.
+    letter: 'two_d', title: 'PwD Scholarship D', type: 'scholarship', stages: ['class_11_12', 'degree'],
+    district: DISTRICT_TWO, pwd: true,
+    groups: [
+      ['disability', [c('disability', 'f_fixture_disability', 'flag', 'is_true', null, 'cannot_change')]],
+      ['udid', [c('udid', 'doc_udid_card', 'document', 'has_document', null, 'document', { step: 'Get your UDID card from the fixture disability portal.' })]],
+    ],
+    timing: [OPEN(-40, 30)], docs: ['doc_fixture_id', 'doc_udid_card'],
+  },
+  {
+    // PwD seat that opens far in the future: near or eligible plus opens_later is a Prepare now item.
+    letter: 'two_e', title: 'PwD Seat E', type: 'iti_seat', stages: ['iti_polytechnic'],
+    district: DISTRICT_TWO, pwd: true,
+    groups: [
+      ['disability', [c('disability', 'f_fixture_disability', 'flag', 'is_true', null, 'cannot_change')]],
+      ['udid', [c('udid', 'doc_udid_card', 'document', 'has_document', null, 'document', { step: 'Get your UDID card from the fixture disability portal.' })]],
+    ],
+    timing: [OPEN(60, 90)], docs: ['doc_fixture_id', 'doc_udid_card', 'doc_disability_certificate'],
+  },
+  {
+    letter: 'two_f', title: 'Exam F', type: 'entrance_exam', stages: ['class_11_12'], benefit: 'none',
+    district: DISTRICT_TWO, streams: ['science'],
+    explanation: 'FIXTURE explanation: a written test for science students.',
+    groups: [['year', [c('year', 'f_fixture_two_year', 'flag', 'is_true', null, 'cannot_change')]]],
+    timing: [OPEN(-30, 40)], docs: ['doc_fixture_id'],
+  },
+  {
+    letter: 'two_g', title: 'Polytechnic Seat G', type: 'polytechnic_seat', stages: ['iti_polytechnic'],
+    district: DISTRICT_TWO, streams: ['technical'],
+    explanation: 'FIXTURE explanation: a diploma seat in a technical college.',
+    groups: [['year', [c('year', 'f_fixture_two_year', 'flag', 'is_true', null, 'exam', { step: 'Pass the fixture entrance test.' })]]],
+    timing: [OPEN(-30, 60)], docs: ['doc_fixture_id'],
+  },
+  {
+    letter: 'two_h', title: 'Apprenticeship H', type: 'apprenticeship', stages: ['iti_polytechnic'],
+    district: DISTRICT_TWO,
+    groups: [['year', [c('year', 'f_fixture_two_year', 'flag', 'is_true', null, 'action', { step: 'Finish your current year first.' })]]],
+    timing: [OPEN(-20, 7)], docs: ['doc_fixture_id'],
+  },
+  {
+    letter: 'two_i', title: 'Internship I', type: 'internship', stages: ['degree'], scope: 'national',
+    streams: ['commerce'], district: DISTRICT_TWO,
+    groups: [['year', [c('year', 'f_fixture_two_year', 'flag', 'is_true', null, 'action', { step: 'Finish your current year first.' })]]],
+    timing: [OPEN(10, 40)], docs: ['doc_fixture_id'],
+  },
+  {
+    letter: 'two_j', title: 'State Apprenticeship J', type: 'apprenticeship', stages: ['class_9_10', 'class_11_12'], scope: 'state',
+    state: 'fixture_state_two', district: DISTRICT_TWO,
+    groups: [['year', [c('year', 'f_fixture_two_year', 'flag', 'is_true', null, 'action', { step: 'Finish your current year first.' })]]],
+    timing: [ROLLING], docs: ['doc_fixture_id'],
+  },
+  {
+    // Boys only, and closing soon: a girl is not eligible, so no alert may mention it.
+    letter: 'two_k', title: 'Boys Scholarship K', type: 'scholarship', stages: ['class_11_12'],
+    district: DISTRICT_TWO,
+    groups: [['gender', [c('gender', 'f_gender', 'choice', 'eq', 'male', 'cannot_change')]]],
+    timing: [OPEN(-5, 5)], docs: ['doc_fixture_id'],
+  },
 ];
+
+/** Explanations that differ from the generic fixture sentence, so a search can tell two opportunities apart (DISC-2). */
+export const EXPLANATIONS = Object.fromEntries(
+  SECOND_DISTRICT_SPECS.filter((spec) => spec.explanation).map((spec) => [`opp_fixture_${spec.letter}`, spec.explanation]),
+);
 
 export const DOCUMENTS = {
   doc_fixture_id: { name_en: 'FIXTURE identity card', where_to_get_en: 'Ask at the fixture identity office.', required: true, reveals_sensitive: 'none' },
   doc_fixture_photo: { name_en: 'FIXTURE photograph', where_to_get_en: 'Get it from the fixture photo shop.', required: false, reveals_sensitive: 'none' },
   doc_fixture_marksheet: { name_en: 'FIXTURE mark sheet', where_to_get_en: 'Ask at your school office.', required: true, reveals_sensitive: 'none' },
   doc_fixture_income_certificate: { name_en: 'FIXTURE income certificate', where_to_get_en: 'Ask at the fixture revenue office.', required: true, reveals_sensitive: 'income' },
+  // DISC-3 (ADR-0042): both reveal a disability, so a pathway that lists one is sensitive.
+  doc_udid_card: { name_en: 'FIXTURE UDID card', where_to_get_en: 'Apply for it on the fixture disability portal.', required: true, reveals_sensitive: 'disability' },
+  doc_disability_certificate: { name_en: 'FIXTURE disability certificate', where_to_get_en: 'Ask at the fixture medical board.', required: false, reveals_sensitive: 'disability' },
 };
 
 const SENSITIVE_CLASSES = new Set(['caste', 'income', 'disability', 'religion_minority']);
+
+/** CONTRACTS §3.2 build-set flag: one condition group whose every alternative lets only the female answer through. */
+function girlsOnly(conditions) {
+  const groups = new Map();
+  for (const condition of conditions) groups.set(condition.group_id, [...(groups.get(condition.group_id) ?? []), condition]);
+  return [...groups.values()].some((alternatives) =>
+    alternatives.every((condition) => condition.field_id === 'f_gender' && condition.operator === 'eq' && condition.value === 'female'),
+  );
+}
+
+/** CONTRACTS §3.2 build-set flag: an entrance exam, or any condition whose fix is an exam. */
+const examNeeded = (type, conditions) => type === 'entrance_exam' || conditions.some((condition) => condition.fix_type === 'exam');
 
 function buildCondition(id, groupSlug, item) {
   const condition_id = `cond_fixture_${id}_${item.slug}`;
@@ -246,6 +340,7 @@ export function buildOpportunity(spec, questions) {
   const reasons = sensitiveReasons(conditions, documents, classByField);
   const scope = spec.scope ?? 'district';
   const district = spec.district ?? DISTRICT_ONE;
+  // A national or state opportunity of a district's pack still carries no district (CONTRACTS §2.2.1).
   return {
     opportunity_id,
     name_en: `FIXTURE ${spec.title}`,
@@ -256,7 +351,7 @@ export function buildOpportunity(spec, questions) {
     provider: 'FIXTURE Provider',
     geographic_scope: scope,
     district: scope === 'district' ? district : null,
-    state: scope === 'state' ? 'fixture_state' : null,
+    state: scope === 'state' ? (spec.state ?? 'fixture_state') : null,
     needs_relocation: spec.relocation ?? false,
     stages: spec.stages,
     benefit_text: spec.benefit ?? 'FIXTURE amount',
@@ -267,6 +362,11 @@ export function buildOpportunity(spec, questions) {
     official_url: `https://fixture.invalid/${opportunity_id}`,
     trade_tags: spec.trade ?? [],
     official_text: `FIXTURE official text for ${opportunity_id}.`,
+    // ADR-0042: filter data. The build sets girls_only and exam_needed; the sheet gives streams and pwd_relevant.
+    streams: spec.streams ?? [],
+    pwd_relevant: spec.pwd ?? false,
+    girls_only: girlsOnly(conditions),
+    exam_needed: examNeeded(spec.type, conditions),
     source: source(opportunity_id),
     sensitive: reasons.length > 0,
     sensitive_reasons: reasons,

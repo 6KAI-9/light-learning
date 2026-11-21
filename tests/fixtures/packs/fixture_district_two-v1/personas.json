@@ -33,6 +33,444 @@
           "expected_gap_condition_ids": [],
           "worked_by_initials": "FX",
           "working_note": "The rule needs no final year, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_c",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender is unanswered, so the group is unknown."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_d",
+          "expected_status": "need_info",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Disability and the UDID card are unanswered."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_e",
+          "expected_status": "need_info",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Disability and the UDID card are unanswered."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_f",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_g",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes, and the exam fix only matters when it fails."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_h",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_i",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_j",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_k",
+          "expected_status": "need_info",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Gender is unanswered, so the group is unknown."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_two_gita",
+      "first_name": "Gita Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. A girl in her final year with a disability and no UDID card yet.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_two"
+        },
+        "f_fixture_two_year": {
+          "state": "answered",
+          "value": true
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "female"
+        },
+        "f_fixture_disability": {
+          "state": "answered",
+          "value": true
+        },
+        "doc_udid_card": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_two_a",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_b",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs no final year, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_c",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Female passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_d",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_two_d_udid"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "The disability rule passes. No UDID card is one fixable document gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_e",
+          "expected_status": "near",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [
+            "cond_fixture_two_e_udid"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "The disability rule passes. No UDID card is one fixable document gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_f",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_g",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_h",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_i",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_j",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_k",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs a boy, which cannot change."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_two_ira",
+      "first_name": "Ira Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. A girl in her final year. She prefers not to say about disability.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_two"
+        },
+        "f_fixture_two_year": {
+          "state": "answered",
+          "value": true
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "female"
+        },
+        "f_fixture_disability": {
+          "state": "prefer_not_to_say"
+        },
+        "doc_udid_card": {
+          "state": "answered",
+          "value": false
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_two_a",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_b",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs no final year, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_c",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Female passes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_d",
+          "expected_status": "near",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [
+            "cond_fixture_two_d_udid"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Disability is prefer not to say, so that group is unknown. No UDID card is one fixable gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_e",
+          "expected_status": "near",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [
+            "cond_fixture_two_e_udid"
+          ],
+          "worked_by_initials": "FX",
+          "working_note": "Disability is prefer not to say, so that group is unknown. No UDID card is one fixable gap."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_f",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_g",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_h",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_i",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_j",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_k",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs a boy, which cannot change."
+        }
+      ]
+    },
+    {
+      "persona_id": "per_fixture_two_hari",
+      "first_name": "Hari Fixture",
+      "is_demo": false,
+      "description": "FIXTURE persona. A boy in his final year with no disability.",
+      "answers": {
+        "f_district": {
+          "state": "answered",
+          "value": "fixture_district_two"
+        },
+        "f_fixture_two_year": {
+          "state": "answered",
+          "value": true
+        },
+        "f_gender": {
+          "state": "answered",
+          "value": "male"
+        },
+        "f_fixture_disability": {
+          "state": "answered",
+          "value": false
+        },
+        "doc_udid_card": {
+          "state": "unknown"
+        }
+      },
+      "interest_cards": [],
+      "interest_step_done": false,
+      "expected": [
+        {
+          "opportunity_id": "opp_fixture_two_a",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_b",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs no final year, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_c",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "The rule needs a girl, which cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_d",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "No disability fails a rule that cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_e",
+          "expected_status": "not_eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "No disability fails a rule that cannot change."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_f",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_g",
+          "expected_status": "eligible",
+          "expected_timing_state": "open_now",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_h",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_i",
+          "expected_status": "eligible",
+          "expected_timing_state": "opens_later",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_j",
+          "expected_status": "eligible",
+          "expected_timing_state": "rolling",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Final year is yes."
+        },
+        {
+          "opportunity_id": "opp_fixture_two_k",
+          "expected_status": "eligible",
+          "expected_timing_state": "closing_soon",
+          "expected_gap_condition_ids": [],
+          "worked_by_initials": "FX",
+          "working_note": "Male passes."
         }
       ]
     }

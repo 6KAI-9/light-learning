@@ -1,6 +1,1140 @@
 {
   "items": [
     {
+      "key": "link.link_fixture_digilocker.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE DigiLocker",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE DigiLocker",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ff03b70a44d81997ac5832cafc0d2c1e7ff2c27f8e512d60ddeaf4122f8f1784"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_digilocker.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Keep your certificates in one safe place and share them when you apply.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Keep your certificates in one safe place and share them when you apply.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0e7e7211a8f4482ba230f45dda42aa677a12b04f0bab7abfc96ac458801a6cef"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_scholarship_portal.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE National Scholarship Portal",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE National Scholarship Portal",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9e99d5a96d72a7c269569e84a746a0dc9b6e492c7767b98f99a2088466e7c254"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_scholarship_portal.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Apply for scholarships from one official website.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Apply for scholarships from one official website.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5f78e74e82b385236a8bd90c8f2410edc0c001667f363d5c34b8b4228ce6d31a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_swayam.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE SWAYAM",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE SWAYAM",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c73a16e9a361946f243a955680c91f36bc98c5b23df9228351f4326487c53bc4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_swayam.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Free online courses from colleges and universities.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Free online courses from colleges and universities.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8bddff429cc60e4ff4608641c81be7144c59f5b84fbea97ccbe7457c564f6f20"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_nptel.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE NPTEL",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE NPTEL",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f6f3d0c1ed9b2def9d74e94342da9d0fc920cad2ca9ef010acf0b69f997279b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_nptel.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Free lectures from the technical institutes.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Free lectures from the technical institutes.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "8e5196ebc9affc3b7e9d57994b2cc577df3bca383a1c2f3c50454ea1b9f69fa3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_skill_hub.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE Skill Hub",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE Skill Hub",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "16735860bb7a5ae9b23c650e626a423dd0afde21a938553394b2092ba9fe9180"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_skill_hub.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Short skill courses with a certificate.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Short skill courses with a certificate.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "40b062e6123a3385c99588c423c59ab5b08ed84b800382a613fb2e5445e1948d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_apprenticeship.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE Apprenticeship Portal",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE Apprenticeship Portal",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "349d5cce07e5ccd20602575ce28c580605dc9d93c75ed25c4b49bdb643935db0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_apprenticeship.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Find an apprenticeship and register for it.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Find an apprenticeship and register for it.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e3e6fe31474637ba173e5cee7be2c048a4b082feadcd58e1d6a2b9fbfb08d435"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_udid_portal.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE UDID Portal",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE UDID Portal",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3e8fda35a220abb1f1c647d5ae9f2767667826387b91f3ee327f3b0e6878991b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_udid_portal.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Apply for the unique disability card.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Apply for the unique disability card.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d81749fb8ce626736febf6c97fcc7fcd7f744483d7fde97c41ece4c17b36c6cc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_csc.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE Common Service Centres",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE Common Service Centres",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5a1bdd9c1eb795b04ebf30adbdf86237b87518f15e88de8c5e6691022bace279"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_csc.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Get help with forms at a centre near you.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Get help with forms at a centre near you.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ccce284c405312f5e6b5fc2adda6e5ee9dc6199e2f23429c1d9061fc59046d02"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_portal.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE State Scholarship and ITI Portal",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE State Scholarship and ITI Portal",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f914aa71a7ee4b6ffb71c8b736849d25de5b87bf334849c2a78c81a8f2b43c69"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_portal.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: The state site for scholarships and ITI admission.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: The state site for scholarships and ITI admission.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "53e686b57364c52cf2c1dcf572834f0ef73211820b8017426f0ea843dff68119"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_certificates.name",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE State Certificate Service",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE State Certificate Service",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "79b8de7ab5e77a026166d30dbc7c606cacce2c54b638eaf90a09e226f4228f3a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_certificates.description",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Get state certificates, such as an income certificate.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Get state certificates, such as an income certificate.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6202ebab5c165783d0ecf131a223323c9ae6e35738df9911bba95e64b503e6bc"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_is.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What is Light Learning?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What is Light Learning?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ac32bda1595d668959e66d8b75f3f8581b53e9c0ce737c19ea20d05240bac7b2"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_is.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: It is a student-built tool that shows which scholarships and exams you can apply for.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: It is a student-built tool that shows which scholarships and exams you can apply for.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9271f0437e4500f6ce609ab2d55ddccc4a58461dd896347ecf9b12d9b65516c0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_is_official.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Is this app official?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Is this app official?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a102c843c78645f788b9eaaec771fc00b856ab9dda4468560c38c60b77927b18"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_is_official.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: No. Students built it. It links to the official websites and never replaces them.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: No. Students built it. It links to the official websites and never replaces them.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e180ad24881d57de2208844e4ff7ecb0ffd3e95b9ce63b12100ecc17ce189b31"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_works_offline.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Does it work without internet?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Does it work without internet?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0ed223d77976b310240561d703e355af0a2e7349798a623fbd40f2718da9d52b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_works_offline.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Yes. Once the phone says Ready offline, everything you need still works.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Yes. Once the phone says Ready offline, everything you need still works.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c14ff1e30e2f0d2d5f016c06f72b0d5fae8017c8e7f5f35816e41d698a246aac"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_data_safe.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Is my data safe?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Is my data safe?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6ca29fe222594e2c7c2bf84c68a089c82ca5b42666c45565c17b4c3f4fcaff79"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_data_safe.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Your answers stay on this phone, locked with your PIN.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Your answers stay on this phone, locked with your PIN.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1dc11729449490be41b3dc8e69a21946652c44dc943d96c7182fd3a0de5c8e52"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_category_income.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Why do you ask about category and income?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Why do you ask about category and income?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "939de8b74b17f3697cd4c99c3158fdddd02648199cec9355b4a53caf97ab2c8e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_category_income.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Some schemes are only for certain groups. You can always say prefer not to say.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Some schemes are only for certain groups. You can always say prefer not to say.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "08575cb621bc042659428d510f5d99a8f35ad98904d431f8d16ff860648fe7c8"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_forgot_pin.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What if I forget my PIN?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What if I forget my PIN?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6b677343a985b6f3c763977f8800cf8cc87d9446f96459b8e220df49afe934c7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_forgot_pin.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: The profile cannot be opened without it. You can make a new profile.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: The profile cannot be opened without it. You can make a new profile.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a059b265f436572d45019f6727908c9f7b6c04c615158d22056ce39ba5d0f55a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_who_sees.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Who can see my answers?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Who can see my answers?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0b94a4f2acad0e074a83bba8c505fca9a427bf76b2fa3330d9545880a279c0e6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_who_sees.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Only you, unless you choose to share with your teacher.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Only you, unless you choose to share with your teacher.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e43c81cdb466f25b8f1da67ed941ea03e0daaadf74410eac5d98ee3ee7a93842"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_near.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What does \"You are close\" mean?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What does \"You are close\" mean?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d35feddd5ed3fdb7b8b517d4aa6047611537339249011feee898aeb3d850178d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_near.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: You are missing one or two things, and the app tells you what.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: You are missing one or two things, and the app tells you what.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2ada45c58a69160662afb0018d4642d4f8567b621ba10da87c40a41fd7bfe341"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_unknown.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Why does it say \"We need to know more\"?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Why does it say \"We need to know more\"?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "55e3498d08cc9ed7692b4d28f52840ec7703ba5354a99b04763827360d11c461"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_unknown.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: We cannot tell yet, because an answer is missing.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: We cannot tell yet, because an answer is missing.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "648b7b9375447ff4abd791229c240e3210cdfa75c44b3d3464355df8a904c26c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_which_docs.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Where do I get a document?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Where do I get a document?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "588b5e415083c67b1bcaac80d978b86681db84237ed734d0eed068289e1f5cd4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_which_docs.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Each opportunity says where to go for each paper.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Each opportunity says where to go for each paper.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d40693bd2820fe2f27122d8b43fa04005c9f087f61e9d795bca958d73c17e767"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_udid_card.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What is a UDID card?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What is a UDID card?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "06b2dce252df226b4ec8c84acf724b24c01cb4d754287878f9592f4a627c5766"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_udid_card.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: It is the unique disability card. The UDID portal says how to apply.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: It is the unique disability card. The UDID portal says how to apply.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d1ee1a4781b6bc1fc5064cf543c43090efff197e436fa5feebeac7ba521067b3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_start.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: I am a teacher. How do I begin?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: I am a teacher. How do I begin?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "53f63ea0f091e38d1b48393e67b022e9ac9d9ef9361cbbf9486f2d2f53074a9f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_start.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Make an account while online, then share your class code.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Make an account while online, then share your class code.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1efbe1f7fc542ce0665550d0e3e103c68ebe41223690e5a7dba88b3cbc0c7baa"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_sees.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What does my teacher see?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What does my teacher see?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1e82920472ce77cf25b44959a1b6941e53128e6b70eea25b6895f93eb88cd33b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_sees.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Only what you choose to share, never caste or income by default.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Only what you choose to share, never caste or income by default.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f8c0c6fb820bddf9c1e4b7372868140a4958b18897880f995f44117f1edcba14"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_family_summary.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What is the family summary?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What is the family summary?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "2c79f7ee3f8d039a6b1775f94116e95666eb63a2c3cbce1d57705d894ab8738e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_family_summary.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: A short spoken summary your family can listen to.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: A short spoken summary your family can listen to.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b5c8ecf5bd43dc89b3203b47274c976b863059e132ae88fcae4ae6773a2d3dde"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_parents_agree.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Do my parents need to agree?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Do my parents need to agree?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5a66c5d9dc4eab8ba3b293be2e1489e571e010038c71a01e40a657c757a83771"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_parents_agree.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: If you are under eighteen, a parent says yes before anything private is shared.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: If you are under eighteen, a parent says yes before anything private is shared.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "92fa341d024a84054230426f18d8895e9240d7f8196d12922d60585c703b5c55"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_bigger_text.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: How do I make the text bigger?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: How do I make the text bigger?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a2e6e6ed951a8448521452f828100ba98131f3d8bfd8e952303da39abac3cde4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_bigger_text.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Open Accessibility settings and pick a larger text size.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Open Accessibility settings and pick a larger text size.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7b0fe17596ce1751c049f1220c72b26c13441ce671a75fae4eec25c180e47036"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_read_aloud.question",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Can the app read to me?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Can the app read to me?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0d86ffe4a59657af2f185dddc73607c05a7eb15ec6a0c0bdcec3ba940ac0d143"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_read_aloud.answer",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Yes. Tap the speaker next to a sentence to hear it.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: FIXTURE answer: Yes. Tap the speaker next to a sentence to hear it.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0ce07dc07c4bee4dbefac8196a6e178b69b0b3a63a7e9a61eab53d5baa4335ef"
+      },
+      "placeholder": false
+    },
+    {
       "key": "opp.opp_fixture_a.name",
       "category": "explanation",
       "text": "FIXTURE हिन्दी पाठ: FIXTURE Scholarship A",

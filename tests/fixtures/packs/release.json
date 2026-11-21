@@ -3,16 +3,16 @@
   "app_version": "0.0.0",
   "data_pack": {
     "pack_id": "fixture_district_one-v1",
-    "content_hash": "88a84d05c3ba70c4b08083dd011408bfe6e6cee279e73d79c0dc2ccb1f766a03"
+    "content_hash": "135af370934fe85924fbd14bab5ab3f09526bfc7263a69e647e0ccc00f1fa2be"
   },
   "language_packs": [
     {
       "pack_id": "lang-en-v1",
-      "content_hash": "865fca61562effb6967c13120958d184bbdb38c7bb48332af8df41f1ffdf0c97"
+      "content_hash": "7f2db9adb01a806c78a32fab75c4557be655664f12227d7a03524d0aeb4260e8"
     },
     {
       "pack_id": "lang-hi-v1",
-      "content_hash": "ec96a302c7b71521b60353cb73da15d6be96343a827ae7c984ab440fd887dc47"
+      "content_hash": "606c11d4fb66f3294c3f0b65b9964c28338ae93e7da7358374a3ec9b0c3f1c80"
     }
   ],
   "fixture": true

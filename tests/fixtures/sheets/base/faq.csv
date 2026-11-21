@@ -1,0 +1,18 @@
+faq_id,group,sort_order,question_en,answer_en,source_url,opportunity_id,date_checked
+faq_fixture_what_is,getting_started,1,What is Light Learning?,FIXTURE answer: It is a student-built tool that shows which scholarships and exams you can apply for.,,,
+faq_fixture_is_official,getting_started,2,Is this app official?,FIXTURE answer: No. Students built it. It links to the official websites and never replaces them.,,,
+faq_fixture_works_offline,getting_started,3,Does it work without internet?,"FIXTURE answer: Yes. Once the phone says Ready offline, everything you need still works.",,,
+faq_fixture_data_safe,privacy_safety,4,Is my data safe?,"FIXTURE answer: Your answers stay on this phone, locked with your PIN.",,,
+faq_fixture_why_category_income,privacy_safety,5,Why do you ask about category and income?,FIXTURE answer: Some schemes are only for certain groups. You can always say prefer not to say.,,,
+faq_fixture_forgot_pin,privacy_safety,6,What if I forget my PIN?,FIXTURE answer: The profile cannot be opened without it. You can make a new profile.,,,
+faq_fixture_who_sees,privacy_safety,7,Who can see my answers?,"FIXTURE answer: Only you, unless you choose to share with your teacher.",,,
+faq_fixture_what_near,eligibility,8,"What does ""You are close"" mean?","FIXTURE answer: You are missing one or two things, and the app tells you what.",,,
+faq_fixture_why_unknown,eligibility,9,"Why does it say ""We need to know more""?","FIXTURE answer: We cannot tell yet, because an answer is missing.",,,
+faq_fixture_which_docs,documents,10,Where do I get a document?,FIXTURE answer: Each opportunity says where to go for each paper.,,,
+faq_fixture_udid_card,documents,11,What is a UDID card?,FIXTURE answer: It is the unique disability card. The UDID portal says how to apply.,https://fixture.invalid/faq/udid_card,,2026-11-16
+faq_fixture_teacher_start,for_teachers,12,I am a teacher. How do I begin?,"FIXTURE answer: Make an account while online, then share your class code.",,,
+faq_fixture_teacher_sees,for_teachers,13,What does my teacher see?,"FIXTURE answer: Only what you choose to share, never caste or income by default.",,,
+faq_fixture_family_summary,for_families,14,What is the family summary?,FIXTURE answer: A short spoken summary your family can listen to.,,,
+faq_fixture_parents_agree,for_families,15,Do my parents need to agree?,"FIXTURE answer: If you are under eighteen, a parent says yes before anything private is shared.",,,
+faq_fixture_bigger_text,accessibility,16,How do I make the text bigger?,FIXTURE answer: Open Accessibility settings and pick a larger text size.,,,
+faq_fixture_read_aloud,accessibility,17,Can the app read to me?,FIXTURE answer: Yes. Tap the speaker next to a sentence to hear it.,,,

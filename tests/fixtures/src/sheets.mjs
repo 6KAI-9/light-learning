@@ -2,6 +2,7 @@
 // tools/build_pack can be tested against a valid sheet and against every way a sheet goes wrong.
 import { INITIALS } from './common.mjs';
 import { stringsRows } from './language.mjs';
+import { FAQ, LINKS } from './portal.mjs';
 
 const EVIDENCE = ['source_url', 'source_quote', 'date_checked', 'checker_1_initials', 'checker_2_initials'];
 
@@ -10,7 +11,7 @@ export const COLUMNS = {
     'opportunity_id', 'name_en', 'name_official', 'name_official_language', 'type', 'provider',
     'geographic_scope', 'district', 'state', 'needs_relocation', 'stages', 'benefit_text',
     'benefit_source_url', 'benefit_quote', 'where_type', 'where_text_en', 'official_url',
-    'trade_tags', 'official_text', ...EVIDENCE,
+    'trade_tags', 'official_text', 'streams', 'streams_source_url', 'streams_quote', 'pwd_relevant', ...EVIDENCE,
   ],
   conditions: [
     'condition_id', 'opportunity_id', 'group_id', 'field_id', 'condition_type', 'operator', 'value',
@@ -29,6 +30,13 @@ export const COLUMNS = {
     'range_max', 'interest_tags',
   ],
   strings: ['key', 'category', 'text_en', 'slots', 'spoken_without_numbers_en'],
+  // NAV-2 and NAV-3 (CONTRACTS §2.2.10, §2.2.11, ADR-0042).
+  links: [
+    'link_id', 'name_en', 'description_en', 'url', 'geographic_scope', 'state', 'icon', 'sort_order', 'date_checked',
+    'checker_1_initials', 'checker_2_initials',
+  ],
+  faq: ['faq_id', 'group', 'sort_order', 'question_en', 'answer_en', 'source_url', 'opportunity_id', 'date_checked'],
+
   personas: ['persona_id', 'first_name', 'is_demo', 'description'],
   persona_answers: ['persona_id', 'field_id', 'answer_state', 'value', 'range_min', 'range_max'],
   persona_expected: [
@@ -61,6 +69,7 @@ export function buildTabs(pack) {
     tabs.opportunities.push({
       ...opp,
       needs_relocation: yesNo(opp.needs_relocation),
+      pwd_relevant: yesNo(opp.pwd_relevant),
       ...evidence(opp.source),
     });
     for (const c of opp.conditions) {
@@ -74,6 +83,8 @@ export function buildTabs(pack) {
     for (const l of opp.learning_links) tabs.learning_links.push({ ...l, opportunity_id: id, ...evidence(l.source) });
   }
   tabs.strings.push(...stringsRows());
+  for (const item of LINKS) tabs.links.push({ ...item, checker_1_initials: INITIALS[0], checker_2_initials: INITIALS[1] });
+  tabs.faq.push(...FAQ);
   for (const q of pack.questions) {
     tabs.questions.push(q);
     for (const o of q.options) tabs.question_options.push({ ...o, question_id: q.question_id });
@@ -102,9 +113,9 @@ export function buildTabs(pack) {
   );
 }
 
-export function toCsv(tab, rows) {
+export function toCsv(tab, rows, columns = COLUMNS) {
   const quote = (value) => (/[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
-  const lines = [COLUMNS[tab].join(','), ...rows.map((row) => COLUMNS[tab].map((column) => quote(row[column])).join(','))];
+  const lines = [columns[tab].join(','), ...rows.map((row) => columns[tab].map((column) => quote(row[column])).join(','))];
   return `${lines.join('\n')}\n`;
 }
 

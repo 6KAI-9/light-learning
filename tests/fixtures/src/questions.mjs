@@ -130,6 +130,21 @@ export const QUESTIONS = [
   ),
 ];
 
+// The second district's bank (ADR-0042). two_year decides most opportunities, so it is always asked first; the
+// others are used by two opportunities each (gender: C, K; disability and the UDID card: D, E). Tier 3 comes last.
 export const SECOND_DISTRICT_QUESTIONS = [
   question('two_year', 'f_fixture_two_year', 'boolean', 1, 'none', 1, 'Are you in your final year?', YES_NO),
+  question('two_gender', 'f_gender', 'enum', 1, 'none', 2, 'Are you a girl or a boy?', [
+    { slug: 'female', label: 'Girl', value: 'female' },
+    { slug: 'male', label: 'Boy', value: 'male' },
+    { slug: 'other', label: 'Other', value: 'other' },
+  ]),
+  // The sign-up screen (AUTH-2) reads its "Class or stage" choices from the pack's f_education_stage question, so a district
+  // pack needs one. No condition uses the field here, so the interview never asks it (INT-2); sign-up answers it.
+  question('two_stage', 'f_education_stage', 'enum', 1, 'none', 3, 'What are you studying now?', STAGES),
+  question('two_disability', 'f_fixture_disability', 'boolean', 3, 'disability', 32, 'Do you have a disability?', YES_NO),
+  question('two_doc_udid', 'doc_udid_card', 'document', 3, 'documents_held', 34, 'Do you have your UDID card?', [
+    { slug: 'have', label: 'I have it', value: true },
+    { slug: 'missing', label: 'I do not have it', value: false },
+  ]),
 ];

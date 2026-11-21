@@ -1,6 +1,1032 @@
 {
   "items": [
     {
+      "key": "link.link_fixture_digilocker.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_digilocker.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "25e8f987a794e53cbf76826a45e6a3cef188143877dcffd5f895351bc5eaae54"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_digilocker.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_digilocker.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7c111ae4703aafdee83730d314ba0f87a2228e64c804aa16ee6034a8f93aefea"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_scholarship_portal.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_scholarship_portal.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "939543d404a85e9dcb862824c8f335cbc4095e612d773f4f88e889fb4b69ac46"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_scholarship_portal.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_scholarship_portal.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b55bb566ce5df7d3a42cac9235ea02eff68e208675650c160ee41f080d918d8c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_swayam.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_swayam.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ea92dead9da95278d0e57c811042dbac0a249b5107fae5e24f80f071923d3b2b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_swayam.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_swayam.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "79a85b99ae0547f02efc0711b13517ba5c3262e2a00017348d34cc892f2fb2ca"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_nptel.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_nptel.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "92e592a15339c006cdeb29901f8c112704eeda8effe8efc12435519904d12ae5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_nptel.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_nptel.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "a2e23258b270b4b7bba1f2590f64383f7f68139e3fb2223e9a867601604ab12d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_skill_hub.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_skill_hub.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c22fd383c1e3f13f84a04052ea2e346c305ad94faeefdf0ae1896dee14ea082b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_skill_hub.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_skill_hub.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee455a093972013f6e20b7e2310a4e92e767e407437423fb312abaa46d46cc54"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_apprenticeship.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_apprenticeship.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4f7a0847588dca69409ce83ada6a946ea9f9a75a6cd7e81210efb28dc2800353"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_apprenticeship.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_apprenticeship.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6b0366a58c6bd2275ba3aa0265977c0004dabe0a43320bf7a09cf3493ac6c959"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_udid_portal.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_udid_portal.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9a5a86e3ad88368d94a18f3b9b63be0ca92c2ae2379251a16873ff99a3c1cf29"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_udid_portal.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_udid_portal.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e6d664a43ead2b80f3a10ec4844073da7c71abf1a2beef99de0d9840245df6f4"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_csc.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_csc.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "da6e522398167fab4b57442ea57bbc37bbc7ea3789aeecdd990f22a60551733b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_csc.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_csc.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "79c2e441f5d8efc4a6128c88677397649f025dfac2bd3efe5a66426e1b28b157"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_portal.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_state_portal.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "69cdbb39c35af0fac04c372520e30d8f8ad49927bd51a5ff0e9c5ceefc525f43"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_portal.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_state_portal.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "816c2edf047f2e11a97cc133e2be4a63fe7003c65c5223fe8ec14b195406d161"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_certificates.name",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_state_certificates.name",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6860f5a473396aae6d751c5a117e6e8facde5b4d200fc3f10008c7025034f0eb"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "link.link_fixture_state_certificates.description",
+      "category": "ui",
+      "text": "[qaa] link.link_fixture_state_certificates.description",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "160b6d538340a5b9bb7bd661b201cb2dc079985a59ab8ef67a59b64aab2041b6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_is.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_what_is.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "e56351f52ec4f402d83ee0f8f741a6a85e5749e5f77390e90878d6cd617a7430"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_is.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_what_is.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "eb93a449f688808660edd33c27cfef34fa01b2000c47b435f50421ceea10746d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_is_official.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_is_official.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ee398979cf1e453720672ba2da5e4e35bc2d42756c0f0ece2a34481575f2b892"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_is_official.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_is_official.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0d8850b895f8bd5747b4084c4c94c8d98cb2eed409db33eecedb9f8cfdd6b3cf"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_works_offline.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_works_offline.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "469b4464de9aa8c45de4608422a9b870835c769a9821aab786fd581a3fac7b7e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_works_offline.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_works_offline.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d575b513b6d2dc55d7884c17936a94b2a73aa49b9e89b978a952fbc773beaec6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_data_safe.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_data_safe.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "34fd59db8fee4e509e8a691156d72f8d376533309229002ff1bf4d331e88349c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_data_safe.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_data_safe.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "738febf0fa0d8a75f9d93e9206d265e22e2bb7dc8eb0e59c304333ab457f0889"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_category_income.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_why_category_income.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4696d221d75d406bd5c05120fe976a26907b33900ac4f7cc2a230dfb350e2757"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_category_income.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_why_category_income.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3ecd16160f5cd74f4a5bc41e831dbe063b01a1ca212db9b84179ec94b49bec76"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_forgot_pin.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_forgot_pin.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b084c5610779ab07638b225985f48aaafe4b1a7f5558eb1411950cd9ecc80e0f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_forgot_pin.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_forgot_pin.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "76422ce8e6c9bdc7cf51a7970e0a3cf0e5af6ee1ca032bfb66885d3a4a28e61f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_who_sees.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_who_sees.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "59bdf8a0b16fc8e5f17deeebfcf7ee0ad433ff305f4cf0be884f60079edb99a7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_who_sees.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_who_sees.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "0185f56c1bb977a9700da9453e3447ad797f7ce2ecde7162b785fe10c35d1602"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_near.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_what_near.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "968acf9381127eba1b712823bec8c39acf6492260960632c8f416dee621ed5e5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_what_near.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_what_near.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "287c21a371c0ee5cea4b10e7b0f483114e87557c9d90ae4b1a22a0e6148d5473"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_unknown.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_why_unknown.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c9ac220dec23127e0607c7ea6f0b3c991903e7934704d504e19177ef86a8f100"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_why_unknown.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_why_unknown.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4c0b7088ae3eb5e6020e688a4e50d06bc580c923926354c56b47f88777f87ffd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_which_docs.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_which_docs.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5b18aac7f2148d36ff4d945bd6758e14f7e572d5b38112010b00e959d5aad9e0"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_which_docs.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_which_docs.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "11aad1006fe7595350f1e41a5973ca3623a1394a6fcfd713f6fa97eef4c98339"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_udid_card.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_udid_card.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d039793170436c997dad636743f71558374bb3c1de8ab853bc86d45bf0854022"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_udid_card.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_udid_card.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fa191eeb5f9408cd5e4e4803cd6f29ee5c4f7360403a1fb0a5e7c42713ad507d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_start.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_teacher_start.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d9cc5e72c66cdd23e4f72e34c6bad2023ccef396299ad19fcfaf2e401b4ed4aa"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_start.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_teacher_start.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9c02be5a2e53700acb6ac5221371961a71ba8faf109903703627428cc93c5fb9"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_sees.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_teacher_sees.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cf8ad564589df275dd01fc5c2934f3447aa1c5b505822d9e5892376f4062d8bd"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_teacher_sees.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_teacher_sees.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "d19d9cd519e91fc68c7214f74c89c69c5d22ecb80f1588aedce0c64d605839b7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_family_summary.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_family_summary.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f1df64a21e68a7d93b5c6062856fe5a1f7af781de0e305954dec5fd24c273703"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_family_summary.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_family_summary.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "37ee76e39407103aade40bebcad0dc09629f6c634b40d721d1be8ad2d910ae57"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_parents_agree.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_parents_agree.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "33397c5bce8acfe28b0a171237cee5b813aa26d5d3c7ba99b1e856181cc9cde6"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_parents_agree.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_parents_agree.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "71ab980a41ed539655822333e0276a90bafa063286474e0368a9a126d8ff6ddf"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_bigger_text.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_bigger_text.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "50499f9fe27116ef0e5ca3e49bea38b86c6d106df28f5c945e6beccceafb9940"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_bigger_text.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_bigger_text.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "101810693a41f505d77fac46e546ecbc82c879828819ca11f76af49b469659b5"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_read_aloud.question",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_read_aloud.question",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "fd9d37fdece34bce7d2cb3e9f7ff6615c0ba6f11fb4f737b2878a8ea91b51bda"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "faq.faq_fixture_read_aloud.answer",
+      "category": "ui",
+      "text": "[qaa] faq.faq_fixture_read_aloud.answer",
+      "slots": [],
+      "speech": {
+        "spoken_text": "",
+        "no_number_text": null,
+        "audio": null,
+        "routes": []
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "dc025ff71b9734326ce58ca312d121b37de14a10c1069db56f497dd0b0edc163"
+      },
+      "placeholder": false
+    },
+    {
       "key": "opp.opp_fixture_a.name",
       "category": "explanation",
       "text": "[qaa] opp.opp_fixture_a.name",

@@ -1,0 +1,154 @@
+{
+  "links": [
+    {
+      "link_id": "link_fixture_digilocker",
+      "url": "https://fixture.invalid/links/digilocker",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "landmark",
+      "sort_order": 1,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_digilocker.name",
+      "description_key": "link.link_fixture_digilocker.description"
+    },
+    {
+      "link_id": "link_fixture_scholarship_portal",
+      "url": "https://fixture.invalid/links/scholarship_portal",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "graduation-cap",
+      "sort_order": 2,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_scholarship_portal.name",
+      "description_key": "link.link_fixture_scholarship_portal.description"
+    },
+    {
+      "link_id": "link_fixture_swayam",
+      "url": "https://fixture.invalid/links/swayam",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "book-open",
+      "sort_order": 3,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_swayam.name",
+      "description_key": "link.link_fixture_swayam.description"
+    },
+    {
+      "link_id": "link_fixture_nptel",
+      "url": "https://fixture.invalid/links/nptel",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "book-open",
+      "sort_order": 4,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_nptel.name",
+      "description_key": "link.link_fixture_nptel.description"
+    },
+    {
+      "link_id": "link_fixture_skill_hub",
+      "url": "https://fixture.invalid/links/skill_hub",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "award",
+      "sort_order": 5,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_skill_hub.name",
+      "description_key": "link.link_fixture_skill_hub.description"
+    },
+    {
+      "link_id": "link_fixture_apprenticeship",
+      "url": "https://fixture.invalid/links/apprenticeship",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "wrench",
+      "sort_order": 6,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_apprenticeship.name",
+      "description_key": "link.link_fixture_apprenticeship.description"
+    },
+    {
+      "link_id": "link_fixture_udid_portal",
+      "url": "https://fixture.invalid/links/udid_portal",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "accessibility",
+      "sort_order": 7,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_udid_portal.name",
+      "description_key": "link.link_fixture_udid_portal.description"
+    },
+    {
+      "link_id": "link_fixture_csc",
+      "url": "https://fixture.invalid/links/csc",
+      "geographic_scope": "national",
+      "state": null,
+      "icon": "map-pin",
+      "sort_order": 8,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_csc.name",
+      "description_key": "link.link_fixture_csc.description"
+    },
+    {
+      "link_id": "link_fixture_state_portal",
+      "url": "https://fixture.invalid/links/state_portal",
+      "geographic_scope": "state",
+      "state": "fixture_state_two",
+      "icon": "landmark",
+      "sort_order": 9,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_state_portal.name",
+      "description_key": "link.link_fixture_state_portal.description"
+    },
+    {
+      "link_id": "link_fixture_state_certificates",
+      "url": "https://fixture.invalid/links/state_certificates",
+      "geographic_scope": "state",
+      "state": "fixture_state_two",
+      "icon": "file-text",
+      "sort_order": 10,
+      "date_checked": "2026-11-16",
+      "verified_by": [
+        "FX",
+        "FY"
+      ],
+      "name_key": "link.link_fixture_state_certificates.name",
+      "description_key": "link.link_fixture_state_certificates.description"
+    }
+  ]
+}

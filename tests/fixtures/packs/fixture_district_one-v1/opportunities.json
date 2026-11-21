@@ -24,6 +24,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_a",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_a.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": true,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_a",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_a.",
@@ -205,6 +209,10 @@
         "Computer Operator"
       ],
       "official_text": "FIXTURE official text for opp_fixture_b.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_b",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_b.",
@@ -372,6 +380,10 @@
         "Fitter"
       ],
       "official_text": "FIXTURE official text for opp_fixture_c.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": true,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_c",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_c.",
@@ -518,6 +530,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_d",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_d.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_d",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_d.",
@@ -644,6 +660,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_e",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_e.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": true,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_e",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_e.",
@@ -824,6 +844,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_f",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_f.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_f",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_f.",
@@ -970,6 +994,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_g",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_g.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_g",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_g.",
@@ -1116,6 +1144,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_h",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_h.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_h",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_h.",
@@ -1255,6 +1287,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_i",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_i.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_i",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_i.",
@@ -1386,6 +1422,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_j",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_j.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_j",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_j.",
@@ -1514,6 +1554,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_k",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_k.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_k",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_k.",
@@ -1643,6 +1687,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_l",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_l.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_l",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_l.",
@@ -1794,6 +1842,10 @@
         "Fitter"
       ],
       "official_text": "FIXTURE official text for opp_fixture_m.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_m",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_m.",
@@ -1920,6 +1972,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_n",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_n.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_n",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_n.",
@@ -2069,6 +2125,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_o",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_o.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_o",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_o.",
@@ -2217,6 +2277,10 @@
         "Electrician"
       ],
       "official_text": "FIXTURE official text for opp_fixture_p.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": true,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_p",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_p.",
@@ -2343,6 +2407,10 @@
       "official_url": "https://fixture.invalid/opp_fixture_q",
       "trade_tags": [],
       "official_text": "FIXTURE official text for opp_fixture_q.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_q",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_q.",
@@ -2484,6 +2552,10 @@
         "Electrician"
       ],
       "official_text": "FIXTURE official text for opp_fixture_r.",
+      "streams": [],
+      "pwd_relevant": false,
+      "girls_only": false,
+      "exam_needed": false,
       "source": {
         "url": "https://fixture.invalid/opp_fixture_r",
         "quote": "FIXTURE QUOTE: sample rule text for opp_fixture_r.",

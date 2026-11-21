@@ -1,0 +1,11 @@
+link_id,name_en,description_en,url,geographic_scope,state,icon,sort_order,date_checked,checker_1_initials,checker_2_initials
+link_fixture_digilocker,FIXTURE DigiLocker,Keep your certificates in one safe place and share them when you apply.,https://fixture.invalid/links/digilocker,national,,landmark,1,2026-11-16,FX,FY
+link_fixture_scholarship_portal,FIXTURE National Scholarship Portal,Apply for scholarships from one official website.,https://fixture.invalid/links/scholarship_portal,national,,graduation-cap,2,2026-11-16,FX,FY
+link_fixture_swayam,FIXTURE SWAYAM,Free online courses from colleges and universities.,https://fixture.invalid/links/swayam,national,,book-open,3,2026-11-16,FX,FY
+link_fixture_nptel,FIXTURE NPTEL,Free lectures from the technical institutes.,https://fixture.invalid/links/nptel,national,,book-open,4,2026-11-16,FX,FY
+link_fixture_skill_hub,FIXTURE Skill Hub,Short skill courses with a certificate.,https://fixture.invalid/links/skill_hub,national,,award,5,2026-11-16,FX,FY
+link_fixture_apprenticeship,FIXTURE Apprenticeship Portal,Find an apprenticeship and register for it.,https://fixture.invalid/links/apprenticeship,national,,wrench,6,2026-11-16,FX,FY
+link_fixture_udid_portal,FIXTURE UDID Portal,Apply for the unique disability card.,https://fixture.invalid/links/udid_portal,national,,accessibility,7,2026-11-16,FX,FY
+link_fixture_csc,FIXTURE Common Service Centres,Get help with forms at a centre near you.,https://fixture.invalid/links/csc,national,,map-pin,8,2026-11-16,FX,FY
+link_fixture_state_portal,FIXTURE State Scholarship and ITI Portal,The state site for scholarships and ITI admission.,https://fixture.invalid/links/state_portal,state,fixture_state_two,landmark,9,2026-11-16,FX,FY
+link_fixture_state_certificates,FIXTURE State Certificate Service,"Get state certificates, such as an income certificate.",https://fixture.invalid/links/state_certificates,state,fixture_state_two,file-text,10,2026-11-16,FX,FY

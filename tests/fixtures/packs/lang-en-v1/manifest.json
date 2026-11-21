@@ -13,15 +13,15 @@
     "fixture_district_two-v1"
   ],
   "completeness": {
-    "total": 413,
-    "with_text": 413,
-    "with_voice_route": 412,
+    "total": 715,
+    "with_text": 715,
+    "with_voice_route": 714,
     "reviewed": 0
   },
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "865fca61562effb6967c13120958d184bbdb38c7bb48332af8df41f1ffdf0c97",
+  "content_hash": "7f2db9adb01a806c78a32fab75c4557be655664f12227d7a03524d0aeb4260e8",
   "files": [
     {
       "path": "audio/2729bf3a284430f5.wav",
@@ -39,24 +39,24 @@
       "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
     },
     {
-      "path": "audio/e95e32920c279aac.wav",
+      "path": "audio/e30222adf5269e90.wav",
       "bytes": 1644,
       "sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908"
     },
     {
       "path": "district-fixture_district_one.json",
-      "bytes": 81101,
-      "sha256": "1881a41e721f8dd782fa5bcaa1e3da4ab96be713846ea8d00ee4d7a9bb05d3d2"
+      "bytes": 114953,
+      "sha256": "dbf122886deccfd851ae677f8ebf71ed579e057506946bbe0088494a3de17b1f"
     },
     {
       "path": "district-fixture_district_two.json",
-      "bytes": 9335,
-      "sha256": "4221b42b2502788c1b518b6150baa7b73f5cf043156f03f4d7ed902e15b21832"
+      "bytes": 82765,
+      "sha256": "f51cb83f95c9cc1111aaf1b0da0c1e6cef5f91c4cef58f0277ac633046ff5936"
     },
     {
       "path": "ui.json",
-      "bytes": 152317,
-      "sha256": "b4ade5a664f859d72fe71e2792047485de36fe97779923d15adc60f241615e16"
+      "bytes": 227395,
+      "sha256": "453a83bc940846cd8d9b9893fd0291f936a82890676029caf4aec36e1e461237"
     }
   ]
 }

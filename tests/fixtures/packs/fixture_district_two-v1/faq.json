@@ -1,0 +1,174 @@
+{
+  "faq": [
+    {
+      "faq_id": "faq_fixture_what_is",
+      "group": "getting_started",
+      "sort_order": 1,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_what_is.question",
+      "answer_key": "faq.faq_fixture_what_is.answer"
+    },
+    {
+      "faq_id": "faq_fixture_is_official",
+      "group": "getting_started",
+      "sort_order": 2,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_is_official.question",
+      "answer_key": "faq.faq_fixture_is_official.answer"
+    },
+    {
+      "faq_id": "faq_fixture_works_offline",
+      "group": "getting_started",
+      "sort_order": 3,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_works_offline.question",
+      "answer_key": "faq.faq_fixture_works_offline.answer"
+    },
+    {
+      "faq_id": "faq_fixture_data_safe",
+      "group": "privacy_safety",
+      "sort_order": 4,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_data_safe.question",
+      "answer_key": "faq.faq_fixture_data_safe.answer"
+    },
+    {
+      "faq_id": "faq_fixture_why_category_income",
+      "group": "privacy_safety",
+      "sort_order": 5,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_why_category_income.question",
+      "answer_key": "faq.faq_fixture_why_category_income.answer"
+    },
+    {
+      "faq_id": "faq_fixture_forgot_pin",
+      "group": "privacy_safety",
+      "sort_order": 6,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_forgot_pin.question",
+      "answer_key": "faq.faq_fixture_forgot_pin.answer"
+    },
+    {
+      "faq_id": "faq_fixture_who_sees",
+      "group": "privacy_safety",
+      "sort_order": 7,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_who_sees.question",
+      "answer_key": "faq.faq_fixture_who_sees.answer"
+    },
+    {
+      "faq_id": "faq_fixture_what_near",
+      "group": "eligibility",
+      "sort_order": 8,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_what_near.question",
+      "answer_key": "faq.faq_fixture_what_near.answer"
+    },
+    {
+      "faq_id": "faq_fixture_why_unknown",
+      "group": "eligibility",
+      "sort_order": 9,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_why_unknown.question",
+      "answer_key": "faq.faq_fixture_why_unknown.answer"
+    },
+    {
+      "faq_id": "faq_fixture_which_docs",
+      "group": "documents",
+      "sort_order": 10,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_which_docs.question",
+      "answer_key": "faq.faq_fixture_which_docs.answer"
+    },
+    {
+      "faq_id": "faq_fixture_udid_card",
+      "group": "documents",
+      "sort_order": 11,
+      "source_url": "https://fixture.invalid/faq/udid_card",
+      "opportunity_id": null,
+      "date_checked": "2026-11-16",
+      "question_key": "faq.faq_fixture_udid_card.question",
+      "answer_key": "faq.faq_fixture_udid_card.answer"
+    },
+    {
+      "faq_id": "faq_fixture_teacher_start",
+      "group": "for_teachers",
+      "sort_order": 12,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_teacher_start.question",
+      "answer_key": "faq.faq_fixture_teacher_start.answer"
+    },
+    {
+      "faq_id": "faq_fixture_teacher_sees",
+      "group": "for_teachers",
+      "sort_order": 13,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_teacher_sees.question",
+      "answer_key": "faq.faq_fixture_teacher_sees.answer"
+    },
+    {
+      "faq_id": "faq_fixture_family_summary",
+      "group": "for_families",
+      "sort_order": 14,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_family_summary.question",
+      "answer_key": "faq.faq_fixture_family_summary.answer"
+    },
+    {
+      "faq_id": "faq_fixture_parents_agree",
+      "group": "for_families",
+      "sort_order": 15,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_parents_agree.question",
+      "answer_key": "faq.faq_fixture_parents_agree.answer"
+    },
+    {
+      "faq_id": "faq_fixture_bigger_text",
+      "group": "accessibility",
+      "sort_order": 16,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_bigger_text.question",
+      "answer_key": "faq.faq_fixture_bigger_text.answer"
+    },
+    {
+      "faq_id": "faq_fixture_read_aloud",
+      "group": "accessibility",
+      "sort_order": 17,
+      "source_url": null,
+      "opportunity_id": null,
+      "date_checked": null,
+      "question_key": "faq.faq_fixture_read_aloud.question",
+      "answer_key": "faq.faq_fixture_read_aloud.answer"
+    }
+  ]
+}
