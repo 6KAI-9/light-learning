@@ -525,7 +525,7 @@ Fields carry over from §2.2.1, plus the following.
 | `timing_rows` | From the `timing` tab, each with `source` |
 | `verified_by` | The two sets of initials |
 | `explanation_key` | `opp.<opportunity_id>.explanation` |
-| `streams` | Array; empty means any stream (ADR-0042) |
+| `streams` | Array; empty means any stream. `streams_source_url` and `streams_quote` are checked by the build and not shipped (ADR-0042 addendum) |
 | `pwd_relevant` | Boolean (ADR-0042) |
 | `girls_only` | Set by the build only: true if a condition group has every alternative on `f_gender` allowing only the female option value(s) (ADR-0042) |
 | `exam_needed` | Set by the build only: true if `type` is `entrance_exam` or any condition has `fix_type` `exam` (ADR-0042) |
