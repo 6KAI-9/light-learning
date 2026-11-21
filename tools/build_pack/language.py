@@ -20,11 +20,14 @@ from tools.render_audio.store import CLIPS_DIR
 NAME_ITEM = "ui.language_name"
 BUNDLED = {"en", "hi"}
 SPEECH_LANG = {"en": "en-IN", "hi": "hi-IN", "te": "te-IN"}
-DISTRICT_PREFIXES = ("opp", "cond", "doc", "step")
+DISTRICT_PREFIXES = ("opp", "cond", "doc", "step", "link", "faq")
 CATEGORY = {
     "ui": "ui",
     "common": "ui",
     "district": "ui",
+    "state": "ui",
+    "link": "ui",
+    "faq": "ui",
     "prompt": "prompt",
     "option": "option",
     "opp": "explanation",
@@ -194,6 +197,17 @@ def _earlier_districts(folder: Path, encoded: dict[str, bytes], data_pack: str) 
     return sorted(packs)
 
 
+def _earlier_states(folder: Path, ui: list[dict]) -> list[dict]:
+    """State names of data packs built earlier stay in ui.json (one file serves every district)."""
+    path = folder / "ui.json"
+    if not path.is_file():
+        return ui
+    known = {item["key"] for item in ui}
+    old = json.loads(path.read_text(encoding="utf-8"))["items"]
+    kept = [i for i in old if i["key"].startswith("state.") and i["key"] not in known]
+    return sorted(ui + kept, key=lambda item: item["key"])
+
+
 def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_dir=None):
     """Writes data/packs/lang-<code>-v<n>/ and refreshes index.json. Returns the manifest."""
     english = english_items(sheets, data_strings)
@@ -211,6 +225,7 @@ def build_language_pack(code, sheets, data_strings, data_pack, settings, drafts_
                 )
             ]
         )
+    ui = _earlier_states(settings.out_dir / f"lang-{code}-v{settings.version}", ui)
     clips = attach_clips(code, ui + local, settings.clips_dir or CLIPS_DIR)
     bodies = {
         "ui.json": to_json({"items": ui}),

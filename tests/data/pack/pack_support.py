@@ -121,3 +121,107 @@ def load_built(settings: Settings, name: str) -> dict:
 
 def load_fixture(name: str) -> dict:
     return json.loads((FIXTURE_PACK / name).read_text(encoding="utf-8"))
+
+
+def add_columns(folder: Path, tab: str, defaults: dict[str, str]) -> None:
+    """Give every row of a tab the columns it lacks (a sheet written before ADR-0042)."""
+    rows = read_tab(folder, tab)
+    columns = list(rows[0].keys())
+    for column, value in defaults.items():
+        if column not in columns:
+            columns.append(column)
+            for row in rows:
+                row[column] = value
+    write_tab(folder, tab, rows, columns)
+
+
+def write_new_tab(folder: Path, tab: str, columns: list[str], rows: list[dict[str, str]]) -> None:
+    write_tab(folder, tab, [{c: row.get(c, "") for c in columns} for row in rows], columns)
+
+
+LINK_COLUMNS = [
+    "link_id",
+    "name_en",
+    "description_en",
+    "url",
+    "geographic_scope",
+    "state",
+    "icon",
+    "sort_order",
+    "date_checked",
+    "checker_1_initials",
+    "checker_2_initials",
+]
+FAQ_COLUMNS = [
+    "faq_id",
+    "group",
+    "sort_order",
+    "question_en",
+    "answer_en",
+    "source_url",
+    "opportunity_id",
+    "date_checked",
+]
+FAQ_GROUPS = [
+    "getting_started",
+    "privacy_safety",
+    "eligibility",
+    "documents",
+    "for_teachers",
+    "for_families",
+    "accessibility",
+]
+
+
+def link_row(name: str, **changes: str) -> dict[str, str]:
+    """A valid, verified useful link on an official host (hand-written fake wording)."""
+    row = {
+        "link_id": f"link_{name}",
+        "name_en": f"FIXTURE link {name}",
+        "description_en": f"FIXTURE description of link {name}.",
+        "url": f"https://{name}.gov.in/home",
+        "geographic_scope": "national",
+        "sort_order": "1",
+        "date_checked": "2026-11-20",
+        "checker_1_initials": "FX",
+        "checker_2_initials": "FY",
+    }
+    return {**row, **changes}
+
+
+def faq_row(name: str, group: str = "getting_started", **changes: str) -> dict[str, str]:
+    row = {
+        "faq_id": f"faq_{name}",
+        "group": group,
+        "sort_order": "1",
+        "question_en": f"FIXTURE question {name}?",
+        "answer_en": f"FIXTURE answer {name}.",
+    }
+    return {**row, **changes}
+
+
+def add_portal_tabs(folder: Path, links=(), faq=()) -> None:
+    if links:
+        write_new_tab(folder, "links", LINK_COLUMNS, list(links))
+    if faq:
+        write_new_tab(folder, "faq", FAQ_COLUMNS, list(faq))
+
+
+def full_faq(count: int = 16) -> list[dict[str, str]]:
+    """`count` valid FAQ rows spread over all seven groups."""
+    return [
+        faq_row(f"q{chr(97 + n)}", FAQ_GROUPS[n % len(FAQ_GROUPS)], sort_order=str(n))
+        for n in range(count)
+    ]
+
+
+def drop_columns(folder: Path, tab: str, names: list[str]) -> None:
+    """Take columns out of a tab: a sheet written before ADR-0042."""
+    rows = read_tab(folder, tab)
+    columns = [c for c in rows[0] if c not in names]
+    write_tab(folder, tab, [{c: row[c] for c in columns} for row in rows], columns)
+
+
+def remove_portal_tabs(folder: Path) -> None:
+    for tab in ("links", "faq"):
+        (folder / f"{tab}.csv").unlink(missing_ok=True)

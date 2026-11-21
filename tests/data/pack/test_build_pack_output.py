@@ -34,7 +34,10 @@ def built(tmp_path):
     return settings, build_pack(settings)
 
 
-@pytest.mark.parametrize("name", ["opportunities.json", "questions.json", "personas.json"])
+@pytest.mark.parametrize(
+    "name",
+    ["opportunities.json", "questions.json", "personas.json", "links.json", "faq.json"],
+)
 def test_row_8_a_valid_sheet_builds_the_specified_pack(built, name):
     settings, _ = built
     assert load_built(settings, name) == load_fixture(name)
@@ -86,6 +89,7 @@ def test_the_manifest_matches_the_contract(built):
         "pack_id",
         "district",
         "version",
+        "state",
         "opportunity_count",
         "sensitive_count",
         "stage_coverage",
@@ -103,6 +107,8 @@ def test_file_list_and_content_hash_are_correct(built):
     folder = settings.out_dir / PACK_ID
     manifest = load_built(settings, "manifest.json")
     assert [item["path"] for item in manifest["files"]] == [
+        "faq.json",
+        "links.json",
         "opportunities.json",
         "personas.json",
         "questions.json",
@@ -132,6 +138,7 @@ def test_the_index_lists_the_built_pack(built):
             "pack_id": PACK_ID,
             "district": DISTRICT,
             "version": 1,
+            "state": "fixture_state",
             "content_hash": result.content_hash,
             "fixture": True,
         }

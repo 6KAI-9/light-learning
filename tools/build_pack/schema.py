@@ -124,6 +124,36 @@ COLUMNS: dict[str, tuple[str, ...]] = {
 # Optional tab (CONTRACTS §2.2.9): English sentences the language packs need.
 OPTIONAL_COLUMNS: dict[str, tuple[str, ...]] = {
     "strings": ("key", "category", "text_en", "slots", "spoken_without_numbers_en"),
+    # NAV-2 and NAV-3 (CONTRACTS §2.2.10, §2.2.11, ADR-0042).
+    "links": (
+        "link_id",
+        "name_en",
+        "description_en",
+        "url",
+        "geographic_scope",
+        "state",
+        "icon",
+        "sort_order",
+        "date_checked",
+        "checker_1_initials",
+        "checker_2_initials",
+    ),
+    "faq": (
+        "faq_id",
+        "group",
+        "sort_order",
+        "question_en",
+        "answer_en",
+        "source_url",
+        "opportunity_id",
+        "date_checked",
+    ),
+}
+
+# Columns ADR-0042 added to a required tab. A sheet exported before the change has none of them
+# and still builds; a sheet with some of them must have all, so a misspelt header can't hide.
+EXTRA_COLUMNS: dict[str, tuple[str, ...]] = {
+    "opportunities": ("streams", "streams_source_url", "streams_quote", "pwd_relevant"),
 }
 
 TYPES = {
@@ -133,7 +163,24 @@ TYPES = {
     "iti_seat",
     "polytechnic_seat",
     "internship",
+    "free_course",
+    "certification",
 }
+STREAMS = {"science", "commerce", "arts_humanities", "technical"}
+FAQ_GROUPS = (
+    "getting_started",
+    "privacy_safety",
+    "eligibility",
+    "documents",
+    "for_teachers",
+    "for_families",
+    "accessibility",
+)
+LINK_SCOPES = {"national", "state"}
+# NAV-2: a link host must equal or end in one of these, unless a lead ADR adds a host by name.
+LINK_HOST_SUFFIXES = ("gov.in", "nic.in", "ac.in")
+LINK_HOSTS_BY_ADR: tuple[str, ...] = ()
+FAQ_MIN, FAQ_MAX = 15, 20
 SCOPES = {"district", "state", "national"}
 STAGES = ("class_9_10", "class_11_12", "iti_polytechnic", "degree")
 YES_NO = {"yes", "no"}

@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from tools.build_pack.check_questions import Fields
+from tools.build_pack.flags import exam_needed, girls_only
 from tools.build_pack.report import Report
 from tools.build_pack.rules import is_verified, split_list, to_number
 from tools.build_pack.schema import FLAGGING_CLASSES, LIST_OPERATORS, NO_VALUE_OPERATORS
@@ -182,7 +183,11 @@ def sensitive_reasons(conditions: list[Row], documents: list[Row], fields: Field
 
 
 def opportunity_record(
-    row: Row, selection: Selection, fields: Fields, spoken: dict[str, str] | None = None
+    row: Row,
+    selection: Selection,
+    fields: Fields,
+    spoken: dict[str, str] | None = None,
+    adr42: bool = True,
 ) -> dict:
     spoken = spoken or {}
     opportunity_id = row["opportunity_id"]
@@ -193,7 +198,7 @@ def opportunity_record(
     )
     reasons = sensitive_reasons(conditions, documents, fields)
     blank_to_none = lambda column: row[column] or None  # noqa: E731
-    return {
+    record = {
         "opportunity_id": opportunity_id,
         "name_en": row["name_en"],
         "name_key": f"opp.{opportunity_id}.name",
@@ -225,3 +230,14 @@ def opportunity_record(
         "verified_by": [row["checker_1_initials"], row["checker_2_initials"]],
         "explanation_key": f"opp.{opportunity_id}.explanation",
     }
+    if adr42:  # ADR-0042 fields sit after official_text; a sheet without them builds as before
+        extra = {
+            "streams": split_list(row["streams"]),
+            "pwd_relevant": row["pwd_relevant"] == "yes",
+            "girls_only": girls_only(conditions, fields),
+            "exam_needed": exam_needed(row["type"], conditions),
+        }
+        position = list(record).index("source")
+        items = list(record.items())
+        record = dict(items[:position] + list(extra.items()) + items[position:])
+    return record

@@ -29,6 +29,11 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument(
         "--drafts", type=Path, default=ROOT / "tools" / "draft_translations" / "drafts"
     )
+    parser.add_argument(
+        "--state",
+        default="",
+        help="the district's state, if the sheet's state-level opportunities don't name it",
+    )
     parser.add_argument("--fixture", action="store_true", help="mark the pack as test content")
     return parser.parse_args(argv)
 
@@ -67,7 +72,7 @@ def _print_result(result: BuildResult) -> None:
         for item in result.excluded:
             print(f"  {item['opportunity_id']}: {item['reason']}")
     if result.dropped_links:
-        print(f"Left out, {len(result.dropped_links)} learning links:")
+        print(f"Left out, {len(result.dropped_links)} links:")
         for item in result.dropped_links:
             print(f"  {item['link_id']}: {item['reason']}")
     for pack_id in result.language_packs:
@@ -89,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         district=args.district,
         version=args.version or newest_version(args.out, args.district),
         fixture=args.fixture,
+        state=args.state,
         languages=_codes(args.languages),
         drafts_dir=args.drafts,
         app_version=_app_version(),

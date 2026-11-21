@@ -86,15 +86,16 @@ def write_index(out_dir: Path) -> None:
         if "language" in manifest:
             language_packs.append(_language_entry(folder, manifest))
         else:
-            data_packs.append(
-                {
-                    "pack_id": manifest["pack_id"],
-                    "district": manifest["district"],
-                    "version": manifest["version"],
-                    "content_hash": manifest["content_hash"],
-                    "fixture": manifest.get("fixture", False),
-                }
-            )
+            entry = {
+                "pack_id": manifest["pack_id"],
+                "district": manifest["district"],
+                "version": manifest["version"],
+            }
+            if "state" in manifest:
+                entry["state"] = manifest["state"]
+            entry["content_hash"] = manifest["content_hash"]
+            entry["fixture"] = manifest.get("fixture", False)
+            data_packs.append(entry)
     index = {"schema_version": 1, "data_packs": data_packs, "language_packs": language_packs}
     (out_dir / "index.json").write_text(to_json(index), encoding="utf-8")
 
