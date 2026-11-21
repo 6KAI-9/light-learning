@@ -270,7 +270,9 @@ One Google Sheet, one CSV per tab, exported to `data/sheets/<tab>.csv`. `researc
 
 | List | Values |
 |---|---|
-| `type` | `scholarship`, `apprenticeship`, `entrance_exam`, `iti_seat`, `polytechnic_seat`, `internship` |
+| `type` | `scholarship`, `apprenticeship`, `entrance_exam`, `iti_seat`, `polytechnic_seat`, `internship`, `free_course`, `certification` (ADR-0036, ADR-0042) |
+| `stream` | `science`, `commerce`, `arts_humanities`, `technical` (ADR-0042) |
+| `faq_group` | `getting_started`, `privacy_safety`, `eligibility`, `documents`, `for_teachers`, `for_families`, `accessibility` (ADR-0042) |
 | `geographic_scope` | `district`, `state`, `national` |
 | `stages` | `class_9_10`, `class_11_12`, `iti_polytechnic`, `degree` |
 | `yes_no` | `yes`, `no` |
@@ -309,6 +311,9 @@ One Google Sheet, one CSV per tab, exported to `data/sheets/<tab>.csv`. `researc
 | `official_url` | Required |
 | `trade_tags` | Official trade and branch names, pipe-separated. May be blank |
 | `official_text` | Verbatim source text that explanations are drafted from (AI-1) |
+| `streams` | `stream` values, pipe-separated. Blank means open to any stream (ADR-0042) |
+| `streams_source_url`, `streams_quote` | Required when `streams` is not blank: the sentence that limits the streams. Checked by `tools/verify_quotes` like `benefit_quote` |
+| `pwd_relevant` | `yes_no`, default `no`. `yes` only for an opportunity for students with disabilities: the build fails unless at least one of its conditions tests a field whose sensitive class is `disability` (ADR-0042) |
 | Evidence | Required |
 
 #### 2.2.2 `conditions`
@@ -339,6 +344,8 @@ One row per document per opportunity.
 | `required` | `yes_no` |
 | `reveals_sensitive` | Required. Ordinary identity, marks and bank documents are `none` (PRD §4) |
 | Evidence | Required |
+
+**DISC-3 documents (ADR-0042).** The UDID card is `doc_udid_card` and the disability certificate `doc_disability_certificate`, both `reveals_sensitive` = `disability`; their `where_to_get_en` comes from the official UDID portal, with Evidence.
 
 #### 2.2.4 `pathway_steps`
 
@@ -416,6 +423,35 @@ Every persona needs one `persona_expected` row for every opportunity in the pack
 
 Machine drafts are written by `tools/draft_translations` to `tools/draft_translations/drafts/<code>/`, owned by core-tools. They reach reviewers through the `review_<code>` tab.
 
+#### 2.2.10 `links` (NAV-2, ADR-0042)
+
+| Column | Rule |
+|---|---|
+| `link_id` | Required, unique, `link_` prefix |
+| `name_en`, `description_en` | Required. One plain sentence for the description |
+| `url` | Required. `https://`, and the host is on the allowlist below |
+| `geographic_scope` | `national` or `state` |
+| `state` | Required when scope is `state` |
+| `icon` | A Lucide icon name, or blank for the default |
+| `sort_order` | Integer |
+| `date_checked`, `checker_1_initials`, `checker_2_initials` | Required; initials by people only |
+
+**Official-domain allowlist** (the build fails on any other host): a host equal to or ending in `.gov.in`, `.nic.in` or `.ac.in`, plus any host a lead ADR adds by name. Kaustav adds hosts by ADR only.
+
+#### 2.2.11 `faq` (NAV-3, ADR-0042)
+
+| Column | Rule |
+|---|---|
+| `faq_id` | Required, unique, `faq_` prefix |
+| `group` | `faq_group` |
+| `sort_order` | Integer |
+| `question_en`, `answer_en` | Required. Whole plain sentences; numbers only in a slot-free answer that has a `source_url` |
+| `source_url` | Required when the answer states a rule, an amount, a date or a fact about an opportunity |
+| `opportunity_id` | Optional; must exist |
+| `date_checked` | Required when `source_url` is set |
+
+The pack needs 15 to 20 rows across all seven groups (row 58).
+
 ### 2.3 What the build does with the sheet
 
 | Situation | Result |
@@ -441,6 +477,8 @@ Machine drafts are written by `tools/draft_translations` to `tools/draft_transla
 | `opportunities.json` | Verified opportunities only (§3.2) |
 | `questions.json` | Questions with options, tiers, classes, dependencies |
 | `personas.json` | Personas with answers and hand-worked expected results, for the persona runner and preflight |
+| `links.json` | Object with `links`: each `link_id`, `url`, `geographic_scope`, `state`, `icon`, `sort_order`, `date_checked`, `verified_by`, `name_key` (`link.<id>.name`), `description_key` (`link.<id>.description`) (ADR-0042) |
+| `faq.json` | Object with `faq`: each `faq_id`, `group`, `sort_order`, `source_url`, `opportunity_id`, `date_checked`, `question_key` (`faq.<id>.question`), `answer_key` (`faq.<id>.answer`) (ADR-0042) |
 
 **Top-level JSON (ADR-0022).** `opportunities.json` is an object with `opportunities`, `questions.json` with `questions`, and `personas.json` with `personas`. Each holds an array.
 
@@ -462,6 +500,7 @@ Machine drafts are written by `tools/draft_translations` to `tools/draft_transla
 |---|---|
 | `schema_version` | `1` |
 | `pack_id`, `district`, `version` | For example `guntur-v1`, `guntur`, `1` |
+| `state` | The district's state, for example `andhra_pradesh`; also on each `data_packs` entry of `index.json` (DISC-2 region picker, ADR-0042) |
 | `content_hash` | SHA-256 over the listed files, excluding the manifest. The build is reproducible, so no build timestamp enters the hash |
 | `files` | Per-file fetch list: `path`, `bytes`, `sha256` (APP-1) |
 | `opportunity_count`, `sensitive_count` | DAT-2 reporting |
@@ -486,6 +525,10 @@ Fields carry over from §2.2.1, plus the following.
 | `timing_rows` | From the `timing` tab, each with `source` |
 | `verified_by` | The two sets of initials |
 | `explanation_key` | `opp.<opportunity_id>.explanation` |
+| `streams` | Array; empty means any stream (ADR-0042) |
+| `pwd_relevant` | Boolean (ADR-0042) |
+| `girls_only` | Set by the build only: true if a condition group has every alternative on `f_gender` allowing only the female option value(s) (ADR-0042) |
+| `exam_needed` | Set by the build only: true if `type` is `entrance_exam` or any condition has `fix_type` `exam` (ADR-0042) |
 
 **JSON types in pack files (ADR-0020).** The build converts sheet values, and the engine accepts only these forms:
 
@@ -568,6 +611,9 @@ At run time an item without slots tries its clip first when it has one, then dev
 |---|---|
 | `ui.<name>`, `prompt.<question_id>`, `option.<option_id>` | Interface, question and option text |
 | `district.<district>.name` | District name in the region picker, in `ui.json` |
+| `state.<state>.name` | State name in the region picker, in `ui.json` (ADR-0042) |
+| `link.<id>.name`, `link.<id>.description` | Useful Links (NAV-2, ADR-0042) |
+| `faq.<id>.question`, `faq.<id>.answer` | FAQ (NAV-3, ADR-0042) |
 | `common.dont_know`, `common.prefer_not_to_say` | The two standing answers |
 | `opp.<id>.name`, `opp.<id>.explanation` | Opportunity name and explanation |
 | `opp.<id>.where` | The "where to go" sentence, drafted from the opportunity's `where_text_en` (ADR-0027) |

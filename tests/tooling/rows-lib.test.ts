@@ -200,7 +200,9 @@ describe('v3 rows and gates (ADR-0034)', () => {
     const out = lib.report(green([4, 31, 39, 60]));
     expect(out.by_tier.MUST.total).toBe(27);
     expect(out.by_tier.SHOULD.total).toBe(11);
-    expect(out.by_tier['R2-MUST']).toMatchObject({ total: 21, green: 1, none: 20 });
+    // ADR-0041 descopes row 59 (RES-1); a descoped row is counted apart, never as green or none.
+    expect(out.by_tier['R2-MUST']).toMatchObject({ total: 21, green: 1, none: 19, descoped: 1 });
+    expect(out.rows[59]).toMatchObject({ status: 'descoped', adr: 'ADR-0041' });
     expect(out.by_tier['R2-SHOULD']).toMatchObject({ total: 9, green: 1, none: 8 });
     expect(out.rows[39].tier).toBe('R2-MUST');
   });
