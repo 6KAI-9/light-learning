@@ -168,11 +168,13 @@ function HeardPrompt({ opportunityId }: { opportunityId: string }) {
 }
 
 export function OpportunityScreen({ opportunityId }: { opportunityId: string }) {
-  const { evaluation, pack, session, t, update } = useApp();
+  const { evaluation, pack, session, t, update, bundle } = useApp();
   const router = useRouter();
   const record = pack?.opportunities.find((candidate) => candidate.opportunity_id === opportunityId);
   const result = evaluation?.results.find((candidate) => candidate.opportunity_id === opportunityId);
-  useSpeakOnShow(record ? record.explanation_key : null);
+  // A pack may have no explanation sentence for an opportunity yet; then the line is left out, never shown as a raw key.
+  const hasExplanation = record !== undefined && bundle?.has(record.explanation_key) === true;
+  useSpeakOnShow(hasExplanation && record ? record.explanation_key : null);
 
   const opened = session?.state.facts.pathway_opened;
   useEffect(() => {
@@ -198,7 +200,7 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
       <div className="ll-head">
         <h1 className="ll-title" data-testid="opportunity-name">{t(record.name_key)}</h1>
         <StatusChip status={result.status} testId="opportunity-status" />
-        <SpokenRow itemKey={record.explanation_key} testId="explanation" />
+        {hasExplanation && <SpokenRow itemKey={record.explanation_key} testId="explanation" />}
       </div>
       {heardAnswer(session.state, opportunityId) === null && <HeardPrompt opportunityId={opportunityId} />}
       <div className="ll-pair">
