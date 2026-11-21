@@ -171,6 +171,24 @@
         "title": "ClassList",
         "type": "object"
       },
+      "ClassRef": {
+        "properties": {
+          "class_code": {
+            "title": "Class Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "class_code",
+          "name"
+        ],
+        "title": "ClassRef",
+        "type": "object"
+      },
       "ClassSummary": {
         "properties": {
           "class_code": {
@@ -281,6 +299,168 @@
           "pack_hash"
         ],
         "title": "HealthResponse",
+        "type": "object"
+      },
+      "ProfilePatch": {
+        "additionalProperties": false,
+        "description": "Any of these; email, password and verification never change here.",
+        "properties": {
+          "designation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "teacher",
+                  "lecturer",
+                  "principal",
+                  "training_officer",
+                  "coordinator"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Designation"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "institution": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution"
+          },
+          "institution_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "school",
+                  "junior_college",
+                  "iti",
+                  "polytechnic",
+                  "degree_college",
+                  "ngo"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution Type"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "office_hours": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Office Hours"
+          }
+        },
+        "title": "ProfilePatch",
+        "type": "object"
+      },
+      "SignUp": {
+        "additionalProperties": false,
+        "properties": {
+          "designation": {
+            "enum": [
+              "teacher",
+              "lecturer",
+              "principal",
+              "training_officer",
+              "coordinator"
+            ],
+            "title": "Designation",
+            "type": "string"
+          },
+          "district": {
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "title": "District",
+            "type": "string"
+          },
+          "email": {
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email",
+            "type": "string"
+          },
+          "institution": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Institution",
+            "type": "string"
+          },
+          "institution_type": {
+            "enum": [
+              "school",
+              "junior_college",
+              "iti",
+              "polytechnic",
+              "degree_college",
+              "ngo"
+            ],
+            "title": "Institution Type",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "designation",
+          "institution",
+          "institution_type",
+          "district",
+          "email",
+          "password"
+        ],
+        "title": "SignUp",
         "type": "object"
       },
       "StudentPatch": {
@@ -420,6 +600,118 @@
         "title": "SyncResult",
         "type": "object"
       },
+      "TeacherCard": {
+        "description": "All a student sees of their teacher. Nothing else is ever added here.",
+        "properties": {
+          "designation": {
+            "enum": [
+              "teacher",
+              "lecturer",
+              "principal",
+              "training_officer",
+              "coordinator"
+            ],
+            "title": "Designation",
+            "type": "string"
+          },
+          "institution": {
+            "title": "Institution",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/Verification"
+          }
+        },
+        "required": [
+          "name",
+          "designation",
+          "institution",
+          "verification"
+        ],
+        "title": "TeacherCard",
+        "type": "object"
+      },
+      "TeacherProfile": {
+        "properties": {
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ClassRef"
+            },
+            "title": "Classes",
+            "type": "array"
+          },
+          "designation": {
+            "enum": [
+              "teacher",
+              "lecturer",
+              "principal",
+              "training_officer",
+              "coordinator"
+            ],
+            "title": "Designation",
+            "type": "string"
+          },
+          "district": {
+            "title": "District",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "institution": {
+            "title": "Institution",
+            "type": "string"
+          },
+          "institution_type": {
+            "enum": [
+              "school",
+              "junior_college",
+              "iti",
+              "polytechnic",
+              "degree_college",
+              "ngo"
+            ],
+            "title": "Institution Type",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "office_hours": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Office Hours"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/Verification"
+          }
+        },
+        "required": [
+          "name",
+          "designation",
+          "institution",
+          "institution_type",
+          "district",
+          "email",
+          "verification",
+          "office_hours",
+          "classes"
+        ],
+        "title": "TeacherProfile",
+        "type": "object"
+      },
       "TokenResponse": {
         "properties": {
           "access_token": {
@@ -486,6 +778,37 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "Verification": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "kind": {
+            "enum": [
+              "none",
+              "seed",
+              "email",
+              "invite"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "detail"
+        ],
+        "title": "Verification",
         "type": "object"
       }
     }
@@ -624,7 +947,7 @@
     },
     "/v1/auth/token": {
       "post": {
-        "description": "The OAuth2 **password grant**. This is a **proof-of-concept shortcut**: RFC 9700 says this\ngrant MUST NOT be used, and it is not best practice. Production moves to authorization code\nwith PKCE (ADR-0010).",
+        "description": "The OAuth2 **password grant**. This is a **proof-of-concept shortcut**: RFC 9700 says this\ngrant MUST NOT be used, and it is not best practice. Production moves to authorization code\nwith PKCE (ADR-0010).\n\n`username` is the teacher's email, compared without regard to letter case. A token lasts 12\nhours. At most 5 attempts are allowed per username in 10 minutes; the 6th is 429.",
         "operationId": "token_v1_auth_token_post",
         "requestBody": {
           "content": {
@@ -658,11 +981,57 @@
               }
             },
             "description": "Validation Error"
+          },
+          "429": {
+            "description": "More than 5 attempts in 10 minutes for this username (AUTH-3). The `Retry-After` header gives the seconds to wait."
           }
         },
         "summary": "Sign in (OAuth2 password flow, a PoC shortcut)",
         "tags": [
           "auth"
+        ]
+      }
+    },
+    "/v1/classes/{class_code}/teacher": {
+      "get": {
+        "description": "No sign-in. Only name, designation, institution and verification (PROF-2).",
+        "operationId": "teacher_card_v1_classes__class_code__teacher_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "class_code",
+            "required": true,
+            "schema": {
+              "title": "Class Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherCard"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The teacher card a student sees",
+        "tags": [
+          "teacher profile"
         ]
       }
     },
@@ -878,6 +1247,105 @@
         "summary": "Record that the teacher followed up",
         "tags": [
           "teacher"
+        ]
+      }
+    },
+    "/v1/teacher/profile": {
+      "get": {
+        "operationId": "get_profile_v1_teacher_profile_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherProfile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Own teacher profile",
+        "tags": [
+          "teacher profile"
+        ]
+      },
+      "patch": {
+        "description": "Change any of name, designation, institution, institution_type, district, office_hours.\n`office_hours` may be null or empty to clear it.",
+        "operationId": "patch_profile_v1_teacher_profile_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherProfile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edit own teacher profile",
+        "tags": [
+          "teacher profile"
+        ]
+      }
+    },
+    "/v1/teachers": {
+      "post": {
+        "description": "Create a teacher account. The email, compared without regard to letter case, is the\nusername. The password is stored only as an Argon2id hash. No token is returned: the client\nthen calls `POST /v1/auth/token`, the OAuth2 password flow, which is a proof-of-concept\nshortcut (RFC 9700 says that grant MUST NOT be used; production moves to authorization code\nwith PKCE).",
+        "operationId": "sign_up_v1_teachers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherProfile"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "`email_taken`: this email is already registered."
+          },
+          "422": {
+            "description": "`invalid_request`, or `weak_password` (under 10 characters, or on the common-password list)."
+          }
+        },
+        "summary": "Teacher sign-up",
+        "tags": [
+          "teacher profile"
         ]
       }
     }

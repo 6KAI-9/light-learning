@@ -12,7 +12,7 @@ from fastapi import Depends, Request
 from server.app.deps import ClockDep, SettingsDep
 from server.app.errors import ApiError
 
-TOKEN_LIFETIME = timedelta(hours=8)
+TOKEN_LIFETIME = timedelta(hours=12)  # AUTH-3, ADR-0040
 _ALGORITHM = "HS256"
 
 

@@ -48,7 +48,7 @@ def test_row_17_teacher_signs_in_and_gets_a_bearer_token(api):
     assert response.status_code == 200
     body = response.json()
     assert body["token_type"] == "bearer"
-    assert body["expires_in"] == 28800
+    assert body["expires_in"] == 43200
     assert body["role"] == "teacher"
     assert body["access_token"]
 
@@ -105,7 +105,7 @@ def test_row_17_garbage_token_is_refused(api):
 
 def test_row_17_token_expires_on_the_injected_clock(api, clock):
     headers = auth(api)
-    clock.advance(timedelta(hours=7, minutes=59))
+    clock.advance(timedelta(hours=11, minutes=59))
     assert view(api, headers=headers).status_code == 200
 
     clock.advance(timedelta(minutes=2))

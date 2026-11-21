@@ -22,6 +22,7 @@ TEACHER_PASSWORD = "fixture-teacher-password"
 TEACHER_CLASS = "123456"
 OTHER_CLASS = "654321"
 DEMO_CLASS = "000000"
+FIXTURE_DISTRICT = "fixture_district_one"
 
 PLAIN_OPPORTUNITY = "opp_fixture_a"
 PLAIN_CONDITION = "cond_fixture_a1"

@@ -9,7 +9,7 @@ from fastapi import Depends, Request
 from server.app.clock import Clock
 from server.app.config import Settings
 from server.app.db import Database
-from server.app.limits import RateLimiter
+from server.app.limits import AttemptLimiter, RateLimiter
 from server.app.packs import Pack
 
 
@@ -33,6 +33,13 @@ DbDep = Annotated[Database, Depends(_db)]
 ClockDep = Annotated[Clock, Depends(_clock)]
 PackDep = Annotated[Pack | None, Depends(_pack)]
 SettingsDep = Annotated[Settings, Depends(_settings)]
+
+
+def _login_limiter(request: Request) -> AttemptLimiter:
+    return request.app.state.login_limiter
+
+
+LoginLimiterDep = Annotated[AttemptLimiter, Depends(_login_limiter)]
 
 
 def rate_limited(bucket: str):

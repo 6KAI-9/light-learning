@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import timedelta
 from typing import Any
 
 from fastapi import FastAPI
@@ -17,12 +18,13 @@ from server.app.config import Settings
 from server.app.db import Database
 from server.app.demo import prepare_database
 from server.app.errors import install_error_handlers
-from server.app.limits import BodySizeLimit, RateLimiter
+from server.app.limits import AttemptLimiter, BodySizeLimit, RateLimiter
 from server.app.packs import load_pack
 from server.app.routes_ask import router as ask_router
 from server.app.routes_auth import router as auth_router
 from server.app.routes_demo import router as demo_router
 from server.app.routes_health import router as health_router
+from server.app.routes_profile import router as profile_router
 from server.app.routes_sync import router as sync_router
 from server.app.routes_teacher import router as teacher_router
 
@@ -39,6 +41,8 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 _UNSET: Any = object()
+LOGIN_ATTEMPTS = 5  # AUTH-3: per username, per window
+LOGIN_ATTEMPT_WINDOW = timedelta(minutes=10)
 
 
 def _default_provider(settings: Settings) -> AskProvider | None:
@@ -66,6 +70,9 @@ def create_app(
     app.state.pack = load_pack(resolved.pack_dir)
     app.state.ask_provider = _default_provider(resolved) if ask_provider is _UNSET else ask_provider
     app.state.rate_limiter = RateLimiter(resolved.rate_limit_per_minute)
+    app.state.login_limiter = AttemptLimiter(
+        app.state.clock.now, LOGIN_ATTEMPTS, LOGIN_ATTEMPT_WINDOW
+    )
     app.state.db = Database(resolved.database_url, lambda conn: prepare_database(conn, resolved))
 
     # The last middleware added runs first, so size errors still carry CORS headers.
@@ -80,6 +87,7 @@ def create_app(
     app.include_router(health_router)
     app.include_router(sync_router)
     app.include_router(auth_router)
+    app.include_router(profile_router)
     app.include_router(teacher_router)
     app.include_router(demo_router)
     app.include_router(ask_router)

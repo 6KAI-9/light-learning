@@ -111,3 +111,18 @@ def test_row_18_the_command_fails_when_the_published_file_is_stale(tmp_path):
     )
 
     assert result.returncode == 1
+
+
+def test_row_49_teacher_account_endpoints_are_documented_with_the_password_flow_caveat():
+    document = running_document()
+    paths = document["paths"]
+
+    assert "post" in paths["/v1/teachers"]
+    assert "get" in paths["/v1/teacher/profile"]
+    assert "patch" in paths["/v1/teacher/profile"]
+    assert "get" in paths["/v1/classes/{class_code}/teacher"]
+    token_text = json.dumps(paths["/v1/auth/token"]["post"])
+    assert "RFC 9700" in token_text
+    assert "PoC" in token_text or "proof-of-concept" in token_text
+    sign_up_text = json.dumps(paths["/v1/teachers"]["post"])
+    assert "RFC 9700" in sign_up_text

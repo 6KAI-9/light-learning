@@ -26,6 +26,8 @@ class Pack:
     pack_id: str
     pack_hash: str
     opportunities: Mapping[str, Opportunity]
+    # District IDs from `index.json` beside the pack, and the pack's own (CONTRACTS §3, §6.11).
+    districts: frozenset[str] = frozenset()
 
     @property
     def flagged_ids(self) -> list[str]:
@@ -51,6 +53,20 @@ def _parse_opportunity(record: dict[str, Any]) -> Opportunity:
     return Opportunity(opportunity_id, sensitive, conditions, record)
 
 
+def _known_districts(pack_dir: Path, manifest: dict[str, Any]) -> frozenset[str]:
+    found = {manifest["district"]} if isinstance(manifest.get("district"), str) else set()
+    try:
+        index = json.loads((pack_dir.parent / "index.json").read_text(encoding="utf-8"))
+        found.update(
+            entry["district"]
+            for entry in index["data_packs"]
+            if isinstance(entry.get("district"), str)
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass  # no readable index: the pack's own district is all we know
+    return frozenset(found)
+
+
 def _read_pack(pack_dir: Path) -> Pack:
     manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
     pack_id, pack_hash = manifest["pack_id"], manifest["content_hash"]
@@ -60,7 +76,8 @@ def _read_pack(pack_dir: Path) -> Pack:
     loaded = json.loads((pack_dir / "opportunities.json").read_text(encoding="utf-8"))
     records = loaded["opportunities"] if isinstance(loaded, dict) else loaded
     parsed = [_parse_opportunity(record) for record in records]
-    return Pack(pack_id, pack_hash, {o.opportunity_id: o for o in parsed})
+    districts = _known_districts(pack_dir, manifest)
+    return Pack(pack_id, pack_hash, {o.opportunity_id: o for o in parsed}, districts)
 
 
 def load_pack(pack_dir: Path | None) -> Pack | None:

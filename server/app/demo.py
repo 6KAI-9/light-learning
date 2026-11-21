@@ -8,6 +8,7 @@ from server.app.accounts import upsert_account
 from server.app.clock import IST, to_instant
 from server.app.config import Settings
 from server.app.db import DbConnection
+from server.app.teacher_profiles import seed_demo_profile
 
 DEMO_CLASS_CODE = "000000"
 DEMO_CLASS_NAME = "Demo class"
@@ -43,6 +44,7 @@ def prepare_database(conn: DbConnection, settings: Settings) -> None:
     with conn.transaction():
         upsert_account(conn, DEMO_TEACHER, settings.demo_teacher_password, "demo_teacher")
         upsert_account(conn, ADMIN_USERNAME, settings.admin_password, "admin")
+        seed_demo_profile(conn, DEMO_TEACHER)
         created = conn.execute(
             """
             INSERT INTO classes (class_code, name, owner, clock_mode, fixed_at)
