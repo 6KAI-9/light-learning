@@ -22,7 +22,7 @@ export const NEWLY_OPEN_DAYS = 7;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Whole days from one calendar date to another (both `YYYY-MM-DD`). Pure: it reads no clock. */
+/** Whole days from one calendar date to another (both `YYYY-MM-DD`). Mirrors `daysBetween` in app/core/clock.ts, which core does not export. Pure: it reads no clock. */
 export function daysBetween(from: CalendarDate, to: CalendarDate): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS);
 }

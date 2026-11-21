@@ -8,6 +8,8 @@ export interface PackLinkRow {
   url: string;
   geographic_scope: string;
   state: string | null;
+  /** A Lucide icon name in kebab case; blank or unknown shows the plain link icon. */
+  icon?: string | null;
   sort_order: number;
   name_key: string;
   description_key: string;

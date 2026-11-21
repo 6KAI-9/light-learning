@@ -1,10 +1,27 @@
 // Useful links (NAV-2): the official sites a student may need, from the pack on the phone, each with one line of what it is for.
 // They open the site itself, which needs a network; the page says so on every link.
-import { ExternalLink } from 'lucide-react';
+import { Accessibility, Award, BookOpen, ExternalLink, FileText, GraduationCap, Landmark, Link2, MapPin, Wrench, type LucideIcon } from 'lucide-react';
 import { useAppOptional } from '../state/AppContext';
 import { usePackLinks, visibleLinks } from '../state/pack-extras';
 import { useLabel } from './labels';
 import { VoiceToggle } from './VoiceToggle';
+
+/** The icon names a pack's `icon` field may use (Lucide, kebab case). One that is blank or not listed shows the plain link icon. */
+const ICONS: Record<string, LucideIcon> = {
+  accessibility: Accessibility,
+  award: Award,
+  'book-open': BookOpen,
+  'file-text': FileText,
+  'graduation-cap': GraduationCap,
+  landmark: Landmark,
+  'map-pin': MapPin,
+  wrench: Wrench,
+};
+
+function LinkIcon({ name }: { name: string | null | undefined }) {
+  const Icon = (name && ICONS[name]) || Link2;
+  return <Icon aria-hidden="true" size={20} />;
+}
 
 export function LinksScreen() {
   const label = useLabel();
@@ -22,6 +39,7 @@ export function LinksScreen() {
         {links.map((link) => (
           <li key={link.link_id} className="ll-link-row" data-testid={`link-${link.link_id}`}>
             <a className="ll-link-row__name" href={link.url} target="_blank" rel="noopener noreferrer">
+              <LinkIcon name={link.icon} />
               {word(link.name_key) || link.link_id}
             </a>
             <p className="ll-link-row__about">{word(link.description_key)}</p>
