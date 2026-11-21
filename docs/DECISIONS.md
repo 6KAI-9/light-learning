@@ -316,6 +316,12 @@ The lead puts FEATURES_V3's phases C and D into `docs/CONTRACTS.md`, adding noth
 
 **Addendum 2 (Sun 22 Nov ~00:15, lead rulings on the reviewer's open points):** (e) NAV-1 alerts cover the opportunities shown in the student's Matches (eligible, near, need info); R2 has no "Interested" marking, since TRACK-1 is SHOULD. (f) Alert thresholds, which FEATURES_V3 leaves open: "Closes soon" is core's `closing_soon` (closes 0–14 days, §1.6.1 step 3); "Opens soon" is an announced window opening within 14 days; "Window now open" is an announced window that opened within the last 7 days. None comes from a `last_cycle` row (TIM-2). (g) `link.*` and `faq.*` items live in each district's language file, not `ui.json`. (h) Fixture links may use `https://fixture.invalid/`, only in packs built with the fixture flag; a real build rejects it.
 
+## ADR-0043 — Row 26 allowance: birth month names from the browser's locale data, four-digit years
+
+Status: Accepted · Date: 2026-11-22 · Source: lead ruling on app and reviewer's row 26 question (Sun ~04:15 IST); FEATURES_V3 AUTH-2 step 2; row 26
+
+AUTH-2's sign-up details screen has Birth month and Birth year selects. Row 26 requires every visible line to be a pack item. **Allowed:** the 12 month names inside the Birth month select come from the browser's `Intl.DateTimeFormat` in the student's language, and the years inside Birth year are four-digit numbers; neither is a pack item. The select labels themselves stay pack items. Reason: month names are locale data, not our sentences, and twelve more items per language to translate and review would add load at the freeze for no gain. If a language has no locale data in the browser, the names fall back to the browser's default; a pack may override them later with `ui.month_01`–`ui.month_12` (R3). Rejected: twelve new pack keys now.
+
 ## Dependency log
 
 One line per dependency: why it's here, and the ADR it serves. Exact versions live in `package-lock.json` and `uv.lock`. Add the line **before** adding the dependency (§1.1).
