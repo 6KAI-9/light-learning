@@ -4678,7 +4678,7 @@
       ],
       "speech": {
         "spoken_text": "FIXTURE हिन्दी पाठ: Get your {document}: it unlocks {count} opportunities.",
-        "no_number_text": "FIXTURE हिन्दी पाठ: Your biggest unlock is on the screen.",
+        "no_number_text": "FIXTURE हिन्दी पाठ: One document you do not have yet would unlock more of your opportunities.",
         "audio": null,
         "routes": [
           "device"
@@ -4704,7 +4704,7 @@
       ],
       "speech": {
         "spoken_text": "FIXTURE हिन्दी पाठ: Needed for {count} opportunities",
-        "no_number_text": "FIXTURE हिन्दी पाठ: The number is on the screen.",
+        "no_number_text": "FIXTURE हिन्दी पाठ: Some of your opportunities need this document.",
         "audio": null,
         "routes": [
           "device"
@@ -5093,6 +5093,111 @@
         "reviewer_initials": null,
         "reviewed_on": null,
         "source_hash": "1b1821b0896b5f078a1920645a211a019b13ef17b541e41eb833b04ff9724cb7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.whatif_open",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: What if I do this?",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: What if I do this?",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "637371462d9cd30633c514770f593ad5b03c2d39a7d4e67930afbcfc1b386e20"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.whatif_title",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Pick a step to see what changes",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Pick a step to see what changes",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3dc3489f013feba48f3c36f11d7a52b180f280ceeee67db75aae0c318eb05653"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.whatif_nothing",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Nothing changes.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Nothing changes.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "4372e785f4b7b24bd4bec1947dfe6e38c71e3f680bc0f830fa68193864f54595"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.whatif_confirm",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Yes, I did this",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Yes, I did this",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5c701dcb986984c134bcc03a84a14e2887b7569e1695f0186716bbe5f37e4bc3"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.whatif_close",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Close without saving",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Close without saving",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bb5e6ee5e7fd97a97a2c49f727c1b1a871a7ecfcdcce4daca428a696e8078546"
       },
       "placeholder": false
     },

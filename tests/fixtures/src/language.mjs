@@ -248,6 +248,12 @@ const UI_TEXT = {
   'ui.hd_ai_text': 'The rules decide. The AI only explains in simple words, and it never decides who can apply.',
   'ui.hd_phone_title': 'What stays on your phone',
   'ui.hd_phone_text': 'Your answers stay on this phone, locked with your PIN. Private details leave only if you say yes.',
+  // v3 SHOULD pass, DOCS-2 "What if" (row 64).
+  'ui.whatif_open': 'What if I do this?',
+  'ui.whatif_title': 'Pick a step to see what changes',
+  'ui.whatif_nothing': 'Nothing changes.',
+  'ui.whatif_confirm': 'Yes, I did this',
+  'ui.whatif_close': 'Close without saving',
   // v3 phase B (AUTH-1, AUTH-2, PROF-1, PROF-2, VOX-1, FAQ help): text copied from app/screens/i18n/strings-needed.csv, so the
   // fixture packs have every key the screens ask for and none falls back to English. The third voice variants are left out on
   // purpose: the voice-prompt spec works from two variants per state, and the app takes 2 or 3 (app/providers/voice/prompts.ts).
@@ -382,8 +388,8 @@ const NO_NUMBER_TEXT = {
   'ui.alert_closes': 'FIXTURE alert: an application is closing soon.',
   'ui.alert_opens_soon': 'FIXTURE alert: an application opens soon.',
   'ui.alert_now_open': 'FIXTURE alert: an application is now open.',
-  'ui.docs_biggest': 'Your biggest unlock is on the screen.',
-  'ui.docs_needed_by': 'The number is on the screen.',
+  'ui.docs_biggest': 'One document you do not have yet would unlock more of your opportunities.',
+  'ui.docs_needed_by': 'Some of your opportunities need this document.',
   'ui.steps_done': 'Your progress is on the screen.',
   'ui.profile_of': 'Your profile.',
 };

@@ -215,8 +215,8 @@ ui.links_opens_online,ui,Opens online,,
 ui.faq_hear,ui,Hear this answer,,
 ui.docs_open,ui,My documents,,
 ui.docs_title,ui,My documents,,
-ui.docs_biggest,ui,Get your {document}: it unlocks {count} opportunities.,document:name|count:number,Your biggest unlock is on the screen.
-ui.docs_needed_by,ui,Needed for {count} opportunities,count:number,The number is on the screen.
+ui.docs_biggest,ui,Get your {document}: it unlocks {count} opportunities.,document:name|count:number,One document you do not have yet would unlock more of your opportunities.
+ui.docs_needed_by,ui,Needed for {count} opportunities,count:number,Some of your opportunities need this document.
 ui.docs_have,ui,I have it,,
 ui.docs_dont_have,ui,I do not have it,,
 ui.docs_empty,ui,No documents yet. Answer a few questions first.,,
@@ -235,6 +235,11 @@ ui.hd_ai_title,ui,What the AI does,,
 ui.hd_ai_text,ui,"The rules decide. The AI only explains in simple words, and it never decides who can apply.",,
 ui.hd_phone_title,ui,What stays on your phone,,
 ui.hd_phone_text,ui,"Your answers stay on this phone, locked with your PIN. Private details leave only if you say yes.",,
+ui.whatif_open,ui,What if I do this?,,
+ui.whatif_title,ui,Pick a step to see what changes,,
+ui.whatif_nothing,ui,Nothing changes.,,
+ui.whatif_confirm,ui,"Yes, I did this",,
+ui.whatif_close,ui,Close without saving,,
 ui.voice_mute,ui,Mute voice,,
 ui.voice_unmute,ui,Unmute voice,,
 ui.voice_muted,ui,Voice muted,,

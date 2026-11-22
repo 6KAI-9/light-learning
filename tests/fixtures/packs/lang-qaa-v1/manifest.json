@@ -13,15 +13,15 @@
     "fixture_district_two-v1"
   ],
   "completeness": {
-    "total": 737,
-    "with_text": 737,
+    "total": 742,
+    "with_text": 742,
     "with_voice_route": 0,
     "reviewed": 0
   },
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "df2298125f6828cafaa448171ab4228c9295c445ce3adceddfb0debe2e686674",
+  "content_hash": "c0b6b7314c888deb2fb9ebfcfcdab4259d68ee6c14da9ede68677fd79fd80fe7",
   "files": [
     {
       "path": "district-fixture_district_one.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 215274,
-      "sha256": "ea0dd4242aab0c7377df8c7ab7376a7df0bce6558992bbcbd7c04e0307973f2b"
+      "bytes": 217805,
+      "sha256": "6cfeb303204b9e382e8d0d72784465926a2590023807851cc28db90acf55741c"
     }
   ]
 }
