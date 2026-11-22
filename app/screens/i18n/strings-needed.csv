@@ -76,7 +76,7 @@ consent.full.notice,consent,The teacher also sees matches that may show category
 ui.heard_of_this,ui,Have you heard of this before?,,
 ui.heard_yes,ui,Yes,,
 ui.heard_no,ui,No,,
-ui.heard_tally,ui,{count} of the matches you answered about were new to you.,count:number,Some of these matches were new to you. The number is on the screen.
+ui.heard_tally,ui,{count} of the matches you answered about were new to you.,count:number,Some of these matches were new to you. Some of your opportunities need this document.
 ui.sync_now,ui,Send to my teacher,,
 ui.sync_done,ui,Sent. Your teacher can see your progress.,,
 ui.sync_nothing,ui,Nothing new to send.,,
@@ -299,8 +299,8 @@ ui.faq_group_for_families,ui,For families,,
 ui.faq_group_accessibility,ui,Accessibility,,
 ui.docs_open,ui,My documents,,
 ui.docs_title,ui,My documents,,
-ui.docs_biggest,ui,Get your {document}: it unlocks {count} opportunities.,"document:name,count:number",Your biggest unlock is on the screen.
-ui.docs_needed_by,ui,Needed for {count} opportunities,count:number,The number is on the screen.
+ui.docs_biggest,ui,Get your {document}: it unlocks {count} opportunities.,"document:name,count:number",One document you do not have yet would unlock more of your opportunities.
+ui.docs_needed_by,ui,Needed for {count} opportunities,count:number,Some of your opportunities need this document.
 ui.docs_have,ui,I have it,,
 ui.docs_dont_have,ui,I do not have it,,
 ui.docs_empty,ui,No documents yet. Answer a few questions first.,,
