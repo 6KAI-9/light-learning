@@ -1,10 +1,11 @@
 // The student's home: who is signed in, applications sent (PTH-6), and the next thing to do.
-import { ChevronRight, Compass, LogOut, MessageCircleQuestionMark, RefreshCw, School, Send, Users, type LucideIcon } from 'lucide-react';
+import { ChevronRight, Compass, FileText, LogOut, MessageCircleQuestionMark, RefreshCw, School, Send, Users, type LucideIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { nextInterviewStep } from '../../core';
 import { useRouter } from '../router';
 import { useApp, type SyncOutcome } from '../state/AppContext';
 import { appliedCount } from '../state/profile-state';
+import { useLabel } from '../shell/labels';
 import { useVox } from '../state/vox';
 import { Frame, Picture, SpeakerButton, useSpeakOnShow } from './common';
 
@@ -27,6 +28,7 @@ export function HomeScreen() {
   const { session, pack, evaluation, now, t, syncNow, syncAndLock } = useApp();
   const [syncState, setSyncState] = useState<'idle' | 'busy' | 'check_code' | SyncOutcome['status']>('idle');
   const router = useRouter();
+  const label = useLabel();
   const input = session?.state.input;
   const finished = useMemo(
     () => (input && pack ? nextInterviewStep(input, pack, now()).type === 'done' : false),
@@ -85,6 +87,11 @@ export function HomeScreen() {
         {finished && (
           <NavRow icon={Users} testId="open-family" to="/family">
             {t('ui.family_summary')}
+          </NavRow>
+        )}
+        {finished && (
+          <NavRow icon={FileText} testId="open-documents" to="/documents">
+            {label('ui.docs_open', 'My documents')}
           </NavRow>
         )}
         <NavRow icon={MessageCircleQuestionMark} testId="open-ask" to="/ask">

@@ -1,0 +1,86 @@
+/* My Documents (DOCS-1): the wallet list, the Have it / Don't have it choice and the biggest-unlock card. Direction A "Portal". */
+.ll-docs {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-docs__item {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ll-docs__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.ll-docs__needed,
+.ll-docs__where p {
+  margin: 0;
+}
+
+.ll-docs__choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.ll-docs__btn {
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The chosen one is filled and bold, so it is never colour alone. */
+.ll-docs__btn[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 800;
+}
+
+.ll-docs__where {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ll-docs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+}
+
+.ll-docs__unlock {
+  display: grid;
+  gap: var(--space-2);
+  border-color: var(--color-primary);
+  background: var(--color-info-bg);
+}
+
+.ll-docs__unlock-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ll-docs__unlock-line {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}

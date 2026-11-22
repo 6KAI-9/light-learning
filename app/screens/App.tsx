@@ -23,6 +23,7 @@ import { HomeScreen } from './student/HomeScreen';
 import { InterviewScreen } from './student/InterviewScreen';
 import { MatchesScreen } from './student/MatchesScreen';
 import { OpportunityScreen, WhyScreen } from './student/OpportunityScreen';
+import { DocumentsScreen } from './student/DocumentsScreen';
 import { ProfileScreen } from './student/ProfileScreen';
 import { ProfilesScreen } from './student/ProfileScreens';
 import { CreateProfileScreen } from './student/SignUpScreen';
@@ -32,6 +33,7 @@ import './student/student.css';
 import './student/opportunity.css';
 import './student/profile.css';
 import './student/discover.css';
+import './student/documents.css';
 import './shell/auth.css';
 
 const DeviceCheck = lazy(() => import('./device-check/DeviceCheck'));
@@ -117,6 +119,7 @@ function StudentRoutes() {
   if (path === '/class') return <ClassScreen />;
   if (path === '/family') return <FamilyScreen />;
   if (path === '/profile') return <ProfileScreen />;
+  if (path === '/documents') return <DocumentsScreen />;
   return <HomeScreen />;
 }
 
