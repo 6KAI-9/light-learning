@@ -215,3 +215,7 @@
   margin: 0;
   font-weight: 700;
 }
+
+.ll-rights__warning > svg {
+  flex: none;
+}
