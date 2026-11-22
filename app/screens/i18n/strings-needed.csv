@@ -319,3 +319,8 @@ ui.hd_ai_title,ui,What the AI does,,
 ui.hd_ai_text,ui,"The rules decide. The AI only explains in simple words, and it never decides who can apply.",,
 ui.hd_phone_title,ui,What stays on your phone,,
 ui.hd_phone_text,ui,"Your answers stay on this phone, locked with your PIN. Private details leave only if you say yes.",,
+ui.whatif_open,ui,What if I...?,,
+ui.whatif_none,ui,Nothing else changes.,,
+ui.whatif_change,ui,{name}: {from} to {to},"name:name,from:name,to:name",One of your opportunities would change.
+ui.whatif_confirm,ui,"Yes, I did this",,
+ui.whatif_close,ui,Close,,

@@ -8,6 +8,7 @@ import { useApp } from '../state/AppContext';
 import { buildWallet, type WalletDocument } from '../state/doc-wallet';
 import { setDocumentHeld } from '../state/profile-state';
 import { Frame, SpeakerButton, useSpeakOnShow } from './common';
+import { WhatIfDocument } from './WhatIf';
 
 function DocumentCard({ item }: { item: WalletDocument }) {
   const { t, bundle, update } = useApp();
@@ -31,6 +32,7 @@ function DocumentCard({ item }: { item: WalletDocument }) {
           {label('ui.docs_dont_have', 'I do not have it')}
         </button>
       </div>
+      {item.have !== 'yes' && <WhatIfDocument documentId={item.document_id} />}
       {where && (
         <div className="ll-docs__where">
           <p data-testid={`doc-where-${item.document_id}`}>{where}</p>

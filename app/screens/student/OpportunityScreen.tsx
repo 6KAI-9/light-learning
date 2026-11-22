@@ -9,6 +9,7 @@ import { whereLine, type OpportunityRecord } from '../state/content';
 import { documentHeld, hasApplied, heardAnswer, markPathwayOpened, setApplied, setDocumentHeld, setHeard } from '../state/profile-state';
 import { formatDate, formatParams, Frame, SpeakerButton, StatusChip, useOnline, useSpeakOnShow } from './common';
 import { lastCycleLine, timingLine } from './MatchesScreen';
+import { WhatIfPanel } from './WhatIf';
 
 const FIX_ICON: Record<GapFixType, LucideIcon> = { document: FileText, action: ArrowRight, wait: Clock, exam: Pencil };
 
@@ -222,6 +223,8 @@ export function OpportunityScreen({ opportunityId }: { opportunityId: string }) 
           </ul>
         </section>
       )}
+
+      <WhatIfPanel result={result} record={record} />
 
       <TimingBlock result={result} record={record} />
 
