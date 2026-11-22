@@ -4621,6 +4621,167 @@
       "placeholder": false
     },
     {
+      "key": "ui.docs_open",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: My documents",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: My documents",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "74a14fe1c899bc906359a78bfac67160e58b9e2cb73ad89311ef0d2487a69d5c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.docs_title",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: My documents",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: My documents",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "74a14fe1c899bc906359a78bfac67160e58b9e2cb73ad89311ef0d2487a69d5c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.docs_biggest",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Get your {document}: it unlocks {count} opportunities.",
+      "slots": [
+        {
+          "name": "document",
+          "kind": "name"
+        },
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Get your {document}: it unlocks {count} opportunities.",
+        "no_number_text": "FIXTURE हिन्दी पाठ: Your biggest unlock is on the screen.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "52acc4cdf73d986f7b6cf0362754ed33276f48d1f23157f010cc35d0bc4b985b"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.docs_needed_by",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Needed for {count} opportunities",
+      "slots": [
+        {
+          "name": "count",
+          "kind": "number"
+        }
+      ],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Needed for {count} opportunities",
+        "no_number_text": "FIXTURE हिन्दी पाठ: The number is on the screen.",
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "3a5f57547ffd18f9edcb77776d4bc6fcc890507c2004640e9d76b247a5ba7c59"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.docs_have",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: I have it",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: I have it",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "5fd94c6856f79da20a874d70bb63a838d08b71dcca530fd43154b0dbaaa7d969"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.docs_dont_have",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: I do not have it",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: I do not have it",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "96b81576a607037caccb498dd277b74dd66c643caff7a8cde6944e5856279f6d"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.docs_empty",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: No documents yet. Answer a few questions first.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: No documents yet. Answer a few questions first.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1c9aba8395a6fc8f3e11578956ac814bafac03145d607f5b57a6d47055ad3c6f"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.voice_mute",
       "category": "ui",
       "text": "FIXTURE हिन्दी पाठ: Mute voice",

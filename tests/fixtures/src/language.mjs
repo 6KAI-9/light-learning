@@ -224,6 +224,14 @@ const UI_TEXT = {
   'ui.links_title': 'Useful links',
   'ui.links_opens_online': 'Opens online',
   'ui.faq_hear': 'Hear this answer',
+  // v3 SHOULD pass, DOCS-1 (row 61).
+  'ui.docs_open': 'My documents',
+  'ui.docs_title': 'My documents',
+  'ui.docs_biggest': 'Get your {document}: it unlocks {count} opportunities.',
+  'ui.docs_needed_by': 'Needed for {count} opportunities',
+  'ui.docs_have': 'I have it',
+  'ui.docs_dont_have': 'I do not have it',
+  'ui.docs_empty': 'No documents yet. Answer a few questions first.',
   // v3 phase B (AUTH-1, AUTH-2, PROF-1, PROF-2, VOX-1, FAQ help): text copied from app/screens/i18n/strings-needed.csv, so the
   // fixture packs have every key the screens ask for and none falls back to English. The third voice variants are left out on
   // purpose: the voice-prompt spec works from two variants per state, and the app takes 2 or 3 (app/providers/voice/prompts.ts).
@@ -330,7 +338,7 @@ const CATEGORY_BY_PREFIX = {
 
 const SLOT_KINDS = {
   months: 'months', closing: 'number', count: 'number', date: 'date', month: 'month', name: 'name', opportunity: 'name',
-  days: 'number', eligible: 'number', near: 'number', need_info: 'number', filter: 'name',
+  document: 'name', days: 'number', eligible: 'number', near: 'number', need_info: 'number', filter: 'name',
 };
 
 const NO_NUMBER_TEXT = {
@@ -358,6 +366,8 @@ const NO_NUMBER_TEXT = {
   'ui.alert_closes': 'FIXTURE alert: an application is closing soon.',
   'ui.alert_opens_soon': 'FIXTURE alert: an application opens soon.',
   'ui.alert_now_open': 'FIXTURE alert: an application is now open.',
+  'ui.docs_biggest': 'Your biggest unlock is on the screen.',
+  'ui.docs_needed_by': 'The number is on the screen.',
   'ui.steps_done': 'Your progress is on the screen.',
   'ui.profile_of': 'Your profile.',
 };
