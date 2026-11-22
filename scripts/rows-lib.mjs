@@ -20,7 +20,7 @@ export const V3_BASELINE_ROWS = [...range(1, 29), ...range(31, 38)];
 // MUST rows descoped by ADR (ROADMAP §1.5) and SHOULD rows cut (§15). Lead edits these
 // only together with the matching DECISIONS.md entry: { <row>: 'ADR-00xx' }.
 export const DESCOPED = { 59: 'ADR-0041' };
-export const CUT = {};
+export const CUT = { 60: 'ADR-0044' };
 
 const req = (row, runners) => ({ row, runners });
 

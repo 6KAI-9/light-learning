@@ -197,13 +197,16 @@ describe('v3 rows and gates (ADR-0034)', () => {
   });
 
   test('the report puts v3 rows under their own tiers and leaves MUST and SHOULD totals alone', () => {
-    const out = lib.report(green([4, 31, 39, 60]));
+    // Row 61 is the sample green SHOULD row; row 60 is cut by ADR-0044.
+    const out = lib.report(green([4, 31, 39, 61]));
     expect(out.by_tier.MUST.total).toBe(27);
     expect(out.by_tier.SHOULD.total).toBe(11);
     // ADR-0041 descopes row 59 (RES-1); a descoped row is counted apart, never as green or none.
     expect(out.by_tier['R2-MUST']).toMatchObject({ total: 21, green: 1, none: 19, descoped: 1 });
     expect(out.rows[59]).toMatchObject({ status: 'descoped', adr: 'ADR-0041' });
-    expect(out.by_tier['R2-SHOULD']).toMatchObject({ total: 9, green: 1, none: 8 });
+    // ADR-0044 cuts row 60 (VOX-2).
+    expect(out.by_tier['R2-SHOULD']).toMatchObject({ total: 9, green: 1, none: 7, cut: 1 });
+    expect(out.rows[60]).toMatchObject({ status: 'cut', adr: 'ADR-0044' });
     expect(out.rows[39].tier).toBe('R2-MUST');
   });
 });

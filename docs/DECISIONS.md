@@ -322,6 +322,12 @@ Status: Accepted · Date: 2026-11-22 · Source: lead ruling on app and reviewer'
 
 AUTH-2's sign-up details screen has Birth month and Birth year selects. Row 26 requires every visible line to be a pack item. **Allowed:** the 12 month names inside the Birth month select come from the browser's `Intl.DateTimeFormat` in the student's language, and the years inside Birth year are four-digit numbers; neither is a pack item. The select labels themselves stay pack items. Reason: month names are locale data, not our sentences, and twelve more items per language to translate and review would add load at the freeze for no gain. If a language has no locale data in the browser, the names fall back to the browser's default; a pack may override them later with `ui.month_01`–`ui.month_12` (R3). Rejected: twelve new pack keys now.
 
+## ADR-0044 — VOX-2 cut; v3 reaches main at the 13:00 slot only after `guntur-v4`
+
+Status: Accepted · Date: 2026-11-22 · Source: Kaustav's answers of Sun 22 Nov ~12:00 IST; ADR-0034, ADR-0036 (1), ADR-0041 (3)
+
+(1) **VOX-2 (row 60) is cut** (§15 order, `CUT[60]` in `scripts/rows-lib.mjs`): no ElevenLabs render before the freeze; fixed prompts keep device speech (ADR-0004, ADR-0032). The SHOULD pass starts with DOCS-1 (row 61); every SHOULD row not green by Sun 15:00 IST is cut with one line here. (2) **Merge plan:** v3 (`gate-v3` PASS Sun ~05:00, CI green at `958247f`) goes to `main` after Kaustav checks batch 4, signs the 148 B-012 UI strings and the Hindi rows, and commits `data/sheets/`; core-tools then builds `guntur-v4`; Kaustav moves Render's `PACK_DIR`; the lead runs `scripts/merge-green.sh` in a clean checkout, with no field session running (ADR-0036 (1)), before the Sun 18:00 freeze. Until then the demo URL stays on RC1.
+
 ## Dependency log
 
 One line per dependency: why it's here, and the ADR it serves. Exact versions live in `package-lock.json` and `uv.lock`. Add the line **before** adding the dependency (§1.1).
