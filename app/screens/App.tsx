@@ -8,6 +8,7 @@ import { ChromeProvider } from './shell/chrome-context';
 import { Shell } from './shell/Chrome';
 import { Landing } from './shell/Landing';
 import { FaqScreen } from './shell/FaqScreen';
+import { HowWeDecideScreen } from './shell/HowWeDecideScreen';
 import { LinksScreen } from './shell/LinksScreen';
 import { PrivacyScreen } from './shell/PrivacyScreen';
 import { SessionSettingsBridge } from './shell/SessionSettings';
@@ -88,6 +89,13 @@ function StudentRoutes() {
     return (
       <Shell nav={session ? 'student' : 'none'}>
         <FaqScreen />
+      </Shell>
+    );
+  }
+  if (path === '/how-we-decide') {
+    return (
+      <Shell nav={session ? 'student' : 'none'}>
+        <HowWeDecideScreen />
       </Shell>
     );
   }

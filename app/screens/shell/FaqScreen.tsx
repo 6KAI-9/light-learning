@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useAppOptional } from '../state/AppContext';
 import { groupFaq, usePackFaq, type PackFaqRow } from '../state/pack-extras';
 import { useLabel } from './labels';
+import { NavLink } from './NavLink';
 import { VoiceToggle } from './VoiceToggle';
 
 const FIRST_DAY: { q: string; a: string; question: string; answer: string }[] = [
@@ -90,6 +91,11 @@ export function FaqScreen() {
           })}
         </ul>
       )}
+      <p className="ll-faq__more">
+        <NavLink to="/how-we-decide" className="ll-textbtn" testId="how-link">
+          {label('ui.footer_how', 'How we decide')}
+        </NavLink>
+      </p>
     </main>
   );
 }

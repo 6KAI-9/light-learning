@@ -296,3 +296,38 @@
   display: grid;
   gap: var(--space-3);
 }
+
+/* How we decide (NAV-4). */
+.ll-how {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.ll-how__section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ll-how__section h2,
+.ll-how__section p {
+  margin: 0;
+}
+
+.ll-how__example {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.ll-how__example blockquote {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-info-bg);
+  overflow-wrap: anywhere;
+}
+
+.ll-faq__more {
+  margin: var(--space-4) 0 0;
+}
