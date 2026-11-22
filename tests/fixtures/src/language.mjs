@@ -232,6 +232,22 @@ const UI_TEXT = {
   'ui.docs_have': 'I have it',
   'ui.docs_dont_have': 'I do not have it',
   'ui.docs_empty': 'No documents yet. Answer a few questions first.',
+  // v3 SHOULD pass, NAV-4 "How we decide" (row 65).
+  'ui.footer_how': 'How we decide',
+  'ui.hd_title': 'How we decide',
+  'ui.hd_sources_title': 'Where the rules come from',
+  'ui.hd_sources_text': 'Every rule comes from an official page. We keep the official words and the link, and we never change them.',
+  'ui.hd_example_title': 'One rule, word for word',
+  'ui.hd_example_intro': 'This rule is copied from the official page:',
+  'ui.hd_verify_title': 'Two people check every rule',
+  'ui.hd_verify_text': 'Two different people read each rule against its official page before it reaches this phone. A rule with only one check is left out.',
+  'ui.hd_words_title': 'What the words mean',
+  'ui.hd_near_text': 'You are close means you are missing one or two things, and we tell you which.',
+  'ui.hd_need_info_text': 'We need to know more means an answer is missing, so we cannot say yes or no yet.',
+  'ui.hd_ai_title': 'What the AI does',
+  'ui.hd_ai_text': 'The rules decide. The AI only explains in simple words, and it never decides who can apply.',
+  'ui.hd_phone_title': 'What stays on your phone',
+  'ui.hd_phone_text': 'Your answers stay on this phone, locked with your PIN. Private details leave only if you say yes.',
   // v3 phase B (AUTH-1, AUTH-2, PROF-1, PROF-2, VOX-1, FAQ help): text copied from app/screens/i18n/strings-needed.csv, so the
   // fixture packs have every key the screens ask for and none falls back to English. The third voice variants are left out on
   // purpose: the voice-prompt spec works from two variants per state, and the app takes 2 or 3 (app/providers/voice/prompts.ts).

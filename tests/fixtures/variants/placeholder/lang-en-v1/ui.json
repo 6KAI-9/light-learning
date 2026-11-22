@@ -4782,6 +4782,321 @@
       "placeholder": false
     },
     {
+      "key": "ui.footer_how",
+      "category": "ui",
+      "text": "How we decide",
+      "slots": [],
+      "speech": {
+        "spoken_text": "How we decide",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "878cd5c7a042b26e760a3643e992a2694c817a2d94de0ec01db1d510a9f59ce7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_title",
+      "category": "ui",
+      "text": "How we decide",
+      "slots": [],
+      "speech": {
+        "spoken_text": "How we decide",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "878cd5c7a042b26e760a3643e992a2694c817a2d94de0ec01db1d510a9f59ce7"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_sources_title",
+      "category": "ui",
+      "text": "Where the rules come from",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Where the rules come from",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "7ccfa50839a21a3a9dc66be056413d9269d42c69d4a43d86285bd95cec752a28"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_sources_text",
+      "category": "ui",
+      "text": "Every rule comes from an official page. We keep the official words and the link, and we never change them.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Every rule comes from an official page. We keep the official words and the link, and we never change them.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "ead34a150a29179fa25723f9509714379d562320bd4f71ac348b51bd002d4857"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_example_title",
+      "category": "ui",
+      "text": "One rule, word for word",
+      "slots": [],
+      "speech": {
+        "spoken_text": "One rule, word for word",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "cdea18621b82ccf4a6cd5de328e38155ca7d628427fa9e459a23d6404c6f2b0c"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_example_intro",
+      "category": "ui",
+      "text": "This rule is copied from the official page:",
+      "slots": [],
+      "speech": {
+        "spoken_text": "This rule is copied from the official page:",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "b97a768522a597994e80f608fc9d60cb8806895d38bff1b769a74dd5befbe66e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_verify_title",
+      "category": "ui",
+      "text": "Two people check every rule",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Two people check every rule",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "52a28cb68314a1b70a5f4579afec773e42682423029d6c50733b85fb59257c3f"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_verify_text",
+      "category": "ui",
+      "text": "Two different people read each rule against its official page before it reaches this phone. A rule with only one check is left out.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Two different people read each rule against its official page before it reaches this phone. A rule with only one check is left out.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "6655cc32c3e98ab03e8c07fcc674e7a81a233f72a70737003223c5e653955d06"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_words_title",
+      "category": "ui",
+      "text": "What the words mean",
+      "slots": [],
+      "speech": {
+        "spoken_text": "What the words mean",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "bb2bbfa579fdf77a4d35a5eaf55c16e2984ec5235d25d2ec919cd68daeae2934"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_near_text",
+      "category": "ui",
+      "text": "You are close means you are missing one or two things, and we tell you which.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "You are close means you are missing one or two things, and we tell you which.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "da4a71b5189980a1b644d60daedfcf92622daa9a2694d9f7e90f3f1593939c09"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_need_info_text",
+      "category": "ui",
+      "text": "We need to know more means an answer is missing, so we cannot say yes or no yet.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "We need to know more means an answer is missing, so we cannot say yes or no yet.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f2601224000c27fca0478c05b3389e35ff198c1fb2acd35d6b8db7c488da8d9e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_ai_title",
+      "category": "ui",
+      "text": "What the AI does",
+      "slots": [],
+      "speech": {
+        "spoken_text": "What the AI does",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "c7eba199f6881a5b65f16b3d589a726382949fc154dd4cfd7f9f3ff43761d166"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_ai_text",
+      "category": "ui",
+      "text": "The rules decide. The AI only explains in simple words, and it never decides who can apply.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "The rules decide. The AI only explains in simple words, and it never decides who can apply.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "781586e5752cc08ddbc251b96363082deb28618f9682fe48a65a234a0f9c144a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_phone_title",
+      "category": "ui",
+      "text": "What stays on your phone",
+      "slots": [],
+      "speech": {
+        "spoken_text": "What stays on your phone",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "01e6c4444df078205614553f02d46fcf4b358166259f3a47569bce8e3ec3999e"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.hd_phone_text",
+      "category": "ui",
+      "text": "Your answers stay on this phone, locked with your PIN. Private details leave only if you say yes.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "Your answers stay on this phone, locked with your PIN. Private details leave only if you say yes.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "1b1821b0896b5f078a1920645a211a019b13ef17b541e41eb833b04ff9724cb7"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.voice_mute",
       "category": "ui",
       "text": "Mute voice",
