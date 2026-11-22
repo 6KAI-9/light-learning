@@ -229,6 +229,17 @@ export function AppProvider({
     [begin, clock, storage],
   );
 
+  const verifyPin = useCallback(
+    async (pin: string) => {
+      const active = current.current;
+      const sealed = active ? await storage.readSealed(active.profile.profile_id) : null;
+      if (!sealed) return false;
+      const result = await unlockProfileVault<ProfileState>(pin, sealed).catch(() => null);
+      return result?.ok === true;
+    },
+    [storage],
+  );
+
   const lock = useCallback(() => {
     vault.current = null;
     current.current = null;
@@ -361,6 +372,7 @@ export function AppProvider({
     createProfile,
     unlock,
     lock,
+    verifyPin,
     syncNow,
     syncAndLock,
     update,

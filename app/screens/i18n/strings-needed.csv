@@ -324,3 +324,7 @@ ui.whatif_none,ui,Nothing else changes.,,
 ui.whatif_change,ui,{name}: {from} to {to},"name:name,from:name,to:name",One of your opportunities would change.
 ui.whatif_confirm,ui,"Yes, I did this",,
 ui.whatif_close,ui,Close,,
+ui.rights_export_warning,ui,This file is not protected by your PIN. Keep it somewhere only you can open.,,
+ui.rights_pin_export,ui,Type your PIN to download.,,
+ui.rights_pin_delete,ui,Type your PIN to delete this profile.,,
+ui.rights_export_done,ui,Your data was saved as a file.,,

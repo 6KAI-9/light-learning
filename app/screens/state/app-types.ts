@@ -67,6 +67,8 @@ export interface AppValue {
   createProfile(firstName: string, picture: string, pin: string, details?: { birth: string; stage: string }): Promise<void>;
   unlock(profile: PickerData, pin: string): Promise<boolean>;
   lock(): void;
+  /** Checks a PIN against the unlocked student's own vault, without opening anything again. For actions that ask for the PIN twice (RIGHTS-1). */
+  verifyPin(pin: string): Promise<boolean>;
   /** Sends the unlocked profile's waiting events (SYN-1, CONTRACTS §5.7). Never needed for the core flow. */
   syncNow(): Promise<SyncOutcome>;
   /** Tries one sync when online, then locks. */

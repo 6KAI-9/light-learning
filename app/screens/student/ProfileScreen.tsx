@@ -1,12 +1,11 @@
 // The student's profile (PROF-1, row 50): avatar or photo, details, progress, and Edit, Accessibility,
 // Download my data and Delete profile (RIGHTS-1). Editing a date of birth, stage, district or relocation re-runs
 // matching at once, because those are the engine's own fields. The photo is kept only inside the vault.
-import { Accessibility, Camera, Check, Download, ImagePlus, Pencil, Trash2, TriangleAlert, X } from 'lucide-react';
+import { Accessibility, Camera, Check, ImagePlus, Pencil, Trash2, TriangleAlert, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { nextInterviewStep } from '../../core';
 import { useLabel } from '../shell/labels';
 import { useUiSettings } from '../shell/ui-settings';
-import { useRouter } from '../router';
 import { useApp } from '../state/AppContext';
 import {
   STREAMS,
@@ -24,16 +23,15 @@ import { AVATARS, avatarName } from './avatars';
 import { Frame, Picture } from './common';
 import { MONTHS, birthYears, monthNamer } from './birth-options';
 import { PhotoError, prepareSquarePhoto } from './photo';
+import { RightsActions } from './RightsActions';
 import { usePhoto } from './use-photo';
 
 export function ProfileScreen() {
-  const { session, pack, evaluation, index, bundle, now, t, update, updatePicker, deleteProfile, settings } = useApp();
+  const { session, pack, evaluation, index, bundle, now, t, update, updatePicker, settings } = useApp();
   const label = useLabel();
-  const router = useRouter();
   const { setPanelOpen } = useUiSettings();
   const photo = usePhoto();
   const [editing, setEditing] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const [name, setName] = useState('');
   const [picture, setPicture] = useState('');
@@ -125,20 +123,6 @@ export function ProfileScreen() {
     }
   };
 
-  const download = () => {
-    const data = JSON.stringify({ first_name: session.profile.first_name, picture: session.profile.picture, state }, null, 2);
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-    link.download = `light-learning-${session.profile.first_name}.json`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-  };
-
-  const remove = async () => {
-    await deleteProfile();
-    router.replace('/');
-  };
-
   const ring = 2 * Math.PI * 26;
   return (
     <Frame showBack>
@@ -206,37 +190,11 @@ export function ProfileScreen() {
             <Pencil aria-hidden="true" size={20} />
             {label('ui.profile_edit', 'Edit')}
           </button>
-          <div className="ll-pair">
-            <button type="button" className="ll-action ll-action--quiet" data-testid="profile-accessibility" onClick={() => setPanelOpen(true)}>
-              <Accessibility aria-hidden="true" size={20} />
-              {label('ui.profile_accessibility', 'Accessibility')}
-            </button>
-            <button type="button" className="ll-action ll-action--quiet" data-testid="profile-download" onClick={download}>
-              <Download aria-hidden="true" size={20} />
-              {label('ui.profile_download', 'Download my data')}
-            </button>
-          </div>
-          {!confirmDelete ? (
-            <button type="button" className="ll-textbtn ll-textbtn--danger" data-testid="profile-delete" onClick={() => setConfirmDelete(true)}>
-              <Trash2 aria-hidden="true" size={18} />
-              {label('ui.profile_delete', 'Delete profile')}
-            </button>
-          ) : (
-            <section className="ll-alert ll-profile__confirm" role="alertdialog" aria-label={label('ui.profile_delete', 'Delete profile')} data-testid="profile-delete-confirm">
-              <TriangleAlert aria-hidden="true" size={20} />
-              <div>
-                <p>{label('ui.profile_delete_warning', 'This removes your profile, your answers and your photo from this phone. It cannot be undone.')}</p>
-                <div className="ll-pair">
-                  <button type="button" className="ll-action ll-action--quiet" onClick={() => setConfirmDelete(false)}>
-                    {label('ui.profile_keep', 'Keep my profile')}
-                  </button>
-                  <button type="button" className="ll-action ll-action--danger" data-testid="profile-delete-yes" onClick={() => void remove()}>
-                    {label('ui.profile_delete_yes', 'Delete it')}
-                  </button>
-                </div>
-              </div>
-            </section>
-          )}
+          <button type="button" className="ll-action ll-action--quiet" data-testid="profile-accessibility" onClick={() => setPanelOpen(true)}>
+            <Accessibility aria-hidden="true" size={20} />
+            {label('ui.profile_accessibility', 'Accessibility')}
+          </button>
+          <RightsActions />
         </>
       ) : (
         <form
