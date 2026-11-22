@@ -661,6 +661,7 @@ The **later change** is the higher (`occurred_at`, `seq`). `seq` is essential be
 | `opportunity_result` | `opportunity_id`, `status` (`eligible`, `near`, `need_info`), `gaps` (`fix_type`, `step_key`) | Consent only | SHOULD (FAM-3, TCH-2) |
 | `opportunity_result_cleared` | `opportunity_id` | Consent only, when a shared result becomes `not_eligible` or hidden | SHOULD |
 | `opportunity_applied` | `opportunity_id`, `applied` | Consent only | SHOULD (PTH-6, TCH-2) |
+| `profile_deleted` | Empty object | When the student deletes the profile while online and it has a class (RIGHTS-1, ADR-0045). Sent last in the request, after any events still in the outbox, before the phone deletes anything | SHOULD (RIGHTS-1) |
 
 `not_eligible` results are never sent at any level.
 
@@ -791,6 +792,8 @@ The server processes events in the order sent and handles each independently. A 
 | `invalid_event` | No | Wrong type, a forbidden or extra field, or a bad value |
 
 **The server enforces §5.4 itself and doesn't trust the phone** (row 15). It reads each opportunity's `sensitive` flag from the pack at `PACK_DIR`. When an accepted `consent_recorded` lowers the level, it deletes stored per-opportunity records above the new level in the same transaction. For each field, the later change wins (§5.1).
+
+**Erasure (RIGHTS-1, ADR-0045).** An accepted `profile_deleted` deletes, in one transaction, every stored record for that `profile_id`: the student row, class membership, progress, consent and per-opportunity records. The server keeps only the bare `event_id`s it needs to answer a repeat with `duplicate`, with no payload, name or class. It is accepted even when the profile has no class or no records, never `not_in_class`. Events with a lower `seq` in the same request are processed first, as usual. If the phone is offline, the profile is deleted on the phone only, and the delete screen says the teacher's copy stays until the teacher removes it.
 
 **Joining a class** is the `class_joined` event, with no separate endpoint: the student enters the code offline and it is sent at the next sync (TCH-0). A later accepted `class_joined` moves the student. Class codes are exactly 6 digits, as a string. `000000` is reserved for the demo class.
 

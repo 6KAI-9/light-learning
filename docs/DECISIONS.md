@@ -328,6 +328,12 @@ Status: Accepted · Date: 2026-11-22 · Source: Kaustav's answers of Sun 22 Nov 
 
 (1) **VOX-2 (row 60) is cut** (§15 order, `CUT[60]` in `scripts/rows-lib.mjs`): no ElevenLabs render before the freeze; fixed prompts keep device speech (ADR-0004, ADR-0032). The SHOULD pass starts with DOCS-1 (row 61); every SHOULD row not green by Sun 15:00 IST is cut with one line here. (2) **Merge plan:** v3 (`gate-v3` PASS Sun ~05:00, CI green at `958247f`) goes to `main` after Kaustav checks batch 4, signs the 148 B-012 UI strings and the Hindi rows, and commits `data/sheets/`; core-tools then builds `guntur-v4`; Kaustav moves Render's `PACK_DIR`; the lead runs `scripts/merge-green.sh` in a clean checkout, with no field session running (ADR-0036 (1)), before the Sun 18:00 freeze. Until then the demo URL stays on RC1.
 
+## ADR-0045 — RIGHTS-1 erasure: a `profile_deleted` sync event
+
+Status: Accepted · Date: 2026-11-22 · Source: lead, on app's report that row 66's server half has no contract (Sun ~12:55 IST); FEATURES_V3 RIGHTS-1; row 66; ADR-0005
+
+Row 66 needs "the server erases the pseudonymous profile's records on the delete event", and CONTRACTS §5 and §6 had no such event. (1) **§5.2:** new event type `profile_deleted`, empty payload, sent only when the student deletes the profile while online and the profile has a class, last in the request after any queued events, and before the phone deletes anything. (2) **§6.4:** an accepted `profile_deleted` deletes every stored record for that `profile_id` in one transaction and keeps only bare `event_id`s for duplicate detection; it is accepted even with no class or no records. (3) **Offline:** the phone deletes locally and says the teacher's copy stays until the teacher removes it; no queued delete survives a deleted profile, since the outbox lives in the vault. (4) Owners: server (handler, `tests/api/` tagged `row_66_`), app (send before the local delete), reviewer (e2e). Same SHOULD timebox: green by 14:30 IST or row 66 is cut at 15:00 and this event is left unused.
+
 ## Dependency log
 
 One line per dependency: why it's here, and the ADR it serves. Exact versions live in `package-lock.json` and `uv.lock`. Add the line **before** adding the dependency (§1.1).
