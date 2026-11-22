@@ -4580,9 +4580,9 @@
       "placeholder": false
     },
     {
-      "key": "ui.export_title",
+      "key": "ui.rights_export_warning",
       "category": "ui",
-      "text": "[qaa] ui.export_title",
+      "text": "[qaa] ui.rights_export_warning",
       "slots": [],
       "speech": {
         "spoken_text": "",
@@ -4594,14 +4594,14 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "bea8958eaebca2d5cca71f5ec629dd391783f2e9e25258d560f8b99d9d609da1"
+        "source_hash": "967d58b468837aa81753bbb2c4db4acceb69a604d04e6d9060d594f70d93ea92"
       },
       "placeholder": false
     },
     {
-      "key": "ui.export_warning",
+      "key": "ui.rights_pin_export",
       "category": "ui",
-      "text": "[qaa] ui.export_warning",
+      "text": "[qaa] ui.rights_pin_export",
       "slots": [],
       "speech": {
         "spoken_text": "",
@@ -4613,14 +4613,14 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "f5712c360d4f06dd4589dbb34871a3e9f177a3fe8b211d1fa3f80c9eaa55f564"
+        "source_hash": "369c2f50ff0f0af61b5ceea9258fa42d97ca2aa0d805203eefe5b02d49529edc"
       },
       "placeholder": false
     },
     {
-      "key": "ui.export_pin",
+      "key": "ui.rights_pin_delete",
       "category": "ui",
-      "text": "[qaa] ui.export_pin",
+      "text": "[qaa] ui.rights_pin_delete",
       "slots": [],
       "speech": {
         "spoken_text": "",
@@ -4632,14 +4632,14 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "b376086514d10ccfce97382bf4a1a236fab74fcc76c19662226fc4d8a29d20b7"
+        "source_hash": "652d81d1a6db050ac2c9809ad12f7ccd033166b62309ecd758a5e41e31e0d387"
       },
       "placeholder": false
     },
     {
-      "key": "ui.export_cancel",
+      "key": "ui.rights_export_done",
       "category": "ui",
-      "text": "[qaa] ui.export_cancel",
+      "text": "[qaa] ui.rights_export_done",
       "slots": [],
       "speech": {
         "spoken_text": "",
@@ -4651,26 +4651,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "3ee16f52cd940b8f7fa857200b00af5823b04a2c2f1e5757a7d0d5a14d0c0fa4"
-      },
-      "placeholder": false
-    },
-    {
-      "key": "ui.delete_pin",
-      "category": "ui",
-      "text": "[qaa] ui.delete_pin",
-      "slots": [],
-      "speech": {
-        "spoken_text": "",
-        "no_number_text": null,
-        "audio": null,
-        "routes": []
-      },
-      "review": {
-        "status": "machine_translated",
-        "reviewer_initials": null,
-        "reviewed_on": null,
-        "source_hash": "1776a173db2b2f4d580dc41b91373dfc6d1edf028ed43b24263b94a8b6ee0b0d"
+        "source_hash": "b1bb899b92862f0889ae3b1151b8d5b4c725f1cd0dec70a315ad8d5a78485455"
       },
       "placeholder": false
     },

@@ -254,12 +254,11 @@ const UI_TEXT = {
   'ui.whatif_change': '{name}: {from} to {to}',
   'ui.whatif_confirm': 'Yes, I did this',
   'ui.whatif_close': 'Close',
-  // v3 SHOULD pass, RIGHTS-1 download and delete (row 66).
-  'ui.export_title': 'Download my data',
-  'ui.export_warning': 'This file is not protected by your PIN. Keep it somewhere only you can open.',
-  'ui.export_pin': 'Enter your PIN to download.',
-  'ui.export_cancel': 'Cancel',
-  'ui.delete_pin': 'Enter your PIN to delete your profile.',
+  // v3 SHOULD pass, RIGHTS-1 download and delete (row 66). Texts agreed with app.
+  'ui.rights_export_warning': 'This file is not protected by your PIN. Keep it somewhere only you can open.',
+  'ui.rights_pin_export': 'Type your PIN to download.',
+  'ui.rights_pin_delete': 'Type your PIN to delete this profile.',
+  'ui.rights_export_done': 'Your data was saved as a file.',
   // v3 phase B (AUTH-1, AUTH-2, PROF-1, PROF-2, VOX-1, FAQ help): text copied from app/screens/i18n/strings-needed.csv, so the
   // fixture packs have every key the screens ask for and none falls back to English. The third voice variants are left out on
   // purpose: the voice-prompt spec works from two variants per state, and the app takes 2 or 3 (app/providers/voice/prompts.ts).

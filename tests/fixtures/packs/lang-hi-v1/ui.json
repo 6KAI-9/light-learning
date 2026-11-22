@@ -5215,28 +5215,7 @@
       "placeholder": false
     },
     {
-      "key": "ui.export_title",
-      "category": "ui",
-      "text": "FIXTURE हिन्दी पाठ: Download my data",
-      "slots": [],
-      "speech": {
-        "spoken_text": "FIXTURE हिन्दी पाठ: Download my data",
-        "no_number_text": null,
-        "audio": null,
-        "routes": [
-          "device"
-        ]
-      },
-      "review": {
-        "status": "machine_translated",
-        "reviewer_initials": null,
-        "reviewed_on": null,
-        "source_hash": "edbfbe26317edf70a0150073dcef3cd38873d5da50f2238759483d5a4b639372"
-      },
-      "placeholder": false
-    },
-    {
-      "key": "ui.export_warning",
+      "key": "ui.rights_export_warning",
       "category": "ui",
       "text": "FIXTURE हिन्दी पाठ: This file is not protected by your PIN. Keep it somewhere only you can open.",
       "slots": [],
@@ -5257,12 +5236,12 @@
       "placeholder": false
     },
     {
-      "key": "ui.export_pin",
+      "key": "ui.rights_pin_export",
       "category": "ui",
-      "text": "FIXTURE हिन्दी पाठ: Enter your PIN to download.",
+      "text": "FIXTURE हिन्दी पाठ: Type your PIN to download.",
       "slots": [],
       "speech": {
-        "spoken_text": "FIXTURE हिन्दी पाठ: Enter your PIN to download.",
+        "spoken_text": "FIXTURE हिन्दी पाठ: Type your PIN to download.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -5273,17 +5252,17 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "f49d2e0f12d8aac0bc0afc65f7b45adffcaea6d6955b969d638c19c5bfda0f33"
+        "source_hash": "79df4e93ad88de4b773ef9c8faab61654952749a1a11728a366e5592bad513d7"
       },
       "placeholder": false
     },
     {
-      "key": "ui.export_cancel",
+      "key": "ui.rights_pin_delete",
       "category": "ui",
-      "text": "FIXTURE हिन्दी पाठ: Cancel",
+      "text": "FIXTURE हिन्दी पाठ: Type your PIN to delete this profile.",
       "slots": [],
       "speech": {
-        "spoken_text": "FIXTURE हिन्दी पाठ: Cancel",
+        "spoken_text": "FIXTURE हिन्दी पाठ: Type your PIN to delete this profile.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -5294,17 +5273,17 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27"
+        "source_hash": "adcd6d68c80f959eb8ca3f646297fdb08d674500915c1e4abc6f6731d90d679f"
       },
       "placeholder": false
     },
     {
-      "key": "ui.delete_pin",
+      "key": "ui.rights_export_done",
       "category": "ui",
-      "text": "FIXTURE हिन्दी पाठ: Enter your PIN to delete your profile.",
+      "text": "FIXTURE हिन्दी पाठ: Your data was saved as a file.",
       "slots": [],
       "speech": {
-        "spoken_text": "FIXTURE हिन्दी पाठ: Enter your PIN to delete your profile.",
+        "spoken_text": "FIXTURE हिन्दी पाठ: Your data was saved as a file.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -5315,7 +5294,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "9831fe9a836cc09bdcd5a3449ff75c279c75037396d18cb87501593c37c899f1"
+        "source_hash": "8232705b78ccfcc87b7cd6a68e3441a9773f9fd8e6c47a23bd2f53cbd1324e3c"
       },
       "placeholder": false
     },
