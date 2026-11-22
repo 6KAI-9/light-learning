@@ -32,7 +32,7 @@
         "fixture_district_one-v1",
         "fixture_district_two-v1"
       ],
-      "content_hash": "3e530fb8fb08e48df24298608a9b764313a266c419dfcf8c41038047ffb74626",
+      "content_hash": "4d80ee9104735969a41339a66f72431e7dc06763ae0ba37abe3639e148c68c39",
       "fixture": true
     },
     {
@@ -48,7 +48,7 @@
         "fixture_district_one-v1",
         "fixture_district_two-v1"
       ],
-      "content_hash": "de5d1c09275c1d6668b96fb0e7f5074c8db84499ff8498c6a582cf7e8e678289",
+      "content_hash": "cbfff22c0c4ecd8ca2349ba9fea43c19d8b802f0b17d83a37fb5a371294ad8cd",
       "fixture": true
     },
     {
@@ -64,7 +64,7 @@
         "fixture_district_one-v1",
         "fixture_district_two-v1"
       ],
-      "content_hash": "82d1c5915ad40a6bd7d36ce80dc537fc9c4b2dfb0c8aa0ea3ab5f64196ea7fce",
+      "content_hash": "8f6ecfe31715e886a8c4b1ac5e12ce73c42e2cf6b0742f510055a56a224359a3",
       "fixture": true
     }
   ]

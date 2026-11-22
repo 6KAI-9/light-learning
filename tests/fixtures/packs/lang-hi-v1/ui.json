@@ -5215,6 +5215,111 @@
       "placeholder": false
     },
     {
+      "key": "ui.export_title",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Download my data",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Download my data",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "edbfbe26317edf70a0150073dcef3cd38873d5da50f2238759483d5a4b639372"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.export_warning",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: This file is not protected by your PIN. Keep it somewhere only you can open.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: This file is not protected by your PIN. Keep it somewhere only you can open.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "99c182b518c196eabcff2425cf80a3d45f52581f742f13c56ddc53ec3e29037a"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.export_pin",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Enter your PIN to download.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Enter your PIN to download.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "f49d2e0f12d8aac0bc0afc65f7b45adffcaea6d6955b969d638c19c5bfda0f33"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.export_cancel",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Cancel",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Cancel",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27"
+      },
+      "placeholder": false
+    },
+    {
+      "key": "ui.delete_pin",
+      "category": "ui",
+      "text": "FIXTURE हिन्दी पाठ: Enter your PIN to delete your profile.",
+      "slots": [],
+      "speech": {
+        "spoken_text": "FIXTURE हिन्दी पाठ: Enter your PIN to delete your profile.",
+        "no_number_text": null,
+        "audio": null,
+        "routes": [
+          "device"
+        ]
+      },
+      "review": {
+        "status": "machine_translated",
+        "reviewer_initials": null,
+        "reviewed_on": null,
+        "source_hash": "9831fe9a836cc09bdcd5a3449ff75c279c75037396d18cb87501593c37c899f1"
+      },
+      "placeholder": false
+    },
+    {
       "key": "ui.voice_mute",
       "category": "ui",
       "text": "FIXTURE हिन्दी पाठ: Mute voice",
