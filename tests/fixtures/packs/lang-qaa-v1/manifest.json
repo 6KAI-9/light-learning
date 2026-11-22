@@ -21,7 +21,7 @@
   "has_placeholders": false,
   "placeholder_items": [],
   "fixture": true,
-  "content_hash": "c0b6b7314c888deb2fb9ebfcfcdab4259d68ee6c14da9ede68677fd79fd80fe7",
+  "content_hash": "82d1c5915ad40a6bd7d36ce80dc537fc9c4b2dfb0c8aa0ea3ab5f64196ea7fce",
   "files": [
     {
       "path": "district-fixture_district_one.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "ui.json",
-      "bytes": 217805,
-      "sha256": "6cfeb303204b9e382e8d0d72784465926a2590023807851cc28db90acf55741c"
+      "bytes": 217801,
+      "sha256": "5785aab72b994f1239b399050fb3794c0192c1a8036e71483c48072025bbf43c"
     }
   ]
 }

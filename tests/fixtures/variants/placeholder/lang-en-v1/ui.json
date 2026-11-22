@@ -5099,10 +5099,10 @@
     {
       "key": "ui.whatif_open",
       "category": "ui",
-      "text": "What if I do this?",
+      "text": "What if I...?",
       "slots": [],
       "speech": {
-        "spoken_text": "What if I do this?",
+        "spoken_text": "What if I...?",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -5113,17 +5113,17 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "637371462d9cd30633c514770f593ad5b03c2d39a7d4e67930afbcfc1b386e20"
+        "source_hash": "19f2d803da8d1831709cf7724fc559580b7c6d55341a25ff6421fc257e83c6f0"
       },
       "placeholder": false
     },
     {
-      "key": "ui.whatif_title",
+      "key": "ui.whatif_none",
       "category": "ui",
-      "text": "Pick a step to see what changes",
+      "text": "Nothing else changes.",
       "slots": [],
       "speech": {
-        "spoken_text": "Pick a step to see what changes",
+        "spoken_text": "Nothing else changes.",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -5134,18 +5134,31 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "3dc3489f013feba48f3c36f11d7a52b180f280ceeee67db75aae0c318eb05653"
+        "source_hash": "24b9597195fa2f6d061f9ecd0894ad86ca13b01a0eb315c452bb7f52bc695749"
       },
       "placeholder": false
     },
     {
-      "key": "ui.whatif_nothing",
+      "key": "ui.whatif_change",
       "category": "ui",
-      "text": "Nothing changes.",
-      "slots": [],
+      "text": "{name}: {from} to {to}",
+      "slots": [
+        {
+          "name": "name",
+          "kind": "name"
+        },
+        {
+          "name": "from",
+          "kind": "name"
+        },
+        {
+          "name": "to",
+          "kind": "name"
+        }
+      ],
       "speech": {
-        "spoken_text": "Nothing changes.",
-        "no_number_text": null,
+        "spoken_text": "{name}: {from} to {to}",
+        "no_number_text": "One of your opportunities would change.",
         "audio": null,
         "routes": [
           "device"
@@ -5155,7 +5168,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "4372e785f4b7b24bd4bec1947dfe6e38c71e3f680bc0f830fa68193864f54595"
+        "source_hash": "f2ac411ec1e38d8670336d1df2b3df97013c6b14a8ad7afd12c1e1e7f104885d"
       },
       "placeholder": false
     },
@@ -5183,10 +5196,10 @@
     {
       "key": "ui.whatif_close",
       "category": "ui",
-      "text": "Close without saving",
+      "text": "Close",
       "slots": [],
       "speech": {
-        "spoken_text": "Close without saving",
+        "spoken_text": "Close",
         "no_number_text": null,
         "audio": null,
         "routes": [
@@ -5197,7 +5210,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "bb5e6ee5e7fd97a97a2c49f727c1b1a871a7ecfcdcce4daca428a696e8078546"
+        "source_hash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed"
       },
       "placeholder": false
     },

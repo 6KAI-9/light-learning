@@ -4504,9 +4504,9 @@
       "placeholder": false
     },
     {
-      "key": "ui.whatif_title",
+      "key": "ui.whatif_none",
       "category": "ui",
-      "text": "[qaa] ui.whatif_title",
+      "text": "[qaa] ui.whatif_none",
       "slots": [],
       "speech": {
         "spoken_text": "",
@@ -4518,14 +4518,14 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "6edf1cf2e9f3810f5b403f9955900b99e902444fb71b3923ce406b32cf2a531d"
+        "source_hash": "886c30371de2ce136bc1dd51e7c38c64f973df8ca54dfecd7f6cb08e107cf4ec"
       },
       "placeholder": false
     },
     {
-      "key": "ui.whatif_nothing",
+      "key": "ui.whatif_change",
       "category": "ui",
-      "text": "[qaa] ui.whatif_nothing",
+      "text": "[qaa] ui.whatif_change",
       "slots": [],
       "speech": {
         "spoken_text": "",
@@ -4537,7 +4537,7 @@
         "status": "machine_translated",
         "reviewer_initials": null,
         "reviewed_on": null,
-        "source_hash": "aeaac37f389fe9447df47ec7f8aeca5890b97526b54683205d897e17da405ae1"
+        "source_hash": "65db4e3c103986bc70f7f969e051a868b5eebdc6a694b4e9f4a8092d714b3133"
       },
       "placeholder": false
     },
